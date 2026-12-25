@@ -158,7 +158,7 @@ html.short #map{padding-top:calc(8px + var(--t));padding-bottom:calc(10px + var(
     <div id="rin"><button type="button" class="btn hot" id="rmake"><span>部屋を作る</span></button>
       <form id="rform"><input id="rnum" inputmode="none" autocomplete="off" maxlength="4" placeholder="4けたの番号" aria-label="部屋の番号"><button type="submit" class="btn" id="rjoin"><span>入る</span></button></form><div id="keys" aria-label="数字キー"></div></div>
     <div id="rlob" hidden><p id="code"></p><button type="button" class="btn hot" id="rgo"><span>対戦開始</span></button></div>
-    <div id="rmm" hidden><p id="mmt"></p><button type="button" class="btn hot" id="rseek"><span>相手をさがす</span></button><p id="mmn">知らない人と直接つながります。相手にIPアドレス（おおまかな地域などが分かる情報）が伝わることがあります。名前と戦績は、ほかの人のランキングにも載ります。</p></div>
+    <div id="rmm" hidden><p id="mmt"></p><button type="button" class="btn hot" id="rseek"><span>相手をさがす</span></button><button type="button" class="btn hot" id="mcpu" hidden><span>待ちながらCPUと対戦</span></button><p id="mcn" hidden>相手が見つかると、途中でも自動でオンライン対戦に切りかわります。CPU戦はランキングに入りません。</p><p id="mmn">知らない人と直接つながります。相手にIPアドレス（おおまかな地域などが分かる情報）が伝わることがあります。名前と戦績は、ほかの人のランキングにも載ります。</p></div>
     <button type="button" class="btn hot" id="ralt" hidden><span>1台のスマホで2人対戦</span></button>
     <button type="button" class="btn" id="rch"><span>キャラを選びなおす</span></button>
     <claude-share></claude-share>
@@ -190,7 +190,7 @@ html.short #over{flex-direction:row;align-items:center;gap:20px;background:linea
   <div class="in"><div id="hhead"><button type="button" class="btn back" id="hback"><span>もどる</span></button><h2>あそびかた</h2></div>
   <div><h3>スマホ</h3><p>横に持って遊びます（同じスマホの「ふたりで対戦」だけは縦のまま、向かい合って遊べます）。左の丸いスティックで動きます。上でジャンプ、下でガード、ななめ上でとびこみ。攻撃の途中でもジャンプできます（必殺を除く）。右のボタンで攻撃とダッシュ。ダッシュは左右を入れているほうへ、入れていなければ相手のほうへ進みます。</p></div>
   <div><h3>キーボード</h3><p>1P：A D 移動、W ジャンプ、S ガード、F パンチ、G キック、H 技、T 必殺、R ダッシュ<br>2P：矢印キー、K パンチ、L キック、J 技、I 必殺、U ダッシュ<br>左右の2度押しでもダッシュできます</p></div>
-  <div><h3>ネット対戦</h3><p>「オンライン対戦」は、いま同じ画面で待っている人と自動でつながります。友達と遊ぶなら「ルーム対戦」で番号を合わせてください。ランキングに数えるのは「オンライン対戦」だけです。マップは2人の投票で決まり、票が割れたらランダムです。電波が切れたりページを開き直したりしても、45秒以内なら自動で続きに戻ります。</p></div>
+  <div><h3>ネット対戦</h3><p>「オンライン対戦」は、いま同じ画面で待っている人と自動でつながります。待っている間はCPUと対戦できます。友達と遊ぶなら「ルーム対戦」で番号を合わせてください。ランキングに数えるのは「オンライン対戦」だけです。マップは2人の投票で決まり、票が割れたらランダムです。電波が切れたりページを開き直したりしても、45秒以内なら自動で続きに戻ります。</p></div>
   <div><h3>勝ち方</h3><p>60秒の2本先取。攻撃したり受けたりするとゲージがたまり、満タンで必殺技が使えます。必殺技はガードを貫通しますが、ガード中はまれにミスになります。</p></div>
   <div><h3>ガードとダッシュ</h3><p>ガードゲージ（青）は、ガードで受けるたびに減り、構えているだけでも少しずつ減ります。攻撃を受けて空になると「ガードブレイク」で約1秒動けません。ガードをやめるとたまります。ダッシュゲージ（緑）は、1回で約3分の1使い、時間でたまります。ダッシュの途中で攻撃やジャンプもできます。</p></div>
   <div id="hchars"></div>
@@ -359,8 +359,8 @@ const CH=[
   k:{dur:28,on:8,off:12,reach:58,dmg:7,stun:20,kb:6,w:'バシィッ'},
   s:{name:'カーフキック',note:'当たると足が鈍る',dur:34,cd:70,far:88,max:150,run(f,o,A){const t=A.t;if(t>=3&&t<=12)f.vx=f.face*9.4;
    if(!A.hit&&t>=10&&t<=16&&near(f,o,66)&&o.y>-26){A.hit=1;if(hurt(f,o,{dmg:8,stun:22,kb:2.5,w:'ビシィッ'},mid(f,o),o.y-22)==='hit')o.slow=200}}},
-  x:{name:'ホワイトアウト',note:'相手の画面が真っ白',dur:58,dodge:'g',ok:o=>!o.blind,run(f,o,A){if(A.t!==28)return;sfx.flash();burst(f.x+f.face*20,-140,14,['#fff','#fff7c8'],8);
-   if(hurt(f,o,{dmg:8,stun:28,kb:3,sup:1},o.x,o.y-90)==='hit'&&o.hp>0){o.blind=BLIND;word(o.x,o.y-130,'真っ白！','#fff',30)}}},
+  x:{name:'ホワイトアウト',note:'相手の画面が真っ白になり、スピードも封印',dur:58,dodge:'g',ok:o=>!o.blind,run(f,o,A){if(A.t!==28)return;sfx.flash();burst(f.x+f.face*20,-140,14,['#fff','#fff7c8'],8);
+   if(hurt(f,o,{dmg:8,stun:28,kb:3,sup:1},o.x,o.y-90)==='hit'&&o.hp>0){o.blind=BLIND;o.seal=SEAL;o.dash=0;word(o.x,o.y-130,'真っ白！','#fff',30);word(o.x,o.y-96,'スピード封印！','#d3c4ff',22)}}},
   pose(A,p){const t=A.t;p.hf=[22,-92];p.hb=[12,-86];
    if(A.k==='s'){if(t<9){p.ff=[-14,-18];p.l=-6}else if(t<21){p.ff=[74,-20];p.fb=[-12,0];p.l=-13}}
    else if(t<44){p.hf=[22,-150];p.hb=[-22,-78];p.l=t<28?-6:4}},
@@ -381,7 +381,7 @@ const CH=[
 const WALK=1.15,JUMP=13.2,FALL=.84,QUICK=4,CUT=42,EGGFALL=.375;
 /* ダッシュ：1回で DASHC 使い、DASHT コマのあいだ速く動く。ガードゲージ：空になるとガードブレイク（BREAK だけ動けない）。GBACK までたまると、またガードできる */
 const DASHC=36,DASHT=11,DASHV=8.5,DASHUP=.3,BREAK=75,GBACK=30;
-const BLIND=130,MISS=.15; /* 必殺はガードを貫通。ガード中だけこの確率で必殺まるごとミス */
+const BLIND=200,SEAL=150,MISS=.15; /* 必殺はガードを貫通。ガード中だけこの確率で必殺まるごとミス */
 /* 飛び道具。hit が当たったときの処理、draw が絵 */
 const SHOT={
  egg:{r:34,move(s){s.vy+=EGGFALL;s.r+=.25;if(s.y>=0){s.dead=1;splat(s.x,-4)}},draw:s=>rotten(s.x,s.y,s.r),
@@ -394,7 +394,9 @@ const LV=[{wait:25,atk:.35,def:.12},{wait:14,atk:.6,def:.42},{wait:8,atk:.85,def
 /* ---------- 状態 ---------- */
 const G={ph:'title',mode:'cpu',turn:0,pick:[0,1],show:[0,1],t:0,time:60,round:1,lv:1,f:[],shots:[],fx:[],words:[],shake:0,stop:0,cut:null,quake:null,paused:false,mm:false,kb:false,cam:0,edge:0,map:0,safe:0,sl:0,sr:0,VW:640,VH:360,frame:0,msg:''};
 const idle=()=>G.ph==='title'||G.ph==='sel';
-function fighter(ch,x,face){return{ch,x,y:0,vx:0,vy:0,face,hp:100,show:100,ga:0,stun:0,act:null,guard:false,poison:0,cd:0,win:0,held:{},buf:{},ai:{t:20},walk:0,down:false,cheer:false,slow:0,blind:0,miss:null,nun:0,ps:null,hits:0,hitT:0,gg:100,dg:100,gw:0,brk:false,dash:0,dd:1}}
+function fighter(ch,x,face){return{ch,x,y:0,vx:0,vy:0,face,hp:100,show:100,ga:0,stun:0,act:null,guard:false,poison:0,cd:0,win:0,held:{},buf:{},ai:{t:20},walk:0,down:false,cheer:false,slow:0,blind:0,miss:null,nun:0,ps:null,hits:0,hitT:0,gg:100,dg:100,gw:0,brk:false,dash:0,dd:1,seal:0}}
+/* 足の速さにかかる倍率。seal はスピード封印（ダッシュもできない）、slow は鈍足 */
+const drag=f=>f.seal>0?.4:f.slow>0?.5:1;
 function setup(a,b){
  const w=G.f.map(f=>f.win),ga=G.f.map(f=>f.ga),h=G.f.map(f=>f.held);
  G.f=[fighter(a,W/2-105,1),fighter(b,W/2+105,-1)];G.f[1].alt=a===b;
@@ -459,13 +461,13 @@ const near=(f,o,r)=>{const d=(o.x-f.x)*f.face;return d>-12&&d<r+18&&Math.abs(o.y
 function splat(x,y){burst(x,y,16,['#9db52f','#6d8a1e','#f3ecd2','#c9c24a'],6);sfx.splat()}
 function update(f,o){
  for(const k in f.buf)if(--f.buf[k]<=0)delete f.buf[k];
- const fast=G.t%QUICK===0;if(f.cd>0)f.cd-=fast?2:1;if(f.hitT>0)f.hitT--;if(f.slow>0)f.slow--;if(f.blind>0)f.blind--;
+ const fast=G.t%QUICK===0;if(f.cd>0)f.cd-=fast?2:1;if(f.hitT>0)f.hitT--;if(f.slow>0)f.slow--;if(f.blind>0)f.blind--;if(f.seal>0)f.seal--;
  if(f.poison>0&&G.ph==='fight'){f.poison--;f.hp=Math.max(1,f.hp-.045);if(f.poison%16===0)bubble(f)}
  f.guard=false;const h=f.held,free=G.ph==='fight';f.dg=Math.min(100,f.dg+DASHUP);if(!free)f.dash=0;
  if(f.stun>0){f.stun=Math.max(0,f.stun-(fast?2:1));f.vx*=.88}
  else if(f.act){
   /* 必殺のほかは、攻撃の途中でもジャンプできる。左右を入れていればその向きに跳ぶ */
-  if(free&&f.y===0&&f.buf.u&&f.act.k!=='x'){delete f.buf.u;f.vy=-JUMP;f.vx=((h.r?1:0)-(h.l?1:0))*CH[f.ch].speed*WALK*(f.slow>0?.5:1);sfx.jump()}
+  if(free&&f.y===0&&f.buf.u&&f.act.k!=='x'){delete f.buf.u;f.vy=-JUMP;f.vx=((h.r?1:0)-(h.l?1:0))*CH[f.ch].speed*WALK*drag(f);sfx.jump()}
   else if(f.y===0)f.vx*=.7;
   act(f,o);if(fast&&f.act)act(f,o)}
  else if(free){
@@ -473,10 +475,10 @@ function update(f,o){
   let did=false;
   for(const k of['x','s','k','p'])if(f.buf[k]&&start(f,k)){delete f.buf[k];f.dash=0;did=true;break}
   if(!did){
-   if(f.buf.d&&f.y===0&&!f.dash&&f.dg>=DASHC){delete f.buf.d;f.dg-=DASHC;f.dash=DASHT;f.dd=h.r?1:h.l?-1:f.face;sfx.dash();burst(f.x-f.dd*18,f.y-6,7,['#fff','#ffe3b0'],4)}
+   if(f.buf.d&&f.y===0&&!f.dash&&!f.seal&&f.dg>=DASHC){delete f.buf.d;f.dg-=DASHC;f.dash=DASHT;f.dd=h.r?1:h.l?-1:f.face;sfx.dash();burst(f.x-f.dd*18,f.y-6,7,['#fff','#ffe3b0'],4)}
    if(f.dash>0&&f.y===0){f.dash--;f.vx=f.dd*(DASHV+CH[f.ch].speed)*(f.slow>0?.6:1);f.walk+=.5;if(f.buf.u){delete f.buf.u;f.dash=0;f.vy=-JUMP;sfx.jump()}}
    else if(h.g&&f.y===0&&!f.brk){f.guard=true;f.vx*=.6;f.gg-=.12;if(f.gg<=0){f.gg=0;f.brk=true;f.gw=70;f.guard=false;word(f.x,f.y-140,'ガード切れ','#8fe0ff',22)}}
-   else{const m=(h.r?1:0)-(h.l?1:0);f.vx=m*CH[f.ch].speed*WALK*(f.slow>0?.5:1);f.walk+=Math.abs(f.vx)*.09*Math.sign(m*f.face||1);
+   else{const m=(h.r?1:0)-(h.l?1:0);f.vx=m*CH[f.ch].speed*WALK*drag(f);f.walk+=Math.abs(f.vx)*.09*Math.sign(m*f.face||1);
     if(f.buf.u&&f.y===0){delete f.buf.u;f.vy=-JUMP;sfx.jump()}}
   }
   if(f.y===0)f.ga=clamp(f.ga+.035,0,100);
@@ -541,7 +543,7 @@ function step(){
  lamp();
 }
 function lamp(){for(const[i,s]of sups.entries()){const g=G.f[G.mode==='net'?mine():i].ga,v=Math.floor(g/4)*4;if(s._v!==v){s._v=v;s.style.setProperty('--g',v+'%');s.classList.toggle('full',g>=100)}}
- for(const[i,s]of runs.entries()){const g=G.f[G.mode==='net'?mine():i].dg,v=Math.floor(g/4)*4;if(s._v!==v){s._v=v;s.style.setProperty('--g',v+'%')}}}
+ for(const[i,s]of runs.entries()){const f=G.f[G.mode==='net'?mine():i],g=f.seal>0?0:f.dg,v=Math.floor(g/4)*4;if(s._v!==v){s._v=v;s.style.setProperty('--g',v+'%')}}}
 
 /* ---------- 絵 ---------- */
 function path(col,lw,fn){c.beginPath();fn();if(col){c.fillStyle=col;c.fill()}if(lw){c.lineWidth=lw;c.strokeStyle=INK;c.stroke()}}
@@ -766,7 +768,7 @@ function hud(f,flip){
   const bar=(y,v,col)=>{plate(14,y,gw,6,'#5b1a12',3);const q=gw*v/100;if(q>3){c.beginPath();c.moveTo(17,y+1);c.lineTo(14+q+2,y+1);c.lineTo(14+q-2,y+5);c.lineTo(13,y+5);c.closePath();c.fillStyle=col;c.fill()}};
   bar(77,f.gg,f.brk?'#9a8f86':f.gg<35?(G.frame%16<8?'#ff5a3c':'#ffb09a'):'#5cc4f0');bar(90,f.dg,f.dg<DASHC?'#5d8f6a':'#6fdc7c');c.fillStyle=INK;for(let i=1;i*DASHC<100;i++)c.fillRect(14+gw*i*DASHC/100-1,90,2.5,6);
   c.restore();for(const[t,y]of[['ガード',84],['ダッシュ',97]])txt(t,X(gw+26),y,10,'#fffaf0',al,3)}
- let ty=116;if(f.ga>=100){txt('必殺OK',X(12),ty,16,'#fff36b',al);ty+=22}for(const[k,n,z]of[['poison','毒','#e3b8ff'],['slow','鈍足','#ffd0a0'],['blind','目くらまし','#fff']])if(f[k]>0){txt(n,X(12),ty,16,z,al);ty+=20}
+ let ty=116;if(f.ga>=100){txt('必殺OK',X(12),ty,16,'#fff36b',al);ty+=22}for(const[k,n,z]of[['poison','毒','#e3b8ff'],['slow','鈍足','#ffd0a0'],['seal','スピード封印','#d3c4ff'],['blind','目くらまし','#fff']])if(f[k]>0){txt(n,X(12),ty,16,z,al);ty+=20}
  if(f.hitT>0&&f.hits>1)txt(f.hits+' HIT',X(16),G.VH*.3+20,30+Math.max(0,f.hitT-62)*2,'#fff36b',al,8);
 }
 let dots=null;
@@ -826,6 +828,7 @@ function scene(){
  if(ttl||G.ph==='end'||G.paused)return;
  c.save();if(!G.split&&coarse)c.translate(0,G.safe);hud(a,false);hud(b,true);
  path('#d92e1c',4,()=>{c.moveTo(VW/2,2);c.lineTo(VW/2+25,14);c.lineTo(VW/2+25,42);c.lineTo(VW/2,54);c.lineTo(VW/2-25,42);c.lineTo(VW/2-25,14);c.closePath()});txt(String(Math.ceil(G.time)),VW/2,38,27,G.time<10?'#ffc62b':'#fff');c.restore();
+ if(G.warm&&G.ph!=='vs')txt(mmOn?`相手をさがしています ${$('mmt').textContent}`:'CPUと練習中',VW/2,74,14,'#fff36b','center',5);
  if(G.ph!=='vs')pointer(gy);
  const cy=gy*.52;
  if(G.ph==='intro')G.t<34?txt(`第${G.round}回戦`,VW/2,cy,48,'#fffaf0','center',11):txt('はじめ！',VW/2,cy,60,'#fff36b','center',13);
@@ -862,7 +865,7 @@ const SCR=['title','select','room','over','how','set','name','cbgm','rank','move
 function show(v){G.scr=v;for(const s of SCR)$(s).hidden=s!==v;const f=v==='fight',duo=G.mode==='duo';document.body.className=f&&coarse?duo?'duo':'solo':'';$('pad0').hidden=!(f&&coarse);$('pad1').hidden=!(f&&coarse&&duo);$('pause').hidden=!f;layout();size();if(f)drop();music()}
 const label=(id,t)=>{$(id).firstElementChild.textContent=t};
 function save(){try{localStorage.eggfight=JSON.stringify({me:G.pick[0],op:G.pick[1],lv:G.lv})}catch(e){}}
-function title(){backT++;forget();stopMM();net&&quit();G.ph='title';G.paused=false;G.round=1;setup(G.pick[0],G.pick[1]??(G.pick[0]+1)%CH.length);show('title')}
+function title(){G.warm=false;backT++;forget();stopMM();net&&quit();G.ph='title';G.paused=false;G.round=1;setup(G.pick[0],G.pick[1]??(G.pick[0]+1)%CH.length);show('title')}
 
 /* ---------- BGM ----------
    title は待機（タイトル・ルーム待ち）。キャラの曲は名簿の bgm に書くと、そのキャラを選んだ選択画面と対戦で流れる。
@@ -1043,7 +1046,7 @@ const FN={'゛':'濁点','゜':'半濁点','小':'小文字','×':'けす'},BIG=
  $('m7').onclick=()=>{audio();sfx.ok();done()};$('eback').onclick=()=>title()}
 
 /* キャラ選択。turn 0 が1P、1 が相手（CPU か 2P）。pick が null なら「おまかせ」 */
-function select(mode,mm=false){G.mode=mode;G.mm=mm;G.turn=0;G.ph='sel';G.round=1;G.paused=false;sync2();for(const k in BGM)if(k!=='title')rewind(BGM[k]);show('select')}
+function select(mode,mm=false){G.warm=false;G.mode=mode;G.mm=mm;G.turn=0;G.ph='sel';G.round=1;G.paused=false;sync2();for(const k in BGM)if(k!=='title')rewind(BGM[k]);show('select')}
 function sync2(){
  const p=G.pick,solo=G.mode==='net';G.show=[p[0],solo?null:G.turn?p[1]:null];
  setup(p[0],p[1]??(p[0]+1)%CH.length);G.f.forEach(f=>f.win=0);
@@ -1086,7 +1089,7 @@ function countVote(q){const N=net,V=N.vt;if(!V||V.r!==null||G.scr!=='map')return
  else{const v=q.vt;if(!Array.isArray(v)||v[0]!==V.k)return;V.end=Date.now()+clamp(+v[1]||0,0,15)*1000;if(ok(v[3]))V.me=v[3];if(ok(v[2])){if(V.op===null)sfx.cur();V.op=v[2]}if(ok(v[4]))V.r=v[4]}
  V.r===null?ballot():reveal()}
 function fight(){
- if(net&&!net.host)return;audio();G.paused=false;G.round=1;const a=G.pick[0],b=net?net.opCh:G.pick[1]??Math.random()*CH.length|0;
+ if(net&&!net.host)return;audio();G.paused=false;G.round=1;const a=G.pick[0],b=net?net.opCh:G.warm?dice(CH.length):G.pick[1]??Math.random()*CH.length|0;
  setup(a,b);G.f.forEach(f=>{f.win=0;f.ga=0});G.show=[a,b];G.ph='vs';if(net){net.fault=false;net.vt=null;net.r.presence({vt:null}).catch(()=>{})}stake();show('fight');
 }
 function finish(){
@@ -1096,13 +1099,13 @@ function finish(){
  const X=CH[(G.mode==='duo'?a:G.f[1-mine()]).ch].x;
  $('tip').textContent=net&&!net.host?G.mm?'相手が「もう一度」を押すと再戦です':'部屋を作った人が「もう一度」を押すと再戦です':G.mode==='duo'?`${a.win} - ${b.win}`:`必殺「${X.name}」：${X.note}`;
  if(rate)$('tip').textContent=rate+(net.host?'':'\n'+$('tip').textContent);
- label('again','もう一度');$('again').hidden=!!net&&!net.host;$('resel').hidden=false;label('resel',net?G.mm?'次の相手をさがす':'部屋にもどる':'キャラを選びなおす');label('back',net&&!G.mm?'部屋を出る':'タイトルへ');show('over')}
+ label('again','もう一度');$('again').hidden=!!net&&!net.host;$('resel').hidden=false;label('resel',G.warm?'待ち画面にもどる':net?G.mm?'次の相手をさがす':'部屋にもどる':'キャラを選びなおす');label('back',net&&!G.mm?'部屋を出る':'タイトルへ');show('over')}
 function pause(){
  if(idle()||G.ph==='end'||G.paused||G.scr!=='fight')return;
  if(net)net.peek=true;else G.paused=true;$('res').textContent=net?'対戦中':'ポーズ';$('tip').textContent=net?net.bet?net.lost?'相手が戻るのを待っています\n待てば勝ちになります。いまやめると数えません':'ネット対戦は止まりません\nここでやめると負けになります':'ネット対戦は止まりません':`技の確認：${CH[G.f[0].ch].s.name}（${CH[G.f[0].ch].s.note}）／${CH[G.f[0].ch].x.name}（${CH[G.f[0].ch].x.note}）`;
- $('again').hidden=false;label('again',net?'つづける':'再開');$('resel').hidden=!!net;label('resel','キャラを選びなおす');label('back',net?'部屋を出る':'タイトルへ');show('over')}
-$('again').onclick=()=>{audio();if(net&&net.peek){net.peek=false;show('fight')}else if(G.paused){G.paused=false;show('fight')}else{sfx.ok();fight()}};
-$('resel').onclick=()=>net?G.mm?seek():lobby():select(G.mode);
+ $('again').hidden=false;label('again',net?'つづける':'再開');$('resel').hidden=!!net;label('resel',G.warm?'待ち画面にもどる':'キャラを選びなおす');label('back',net?'部屋を出る':'タイトルへ');show('over')}
+$('again').onclick=()=>{audio();if(net&&net.peek){net.peek=false;show('fight')}else if(G.paused){G.paused=false;show('fight')}else{sfx.ok();G.warm?warmup():fight()}};
+$('resel').onclick=()=>G.warm?lobby():net?G.mm?seek():lobby():select(G.mode);
 $('back').onclick=()=>{if(net&&!G.mm)return leave('');if(net&&net.bet&&net.lost){const b=net.bet,f=net.fault,ch=G.pick[0];net.bet=null;title();online().then(on=>{if(on&&!f)unpend();else toast('切断したので負けになりました。'+rate(b,0,ch))});return}if(net&&net.bet){settle(0);net.r.presence({bye:1}).catch(()=>{});net.late=true}title()}; /* オンライン対戦を途中でやめたら負け */
 $('pause').onclick=pause;
 $('m1').onclick=()=>{audio();sfx.ok();select('cpu')};$('m2').onclick=()=>{audio();sfx.ok();select('duo')};$('m3').onclick=()=>{audio();sfx.ok();select('net')};$('m6').onclick=()=>{audio();sfx.ok();select('net',true)};
@@ -1184,9 +1187,9 @@ function p2p(){
  }}}
 const opLabel=()=>net.opName?`${net.opName}（${CH[net.opCh].name}）`:CH[net.opCh].name,meLabel=()=>myName?`${myName}（${CH[G.pick[0]].name}）`:CH[G.pick[0]].name;
 function lobby(msg){
- const on=!!net,mm=G.mm,no=roomState==='no';G.mode='net';G.turn=0;$('rttl').textContent=mm?'オンライン対戦':'ルーム対戦';
+ const on=!!net,mm=G.mm,no=roomState==='no';G.mode='net';G.turn=0;G.warm=false;$('rttl').textContent=mm?'オンライン対戦':'ルーム対戦';
  $('rin').hidden=on||no||mm;$('ralt').hidden=on||!no;$('rch').hidden=mm?on||mmOn:!on&&no;$('rlob').hidden=!on||mm;label('rout',mm&&(on||mmOn)?'やめる':on?'部屋を出る':'もどる');
- $('rmm').hidden=!mm||no;$('mmt').hidden=!mmOn;$('rseek').hidden=on||mmOn;$('mmn').hidden=on||mmOn;$('rseek').disabled=$('rmake').disabled=$('rjoin').disabled=roomState!=='ok';
+ $('rmm').hidden=!mm||no;$('mmt').hidden=!mmOn;$('rseek').hidden=on||mmOn;$('mcpu').hidden=$('mcn').hidden=on||!mmOn;$('mmn').hidden=on||mmOn;$('rseek').disabled=$('rmake').disabled=$('rjoin').disabled=roomState!=='ok';
  if(mm)say(msg||(on&&net.op?`相手が見つかりました！ ${opLabel()}${net.opId?` レート ${net.opRt}`:''}`:mmOn?'相手をさがしています…':no?NOROOM:`${meLabel()}で参加します。レート ${RK.me[3]}`));
  else if(!on)say(msg||(roomState==='ok'?`${meLabel()}で参加します`:no?NOROOM:'接続しています…'));
  else{$('code').textContent=net.code;$('rgo').hidden=!net.host;$('rgo').disabled=!net.op;
@@ -1216,7 +1219,7 @@ async function resume(){
 /* 控えておいた試合の続きを組み立てる（計算する側だけ） */
 function restore(s){
  G.round=s.r;G.map=clamp(s.mp|0,0,MAPS.length-1);setup(okCh(s.f[0][0]),okCh(s.f[1][0]));G.show=G.f.map(f=>f.ch);G.time=s.tm;G.t=s.t;G.msg=known(s.m);G.ph=s.p;
- G.f.forEach((f,i)=>{const a=s.f[i];f.x=a[1];f.face=a[4]<0?-1:1;f.hp=f.show=a[5];f.ga=a[6];f.poison=a[11];f.win=a[12];f.down=!!a[13];f.cheer=!!a[14];f.blind=a[18]||0;f.gg=a[19]??100;f.dg=a[20]??100;f.brk=!!a[21]});show('fight')}
+ G.f.forEach((f,i)=>{const a=s.f[i];f.x=a[1];f.face=a[4]<0?-1:1;f.hp=f.show=a[5];f.ga=a[6];f.poison=a[11];f.win=a[12];f.down=!!a[13];f.cheer=!!a[14];f.blind=a[18]||0;f.gg=a[19]??100;f.dg=a[20]??100;f.brk=!!a[21];f.seal=a[24]||0});show('fight')}
 let mmT=0,mmOn=false,mmAt=0;
 const MM=`tamagoken-on3-${CH.length}-`,SLOT=3,nap=ms=>new Promise(z=>setTimeout(z,ms));
 function stopMM(){mmT++;mmOn=false}
@@ -1232,11 +1235,11 @@ async function seek(again){
   }catch(e){if(e&&e.code==='upstream_error')bad++}
   if(!live()){if(r)r.leave();return}
   if(r){if(host)r.seal();attach(r,host,'');return}
-  if(bad>=SLOT){stopMM();lobby('接続用のサーバーにつながりませんでした。少し待ってからもう一度試してください。');return}
+  if(bad>=SLOT){stopMM();const m='接続用のサーバーにつながりませんでした。少し待ってからもう一度試してください。';G.warm?toast(m):lobby(m);return}
   await nap(500+Math.random()*1200);
  }
 }
-function clock(){if(!mmOn)return;const n=(Date.now()-mmAt)/1000|0;$('mmt').textContent=`${n/60|0}:${String(n%60).padStart(2,'0')}`;if(n===20&&G.scr==='room'&&!net)say('まだだれもいないようです。このまま待つか、友達を誘ってみてください。')}
+function clock(){if(!mmOn)return;const n=(Date.now()-mmAt)/1000|0;$('mmt').textContent=`${n/60|0}:${String(n%60).padStart(2,'0')}`;if(n===20&&G.scr==='room'&&!net)say('まだだれもいないようです。CPUと対戦しながら待てます。')}
 setInterval(clock,1000);
 async function enter(host,code,n=0){
  audio();$('rmake').disabled=$('rjoin').disabled=true;say('接続しています…');let r;
@@ -1299,7 +1302,7 @@ let WORDS=null;const SRC=document.currentScript.textContent;
 const known=w=>{if(!WORDS)WORDS=new Set([...SRC.replace(/'data:[^']*'/g,'').matchAll(/(?=('[^'\n]{1,8}'))/g)].map(m=>m[1].slice(1,-1)));w=String(w);return WORDS.has(w)?w:''};
 const r1=v=>Math.round(v*10)/10;
 function snap(){const ix=f=>G.f.indexOf(f);return{n:G.frame,mp:G.map,p:G.ph,t:G.t,tm:r1(G.time),r:G.round,m:G.msg,c:G.cut?[ix(G.cut.f),G.cut.t]:0,q:G.quake?[ix(G.quake.o),G.quake.t]:0,sh:r1(G.shake),
- f:G.f.map(f=>[f.ch,r1(f.x),r1(f.y),r1(f.vx),f.face,r1(f.hp),r1(f.ga),f.stun,f.act?f.act.k:'',f.act?f.act.t:0,+f.guard,f.poison,f.win,+f.down,+f.cheer,f.hits,f.hitT,f.slow,f.blind,r1(f.gg),r1(f.dg),+f.brk,f.dash,f.dd]),
+ f:G.f.map(f=>[f.ch,r1(f.x),r1(f.y),r1(f.vx),f.face,r1(f.hp),r1(f.ga),f.stun,f.act?f.act.k:'',f.act?f.act.t:0,+f.guard,f.poison,f.win,+f.down,+f.cheer,f.hits,f.hitT,f.slow,f.blind,r1(f.gg),r1(f.dg),+f.brk,f.dash,f.dd,f.seal]),
  o:G.shots.slice(0,10).map(s=>[s.k,ix(s.o),r1(s.x),r1(s.y),r1(s.vx),r1(s.vy),r1(s.r)]),e:net.log}}
 function apply(s){
  const N=net,num=(v,a=-2000,b=2000)=>clamp(+v||0,a,b);N.n=s.n;if(!Array.isArray(s.f)||s.f.length!==2||!s.f.every(Array.isArray))return;
@@ -1311,7 +1314,7 @@ function apply(s){
  s.f.forEach((a,i)=>{const f=G.f[i];f.tx=num(a[1],0,W);f.ty=num(a[2],-600,0);if(fresh){f.x=f.tx;f.y=f.ty}
   f.vx=num(a[3]);f.face=a[4]<0?-1:1;f.hp=num(a[5],0,100);f.ga=num(a[6],0,100);f.stun=num(a[7],0,999);
   const k='pksx'.includes(a[8])?a[8]:'',t=num(a[9],0,200);if(!k)f.act=null;else if(!f.act||f.act.k!==k||Math.abs(f.act.t-t)>7)f.act={k,t};
-  f.guard=!!a[10];f.poison=num(a[11],0,999);f.win=num(a[12],0,3);f.down=!!a[13];f.cheer=!!a[14];f.hits=num(a[15],0,99)|0;f.hitT=num(a[16],0,70);f.slow=num(a[17],0,300);f.blind=num(a[18],0,BLIND);f.gg=num(a[19],0,100);f.dg=num(a[20],0,100);f.brk=!!a[21];f.dash=num(a[22],0,DASHT);f.dd=a[23]<0?-1:1;if(Math.abs(f.tx-f.x)>90)f.x=f.tx});
+  f.guard=!!a[10];f.poison=num(a[11],0,999);f.win=num(a[12],0,3);f.down=!!a[13];f.cheer=!!a[14];f.hits=num(a[15],0,99)|0;f.hitT=num(a[16],0,70);f.slow=num(a[17],0,300);f.blind=num(a[18],0,BLIND);f.gg=num(a[19],0,100);f.dg=num(a[20],0,100);f.brk=!!a[21];f.dash=num(a[22],0,DASHT);f.dd=a[23]<0?-1:1;f.seal=num(a[24],0,SEAL);if(Math.abs(f.tx-f.x)>90)f.x=f.tx});
  const w=i=>G.f[i?1:0];
  if(Array.isArray(s.c)){const t=num(s.c[1],0,60);if(G.cut?Math.abs(G.cut.t-t)>10:t<CUT-10)G.cut={f:w(s.c[0]),t}}
  G.quake=Array.isArray(s.q)?{o:w(s.q[0]),t:num(s.q[1],0,90)}:null;
@@ -1339,6 +1342,9 @@ $('rgo').onclick=()=>{if(net&&net.host&&net.op){sfx.ok();startVote()}};
 $('ralt').onclick=()=>{sfx.ok();select('duo')};
 $('rch').onclick=()=>select('net',G.mm);
 $('rout').onclick=()=>{if(net&&!G.mm)return leave('');const b=G.mm&&!net&&!mmOn;title();if(b)overdue(true)};
+/* 相手をさがしたまま、CPUと戦う。見つかったら attach() → lobby() がこの試合を打ち切る */
+function warmup(){G.warm=true;G.mode='cpu';G.map=dice(MAPS.length);fight()}
+$('mcpu').onclick=()=>{if(!mmOn||net)return;audio();sfx.ok();warmup()};
 $('rseek').onclick=()=>{audio();sfx.ok();if(room&&room.mm)seek()};
 
 /* 2本指やダブルタップでページが拡大されるのを止める。iPhone の Safari は viewport の指定を無視するので、イベント側でも止める */
