@@ -91,6 +91,7 @@ html #title.wait h1{flex:none;margin:0 0 calc(12*var(--vh));font-size:clamp(56px
 #select{display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}#select>*{pointer-events:auto}
 #shead{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .back{min-height:44px;padding:0 14px;font-size:14px}
+#swarn{margin:0;flex:0 1 auto;max-width:27em;padding:5px 10px;font-weight:800;font-size:12.5px;line-height:1.4;text-align:center;background:#22090aeb;border:2px solid #6fdc7c}#swarn.no{border-color:#ffc62b;color:#ffe08a}#shead h2{white-space:nowrap}#shead .back{flex:none;white-space:nowrap}#shead #swarn{min-width:0}#grid{grid-auto-rows:max-content}#grid .lk::after{white-space:nowrap}@media(min-width:560px){html.port #grid{grid-template-columns:repeat(9,minmax(0,1fr));max-height:none}}
 #sbox{display:grid;gap:11px;width:min(100%,640px);margin:0 auto}
 #info{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .card{background:#22090ae0;border:3px solid var(--ink);padding:8px 10px 9px;font-size:13px;line-height:1.4}
@@ -106,16 +107,16 @@ html #title.wait h1{flex:none;margin:0 0 calc(12*var(--vh));font-size:clamp(56px
 #grid s{position:absolute;left:0;top:0;text-decoration:none;font:400 13px/1 var(--big);padding:3px 5px;background:#d92e1c}#grid s+s{left:auto;right:0}#grid s.b{background:#1f7480}
 #lv{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}#lv .btn:disabled{background:#5b2116;color:#c9a89c}#lv .btn{min-height:44px;font-size:14px;white-space:nowrap;letter-spacing:-.04em;padding:0;box-shadow:3px 3px 0 var(--ink)}
 .btn[aria-checked=true]{background:var(--red);color:#fff}
-html.short #sbox{width:clamp(356px,58%,470px);gap:8px}
+html.short #swarn{font-size:min(12.5px,calc(2*var(--vw)));max-width:24em}html.short #sbox{width:clamp(356px,58%,470px);gap:8px}
 html.short #select{padding-top:calc(8px + var(--t));padding-bottom:calc(10px + var(--b))}
 html.short #grid{max-height:none;width:100%;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}html.short #grid button{font-size:10px}
 html.short .card .st{display:none}
-html.short #grid button{aspect-ratio:.92}html.short #grid img{object-fit:cover}#grid .lk img{filter:brightness(.25)}#grid .lk::after{content:'ガチャ';position:absolute;inset:auto 0 0;background:#22090ad9;color:var(--yolk);font:400 11px/1.5 var(--big);text-align:center}html.short #grid .lk::after{font-size:9.5px}
+html.short #grid button{aspect-ratio:.92}html.short #grid img{object-fit:cover}#grid .lk img{filter:brightness(.25)}#grid .lk::after{content:'ガチャ';position:absolute;inset:auto 0 0;background:#22090ad9;color:var(--yolk);font:400 11px/1.5 var(--big);text-align:center}html.short #grid .lk::after{font-size:min(9.5px,calc(1.5*var(--vw)))}
 html.short #shead{position:absolute;left:calc(18px + var(--l));right:calc(18px + var(--r));top:calc(8px + var(--t))}
 html.short #select{justify-content:flex-end}
 </style>
 <section id="select" class="scr" hidden>
-  <div id="shead"><button type="button" class="btn back" id="sback"><span>もどる</span></button><h2 id="sttl"></h2></div>
+  <div id="shead"><button type="button" class="btn back" id="sback"><span>もどる</span></button><p id="swarn" role="status" hidden></p><h2 id="sttl"></h2></div>
   <div id="sbox">
     <div id="info"></div>
     <div id="grid" role="group" aria-label="キャラクター"></div>
@@ -197,7 +198,7 @@ html.short #over{flex-direction:row;align-items:center;gap:20px;background:linea
   <div><h3>ネット対戦</h3><p>「オンライン対戦」は、いま同じ画面で待っている人と自動でつながります。待っている間はCPUと対戦できます。友達と遊ぶなら「ルーム対戦」で番号を合わせてください。ランキングに数えるのは「オンライン対戦」だけです。マップは2人の投票で決まり、票が割れたらランダムです。電波が切れたりページを開き直したりしても、45秒以内なら自動で続きに戻ります。</p></div>
   <div><h3>勝ち方</h3><p>60秒の2本先取。攻撃したり受けたりするとゲージがたまり、満タンで必殺技が使えます。必殺技はガードを貫通しますが、ガード中はまれにミスになります。</p></div>
   <div><h3>ガードとダッシュ</h3><p>ガードゲージ（青）は、ガードで受けるたびに減り、構えているだけでも少しずつ減ります。攻撃を受けて空になると「ガードブレイク」で約1秒動けません。ガードをやめるとたまります。ダッシュゲージ（緑）は、1回で約3分の1使い、時間でたまります。ダッシュの途中で攻撃やジャンプもできます。</p></div>
-  <div><h3>ガチャとミッション</h3><p>ミッションをクリアするとチケットがもらえ、1枚でガチャを1回引けます。新しいキャラ、マップ、アクセサリーが当たります。アクセサリーは見た目だけで、強さは変わりません。持ち物はこの端末の中に保存されるので、機種を変えるときは設定の「引き継ぎ」を使ってください。</p></div>
+  <div><h3>ガチャとミッション</h3><p>ミッションをクリアするとチケットがもらえ、1枚でガチャを1回引けます。ひとりで対戦のミッションは、相手を「おまかせ」にしたときだけ進みます。新しいキャラ、マップ、アクセサリーが当たります。アクセサリーは見た目だけで、強さは変わりません。持ち物はこの端末の中に保存されるので、機種を変えるときは設定の「引き継ぎ」を使ってください。</p></div>
   <div id="hchars"></div>
   <p id="bcr"></p></div>
 </section>
@@ -273,6 +274,7 @@ html.port #npad{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:46p
   <p id="vmsg" role="status"></p>
   <div id="vbox"><div><h3>1. 前の端末でコピー</h3><textarea id="vout" readonly aria-label="引き継ぎコード"></textarea><button type="button" class="btn hot" id="vcopy"><span>コードをコピー</span></button></div>
   <div><h3>2. 新しい端末で入れる</h3><textarea id="vin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここにコードを貼る" aria-label="コードの入力"></textarea><div id="vrow"><button type="button" class="btn" id="vpaste"><span>貼り付け</span></button><button type="button" class="btn hot" id="vgo"><span>引き継ぐ</span></button></div></div></div>
+  <button type="button" class="btn hot" id="vold" hidden><span>テスト用をやめて、元のデータにもどす</span></button>
   <p>名前、レート、勝敗、音の設定、使っているキャラ、チケット、ガチャの持ち物、ミッションの進み具合を移せます。自分で選んだBGMは移りません。</p>
   <p>コードを知っている人は、あなたの成績を使えます。人に見せないでください。引き継いだあとは、前の端末で対戦しないでください。</p></div>
 </section>
@@ -1112,11 +1114,11 @@ const GIFTS=[{id:'hello',t:'ガチャ開始記念',d:'みんなに1枚プレゼ�
 const LIMITED={id:'ny27',end:Date.UTC(2027,0,7,15)}; /* 日本時間 1/7 いっぱい */
 const newDay=()=>Math.floor((Date.now()+4*36e5)/864e5); /* 日本時間の朝5時に切りかわる */
 function cleanBag(v){const n=(x,m=1e6)=>Number.isInteger(x)&&x>=0?Math.min(x,m):0,o=v&&typeof v==='object'?v:{},a4=x=>[0,1,2,3].map(i=>n(Array.isArray(x)?x[i]:0,999)),y=o.day||{},g={};for(const k in o.got||{})if(/^[a-z0-9:]{1,12}$/.test(k)&&Object.keys(g).length<200)g[k]=1;
- const own=ITEMS.filter(i=>Array.isArray(o.own)&&o.own.includes(i.id)).map(i=>i.id),mask=ITEMS.reduce((m,i)=>i.ac&&own.includes(i.id)?m|i.ac:m,0),q=o.cn||{};
- return{rev:n(o.rev),tk:n(o.tk,9999),fr:n(o.fr,4),own,ac:n(o.ac,7)&mask,got:g,cn:{s1:n(q.s1),s2:n(q.s2),s3:n(q.s3),ny:n(q.ny),pull:n(q.pull)},day:{d:n(y.d),s:a4(y.s),o:a4(y.o),cs:+!!y.cs,co:+!!y.co}}}
+ const dev=+!!o.dev,own=ITEMS.filter(i=>dev||Array.isArray(o.own)&&o.own.includes(i.id)).map(i=>i.id),mask=ITEMS.reduce((m,i)=>i.ac&&own.includes(i.id)?m|i.ac:m,0),q=o.cn||{};
+ return{dev,rev:n(o.rev),tk:n(o.tk,9999),fr:n(o.fr,4),own,ac:n(o.ac,7)&mask,got:g,cn:{s1:n(q.s1),s2:n(q.s2),s3:n(q.s3),ny:n(q.ny),pull:n(q.pull)},day:{d:n(y.d),s:a4(y.s),o:a4(y.o),cs:+!!y.cs,co:+!!y.co}}}
 let bag;try{bag=cleanBag(JSON.parse(localStorage[BAGK]||'{}'))}catch(e){bag=cleanBag({})}
 const keepBag=()=>{bag.rev++;try{localStorage[BAGK]=JSON.stringify(bag)}catch(e){}badges()};
-const hasCh=i=>i<DAY0||!!CH[i]&&bag.own.includes(CH[i].id),hasMap=i=>i<MAP0||bag.own.includes('m'+i),hard=()=>bag.cn.s2>=10;
+const hasCh=i=>i<DAY0||!!CH[i]&&bag.own.includes(CH[i].id),hasMap=i=>i<MAP0||bag.own.includes('m'+i),hard=()=>!!bag.dev||bag.cn.s2>=10; /* bag.dev は調整用データ：全部解放のかわりに、オンライン対戦とランキングへの登録ができない */
 const myMaps=()=>MAPS.reduce((m,_,i)=>hasMap(i)?m|1<<i:m,0);
 /* 今えらべるマップ。ネット対戦では、2人のどちらかが持っていれば出る */
 const anyCh=()=>{const l=[...CH.keys()].filter(hasCh);return l[dice(l.length)]};
@@ -1125,14 +1127,14 @@ function today(){const d=newDay();if(bag.day.d!==d)bag.day={d,s:[0,0,0,0],o:[0,0
 const dayMap=()=>newDay()%MAP0,dayCh=()=>newDay()%DAY0,NEED=[[5,3,1,1],[1,3,1,1]];
 const LISTS=()=>[
  {t:'期間限定',s:'1月7日まで',on:1,hide:Date.now()>LIMITED.end&&!(bag.cn.ny>=10&&!bag.got[LIMITED.id]),l:[{id:LIMITED.id,t:'オンラインで10回対戦する',n:10,v:bag.cn.ny,k:1}]},
- {t:'毎日ミッション（ひとりで対戦）',s:'4つ全部クリアで1枚。毎朝5時に入れ替え',day:'s'},
+ {t:'毎日ミッション（ひとりで対戦）',s:'4つ全部クリアで1枚。毎朝5時に入れ替え。相手が「おまかせ」のときだけ進みます',day:'s'},
  {t:'毎日ミッション（オンライン）',s:'4つ全部クリアで1枚。毎朝5時に入れ替え',day:'o',on:1},
- {t:'総合ミッション（ひとりで対戦）',l:[{id:'s1',t:'「ふつう」を10回倒す',n:10,v:bag.cn.s1,k:1},{id:'s2',t:'「つよい」を10回倒す（めちゃつよを解放）',n:10,v:bag.cn.s2,k:1},{id:'s3',t:'「めちゃつよ」を10回倒す',n:10,v:bag.cn.s3,k:2}]},
+ {t:'総合ミッション（ひとりで対戦）',s:'相手が「おまかせ」のときだけ進みます',l:[{id:'s1',t:'「ふつう」を10回倒す',n:10,v:bag.cn.s1,k:1},{id:'s2',t:'「つよい」を10回倒す（めちゃつよを解放）',n:10,v:bag.cn.s2,k:1},{id:'s3',t:'「めちゃつよ」を10回倒す',n:10,v:bag.cn.s3,k:2}]},
  {t:'総合ミッション（オンライン）',on:1,l:[{id:'o10',t:'10回対戦する',n:10,v:games(RK.me),k:1},...[10,20,30,50].map(n=>({id:'w'+n,t:n+'回勝利する',n,v:RK.me[4],k:1}))]}].filter(x=>!x.hide&&!(x.on&&window.claude));
 const dayRows=k=>[`${k==='s'?'「ふつう」に5勝':'1回対戦'}する`,`${k==='s'?'「つよい」に3勝':'3勝'}する`,`「${MAPS[dayMap()].name}」で勝つ`,`「${CH[dayCh()].name}」で勝つ`].map((t,i)=>({t,n:NEED[k==='s'?0:1][i],v:today()[k][i]}));
 const dayOk=k=>dayRows(k).every(x=>x.v>=x.n)&&!today()['c'+k];
 const ready=()=>LISTS().reduce((a,x)=>a+(x.day?+dayOk(x.day):x.l.filter(m=>m.v>=m.n&&!bag.got[m.id]).length),0),gifts=()=>GIFTS.filter(g=>!bag.got['g:'+g.id]);
-function badges(){const f=(id,n)=>{const e=$(id).querySelector('i');e.hidden=!n;e.textContent=n>99?'99+':n};f('m12',bag.tk);f('m13',ready());f('m14',gifts().length)}
+function badges(){const f=(id,n)=>{const e=$(id).querySelector('i');e.hidden=!n;e.textContent=n>99?'99+':n};f('m12',bag.tk);f('m13',ready());f('m14',gifts().length);$('m6').disabled=!!bag.dev;$('m6').querySelector('small').textContent=bag.dev?'テスト用は使えません':'だれかとネットで'}
 function progress(fn){const a=ready();fn(today());keepBag();const b=ready();if(b>a)toast('ミッション達成！ タイトルの「ミッション」でチケットを受け取れます。')}
 /* ひとりで対戦に勝った（難しさごとに数える） */
 const soloWin=()=>progress(d=>{const k=G.lv;if(k){bag.cn['s'+k]++;if(k<3)d.s[k-1]++}if(G.map===dayMap())d.s[2]++;if(G.f[0].ch===dayCh())d.s[3]++});
@@ -1220,7 +1222,7 @@ const toRec=(id,o)=>o&&typeof o==='object'?okRec([id,o.n,Number.isInteger(o.c)&&
 const stamp=()=>mineRec().slice(0,7).join('|');
 let pushing=null,renamed=false;
 /* 自分の成績を送る。前と同じなら送らない。失敗したら次に開いたときや次の試合でまた送る */
-function push(){if(!CLOUD||!games(RK.me)||CK.sent===stamp())return Promise.resolve();return pushing=pushing||send().catch(()=>{}).finally(()=>{pushing=null})}
+function push(){if(!CLOUD||bag.dev||!games(RK.me)||CK.sent===stamp())return Promise.resolve();return pushing=pushing||send().catch(()=>{}).finally(()=>{pushing=null})}
 async function send(){
  for(let n=0;n<4&&CK.sent!==stamp();n++){
   const m=mineRec(),st=stamp(),id=m[0],k=rid(12),body=reg=>JSON.stringify({...(reg?{['key/'+id]:CK.key}:{}),['rank/'+id]:{n:m[1],c:m[2],r:m[3],w:m[4],l:m[5],d:m[6],t:{'.sv':'timestamp'},k},['proof/'+id]:CK.key+k}),go=reg=>cloud('/.json',{method:'PATCH',body:body(reg)});
@@ -1251,20 +1253,21 @@ $('m9').onclick=()=>{audio();sfx.ok();ranking();show('rank');load()};$('kback').
  const pack=()=>{const b=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify([mineRec(),vol,+bgmOn,+sound,G.pick[0],fxv,1,CK.key,+CK.reg,bag])))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');return`TAMAGO1.${b}.${sum(b)}`};
  const unpack=t=>{const m=/TAMAGO1\.([\w-]+)\.([0-9a-z]+)/.exec(String(t).normalize('NFKC').replace(/\s/g,''));if(!m||sum(m[1])!==m[2])return null;
   try{const v=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))),me=okRec(v[0]);const L=n=>Number.isInteger(n)&&!v[6]?rescale(n):n;return me&&{me,vol:L(v[1]),bgm:!!v[2],snd:!!v[3],ch:v[4],fx:L(v[5]),key:/^[a-z0-9]{24}$/.test(v[7])?v[7]:'',reg:!!v[8],bag:v[9]?cleanBag(v[9]):null}}catch(e){return null}};
- const tell=t=>{$('vmsg').textContent=t},el=$('vin');let sure='';if(coarse)el.inputMode='none';
+ const OLDK=BAGK+'old',tell=t=>{$('vmsg').textContent=t},el=$('vin');let sure='',undo=false;$('vold').onclick=()=>{let q='';try{q=localStorage[OLDK]||''}catch(e){}if(!unpack(q)){sfx.cur();return tell('元のデータが見つかりませんでした。')}el.value=q;undo=true;$('vgo').onclick();if(!bag.dev)try{localStorage.removeItem(OLDK)}catch(e){}};if(coarse)el.inputMode='none';
  const what=e=>`${e[1]||'名前なし'}（レート ${e[3]}、${e[4]}勝 ${e[5]}敗）`;
- const open=()=>{sure='';el.value='';label('vgo','引き継ぐ');$('vout').value=pack();tell(`この端末のデータ：${what(mineRec())}`)};
+ const open=()=>{sure='';el.value='';label('vgo','引き継ぐ');$('vout').value=pack();{let q='';try{q=localStorage[OLDK]||''}catch(e){}$('vold').hidden=!bag.dev||!q}tell(`この端末のデータ：${what(mineRec())}`)};
  $('m10').onclick=()=>{sfx.ok();open();show('move')};$('vback').onclick=()=>{sfx.cur();el.blur();show('set')};
  $('vcopy').onclick=async()=>{sfx.ok();const o=$('vout');let ok=false;try{await navigator.clipboard.writeText(o.value);ok=true}catch(e){o.focus();o.setSelectionRange(0,o.value.length);try{ok=document.execCommand('copy')}catch(x){}}
   tell(ok?'コピーしました。LINEの自分だけのトークやメモで、新しい端末に送ってください。':'コピーできませんでした。コードを長押しして、すべて選んでコピーしてください。')};
  $('vpaste').onclick=async()=>{sfx.cur();try{el.value=await navigator.clipboard.readText();el.oninput();tell(unpack(el.value)?'貼り付けました。「引き継ぐ」を押してください。':'コピーした文字は引き継ぎコードではないようです。')}catch(e){el.focus();tell('コードの欄を長押しして「ペースト」を選んでください。')}};
  el.oninput=()=>{sure='';label('vgo','引き継ぐ')};
- $('vgo').onclick=()=>{const v=unpack(el.value);if(!v){sfx.cur();return tell(el.value.trim()?'コードが正しくありません。はじめから終わりまで全部コピーしてください。':'先にコードを貼ってください。')}
+ $('vgo').onclick=()=>{const v=unpack(el.value),back=undo;undo=false;if(!v){sfx.cur();return tell(el.value.trim()?'コードが正しくありません。はじめから終わりまで全部コピーしてください。':'先にコードを貼ってください。')}
   const same=v.me[0]===RK.me[0];
-  if(!same&&(games(RK.me)||bag.own.length||bag.tk)&&sure!==el.value){sfx.cur();sure=el.value;label('vgo','上書きする');return tell(`この端末の成績 ${what(mineRec())} は消えて、${what(v.me)} になります。チケットやガチャの持ち物も入れかわります。よければ「上書きする」を押してください。`)}
+  const dev=v.bag&&v.bag.dev;if(dev&&!bag.dev)try{localStorage[OLDK]=pack()}catch(e){return tell('元のデータを保存できないので、中止しました。')}
+  if(!dev&&!back&&!same&&(games(RK.me)||bag.own.length||bag.tk)&&sure!==el.value){sfx.cur();sure=el.value;label('vgo','上書きする');return tell(`この端末の成績 ${what(mineRec())} は消えて、${what(v.me)} になります。チケットやガチャの持ち物も入れかわります。よければ「上書きする」を押してください。`)}
   const old=same&&games(RK.me)>games(v.me);if(!old)RK.me=v.me;RK.all.delete(RK.me[0]);if(v.key){CK.key=v.key;CK.reg=v.reg;CK.sent=''}else if(!same){CK.key=rid(24);CK.reg=false;CK.sent=''}keepKey();setTimeout(syncMe);myName=v.me[1];try{localStorage.eggname=myName}catch(e){}keepRank();
   if(v.bag&&(!same||v.bag.rev>=bag.rev)){bag=v.bag;keepBag()}G.pick[0]=hasCh(okCh(v.ch))?okCh(v.ch):0;save();if(Number.isInteger(v.vol)){vol=clamp(v.vol,0,10);volume(0);try{localStorage.eggvol4=vol}catch(e){}}if(Number.isInteger(v.fx)){fxv=clamp(v.fx,0,10);fxVolume(0);try{localStorage.eggfxv2=fxv}catch(e){}}if(v.bgm!==bgmOn)$('m5').onclick();if(v.snd!==sound)$('snd').onclick();label('ename',myName||'付けていません');
-  sfx.ok();el.blur();open();tell(old?`この端末のほうが新しい成績だったので、成績はそのままにしました：${what(RK.me)}`:`引き継ぎました！ ${what(RK.me)}`)}}
+  sfx.ok();el.blur();open();tell(old?`この端末のほうが新しい成績だったので、成績はそのままにしました：${what(RK.me)}`:dev?'テスト用データに切りかえました。元のデータは取ってあるので、下のボタンで戻せます。':`${back?'元のデータに戻しました！':'引き継ぎました！'} ${what(RK.me)}`)}}
 /* 名前の入力。スマホはゲーム内の文字盤で横画面のまま打てる。漢字だけは端末のキーボードを使うので、その間は端末の向きに戻す */
 const KEYS=[['かな','あかさたなはまやらわ゛いきしちにひみ　り　゜うくすつぬふむゆるを小えけせてねへめ　れ　×おこそとのほもよろんー'],
  ['カナ','アカサタナハマヤラワ゛イキシチニヒミ　リ　゜ウクスツヌフムユルヲ小エケセテネヘメ　レ　×オコソトノホモヨロンー'],
@@ -1291,6 +1294,7 @@ function sync2(){
  const p=G.pick,solo=G.mode==='net';G.show=[p[0],solo?null:G.turn?p[1]:null];
  setup(p[0],p[1]??(p[0]+1)%CH.length);G.f.forEach(f=>f.win=0);
  $('sttl').textContent=G.turn?G.mode==='cpu'?'相手を選ぶ':'2P キャラ選択':solo?'キャラ選択':'1P キャラ選択';
+ {const w=$('swarn'),ng=p[1]!==null;w.hidden=!(G.mode==='cpu'&&G.turn);w.className=ng?'no':'';w.textContent=ng?'⚠ この相手ではミッションは進みません（「おまかせ」なら進みます）':'相手は「おまかせ」：ミッションが進みます'}
  $('lv').hidden=!(G.mode==='cpu'&&G.turn);if(G.lv>2&&!hard())G.lv=2;for(const i of[0,1,2,3])$('l'+i).setAttribute('aria-checked',i===G.lv);$('l3').disabled=!hard();
  const rnd1=G.mode==='cpu'&&G.turn,n=CH.length+1,bar=(t,v)=>`<div class="st">${t}<u style="--v:${v*100|0}%"></u></div>`;
  $('info').innerHTML=[0,1].map(i=>{const id=i&&solo?undefined:i&&!G.turn?undefined:p[i],C=CH[id],now=i===G.turn?' now':'',tag=i?G.mode==='cpu'?'CPU':'2P':'1P';
@@ -1333,11 +1337,12 @@ function fight(){
  setup(a,b);G.f.forEach(f=>{f.win=0;f.ga=0});G.show=[a,b];G.ph='vs';if(net){net.fault=false;net.vt=null;net.r.presence({vt:null}).catch(()=>{})}stake();show('fight');
 }
 function finish(){
- const[a,b]=G.f,d=a.win===b.win,w=a.win>b.win?a:b,my=G.f[mine()],r=$('res'),rate=settle(d?.5:w===my?1:0);G.ph='end';if(G.mode==='cpu'&&!d&&w===G.f[0])soloWin();
+ const[a,b]=G.f,d=a.win===b.win,w=a.win>b.win?a:b,my=G.f[mine()],r=$('res'),rate=settle(d?.5:w===my?1:0);G.ph='end';const fair=G.warm||G.pick[1]===null;if(G.mode==='cpu'&&!d&&w===G.f[0]&&fair)soloWin();
  r.textContent=d?'引き分け':G.mode==='duo'?(w===a?'1P':'2P')+' の勝ち！':w===my?'YOU WIN':'YOU LOSE';
  if(!d){const s=document.createElement('small');s.textContent=pshow(G.f.indexOf(G.mode==='duo'?w:my));r.prepend(s)}
  const X=CH[(G.mode==='duo'?a:G.f[1-mine()]).ch].x;
  $('tip').textContent=net&&!net.host?G.mm?'相手が「もう一度」を押すと再戦です':'部屋を作った人が「もう一度」を押すと再戦です':G.mode==='duo'?`${a.win} - ${b.win}`:`必殺「${X.name}」：${X.note}`;
+ if(G.mode==='cpu'&&!fair&&!d&&w===G.f[0])$('tip').textContent+='\n相手を選んだので、この勝ちはミッションに入りません';
  if(rate)$('tip').textContent=rate+(net.host?'':'\n'+$('tip').textContent);
  label('again','もう一度');$('again').hidden=!!net&&!net.host;$('resel').hidden=false;label('resel',G.warm?'待ち画面にもどる':net?G.mm?'次の相手をさがす':'部屋にもどる':'キャラを選びなおす');label('back',net&&!G.mm?'部屋を出る':'タイトルへ');show('over')}
 function pause(){
@@ -1348,11 +1353,12 @@ $('again').onclick=()=>{audio();if(net&&net.peek){net.peek=false;show('fight')}e
 $('resel').onclick=()=>G.warm?lobby():net?G.mm?seek():lobby():select(G.mode);
 $('back').onclick=()=>{if(net&&!G.mm)return leave('');if(net&&net.bet&&net.lost){const b=net.bet,f=net.fault,ch=G.pick[0];net.bet=null;title();online().then(on=>{if(on&&!f)unpend();else toast('切断したので負けになりました。'+rate(b,0,ch))});return}if(net&&net.bet){settle(0);net.r.presence({bye:1}).catch(()=>{});net.late=true}title()}; /* オンライン対戦を途中でやめたら負け */
 $('pause').onclick=pause;
-$('m1').onclick=()=>{audio();sfx.ok();select('cpu')};$('m2').onclick=()=>{audio();sfx.ok();select('duo')};$('m3').onclick=()=>{audio();sfx.ok();select('net')};$('m6').onclick=()=>{audio();sfx.ok();select('net',true)};
+$('m1').onclick=()=>{audio();sfx.ok();select('cpu')};$('m2').onclick=()=>{audio();sfx.ok();select('duo')};$('m3').onclick=()=>{audio();sfx.ok();select('net')};$('m6').onclick=()=>{if(bag.dev)return;audio();sfx.ok();select('net',true)};
 /* Claudeのページの中では外部と通信できないので、オンライン対戦は外のサイトに置いたときだけ出す */
 if(window.claude){$('m6').hidden=$('m9').hidden=true;$('modes').className='few';$('mrow').className='row'}
 /* 更新履歴。新しいものを上に足す：[番号, 日時, 見出し, [内容…]] */
 const NEWS=[
+ ['1.16','12/26 00:57','ミッションの条件',['ひとりで対戦のミッションは、相手が「おまかせ」のときだけ進むようになりました','相手を選ぶ画面に、ミッションが進むかどうかを表示します']],
  ['1.15','12/26 00:43','調整',['鷹斬りの鷹の攻撃では、必殺ゲージがたまらなくなりました','ひとりで対戦の相手は、持っているキャラだけになりました','青い帽子の文字をDに変えました']],
  ['1.14','12/26 00:27','ガチャとミッション',['チケットで引く「たまごガチャ」を始めました','新キャラ「黒マスク」「鷹斬り」「野獣」「ナルマイ」','新マップ「牢獄」「学校」','アクセサリー「アザラシのぬいぐるみ」「Dの青い帽子」「紫のオーラ」','ミッションとプレゼントボックスを追加しました','ひとりで対戦に「めちゃつよ」を追加（「つよい」を10回倒すと解放）','卵のパンチとキックを少し強くしました','名前入力の「やめる」が効かない不具合を直しました']],
  ['1.13','12/25 23:08','カステラの当たり判定',['カステラの髪の毛に攻撃が当たらなくなりました']],
@@ -1485,6 +1491,7 @@ let mmT=0,mmOn=false,mmAt=0;
 const MM=`tamagoken-on4-${CH.length}-`,SLOT=3,nap=ms=>new Promise(z=>setTimeout(z,ms));
 function stopMM(){mmT++;mmOn=false}
 async function seek(again){
+ if(bag.dev)return title();
  const t=++mmT,live=()=>t===mmT;quit();mmOn=true;if(!again)mmAt=Date.now();clock();lobby();let bad=0;
  while(live()){
   let r=null,host=false;
@@ -1616,7 +1623,7 @@ $('rseek').onclick=()=>{audio();sfx.ok();if(room&&room.mm)seek()};
  document.addEventListener('dblclick',no,hard)}
 
 /* ---------- 起動 ---------- */
-try{const s=JSON.parse(localStorage.eggfight||'{}');G.pick=[okCh(s.me),s.op===null?null:Number.isInteger(s.op)?okCh(s.op):(okCh(s.me)+1)%DAY0];if(!hasCh(G.pick[0]))G.pick[0]=0;if([0,1,2,3].includes(s.lv))G.lv=s.lv}catch(e){}
+try{const s=JSON.parse(localStorage.eggfight||'{}');G.pick=[okCh(s.me),Number.isInteger(s.op)?okCh(s.op):null];if(!hasCh(G.pick[0]))G.pick[0]=0;if([0,1,2,3].includes(s.lv))G.lv=s.lv}catch(e){}
 {let q;try{q=sessionStorage.eggnet}catch(e){}layout();title();if(q)try{sessionStorage.eggnet=q}catch(e){}}G.cam=(W-G.VW)/2;
 try{document.fonts.load(`30px "Dela Gothic One"`,'第回戦はじめ！時間切れ引き分毒必殺ガードあなた？0123456789KOVSHITP.'+CH.map(C=>C.name+C.x.name).join(''))}catch(e){}
 let last=0,acc=0;
