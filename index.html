@@ -136,6 +136,20 @@ html.short #room{justify-content:flex-end}
 html.short #room{padding-top:calc(8px + var(--t));padding-bottom:calc(8px + var(--b))}html.short #rbox{width:min(56%,460px)}html.short #rbox .btn{min-height:44px;font-size:16px}html.short #rnum{min-height:44px}
 #rhead{display:flex;justify-content:space-between;align-items:center}
 </style>
+<style>
+#map{display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;background:linear-gradient(#22090a00 35%,#22090ab8)}#map>*{pointer-events:auto}
+#ahead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#abox{display:grid;gap:10px;width:min(100%,680px);margin:0 auto}#amsg{margin:0;text-align:center;font:400 17px/1.35 var(--big);-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;min-height:1.35em}
+#agrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}html.land #agrid{grid-template-columns:repeat(4,minmax(0,1fr))}html.land #agrid.v{grid-template-columns:repeat(3,minmax(0,1fr))}
+#agrid button{position:relative;border:4px solid var(--ink);background:#5b2116;color:#fff;overflow:hidden;font:400 14px/1.2 var(--big);padding:0;display:flex;flex-direction:column}#agrid img{display:block;width:100%;aspect-ratio:2.1;object-fit:cover}#agrid .q{flex:1;display:grid;place-items:center;font-size:34px;color:var(--yolk);min-height:48px}
+#agrid button>b{display:block;font-weight:400;width:100%;padding:5px 2px;background:#22090a}#agrid .on{border-color:var(--yolk)}#agrid .on>b{background:var(--yolk);color:var(--ink)}#agrid button:disabled{cursor:default}#agrid.done button:not(.on){opacity:.5}
+#agrid s{position:absolute;left:0;top:0;text-decoration:none;padding:4px 7px;font-size:13px;background:var(--red)}#agrid s.b{left:auto;right:0;background:#1f7480}
+html.short #map{padding-top:calc(8px + var(--t));padding-bottom:calc(10px + var(--b))}html.short #abox{width:min(76%,600px);gap:8px}html.short #abox .btn{min-height:44px}
+</style>
+<section id="map" class="scr" hidden>
+  <div id="ahead"><button type="button" class="btn back" id="aback"><span>もどる</span></button><h2 id="attl">マップを選ぶ</h2></div>
+  <div id="abox"><p id="amsg" role="status"></p><div id="agrid" role="group" aria-label="マップ"></div><button type="button" class="btn hot" id="aok"><span>けってい</span></button></div>
+</section>
 <section id="room" class="scr" hidden>
   <div id="rhead"><button type="button" class="btn back" id="rout"><span>もどる</span></button><h2 id="rttl">ルーム対戦</h2></div>
   <div id="rbox">
@@ -175,7 +189,7 @@ html.short #over{flex-direction:row;align-items:center;gap:20px;background:linea
   <div class="in"><div id="hhead"><button type="button" class="btn back" id="hback"><span>もどる</span></button><h2>あそびかた</h2></div>
   <div><h3>スマホ</h3><p>横に持って遊びます（同じスマホの「ふたりで対戦」だけは縦のまま、向かい合って遊べます）。左の丸いスティックで動きます。上でジャンプ、下でガード、ななめ上でとびこみ。攻撃の途中でもジャンプできます（必殺を除く）。右のボタンで攻撃します。</p></div>
   <div><h3>キーボード</h3><p>1P：A D 移動、W ジャンプ、S ガード、F パンチ、G キック、H 技、T 必殺<br>2P：矢印キー、K パンチ、L キック、J 技、I 必殺</p></div>
-  <div><h3>ネット対戦</h3><p>「オンライン対戦」は、いま同じ画面で待っている人と自動でつながります。友達と遊ぶなら「ルーム対戦」で番号を合わせてください。ランキングに数えるのは「オンライン対戦」だけです。</p></div>
+  <div><h3>ネット対戦</h3><p>「オンライン対戦」は、いま同じ画面で待っている人と自動でつながります。友達と遊ぶなら「ルーム対戦」で番号を合わせてください。ランキングに数えるのは「オンライン対戦」だけです。マップは2人の投票で決まり、票が割れたらランダムです。電波が切れたりページを開き直したりしても、45秒以内なら自動で続きに戻ります。</p></div>
   <div><h3>勝ち方</h3><p>60秒の2本先取。攻撃したり受けたりするとゲージがたまり、満タンで必殺技が使えます。必殺技はガードを貫通しますが、ガード中はまれにミスになります。</p></div>
   <div id="hchars"></div>
   <p id="bcr"></p></div>
@@ -236,7 +250,7 @@ html.port #npad{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:46p
 <section id="rank" class="scr" hidden>
   <div class="in"><div id="kbar"><button type="button" class="btn back" id="kback"><span>もどる</span></button><h2>ランキング</h2></div>
   <div id="kme"></div><ol id="klist"></ol>
-  <p>「オンライン対戦」で勝つとレートが上がり、負けると下がります。最初は1000で、強い相手に勝つほど大きく上がります。対戦の途中で「タイトルへ」を押すと負けになります。回線が切れた対戦は数えません。</p>
+  <p>「オンライン対戦」で勝つとレートが上がり、負けると下がります。最初は1000で、強い相手に勝つほど大きく上がります。対戦の途中で「タイトルへ」を押すと負けになります。回線が切れても45秒以内なら続きから戻れます。戻れなかった対戦は数えません。</p>
   <p>記録はそれぞれの端末にあり、ネットで対戦した人どうしで交換して広がります。まだ記録が届いていない人は載りません。</p></div>
 </section>
 <style>
@@ -303,7 +317,7 @@ html.land body.duo .acts [data-k=x]{height:44px}
 {
 const $=i=>document.getElementById(i),cv=$('cv'),main=cv.getContext('2d');let c=main;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,coarse=matchMedia('(any-pointer:coarse)').matches;
-const INK='#35120d',W=800,F='"Dela Gothic One","Hiragino Sans",sans-serif';
+const INK='#35120d',W=1100,F='"Dela Gothic One","Hiragino Sans",sans-serif';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=(a,b)=>a+Math.random()*(b-a),lerp=(a,b,t)=>a+(b-a)*t;
 
 /* ==================================================================
@@ -371,7 +385,7 @@ const SHOT={
 const LV=[{wait:25,atk:.35,def:.12},{wait:14,atk:.6,def:.42},{wait:8,atk:.85,def:.74}],LN=['よわい','ふつう','つよい'];
 
 /* ---------- 状態 ---------- */
-const G={ph:'title',mode:'cpu',turn:0,pick:[0,1],show:[0,1],t:0,time:60,round:1,lv:1,f:[],shots:[],fx:[],words:[],shake:0,stop:0,cut:null,quake:null,paused:false,mm:false,kb:false,cam:0,edge:0,safe:0,sl:0,sr:0,VW:640,VH:360,frame:0,msg:''};
+const G={ph:'title',mode:'cpu',turn:0,pick:[0,1],show:[0,1],t:0,time:60,round:1,lv:1,f:[],shots:[],fx:[],words:[],shake:0,stop:0,cut:null,quake:null,paused:false,mm:false,kb:false,cam:0,edge:0,map:0,safe:0,sl:0,sr:0,VW:640,VH:360,frame:0,msg:''};
 const idle=()=>G.ph==='title'||G.ph==='sel';
 function fighter(ch,x,face){return{ch,x,y:0,vx:0,vy:0,face,hp:100,show:100,ga:0,stun:0,act:null,guard:false,poison:0,cd:0,win:0,held:{},buf:{},ai:{t:20},walk:0,down:false,cheer:false,slow:0,blind:0,miss:null,nun:0,ps:null,hits:0,hitT:0}}
 function setup(a,b){
@@ -459,7 +473,7 @@ function update(f,o){
 }
 function bubble(f){G.fx.push({x:f.x+rnd(-22,22),y:f.y-rnd(50,110),vx:0,vy:-1.1,r:rnd(3,7),col:'#8c4fb3',t:0,life:40,g:0,ring:1})}
 function keep(){
- const[a,b]=G.f,far=Math.min(net?350:999,G.edge?G.VW*.5:G.VW-90);
+ const[a,b]=G.f,far=G.mode!=='duo'?W:G.edge?G.VW*.5:G.VW-90;
  if(Math.abs(a.x-b.x)<46&&Math.abs(a.y-b.y)<70&&!a.down&&!b.down){const p=(46-Math.abs(a.x-b.x))/2,s=a.x<=b.x?1:-1;a.x-=p*s;b.x+=p*s}
  const d=Math.abs(a.x-b.x);if(d>far){const p=(d-far)/2,s=a.x<b.x?1:-1;a.x+=p*s;b.x-=p*s}
  for(const f of G.f)f.x=clamp(f.x,42,W-42);
@@ -608,7 +622,7 @@ function beam(f){const t=f.act.t,d=f.face,x=f.x+d*(t<24?14:62),y=f.y-(t<24?90:86
 function hen(x,y,i){const b=Math.abs(Math.sin(G.frame*(G.ph==='ko'?.25:.06)+i*1.7))*(G.ph==='ko'?9:3);c.save();c.translate(x,y-b);if(i%2)c.scale(-1,1);
  path(i%3?'#fffaf0':'#e0a36a',2.5,()=>{c.moveTo(-17,-6);c.quadraticCurveTo(-22,-24,-13,-22);c.quadraticCurveTo(-4,-14,4,-20);c.quadraticCurveTo(4,-36,14,-34);c.quadraticCurveTo(22,-31,18,-16);c.quadraticCurveTo(16,2,0,2);c.quadraticCurveTo(-14,2,-17,-6)});
  path('#d92e1c',0,()=>{c.arc(10,-35,3,0,7);c.arc(15,-35,3,0,7)});path('#ffc62b',0,()=>{c.moveTo(20,-28);c.lineTo(27,-25);c.lineTo(19,-23)});path(INK,0,()=>c.arc(15,-28,1.7,0,7));c.restore()}
-function stage(gy){
+function beach(gy){
  const{VW,VH,cam}=G,s=c.createLinearGradient(0,0,0,gy-70);s.addColorStop(0,'#f4603c');s.addColorStop(1,'#ffc98a');c.fillStyle=s;c.fillRect(0,0,VW,VH);
  const sx=VW/2-(cam-(W-VW)/2)*.12,sy=gy-Math.min(175,gy*.52),R=clamp(VW*.2,95,125);
  path('#fff3dc',0,()=>{for(let i=0;i<=60;i++){const a=i/60*6.2832,r=R*(1.28+.12*Math.sin(a*3+1)+.08*Math.sin(a*5));c[i?'lineTo':'moveTo'](sx+Math.cos(a)*r*1.15,sy+Math.sin(a)*r*.92)}});
@@ -616,10 +630,44 @@ function stage(gy){
  c.save();c.translate(-cam*.25,0);path('#d9654e',0,()=>{c.moveTo(-60,gy-62);c.quadraticCurveTo(20,gy-160,110,gy-105);c.quadraticCurveTo(170,gy-80,230,gy-62)});path('#c4503f',0,()=>{c.moveTo(500,gy-62);c.quadraticCurveTo(590,gy-190,690,gy-112);c.quadraticCurveTo(780,gy-100,900,gy-62)});c.restore();
  const w=c.createLinearGradient(0,gy-64,0,gy-20);w.addColorStop(0,'#3aa0a4');w.addColorStop(1,'#1f6f82');c.fillStyle=w;c.fillRect(0,gy-64,VW,64);
  c.fillStyle='#ffe1a6';for(let i=0;i<9;i++){const l=(130-i*10)*(1+.12*Math.sin(G.frame*.05+i));c.fillRect(sx-l/2+Math.sin(i*2)*14,gy-61+i*4,l,2)}
- c.save();c.translate(-cam*.7,0);c.fillStyle=INK;c.fillRect(-220,gy-31,W+440,11);c.fillStyle='#d92e1c';c.fillRect(-220,gy-29,W+440,7);for(let x=-174;x<W+174;x+=58){c.fillStyle=INK;c.fillRect(x,gy-38,11,40)}for(let i=-3;i<16;i++)hen(32+i*58,gy-32,i);c.restore();
+ c.save();c.translate(-cam*.7,0);c.fillStyle=INK;c.fillRect(-220,gy-31,W+440,11);c.fillStyle='#d92e1c';c.fillRect(-220,gy-29,W+440,7);for(let x=-174;x<W+174;x+=58){c.fillStyle=INK;c.fillRect(x,gy-38,11,40)}for(let i=-3;i<23;i++)hen(32+i*58,gy-32,i);c.restore();
  c.save();c.translate(-cam,0);const e=c.createLinearGradient(0,gy-12,0,VH);e.addColorStop(0,'#f2cf93');e.addColorStop(1,'#c98d5b');c.fillStyle=e;c.fillRect(-300,gy-12,W+600,VH);c.fillStyle=INK;c.fillRect(-300,gy-14,W+600,3);
- c.strokeStyle='#b97b4b';c.lineWidth=2;for(let i=-9;i<28;i++){c.beginPath();c.moveTo(i*44,gy-11);c.lineTo(W/2+(i*44-W/2)*1.5,VH);c.stroke()}c.restore();
+ c.strokeStyle='#b97b4b';c.lineWidth=2;for(let i=-9;i<35;i++){c.beginPath();c.moveTo(i*44,gy-11);c.lineTo(W/2+(i*44-W/2)*1.5,VH);c.stroke()}c.restore();
 }
+/* マップ。広さはどれも同じで、ちがうのは見た目だけ。draw は空〜地面、post は端の壁 */
+const FONT='"Dela Gothic One","Hiragino Sans",sans-serif',lay=(k,f)=>{c.save();c.translate(-G.cam*k,0);f();c.restore()},box=(x,y,w,h,col,lw=3)=>path(col,lw,()=>c.rect(x,y,w,h)),grad=(y0,y1,...q)=>{const g=c.createLinearGradient(0,y0,0,y1);q.forEach((v,i)=>g.addColorStop(i/(q.length-1),v));return g};
+function festival(gy){
+ const{VW,VH}=G,F=G.frame;c.fillStyle=grad(0,gy-40,'#1a1440','#4b2a6b','#c25a6e');c.fillRect(0,0,VW,VH);
+ c.fillStyle='#fff3c4';for(let i=0;i<34;i++){const z=1+i%3*.6;c.globalAlpha=.5+.4*Math.sin(F*.04+i*2);c.fillRect((i*137.5)%VW,(i*61)%Math.max(60,gy*.6),z,z)}c.globalAlpha=1;
+ const mx=VW*.76-G.cam*.05,my=gy-Math.min(190,gy*.66);path('#fffaf0',0,()=>c.ellipse(mx,my,40,46,.15,0,7));path('#ffc62b',0,()=>c.arc(mx+1,my+7,21,0,7)); /* 月はゆで卵 */
+ for(const[o,x,h,col]of[[0,.25,.72,'#ffd84a'],[95,.55,.82,'#ff8a7a'],[170,.9,.6,'#8fe0e8']]){const t=(F+o)%240,e=t-60;if(e<0||e>70)continue;const X=VW*x-G.cam*.1,Y=gy-Math.min(230,gy*h),R=52*(1-(1-e/70)**3);c.globalAlpha=1-e/70;c.fillStyle=col;for(let i=0;i<22;i++){const a=i/22*6.283,q=i%2?1:.6;c.beginPath();c.arc(X+Math.cos(a)*R*q,Y+Math.sin(a)*R*q+e*e*.004,2.4,0,7);c.fill()}c.globalAlpha=1}
+ lay(.25,()=>path('#2b1b4d',0,()=>{c.moveTo(-200,gy);for(let x=-200;x<=1300;x+=20)c.lineTo(x,gy-80-Math.sin(x*.009)*34-Math.sin(x*.023)*12);c.lineTo(1300,gy)}));
+ lay(.6,()=>{const N=['たまご','わたあめ','金魚','やきそば','お面'],C=['#d92e1c','#2f8f9d','#e58a1a','#5d8f3a','#a8488c'];for(let i=-2;i<9;i++){const x=i*150,k=(i+10)%5;c.fillStyle='#ffcf7a';c.fillRect(x+8,gy-92,114,70);c.fillStyle='#ffe9b8';c.fillRect(x+8,gy-92,114,22);box(x+4,gy-100,7,92,'#7a3a22',2);box(x+119,gy-100,7,92,'#7a3a22',2);box(x,gy-44,130,36,C[k]);
+  for(let j=0;j<4;j++)path(j%2?'#fffaf0':'#ffc62b',2,()=>c.ellipse(x+28+j*25,gy-50,8,9,0,0,7));
+  for(let j=0;j<6;j++)path(j%2?'#fffaf0':C[k],2,()=>{const a=x-6+j*23.6;c.moveTo(a+5,gy-126);c.lineTo(a+22,gy-126);c.lineTo(a+23.6,gy-98);c.arc(a+11.8,gy-98,11.8,0,Math.PI);c.closePath()});
+  c.font=`400 17px ${FONT}`;c.textAlign='center';c.fillStyle='#fffaf0';c.fillText(N[k],x+65,gy-19)}});
+ lay(.8,()=>{c.strokeStyle=INK;c.lineWidth=2;for(let i=-3;i<9;i++){const x=i*170,y=gy-172;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+85,y+44,x+170,y);c.stroke();for(let j=0;j<4;j++){const t=(j+.5)/4,X=x+170*t,Y=y+88*t*(1-t)+Math.sin(F*.04+i+j)*1.5;path(j%2?'#ffc62b':'#ff5a3c',2.5,()=>c.ellipse(X,Y+15,10,13,0,0,7));c.fillStyle='#fff3c4aa';c.fillRect(X-4,Y+9,8,12);c.fillStyle=INK;c.fillRect(X-5,Y,10,4);c.fillRect(X-5,Y+26,10,4)}}});
+ lay(1,()=>{c.fillStyle=grad(gy-12,VH,'#b98a86','#6b4660');c.fillRect(-400,gy-12,W+800,VH);c.fillStyle=INK;c.fillRect(-400,gy-14,W+800,3);c.strokeStyle='#5a3a55';c.lineWidth=2;for(const[y,o]of[[4,0],[26,35],[56,0]]){c.beginPath();c.moveTo(-400,gy+y);c.lineTo(W+400,gy+y);c.stroke();for(let x=-400+o;x<W+400;x+=70){c.beginPath();c.moveTo(x,gy+y);c.lineTo(x-6,gy+y+(y<20?22:30));c.stroke()}}});
+}
+function kitchen(gy){
+ const{VW,VH}=G,F=G.frame;c.fillStyle='#bfe3dc';c.fillRect(0,0,VW,VH);
+ lay(.3,()=>{c.strokeStyle='#9accc4';c.lineWidth=3;for(let x=-240;x<1200;x+=62){c.beginPath();c.moveTo(x,0);c.lineTo(x,gy);c.stroke()}for(let y=gy-28;y>-60;y-=62){c.beginPath();c.moveTo(-240,y);c.lineTo(1200,y);c.stroke()}
+  for(const x of[70,560]){const y=gy-250;box(x,y,200,140,'#fffaf0',4);c.fillStyle='#8ed0f0';c.fillRect(x+12,y+12,176,116);path('#fff',0,()=>{const q=x+60+Math.sin(F*.006+x)*22;c.arc(q,y+60,15,0,7);c.arc(q+20,y+52,20,0,7);c.arc(q+44,y+62,14,0,7)});c.fillStyle='#fffaf0';c.fillRect(x+95,y+8,9,124);path('#ffc62b',3,()=>{c.moveTo(x-12,y-12);c.lineTo(x+212,y-12);c.lineTo(x+212,y+22);for(let i=5;i>=0;i--)c.quadraticCurveTo(x-12+(i+.5)*37.3,y+42,x-12+i*37.3,y+22);c.closePath()})}});
+ lay(.6,()=>{const egg=(x,y,k,col)=>path(col,3,()=>{c.moveTo(x-18*k,y);c.bezierCurveTo(x-20*k,y-26*k,x-9*k,y-48*k,x,y-48*k);c.bezierCurveTo(x+9*k,y-48*k,x+20*k,y-26*k,x+18*k,y);c.closePath()});
+  for(const o of[-330,430,1190]){ /* 卵パック、フライパン、やかん、牛乳 */
+   for(let i=0;i<4;i++)egg(o+30+i*42,gy-32,1,i%2?'#e8b98a':'#fffaf0');path('#9a8f86',3,()=>{c.moveTo(o,gy-46);c.lineTo(o+186,gy-46);c.lineTo(o+176,gy-12);c.lineTo(o+10,gy-12);c.closePath()});
+   path('#3b3f4a',4,()=>c.ellipse(o+330,gy-96,76,74,0,0,7));path('#565c6b',0,()=>c.ellipse(o+330,gy-96,62,60,0,0,7));path('#fffaf0',0,()=>{for(let i=0;i<=30;i++){const a=i/30*6.283,q=42+5*Math.sin(a*4);c[i?'lineTo':'moveTo'](o+330+Math.cos(a)*q,gy-96+Math.sin(a)*q*.9)}});path('#ffb01f',0,()=>c.arc(o+334,gy-98,17,0,7));path('#fff3c4',0,()=>c.arc(o+328,gy-104,4,0,7));box(o+322,gy-250,16,82,'#7a3a22',4);
+   path('#d92e1c',4,()=>{c.moveTo(o+470,gy-12);c.quadraticCurveTo(o+462,gy-92,o+520,gy-96);c.quadraticCurveTo(o+578,gy-92,o+570,gy-12);c.closePath()});path('#d92e1c',4,()=>{c.moveTo(o+568,gy-60);c.lineTo(o+602,gy-86);c.lineTo(o+606,gy-76);c.lineTo(o+570,gy-36);c.closePath()});c.strokeStyle=INK;c.lineWidth=7;c.beginPath();c.arc(o+520,gy-96,34,Math.PI,0);c.stroke();path('#ffc62b',3,()=>c.arc(o+520,gy-100,7,0,7));
+   c.fillStyle='#fff';for(let i=0;i<3;i++){const t=(F*.7+i*30)%90;c.globalAlpha=.5*(1-t/90);c.beginPath();c.arc(o+608+Math.sin(t*.08+i)*7,gy-88-t,6+t*.12,0,7);c.fill()}c.globalAlpha=1}});
+ lay(1,()=>{c.fillStyle=grad(gy-12,VH,'#fbe3bd','#d9a566');c.fillRect(-400,gy-12,W+800,VH);c.fillStyle=INK;c.fillRect(-400,gy-14,W+800,3);c.strokeStyle='#c98f52';c.lineWidth=2;for(let i=0;i<5;i++){const y=gy+2+i*i*5;c.beginPath();for(let x=-400;x<=W+400;x+=30)c.lineTo(x,y+Math.sin(x*.012+i*2)*(1+i));c.stroke()}
+  for(let x=-330;x<W+400;x+=240)path('#fff6e4',0,()=>c.ellipse(x,gy+16,34,4,0,0,7))});
+}
+const MAPS=[
+ {name:'海辺の橋',draw:beach,post(x,d){for(const o of[0,34])box(x+d*o-(d<0?22:0),-150+o,22,154,'#8a4a2c',4);c.strokeStyle='#e8c48a';c.lineWidth=6;for(const y of[-40,-84,-126]){c.beginPath();c.moveTo(x+d*10,y);c.lineTo(x+d*320,y+14);c.stroke()}}},
+ {name:'夜まつり',draw:festival,post(x,d){box(d<0?x-30:x,-240,30,244,'#c9281c',4);box(d<0?x-34:x-4,-22,38,26,'#2b1b30',4);box(d<0?x-250:x-24,-214,274,20,'#c9281c',4);box(d<0?x-262:x-38,-252,300,22,'#2b1b30',4)}},
+ {name:'巨大キッチン',draw:kitchen,post(x,d){const a=d<0?x-120:x;box(a,-190,120,194,'#fffaf0',4);c.fillStyle='#2f8f9d';c.fillRect(a+3,-90,114,60);path('#dfe9ea',4,()=>{c.moveTo(a,-190);c.lineTo(a+22,-226);c.lineTo(a+98,-226);c.lineTo(a+120,-190);c.closePath()});txt('牛乳',a+60,-50,30,'#fffaf0','center',6)}}];
+const mapNow=()=>['map','fight','over'].includes(G.scr)?MAPS[G.map]:MAPS[0];
+function stage(gy){const M=mapNow();M.draw(gy);if(G.ph==='title')return;c.save();c.translate(-G.cam,gy);c.fillStyle='#22090a73';c.fillRect(-500,-900,510,1400);c.fillRect(W-10,-900,510,1400);M.post(10,-1);M.post(W-10,1);c.restore()}
 function txt(s,x,y,z,col,al='center',lw=5){c.font=`400 ${z}px ${F}`;c.textAlign=al;c.lineJoin='round';c.strokeStyle=INK;c.lineWidth=lw;c.strokeText(s,x,y);c.fillStyle=col;c.fillText(s,x,y)}
 /* 残像：少し前の姿を別の板に描いてから薄く重ねる */
 let ec=null;
@@ -723,10 +771,15 @@ function vsScene(){
  if(t>24){const k=1+Math.max(0,34-t)*.18;c.save();c.translate(VW/2,VH*(port?.4:.55));c.scale(k,k);c.rotate(-.08);txt('VS',0,24,96,'#ffc62b','center',18);c.restore()}
  if(t>24&&t<32){c.fillStyle=`rgba(255,255,255,${(32-t)/8})`;c.fillRect(0,0,VW,VH)}
 }
+function focus(a,b){const mid=(a.x+b.x)/2;if(G.mode==='duo'||idle())return mid;const me=G.f[mine()],fit=G.VW*(G.edge?.52:1)-110;return lerp(mid,me.x,clamp((Math.abs(a.x-b.x)-fit)/140,0,1))}
+/* 画面の外にいる相手の方向を、顔つきの矢印で知らせる */
+function pointer(gy){if(G.mode==='duo'||G.cut)return;const o=G.f[1-mine()],x=o.x-G.cam,l=G.edge?G.VW*.2:0;if(x>-18&&x<G.VW+18)return;const d=x<0?-1:1,X=d<0?34+G.sl+l*0:G.VW-34-G.sr,Y=gy*.42+Math.sin(G.frame*.15)*2;
+ path('#ffc62b',4,()=>{c.moveTo(X+d*31,Y);c.lineTo(X+d*14,Y-17);c.lineTo(X+d*14,Y+17);c.closePath()});path(CH[o.ch].col,4,()=>c.arc(X,Y,21,0,7));c.save();c.beginPath();c.arc(X,Y,19,0,7);c.clip();c.drawImage(faces[o.ch],X-21,Y-21,42,42);c.restore()}
+function mapScene(){const{VW,VH}=G,gy=VH-(VH>420?66:44);stage(gy);c.save();c.translate(-G.cam,gy);for(const f of G.f)path('#35120d40',0,()=>c.ellipse(f.x,1,36,7,0,0,7));G.f.forEach(draw);c.restore()}
 function render(){
  const{VW}=G,k=cv.width/VW,H=cv.height,[a,b]=G.f;G.still=false;
- if(!G.cut)G.cam=lerp(G.cam,G.ph==='end'&&VW>G.VH?clamp((b.win>a.win?b:a).x-VW*.3,-280,W):camOK((a.x+b.x)/2-VW*(G.edge?.485:.5)),.14);
- const go=G.ph==='sel'?selScene:G.ph==='vs'?vsScene:scene;
+ if(!G.cut)G.cam=lerp(G.cam,G.ph==='end'&&VW>G.VH?clamp((b.win>a.win?b:a).x-VW*.3,-280,W):camOK(focus(a,b)-VW*(G.edge?.485:.5)),.14);
+ const go=G.scr==='map'?mapScene:G.ph==='sel'?selScene:G.ph==='vs'?vsScene:scene;
  if(!G.split){c.setTransform(k,0,0,k,0,0);go();return}
  for(const i of[0,1]){G.view=i;c.save();i?c.setTransform(-k,0,0,-k,cv.width,H/2):c.setTransform(k,0,0,k,0,H/2);c.beginPath();c.rect(0,0,VW,G.VH);c.clip();go();c.restore();G.still=true}
  c.setTransform(1,0,0,1,0,0);c.fillStyle='#ffc62b';c.fillRect(0,H/2-2*k,cv.width,4*k);
@@ -736,7 +789,7 @@ function scene(){
  const q=calm?0:G.shake;c.save();if(q>.4)c.translate(rnd(-q,q),rnd(-q,q)*.7);
  stage(gy);c.save();c.translate(-G.cam,gy);
  if(!ttl||VH>VW)for(const f of G.f)path('#35120d40',0,()=>c.ellipse(f.x,1,36+f.y*.08,7,0,0,7));
- const Q=G.quake;if(Q){for(let i=0;i<15;i++){const x=20+i*54,h=Math.max(0,Math.sin((Q.t+i*7)*.17))*(46+i%4*14);if(h>3)path(i%2?'#a86b42':'#c98d5b',3,()=>{c.moveTo(x-19,3);c.lineTo(x-9,-h*.8);c.lineTo(x+3,-h);c.lineTo(x+12,-h*.6);c.lineTo(x+20,3);c.closePath()})}
+ const Q=G.quake;if(Q){for(let i=0;i<W/54;i++){const x=20+i*54,h=Math.max(0,Math.sin((Q.t+i*7)*.17))*(46+i%4*14);if(h>3)path(i%2?'#a86b42':'#c98d5b',3,()=>{c.moveTo(x-19,3);c.lineTo(x-9,-h*.8);c.lineTo(x+3,-h);c.lineTo(x+12,-h*.6);c.lineTo(x+20,3);c.closePath()})}
   c.strokeStyle=INK;c.lineWidth=4;c.beginPath();c.moveTo(-200,8);for(let x=-200;x<=W+200;x+=20)c.lineTo(x,8+(x/20%2?7:-5));c.stroke()}
  for(const f of G.f)CH[f.ch].under?.(f);
  if(!ttl||VH>VW)(a.act?[b,a]:[a,b]).forEach(draw);
@@ -749,6 +802,7 @@ function scene(){
  if(ttl||G.ph==='end'||G.paused)return;
  c.save();if(!G.split&&coarse)c.translate(0,G.safe);hud(a,false);hud(b,true);
  path('#d92e1c',4,()=>{c.moveTo(VW/2,2);c.lineTo(VW/2+25,14);c.lineTo(VW/2+25,42);c.lineTo(VW/2,54);c.lineTo(VW/2-25,42);c.lineTo(VW/2-25,14);c.closePath()});txt(String(Math.ceil(G.time)),VW/2,38,27,G.time<10?'#ffc62b':'#fff');c.restore();
+ if(G.ph!=='vs')pointer(gy);
  const cy=gy*.52;
  if(G.ph==='intro')G.t<34?txt(`第${G.round}回戦`,VW/2,cy,48,'#fffaf0','center',11):txt('はじめ！',VW/2,cy,60,'#fff36b','center',13);
  if(G.ph==='ko')txt(G.msg,VW/2,cy,G.msg==='K.O.'?84:54,'#fff36b','center',15);
@@ -769,7 +823,7 @@ const probe=document.createElement('i');probe.style.cssText='position:absolute;v
 const L={rot:false,port:true};
 function layout(){
  if(document.activeElement?.id==='myname'&&G.scr==='name'&&G.kb)return;
- const w=innerWidth,h=innerHeight,local=G.scr==='name'&&G.kb||G.mode==='duo'&&['select','fight','over'].includes(G.scr);L.rot=coarse&&h>w&&!local;
+ const w=innerWidth,h=innerHeight,local=G.scr==='name'&&G.kb||G.mode==='duo'&&['select','map','fight','over'].includes(G.scr);L.rot=coarse&&h>w&&!local;
  const vw=L.rot?h:w,vh=L.rot?w:h,e=document.documentElement;L.port=vh>=vw;
  for(const[k,v]of[['rot',L.rot],['port',L.port],['land',!L.port],['short',!L.port&&vh<=560]])e.classList.toggle(k,v);
  e.style.setProperty('--vw',vw/100+'px');e.style.setProperty('--vh',vh/100+'px');
@@ -780,11 +834,11 @@ function size(){const r={width:cv.clientWidth,height:cv.clientHeight};if(!r.widt
  G.VW=Math.min(W,Math.max(G.scr!=='fight'?460:coarse&&!L.port&&G.mode!=='duo'?700:440,(G.split?270:G.scr==='fight'&&coarse&&!L.port&&G.mode!=='duo'?360:320)*r.width/h));G.VH=G.VW*h/r.width;const f=G.scr==='fight',q=getComputedStyle(probe),u=G.VW/r.width;
  G.edge=f&&coarse&&!L.port&&G.mode!=='duo'?G.VW*.24:0;G.cam=camOK(G.cam);G.safe=parseFloat(q.paddingTop||0)*u;const own=f&&coarse&&G.mode==='duo'&&!L.port;G.sl=own?0:parseFloat(q.paddingLeft||0)*u;G.sr=own?0:parseFloat(q.paddingRight||0)*u}
 const ro=new ResizeObserver(size);ro.observe(cv);
-const SCR=['title','select','room','over','how','set','name','cbgm','rank','move'];
+const SCR=['title','select','room','over','how','set','name','cbgm','rank','move','map'];
 function show(v){G.scr=v;for(const s of SCR)$(s).hidden=s!==v;const f=v==='fight',duo=G.mode==='duo';document.body.className=f&&coarse?duo?'duo':'solo':'';$('pad0').hidden=!(f&&coarse);$('pad1').hidden=!(f&&coarse&&duo);$('pause').hidden=!f;layout();size();if(f)drop();music()}
 const label=(id,t)=>{$(id).firstElementChild.textContent=t};
 function save(){try{localStorage.eggfight=JSON.stringify({me:G.pick[0],op:G.pick[1],lv:G.lv})}catch(e){}}
-function title(){stopMM();net&&quit();G.ph='title';G.paused=false;G.round=1;setup(G.pick[0],G.pick[1]??(G.pick[0]+1)%CH.length);show('title')}
+function title(){backT++;forget();stopMM();net&&quit();G.ph='title';G.paused=false;G.round=1;setup(G.pick[0],G.pick[1]??(G.pick[0]+1)%CH.length);show('title')}
 
 /* ---------- BGM ----------
    title は待機（タイトル・ルーム待ち）。キャラの曲は名簿の bgm に書くと、そのキャラを選んだ選択画面と対戦で流れる。
@@ -795,7 +849,7 @@ for(const C of CH)BGM['c:'+C.id]={...(C.bgm||{})};
 let vol=level('eggvol4','eggvol3');
 const loud=()=>.088*(vol/10)**2;
 let bgmOn=true,touched=false,bg=null;try{bgmOn=localStorage.eggbgm2!=='off'}catch(e){} /* 最初はオン。オフにした人だけ覚えておく */
-const place=()=>G.scr==='select'?'c:'+CH[G.pick[0]].id:G.scr==='fight'||G.scr==='over'?'c:'+CH[G.f[G.mode==='net'?mine():0].ch].id:'title';
+const place=()=>G.scr==='select'||G.scr==='map'?'c:'+CH[G.pick[0]].id:G.scr==='fight'||G.scr==='over'?'c:'+CH[G.f[G.mode==='net'?mine():0].ch].id:'title';
 /* 曲を読む。data: で埋め込んだ曲は fetch を使わず直接ほどく（Safari対策） */
 async function getSong(u){if(u.startsWith('data:')){const b=atob(u.slice(u.indexOf(',')+1)),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
  const q=await fetch(u);if(!q.ok)throw 0;return q.arrayBuffer()}
@@ -839,7 +893,7 @@ $('vd').onclick=()=>volume(-1);$('vu').onclick=()=>volume(1);volume(0);
 function wake(){audio();if(!touched){touched=true;for(const k in BGM)if(BGM[k].a&&!BGM[k].ok&&!BGM[k].src?.startsWith('data:'))BGM[k].a.load()}music()}
 for(const x of['pointerup','keydown','click'])addEventListener(x,wake);audio();music();
 $('tap').firstElementChild.textContent=coarse?'タップしてスタート':'クリックしてスタート';
-$('tap').onclick=()=>{$('title').classList.remove('wait');wake();sfx.ok();$('m1').focus({preventScroll:true})};
+$('tap').onclick=()=>{$('title').classList.remove('wait');wake();sfx.ok();$('m1').focus({preventScroll:true});resume()};
 document.addEventListener('visibilitychange',music);
 $('bcr').textContent=Object.values(BGM).map(d=>d.credit).filter(Boolean).join('\n');
 for(const[i,C]of CH.entries()){const k='c:'+C.id,e=document.createElement('div');e.className='song';e.dataset.k=k;
@@ -866,19 +920,19 @@ const okRec=a=>{if(!Array.isArray(a)||a.length!==8||typeof a[0]!=='string'||!/^[
 try{const v=JSON.parse(localStorage[RKEY]||'{}');RK.me=okRec(v.me);for(const a of Array.isArray(v.all)?v.all:[]){const e=okRec(a);if(e)RK.all.set(e[0],e)}}catch(e){}
 if(!RK.me)RK.me=[[...crypto.getRandomValues(new Uint8Array(12))].map(b=>(b%36).toString(36)).join(''),myName,0,START,0,0,0,0];
 const latest=()=>[...RK.all.values()].sort((a,b)=>b[7]-a[7]);
-function keep(){if(RK.all.size>RMAX)RK.all=new Map(latest().slice(0,RMAX).map(e=>[e[0],e]));try{localStorage[RKEY]=JSON.stringify({me:RK.me,all:[...RK.all.values()]})}catch(e){}}
-keep();
+function keepRank(){if(RK.all.size>RMAX)RK.all=new Map(latest().slice(0,RMAX).map(e=>[e[0],e]));try{localStorage[RKEY]=JSON.stringify({me:RK.me,all:[...RK.all.values()]})}catch(e){}}
+keepRank();
 const mineRec=()=>{RK.me[1]=myName;return RK.me};
 /* 届いた記録を取りこむ */
 function hear(list){const N=net;if(!N)return;let hit=false;for(const a of list.slice(0,RSEND)){const e=okRec(a);if(!e||e[0]===RK.me[0]||!games(e))continue;
   if(e[0]!==N.opId&&(N.heard=(N.heard||0)+1)>RSEND)continue; /* 1回の接続で受け取る数に上限をつける */
   const o=RK.all.get(e[0]);if(o&&(games(o)>games(e)||games(o)===games(e)&&o[7]>=e[7]))continue;RK.all.set(e[0],e);hit=true}
- if(hit){keep();if(G.scr==='rank')ranking()}}
+ if(hit){keepRank();if(G.scr==='rank')ranking()}}
 function tell(N,only){if(!N.r.gossip)return;const l=(games(RK.me)?[mineRec()]:[]).concat(only?[]:latest().slice(0,RSEND-1));for(let i=0;i<l.length;i+=40)N.r.gossip(l.slice(i,i+40))}
 const card=()=>({rk:1,id:RK.me[0],rt:RK.me[3]});
 /* 試合の始まりで両者のレートを控え、終わったら1回だけ動かす。score：勝ち1、引き分け0.5、負け0 */
 function stake(){const N=net;if(!N||!G.mm)return;N.bet=N.opId&&N.opId!==RK.me[0]?[RK.me[3],N.opRt]:null}
-function settle(score){const N=net,b=N&&N.bet;if(!b)return'';N.bet=null;const m=RK.me,old=m[3];m[3]=clamp(Math.round(b[0]+32*(score-1/(1+10**((b[1]-b[0])/400)))),0,4000);m[score===1?4:score?6:5]++;m[2]=G.pick[0];m[7]=Date.now();mineRec();keep();N.r.presence(card()).catch(()=>{});tell(N,true);const d=m[3]-old;return`レート ${old} → ${m[3]}（${d>0?'+':d<0?'':'±'}${d}）`}
+function settle(score){const N=net,b=N&&N.bet;if(!b)return'';N.bet=null;const m=RK.me,old=m[3];m[3]=clamp(Math.round(b[0]+32*(score-1/(1+10**((b[1]-b[0])/400)))),0,4000);m[score===1?4:score?6:5]++;m[2]=G.pick[0];m[7]=Date.now();mineRec();keepRank();N.r.presence(card()).catch(()=>{});tell(N,true);const d=m[3]-old;return`レート ${old} → ${m[3]}（${d>0?'+':d<0?'':'±'}${d}）`}
 function ranking(){
  const l=[...(games(RK.me)?[mineRec()]:[]),...RK.all.values()].sort((a,b)=>b[3]-a[3]||games(b)-games(a)||(a[0]<b[0]?-1:1)),at=e=>1+l.filter(x=>x[3]>e[3]).length,m=RK.me,box=$('kme'),el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
  box.replaceChildren(el('span',myName||'あなた'),el('b',m[3]),el('span',games(m)?`${at(m)}位（${l.length}人中）　${m[4]}勝 ${m[5]}敗${m[6]?` ${m[6]}分`:''}`:'まだ対戦していません'));
@@ -902,7 +956,7 @@ $('m9').onclick=()=>{audio();sfx.ok();ranking();show('rank')};$('kback').onclick
  $('vgo').onclick=()=>{const v=unpack(el.value);if(!v){sfx.cur();return tell(el.value.trim()?'コードが正しくありません。はじめから終わりまで全部コピーしてください。':'先にコードを貼ってください。')}
   const same=v.me[0]===RK.me[0];
   if(!same&&games(RK.me)&&sure!==el.value){sfx.cur();sure=el.value;label('vgo','上書きする');return tell(`この端末の成績 ${what(mineRec())} は消えて、${what(v.me)} になります。よければ「上書きする」を押してください。`)}
-  const old=same&&games(RK.me)>games(v.me);if(!old)RK.me=v.me;RK.all.delete(RK.me[0]);myName=v.me[1];try{localStorage.eggname=myName}catch(e){}keep();
+  const old=same&&games(RK.me)>games(v.me);if(!old)RK.me=v.me;RK.all.delete(RK.me[0]);myName=v.me[1];try{localStorage.eggname=myName}catch(e){}keepRank();
   G.pick[0]=okCh(v.ch);save();if(Number.isInteger(v.vol)){vol=clamp(v.vol,0,10);volume(0);try{localStorage.eggvol4=vol}catch(e){}}if(Number.isInteger(v.fx)){fxv=clamp(v.fx,0,10);fxVolume(0);try{localStorage.eggfxv2=fxv}catch(e){}}if(v.bgm!==bgmOn)$('m5').onclick();if(v.snd!==sound)$('snd').onclick();label('ename',myName||'付けていません');
   sfx.ok();el.blur();open();tell(old?`この端末のほうが新しい成績だったので、成績はそのままにしました：${what(RK.me)}`:`引き継ぎました！ ${what(RK.me)}`)}}
 /* 名前の入力。スマホはゲーム内の文字盤で横画面のまま打てる。漢字だけは端末のキーボードを使うので、その間は端末の向きに戻す */
@@ -941,13 +995,36 @@ function sync2(){
 }
 const faceURL=faces.map(e=>e.toDataURL());
 $('grid').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;audio();sfx.cur();G.pick[G.turn]=i<0?null:i;save();sync2();music()};
-$('sok').onclick=()=>{audio();sfx.ok();if(G.mode==='net'){if(net)net.r.presence({ch:G.pick[0]}).catch(()=>{});lobby();return}if(!G.turn){G.turn=1;if(G.mode==='duo'&&G.pick[1]===null)G.pick[1]=0;sync2();return}fight()};
+$('sok').onclick=()=>{audio();sfx.ok();if(G.mode==='net'){if(net)net.r.presence({ch:G.pick[0]}).catch(()=>{});lobby();return}if(!G.turn){G.turn=1;if(G.mode==='duo'&&G.pick[1]===null)G.pick[1]=0;sync2();return}mapPick()};
 $('sback').onclick=()=>{sfx.cur();if(G.turn){G.turn=0;sync2()}else if(net)lobby();else title()};
 for(const i of[0,1,2])$('l'+i).onclick=()=>{G.lv=i;sfx.cur();save();sync2()};
 
+/* ---------- マップ選び ---------- ローカルは選んで決定、ネットは1人1票。同点ならランダム */
+let mapSel=0;try{const v=+localStorage.eggmap;if(Number.isInteger(v)&&v>=-1&&v<MAPS.length)mapSel=v}catch(e){}
+const dice=n=>Math.random()*n|0,mapURL=MAPS.map(M=>{const e=document.createElement('canvas'),q=[c,G.VW,G.VH,G.cam];e.width=300;e.height=144;c=e.getContext('2d');c.scale(.6,.6);G.VW=500;G.VH=240;G.cam=(W-500)/2;M.draw(200);[c,G.VW,G.VH,G.cam]=q;return e.toDataURL('image/jpeg',.85)});
+function maps(on,tags=[]){const v=!!net;$('agrid').className=v?'v':'';$('agrid').innerHTML=[...MAPS,...(v?[]:[null])].map((M,i)=>{const k=M?i:-1;return`<button type="button" data-i="${k}" class="${on===k?'on':''}" aria-pressed="${on===k}">${M?`<img alt="" src="${mapURL[i]}">`:'<span class="q">？</span>'}<b>${M?M.name:'おまかせ'}</b>${tags.filter(t=>t[0]===k).map(t=>`<s${t[1]?' class="b"':''}>${t[1]?'相手':'あなた'}</s>`).join('')}</button>`}).join('')}
+function mapPick(){$('attl').textContent='マップを選ぶ';$('amsg').textContent='';$('aok').hidden=false;G.map=Math.max(0,mapSel);maps(mapSel);show('map')}
+$('agrid').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;audio();
+ if(net){const V=net.vt;if(!V||V.r!==null||V.me!==null||i<0)return;sfx.ok();V.me=i;G.map=i;if(net.host)sync();else net.r.presence({vote:[V.k,i]}).catch(()=>{});ballot();return}
+ sfx.cur();mapSel=i;if(i>=0)G.map=i;try{localStorage.eggmap=i}catch(x){}maps(i)};
+$('aok').onclick=()=>{sfx.ok();G.map=mapSel<0?dice(MAPS.length):mapSel;fight()};
+$('aback').onclick=()=>{sfx.cur();if(net)return G.mm?title():leave('');G.turn=1;sync2();show('select')};
+/* 投票。集計は部屋を作った側がして、結果を相手に送る。vt＝[回,残り秒,作った側の票,入った側の票,結果]（まだなら-1） */
+function openVote(k){const N=net;N.vt={k,end:Date.now()+15000,me:null,op:null,r:null};G.ph='sel';G.paused=false;N.peek=false;G.round=1;setup(N.host?G.pick[0]:N.opCh,N.host?N.opCh:G.pick[0]);G.f.forEach(f=>f.win=0);G.map=0;$('attl').textContent='マップ投票';$('aok').hidden=true;ballot();show('map')}
+function ballot(){const V=net.vt;if(V.r!==null)return;const s=Math.max(0,Math.ceil((V.end-Date.now())/1000));maps(V.me,[[V.me,0],[V.op,1]]);$('amsg').textContent=`${V.me===null?'戦いたいマップをタップ！':V.op===null?'相手の投票を待っています':'集計中'}　あと${s}秒`}
+function startVote(){const N=net;if(!N||!N.host||!N.op||N.lost)return;N.vk=(N.vk||0)+1;openVote(N.vk);sendVote()}
+function sendVote(){const V=net.vt,q=v=>v===null?-1:v;net.r.presence({vt:[V.k,Math.max(0,Math.ceil((V.end-Date.now())/1000)),q(V.me),q(V.op),q(V.r)]}).catch(()=>{})}
+/* 結果発表。票が割れたら、2つの間を行き来してから止まる */
+function reveal(){const N=net,V=N.vt,tie=V.me!==null&&V.op!==null&&V.me!==V.op,t=[[V.me,0],[V.op,1]],fin=()=>{if(net!==N||N.vt!==V||G.scr!=='map')return;G.map=V.r;maps(V.r,t);$('agrid').classList.add('done');sfx.bell();$('amsg').textContent=`${MAPS[V.r].name}に決定！`;if(N.host){V.go=Date.now()+1300;setTimeout(sync,1350)}};
+ if(!tie)return fin();$('amsg').textContent='同点！ ランダムで決めます';let n=0;const go=()=>{if(net!==N||N.vt!==V||G.scr!=='map')return;if(++n>9)return fin();maps(n%2?V.me:V.op,t);sfx.cur();setTimeout(go,90+n*14)};go()}
+function countVote(q){const N=net,V=N.vt;if(!V||V.r!==null||G.scr!=='map')return;const ok=v=>Number.isInteger(v)&&v>=0&&v<MAPS.length;
+ if(N.host){if(V.op===null&&Array.isArray(q.vote)&&q.vote[0]===V.k&&ok(q.vote[1])){V.op=q.vote[1];sfx.cur()}
+  if(V.me!==null&&V.op!==null||Date.now()>V.end){const l=[V.me,V.op].filter(v=>v!==null);V.r=l.length?l[dice(l.length)]:dice(MAPS.length)}sendVote()}
+ else{const v=q.vt;if(!Array.isArray(v)||v[0]!==V.k)return;V.end=Date.now()+clamp(+v[1]||0,0,15)*1000;if(ok(v[3]))V.me=v[3];if(ok(v[2])){if(V.op===null)sfx.cur();V.op=v[2]}if(ok(v[4]))V.r=v[4]}
+ V.r===null?ballot():reveal()}
 function fight(){
  if(net&&!net.host)return;audio();G.paused=false;G.round=1;const a=G.pick[0],b=net?net.opCh:G.pick[1]??Math.random()*CH.length|0;
- setup(a,b);G.f.forEach(f=>{f.win=0;f.ga=0});G.show=[a,b];G.ph='vs';stake();show('fight');
+ setup(a,b);G.f.forEach(f=>{f.win=0;f.ga=0});G.show=[a,b];G.ph='vs';if(net){net.vt=null;net.r.presence({vt:null}).catch(()=>{})}stake();show('fight');
 }
 function finish(){
  const[a,b]=G.f,d=a.win===b.win,w=a.win>b.win?a:b,my=G.f[mine()],r=$('res'),rate=settle(d?.5:w===my?1:0);G.ph='end';
@@ -995,7 +1072,7 @@ const K1={KeyA:'l',KeyD:'r',KeyW:'u',KeyS:'g',KeyF:'p',KeyG:'k',KeyH:'s',KeyT:'x
 function key(e,on){if(G.scr!=='fight'||e.ctrlKey||e.metaKey)return;if(e.code==='Escape'&&on)return pause();const two=K2[e.code],k=K1[e.code]||two;if(!k)return;e.preventDefault();if(!e.repeat)press(net?mine():two&&G.mode==='duo'?1:0,k,on)}
 addEventListener('keydown',e=>key(e,true));addEventListener('keyup',e=>key(e,false));
 addEventListener('blur',drop);
-document.addEventListener('visibilitychange',()=>{if(net)net.r.presence({away:document.hidden}).catch(()=>{});else if(document.hidden)pause()});
+document.addEventListener('visibilitychange',()=>{if(net){net.r.presence({away:document.hidden}).catch(()=>{});if(!document.hidden)net.r.wake?.()}else if(document.hidden)pause()});
 function sendIn(){if(net&&!net.host)net.r.presence({in:{...net.inp}}).catch(()=>{})}
 
 /* ---------- ルーム対戦：作った側が試合を計算し、入った側は操作を送って画面を受け取る ---------- */
@@ -1007,25 +1084,38 @@ else{room=p2p();roomState='ok'}
 /* Claudeの外に置いたとき用：PeerJSで2台を直接つなぐ。ログイン不要 */
 function p2p(){
  let lib=null;const load=()=>window.Peer?Promise.resolve():lib=lib||new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';s.onload=ok;s.onerror=()=>{lib=null;s.remove();no({code:'upstream_error'})};document.head.append(s)});
- return{mm:true,async join(name,host,ms=15000){
-  await load();const P=host?new Peer(name):new Peer();let conn=null,mine={},far=null,last=0,dead=false,quiet=false,full=false,fns=new Set(),timer=0,id='';
+ /* 再接続：作った側は、相手だけに教える秘密の番号（裏口）でも待つ。切れたら入った側がそこへかけ直す。
+    door を渡して join すると、ページを開き直したあとの復帰になる */
+ return{mm:true,async join(name,host,ms=15000,door=''){
+  await load();let P=host&&name?new Peer(name):new Peer(),D=null,conn=null,mine={},far=null,last=0,dead=false,quiet=false,full=false,left=false,held=false,dialing=false,dr=door,hearing=null,fns=new Set(),timer=0;
   const wait=(o,ev,ms)=>new Promise((ok,no)=>{const z=setTimeout(()=>no({code:'timeout'}),ms),bad=e=>{clearTimeout(z);no({code:e.type==='unavailable-id'?'taken':e.type==='peer-unavailable'?'missing':'upstream_error'})};P.on('error',bad);o.on('error',bad);o.on(ev,()=>{clearTimeout(z);ok()})});
   const fire=()=>fns.forEach(f=>f()),send=()=>{if(conn&&conn.open)try{conn.send(JSON.stringify(mine))}catch(e){}};
-  const gone=()=>{conn=null;far=null;fire()};
-  const take=k=>{conn=k;last=Date.now();k.on('data',d=>{if(k!==conn||typeof d!=='string'||d.length>6000)return;last=Date.now();let v;try{v=JSON.parse(d)}catch(e){return}if(!v||typeof v!=='object')return;if(v.full&&!host){full=true;return}if(Array.isArray(v.gossip)){if(P.hear)P.hear(v.gossip);return}far=v;fire()});k.on('close',()=>{if(k===conn)gone()});k.on('error',()=>{if(k===conn)gone()})};
-  try{await wait(P,'open',12000);id=P.id;
-   if(host)P.on('connection',k=>{if(conn){k.on('open',()=>{k.send('{"full":true}');setTimeout(()=>k.close(),600)});return}take(k);k.on('open',send)});
-   else{const k=P.connect(name,{reliable:true});take(k);await wait(k,'open',ms)}
-  }catch(e){P.destroy();throw e}
-  P.on('disconnected',()=>{if(!dead&&!quiet)setTimeout(()=>{if(!dead&&!quiet&&!P.destroyed)try{P.reconnect()}catch(e){}},1500)});
-  timer=setInterval(()=>{send();if(conn&&Date.now()-last>(far&&far.away?40000:7000)){const k=conn;gone();k.close()}},1000);
+  const gone=()=>{conn=null;far=null;fire();dial()};
+  const take=k=>{conn=k;left=false;last=Date.now();k.on('data',d=>{if(k!==conn||typeof d!=='string'||d.length>6000)return;last=Date.now();let v;try{v=JSON.parse(d)}catch(e){return}if(!v||typeof v!=='object')return;if(v.full&&!host){full=true;return}if(v.quit){left=true;if(!host)dr='';return gone()}if(Array.isArray(v.gossip)){if(hearing)hearing(v.gossip);return}if(!host&&/^tgd-[a-z0-9]{24}$/.test(v.door))dr=v.door;far=v;fire()});k.on('close',()=>{if(k===conn)gone()});k.on('error',()=>{if(k===conn)gone()})};
+  const guard=()=>{const p=P;p.on('disconnected',()=>{if(!dead&&!quiet&&p===P)setTimeout(()=>{if(!dead&&!quiet&&p===P&&!p.destroyed&&p.disconnected)try{p.reconnect()}catch(e){}},1500)})};
+  async function dial(){if(host||dead||dialing||!dr)return;dialing=true;
+   while(!dead&&dr&&!conn){try{if(P.destroyed||P.disconnected){const o=P;P=new Peer();o.destroy();guard();await wait(P,'open',6000)}if(dead)break;const k=P.connect(dr,{reliable:true});take(k);await wait(k,'open',5000)}catch(e){conn=null;await nap(900)}}
+   dialing=false;if(dead)P.destroy();else send()}
+  function back(id){const d=D=new Peer(id);d.on('connection',k=>{const o=conn;take(k);k.on('open',()=>{send();fire()});if(o)try{o.close()}catch(e){}});
+   d.on('error',e=>{if(e.type==='unavailable-id'&&!dead)setTimeout(()=>{if(!dead&&d===D){d.destroy();back(id)}},1500)});
+   d.on('disconnected',()=>setTimeout(()=>{if(!dead&&d===D&&!d.destroyed&&d.disconnected)try{d.reconnect()}catch(e){}},1500))}
+  try{await wait(P,'open',12000);
+   if(host)P.on('connection',k=>{if(conn||held){k.on('open',()=>{k.send('{"full":true}');setTimeout(()=>k.close(),600)});return}take(k);k.on('open',send)});
+   else if(!door){const k=P.connect(name,{reliable:true});take(k);await wait(k,'open',ms)}
+  }catch(e){if(door&&host&&name){P.destroy();P=new Peer()}else{dead=true;P.destroy();throw e}}
+  guard();if(door)host?back(door):dial();
+  const stale=()=>{const k=conn;if(k){gone();try{k.close()}catch(e){}}};
+  timer=setInterval(()=>{send();if(conn&&Date.now()-last>5000)stale()},1000);
   return{alive:()=>!P.destroyed&&!P.disconnected,
    seal(){quiet=true;P.disconnect()}, /* 待ち合わせ番号を空ける。つながった相手との通信は続く */
-   peers:()=>[{peer:id,sameTab:true,kind:'viewer',presence:mine},...(conn&&far?[{peer:conn.peer,sameTab:false,kind:'viewer',presence:far}]:[])],
+   door(){if(host&&!dr){dr='tgd-'+[...crypto.getRandomValues(new Uint8Array(24))].map(b=>(b%36).toString(36)).join('');back(dr)}return dr},
+   lock(v){held=v},left:()=>left,
+   wake(){setTimeout(()=>{if(!dead&&conn&&Date.now()-last>1800)stale()},1600)}, /* アプリに戻ったとき、切れていたらすぐかけ直す */
+   peers:()=>[{peer:host?'H':'G',sameTab:true,kind:'viewer',presence:mine},...(conn&&far?[{peer:host?'G':'H',sameTab:false,kind:'viewer',presence:far}]:[])],
    isFull:()=>full,onPeers(f){fns.add(f);return()=>fns.delete(f)},
-   gossip(l){if(conn&&conn.open)try{conn.send(JSON.stringify({gossip:l}))}catch(e){}},onGossip(f){P.hear=f},
+   gossip(l){if(conn&&conn.open)try{conn.send(JSON.stringify({gossip:l}))}catch(e){}},onGossip(f){hearing=f},
    async presence(p){mine={...mine,...p};for(const k in mine)if(mine[k]===null)delete mine[k];send()},
-   async leave(){dead=true;clearInterval(timer);P.destroy()}}
+   async leave(){if(dead)return;dead=true;clearInterval(timer);const o=conn&&conn.open;if(o)try{conn.send('{"quit":true}')}catch(e){}const end=()=>{P.destroy();if(D)D.destroy()};o?setTimeout(end,300):end()}}
  }}}
 const opLabel=()=>net.opName?`${net.opName}（${CH[net.opCh].name}）`:CH[net.opCh].name,meLabel=()=>myName?`${myName}（${CH[G.pick[0]].name}）`:CH[G.pick[0]].name;
 function lobby(msg){
@@ -1038,13 +1128,32 @@ function lobby(msg){
   say(msg||(net.host?net.op?`${opLabel()}が来ました！`:'この番号を相手に伝えてください':net.op?'相手が始めるのを待っています':'部屋を探しています…'))}
  G.ph='sel';G.paused=false;G.round=1;const o=on&&net.op?net.opCh:null;G.show=[G.pick[0],o];setup(G.pick[0],o??(G.pick[0]+1)%CH.length);G.f.forEach(f=>f.win=0);show('room');
 }
-function quit(){const n=net;net=null;if(n){clearInterval(n.tick);n.un.forEach(u=>u());const end=()=>n.r.leave().catch(()=>{});n.late?setTimeout(end,500):end()}}
+function quit(){const n=net;net=null;if(n)forget();if(n){clearInterval(n.tick);n.un.forEach(u=>u());const end=()=>n.r.leave().catch(()=>{});n.late?setTimeout(end,500):end()}}
 function leave(msg){const n=net;quit();if(G.mm&&n&&!n.op)return seek(true);lobby(msg)}
 
 /* オンライン対戦：共通の待ち合わせ番号（1〜SLOT）を順に見て、待っている人がいれば入る。いなければ自分が待つ。
-   キャラの人数を番号に含めるので、版が違う人どうしは当たらない。通信の形を変えたら on1 を on2 にする */
+   キャラの人数を番号に含めるので、版が違う人どうしは当たらない。通信の形を変えたら on2 を on3 にする */
+/* 途中の試合をタブの中に控え、ページを開き直しても戻れるようにする */
+const GRACE=45000;function forget(){try{sessionStorage.removeItem('eggnet')}catch(e){}}
+function remember(){const N=net;if(!N||!N.op||!N.r.door||!N.r.door())return;try{sessionStorage.eggnet=JSON.stringify({t:Date.now(),host:N.host,door:N.r.door(),code:N.code,mm:G.mm,vk:N.vk||0,seq:N.seq,bet:N.bet||null,ch:G.pick[0],op:[N.opCh,N.opName,N.opId,N.opRt],vote:!!(N.vt||N.go),s:N.host&&!idle()&&G.ph!=='end'?{...snap(),e:[]}:null})}catch(e){}}
+addEventListener('pagehide',()=>{if(net&&!net.lost)remember()});
+let backT=0;
+async function resume(){
+ let v;try{v=JSON.parse(sessionStorage.eggnet||'null')}catch(e){}if(!v||!(Date.now()-v.t<GRACE-5000)||!/^tgd-[a-z0-9]{24}$/.test(v.door)||!room||!room.mm)return forget();
+ const t=++backT;G.mm=!!v.mm;G.pick[0]=okCh(v.ch);lobby('前の対戦に再接続しています…');for(const k of['rin','rseek','rch','mmn'])$(k).hidden=true;
+ let R;try{R=await room.join(v.host&&!v.mm?'tamagoken2-'+v.code:'',v.host,15000,v.door)}catch(e){if(t===backT&&G.scr==='room'){forget();lobby('再接続できませんでした。')}return}
+ if(t!==backT||G.scr!=='room'){R.leave();return}
+ if(!v.host){const end=v.t+GRACE;while(R.peers().length<2&&Date.now()<end&&t===backT&&!R.left())await nap(200);if(t!==backT||R.peers().length<2){R.leave();if(t===backT){forget();lobby('再接続できませんでした。相手がいなくなったようです。')}return}}
+ attach(R,v.host,v.code);const N=net;N.vk=v.host?+v.vk||0:0;
+ if(v.host){N.op='G';R.lock(true);N.lost=v.t;N.opCh=okCh(v.op[0]);N.opName=clean(v.op[1]);N.opId=String(v.op[2]||'');N.opRt=+v.op[3]||START;N.seq=(+v.seq||0)+50;N.bet=Array.isArray(v.bet)?v.bet:null;R.presence({with:'G'});
+  if(v.s)restore(v.s);else{if(v.vote)N.go=Date.now()+1500;lobby('相手が戻るのを待っています…')}}
+}
+/* 控えておいた試合の続きを組み立てる（計算する側だけ） */
+function restore(s){
+ G.round=s.r;G.map=clamp(s.mp|0,0,MAPS.length-1);setup(okCh(s.f[0][0]),okCh(s.f[1][0]));G.show=G.f.map(f=>f.ch);G.time=s.tm;G.t=s.t;G.msg=known(s.m);G.ph=s.p;
+ G.f.forEach((f,i)=>{const a=s.f[i];f.x=a[1];f.face=a[4]<0?-1:1;f.hp=f.show=a[5];f.ga=a[6];f.poison=a[11];f.win=a[12];f.down=!!a[13];f.cheer=!!a[14];f.blind=a[18]||0});show('fight')}
 let mmT=0,mmOn=false,mmAt=0;
-const MM=`tamagoken-on1-${CH.length}-`,SLOT=3,nap=ms=>new Promise(z=>setTimeout(z,ms));
+const MM=`tamagoken-on2-${CH.length}-`,SLOT=3,nap=ms=>new Promise(z=>setTimeout(z,ms));
 function stopMM(){mmT++;mmOn=false}
 async function seek(again){
  const t=++mmT,live=()=>t===mmT;quit();mmOn=true;if(!again)mmAt=Date.now();clock();lobby();let bad=0;
@@ -1066,15 +1175,15 @@ function clock(){if(!mmOn)return;const n=(Date.now()-mmAt)/1000|0;$('mmt').textC
 setInterval(clock,1000);
 async function enter(host,code,n=0){
  audio();$('rmake').disabled=$('rjoin').disabled=true;say('接続しています…');let r;
- try{r=await room.join('tamagoken-'+code,host);
+ try{r=await room.join('tamagoken2-'+code,host);
   if(host&&!r.isFull){await new Promise(z=>setTimeout(z,900));if(r.peers().some(p=>!p.sameTab)){await r.leave();throw{code:'taken'}}}
- }catch(e){const k=e&&e.code;if(k==='taken'&&n<4)return enter(true,mkcode(),n+1);if(['not_permitted','not_granted','revoked'].includes(k))roomState='no';if(G.scr==='room')lobby(roomState==='no'?'':k==='missing'?'その番号の部屋が見つかりません。':'つながりませんでした。Wi-Fiなど別の回線で試してください。');return}
+ }catch(e){const k=e&&e.code;if(k==='taken'&&n<4)return enter(true,mkcode(),n+1);if(['not_permitted','not_granted','revoked'].includes(k))roomState='no';if(G.scr==='room')lobby(roomState==='no'?'':k==='missing'?'その番号の部屋が見つかりません。2人ともページを開き直してから、もう一度試してください。':'つながりませんでした。Wi-Fiなど別の回線で試してください。');return}
  if(G.scr!=='room'){r.leave().catch(()=>{});return}
  attach(r,host,code);
 }
 function attach(r,host,code){
  net={r,host,code,op:null,opCh:0,opName:'',seq:0,log:[],inp:{h:''},seen:{},n:0,ev:0,k:0,born:Date.now(),lost:0,un:[]};
- r.presence({role:host?'host':'guest',ch:G.pick[0],name:myName,away:false,...(r.gossip?card():{})}).catch(()=>{});
+ r.presence({role:host?'host':'guest',ch:G.pick[0],name:myName,away:false,sid:Math.random(),...(r.gossip?card():{}),...(host&&r.door?{door:r.door()}:{})}).catch(()=>{});
  net.un.push(r.onPeers(()=>sync(),()=>leave('接続が切れました。')));
  if(r.onGossip)r.onGossip(l=>{if(net&&net.r===r)hear(l)});
  net.tick=setInterval(sync,700);lobby();
@@ -1084,26 +1193,36 @@ function sync(){
  const N=net;if(!N)return;const all=N.r.peers(),me=all.find(p=>p.sameTab),them=all.filter(p=>!p.sameTab&&p.kind==='viewer');
  if(!N.host&&N.r.isFull&&N.r.isFull())return leave('その部屋は満員です。');
  let o=them.find(p=>p.peer===N.op);
- if(N.op&&!o){N.lost=N.lost||Date.now();if(Date.now()-N.lost>4000){if(N.host&&!G.mm){N.op=null;N.lost=0;N.away=false;N.peek=false;N.r.presence({with:null,s:null}).catch(()=>{});lobby('相手が部屋を出ました')}else leave(G.mm?'相手との接続が切れました':'相手が部屋を出ました')}return}
+ if(N.op&&!o){
+  if(!N.lost){N.lost=Date.now();for(const f of G.f)f.held={};if(N.r.door&&G.scr==='room')lobby('相手との接続が切れました。戻るのを待っています…')}
+  const gone=N.r.left?.();if(Date.now()-N.lost<(gone?G.scr==='over'&&!N.peek?4000:0:N.r.door?GRACE:4000))return;
+  if(N.host&&!G.mm){N.op=null;N.lost=0;N.away=false;N.peek=false;N.vt=null;N.go=0;N.r.lock?.(false);forget();N.r.presence({with:null,s:null,vt:null}).catch(()=>{});lobby('相手が部屋を出ました')}else leave(G.mm?'相手との接続が切れました':'相手が部屋を出ました');return}
+ const again=N.lost>0;
  N.lost=0;
  if(!o){
-  if(N.host){o=them.find(p=>p.presence.role==='guest');if(!o)return;N.op=o.peer;N.seen={};N.r.presence({with:o.peer}).catch(()=>{})}
+  if(N.host){o=them.find(p=>p.presence.role==='guest');if(!o)return;N.op=o.peer;N.r.lock?.(true);N.r.presence({with:o.peer}).catch(()=>{})}
   else{const h=them.find(p=>p.presence.role==='host');
    if(h&&h.presence.with&&me&&h.presence.with!==me.peer&&Date.now()-N.born>1500)return leave('その部屋は満員です。');
    if(!h||!me||h.presence.with!==me.peer){if(Date.now()-N.born>7000)leave('その番号の部屋が見つかりません。');return}
    o=h;N.op=h.peer}
   N.opCh=okCh(o.presence.ch);N.opName=clean(o.presence.name);N.opRt=Number.isInteger(o.presence.rt)?clamp(o.presence.rt,0,4000):START;N.opId=/^[a-z0-9]{12}$/.test(o.presence.id)?o.presence.id:'';if(o.presence.rk===1)tell(N);if(G.mm){stopMM();sfx.ok()}if(G.scr==='room')lobby();
-  if(G.mm&&N.host)setTimeout(()=>{if(net===N&&N.op&&!N.lost&&G.scr==='room')fight()},2200);
+  if(G.mm&&N.host){N.go=Date.now()+2200;setTimeout(sync,2250)}
  }
- const q=o.presence,ch=okCh(q.ch);N.away=!!q.away;N.opRt=Number.isInteger(q.rt)?clamp(q.rt,0,4000):START;
+ if(again){sfx.ok();if(G.scr==='room')lobby()}
+ const q=o.presence,ch=okCh(q.ch);if(q.sid!==N.sid){N.sid=q.sid;N.seen={};if(q.in&&typeof q.in==='object')for(const k of'lrugpksx')N.seen[k]=+q.in[k]||0}N.away=!!q.away;N.opRt=Number.isInteger(q.rt)?clamp(q.rt,0,4000):START;
  if(q.bye&&N.bet){const t=settle(1);return leave('相手が途中でやめたので、あなたの勝ちです。'+t)}if(ch!==N.opCh){N.opCh=ch;if(G.scr==='room')lobby()}
+ if(!N.host&&Array.isArray(q.vt)&&Number.isInteger(q.vt[0])&&q.vt[0]!==N.vk&&(idle()||G.ph==='end')){N.vk=q.vt[0];openVote(N.vk)}
+ if(N.host&&N.go&&Date.now()>N.go){N.go=0;if(G.scr==='room')startVote()}
+ if(N.vt)countVote(q);
+ if(N.host&&N.vt&&N.vt.go&&Date.now()>N.vt.go&&G.scr==='map')fight();
+ remember();
  if(N.host){const i=q.in;if(i&&typeof i==='object'&&!idle()){const f=G.f[1],h=String(i.h||'');for(const k of'lrugpksx'){f.held[k]=h.includes(k);const v=+i[k]||0;if(v>(N.seen[k]||0))tap(f,k);N.seen[k]=v}}}
  else if(q.s&&q.s.n!==N.n)apply(q.s);
 }
 let WORDS=null;const SRC=document.currentScript.textContent;
 const known=w=>{if(!WORDS)WORDS=new Set([...SRC.replace(/'data:[^']*'/g,'').matchAll(/(?=('[^'\n]{1,8}'))/g)].map(m=>m[1].slice(1,-1)));w=String(w);return WORDS.has(w)?w:''};
 const r1=v=>Math.round(v*10)/10;
-function snap(){const ix=f=>G.f.indexOf(f);return{n:G.frame,p:G.ph,t:G.t,tm:r1(G.time),r:G.round,m:G.msg,c:G.cut?[ix(G.cut.f),G.cut.t]:0,q:G.quake?[ix(G.quake.o),G.quake.t]:0,sh:r1(G.shake),
+function snap(){const ix=f=>G.f.indexOf(f);return{n:G.frame,mp:G.map,p:G.ph,t:G.t,tm:r1(G.time),r:G.round,m:G.msg,c:G.cut?[ix(G.cut.f),G.cut.t]:0,q:G.quake?[ix(G.quake.o),G.quake.t]:0,sh:r1(G.shake),
  f:G.f.map(f=>[f.ch,r1(f.x),r1(f.y),r1(f.vx),f.face,r1(f.hp),r1(f.ga),f.stun,f.act?f.act.k:'',f.act?f.act.t:0,+f.guard,f.poison,f.win,+f.down,+f.cheer,f.hits,f.hitT,f.slow,f.blind]),
  o:G.shots.slice(0,10).map(s=>[s.k,ix(s.o),r1(s.x),r1(s.y),r1(s.vx),r1(s.vy),r1(s.r)]),e:net.log}}
 function apply(s){
@@ -1111,7 +1230,7 @@ function apply(s){
  const ph=['vs','intro','fight','ko','end'].includes(s.p)?s.p:'intro',out=idle()||G.ph==='end';
  if(ph==='end'&&out||out&&ph!=='vs'&&N.end===s.r+s.p)return;
  const fresh=out||G.round!==s.r;
- if(fresh){G.round=num(s.r,1,9);setup(okCh(s.f[0][0]),okCh(s.f[1][0]));G.show=G.f.map(f=>f.ch);if(out){N.peek=false;stake();show('fight')}}
+ if(fresh){G.round=num(s.r,1,9);G.map=Number.isInteger(s.mp)?clamp(s.mp,0,MAPS.length-1):0;N.vt=null;setup(okCh(s.f[0][0]),okCh(s.f[1][0]));G.show=G.f.map(f=>f.ch);if(out){N.peek=false;stake();show('fight')}}
  const was=G.ph;G.ph=ph==='end'?was:ph;G.t=num(s.t,0);G.time=num(s.tm,0,60);G.msg=known(s.m);G.shake=calm?0:Math.max(G.shake,num(s.sh,0,14));
  s.f.forEach((a,i)=>{const f=G.f[i];f.tx=num(a[1],0,W);f.ty=num(a[2],-600,0);if(fresh){f.x=f.tx;f.y=f.ty}
   f.vx=num(a[3]);f.face=a[4]<0?-1:1;f.hp=num(a[5],0,100);f.ga=num(a[6],0,100);f.stun=num(a[7],0,999);
@@ -1140,7 +1259,7 @@ $('rmake').onclick=()=>enter(true,mkcode());
 $('rform').onsubmit=e=>{e.preventDefault();const v=$('rnum').value.replace(/[０-９]/g,d=>String.fromCharCode(d.charCodeAt(0)-65248)).trim();if(!/^\d{4}$/.test(v)){say('4けたの番号を入れてください。');return}if(roomState==='ok'){$('rnum').blur();enter(false,v)}};
 $('keys').hidden=!coarse;$('keys').innerHTML=[1,2,3,4,5,'del',6,7,8,9,0].map(n=>`<button type="button" data-n="${n}"${n==='del'?' aria-label="1文字消す">けす':'>'+n}</button>`).join('');
 $('keys').onclick=e=>{const b=e.target.closest('[data-n]'),q=$('rnum');if(!b)return;sfx.cur();q.value=b.dataset.n==='del'?q.value.slice(0,-1):(q.value+b.dataset.n).slice(0,4)};
-$('rgo').onclick=()=>{if(net&&net.host&&net.op){sfx.ok();fight()}};
+$('rgo').onclick=()=>{if(net&&net.host&&net.op){sfx.ok();startVote()}};
 $('ralt').onclick=()=>{sfx.ok();select('duo')};
 $('rch').onclick=()=>select('net',G.mm);
 $('rout').onclick=()=>net&&!G.mm?leave(''):title();
@@ -1155,12 +1274,12 @@ $('rseek').onclick=()=>{audio();sfx.ok();if(room&&room.mm)seek()};
 
 /* ---------- 起動 ---------- */
 try{const s=JSON.parse(localStorage.eggfight||'{}');G.pick=[okCh(s.me),s.op===null?null:Number.isInteger(s.op)?okCh(s.op):(okCh(s.me)+1)%CH.length];if([0,1,2].includes(s.lv))G.lv=s.lv}catch(e){}
-layout();title();G.cam=(W-G.VW)/2;
+{let q;try{q=sessionStorage.eggnet}catch(e){}layout();title();if(q)try{sessionStorage.eggnet=q}catch(e){}}G.cam=(W-G.VW)/2;
 try{document.fonts.load(`30px "Dela Gothic One"`,'第回戦はじめ！時間切れ引き分毒必殺ガードあなた？0123456789KOVSHITP.'+CH.map(C=>C.name+C.x.name).join(''))}catch(e){}
 let last=0,acc=0;
 function loop(t){requestAnimationFrame(loop);acc=Math.min(acc+(t-last)/1000,.1);last=t;let did=false;const N=net,hold=N&&(N.away||N.lost)&&!idle()&&G.ph!=='end';
- while(acc>=1/60){acc-=1/60;if(N&&!N.host&&!idle()&&G.ph!=='end')ghost();else if(!G.paused&&!hold)step();did=true;if(N&&N.host&&!idle()&&++N.k%3===0)N.r.presence({s:snap()}).catch(()=>{})}
- if(did){const v=G.ph==='vs'&&!L.port&&G.mode!=='duo'?'hidden':'';if($('pad0').style.visibility!==v)$('pad0').style.visibility=$('pad1').style.visibility=v;render();if(hold)txt('相手を待っています…',G.VW/2,G.VH*.3,26,'#fffaf0','center',8)}}
+ while(acc>=1/60){acc-=1/60;if(N&&!N.host&&!idle()&&G.ph!=='end'){if(!hold)ghost()}else if(!G.paused&&!hold)step();did=true;if(N&&N.host&&!idle()&&++N.k%3===0)N.r.presence({s:snap()}).catch(()=>{})}
+ if(did){const v=G.ph==='vs'&&!L.port&&G.mode!=='duo'?'hidden':'';if($('pad0').style.visibility!==v)$('pad0').style.visibility=$('pad1').style.visibility=v;render();if(hold)txt(N.lost?`再接続しています… ${Math.max(0,Math.ceil((GRACE-Date.now()+N.lost)/1000))}`:'相手を待っています…',G.VW/2,G.VH*.3,26,'#fffaf0','center',8)}}
 requestAnimationFrame(loop);
 }
 </script>
