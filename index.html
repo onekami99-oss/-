@@ -262,7 +262,7 @@ html.port #npad{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:46p
 <section id="rank" class="scr" hidden>
   <div class="in"><div id="kbar"><button type="button" class="btn back" id="kback"><span>もどる</span></button><h2>ランキング</h2></div>
   <div id="kme"></div><p id="kmsg" role="status"></p><ol id="klist"></ol>
-  <p>「オンライン対戦」で勝つとレートが上がり、負けると下がります。最初は1000で、強い相手に勝つほど大きく上がります。対戦の途中で「タイトルへ」を押すと負けになります。回線が切れても45秒以内なら続きから戻れます。戻らなければ、切れたほうが負けになります。</p>
+  <p>「オンライン対戦」で勝つとレートが上がり、負けると下がります。最初は1000で、強い相手に勝つほど大きく上がります（勝ちのほうが大きく動きます）。レートが100上がるごとにチケット1枚、500ごとは3枚が、ミッションで1回だけもらえます。対戦の途中で「タイトルへ」を押すと負けになります。回線が切れても45秒以内なら続きから戻れます。戻らなければ、切れたほうが負けになります。</p>
   <p>「オンライン対戦」を1回でもした人が、全員載ります（上位200人まで表示）。</p></div>
 </section>
 <style>
@@ -382,7 +382,7 @@ const CH=[
  {id:'egg',name:'卵',col:'#2f8f9d',dark:'#17525c',speed:3.2,tall:146,bust:[5,-84,1.12],cut:205,
   p:{dur:23,on:7,off:10,reach:74,dmg:6,stun:18,kb:4,w:'ビシッ'},
   k:{dur:29,on:9,off:13,reach:62,dmg:8,stun:21,kb:7,w:'ドカッ'},
-  s:{name:'ヌンチャク銃',note:'3連射',dur:40,cd:85,far:130,run(f,o,A){if([12,19,26].includes(A.t)){shoot(f,'bul',74,-88,11.5,0);burst(f.x+f.face*74,f.y-88,4,['#fff36b','#ff9d1c'],3);sfx.shot()}}},
+  s:{name:'ヌンチャク銃',note:'3連射。遠いほど威力が落ちる',dur:40,cd:85,far:130,run(f,o,A){if([12,19,26].includes(A.t)){shoot(f,'bul',74,-88,11.5,0);burst(f.x+f.face*74,f.y-88,4,['#fff36b','#ff9d1c'],3);sfx.shot()}}},
   x:{name:'黄金ビーム',note:'ジャンプで減らせる',dur:104,dodge:'u',ok:()=>true,run(f,o,A){if(A.t>=26&&A.t<=80&&(A.t-26)%10===0){sfx.beam();
    if((o.x-f.x)*f.face>0&&o.y>-62){const last=(A.n=(A.n||0)+1)>=6;hurt(f,o,{dmg:last?6:3.8,stun:18,kb:last?8:2,up:last?7:0,sup:1,w:last?'ドォン':'ジュッ'},o.x-f.face*14,o.y-80)}}}},
   pose(A,p){const t=A.t;
@@ -434,7 +434,7 @@ const CH=[
   k:{dur:30,on:10,off:13,reach:64,dmg:7.5,stun:20,kb:6.5,w:'ドゴッ'},
   s:{name:'強烈なパンチ',note:'出は遅いが重い一撃',dur:36,cd:80,far:70,max:130,run(f,o,A){const t=A.t;if(t>=9&&t<=14)f.vx=f.face*8;if(!A.hit&&t>=13&&t<=17&&near(f,o,72)&&!overHead(o,f.y-86,11)){A.hit=1;hurt(f,o,{dmg:10.5,stun:26,kb:10,w:'ドゴォン'},mid(f,o),o.y-84)}}},
   x:{name:'渾身のパンチ',note:'相手を巻きこんで突き進む',dur:78,dodge:'u',ok:()=>true,run(f,o,A){const t=A.t;if(t<14||t>58||A.no)return;f.vx=t<56?f.face*14.5:0;if(t%3===0)spray(f.x-f.face*20,f.y-rnd(10,110),2,['#fff','#ffb04a'],4);
-   if(!A.hit){if(t<56&&near(f,o,62)){if(hurt(f,o,{dmg:5,stun:24,kb:0,sup:1,w:'ドガッ'},mid(f,o),o.y-84)==='hit')A.hit=1;else A.no=1}return}
+   if(!A.hit){if(t<56&&near(f,o,82)){if(hurt(f,o,{dmg:5,stun:24,kb:0,sup:1,w:'ドガッ'},mid(f,o),o.y-84)==='hit')A.hit=1;else A.no=1}return}
    if(t<56){o.x=f.x+f.face*50;o.y=Math.min(o.y,-4);o.vy=0;o.stun=Math.max(o.stun,10);if(t%8===0)hurt(f,o,{dmg:3,stun:20,kb:0,sup:1,w:'ドドッ'},o.x,o.y-84)}
    else if(!A.end){A.end=1;f.vx=0;hurt(f,o,{dmg:14,stun:34,kb:17,up:12,sup:1,w:'ドッカァン'},o.x,o.y-84)}}},
   pose(A,p){const t=A.t;if(A.k==='s'){if(t<12){p.hf=[-26,-92];p.l=-14;p.d=6}else if(t<24){p.hf=[66,-90];p.l=18;p.ff=[30,0];p.fb=[-30,0]}}
@@ -455,11 +455,11 @@ const WALK=1.15,JUMP=13.2,FALL=.84,QUICK=4,CUT=42,EGGFALL=.375;
 const DASHC=36,DASHT=11,DASHV=8.5,DASHUP=.3,BREAK=75,GBACK=30;
 const BLIND=200,SEAL=150,MISS=.15; /* 必殺はガードを貫通。ガード中だけこの確率で必殺まるごとミス */
 /* 飛び道具。hit が当たったときの処理、draw が絵 */
-const SHOT={
+const fade=s=>clamp(1-(s.r-50)/480,.3,1),SHOT={
  egg:{r:34,R:9,move(s){s.vy+=EGGFALL;s.r+=.25;if(s.y>=0){s.dead=1;splat(s.x,-4)}},draw:s=>rotten(s.x,s.y,s.r),
   hit(s,o){splat(s.x,s.y);if(hurt(s.o,o,{dmg:6,stun:20,kb:4,w:'グチャッ'},s.x,s.y)==='hit'&&o.hp>0){o.poison=300;word(o.x,o.y-145,'毒！','#d9a4ff',34)}}},
- bul:{r:30,R:5,move(s){for(const e of G.shots)if(e.k==='egg'&&e.o!==s.o&&!e.dead&&Math.hypot(e.x-s.x,e.y-s.y)<26){e.dead=s.dead=1;splat(e.x,e.y);word(e.x,e.y-20,'パリン','#c8f0a0',22)}},draw:s=>bullet(s),
-  hit(s,o){hurt(s.o,o,{dmg:3,stun:14,kb:2.4,w:'バンッ'},s.x,s.y)}},
+ bul:{r:30,R:5,move(s){s.r+=Math.abs(s.vx);for(const e of G.shots)if(e.k==='egg'&&e.o!==s.o&&!e.dead&&Math.hypot(e.x-s.x,e.y-s.y)<26){e.dead=s.dead=1;splat(e.x,e.y);word(e.x,e.y-20,'パリン','#c8f0a0',22)}},draw:s=>{const k=.45+.55*fade(s);c.save();c.translate(s.x,s.y);c.scale(k,k);c.translate(-s.x,-s.y);bullet(s);c.restore()},
+  hit(s,o){hurt(s.o,o,{dmg:3*fade(s),stun:14,kb:2.4*fade(s),w:'バンッ'},s.x,s.y)}},
  snp:{r:32,R:4,move(){},draw:s=>{const d=Math.sign(s.vx);c.strokeStyle='#ffd84a';c.lineWidth=4;c.lineCap='round';c.globalAlpha=.6;c.beginPath();c.moveTo(s.x-d*70,s.y);c.lineTo(s.x,s.y);c.stroke();c.globalAlpha=1;path('#e8c060',2.5,()=>c.ellipse(s.x,s.y,10,4,0,0,7))},hit(s,o){hurt(s.o,o,{dmg:8,stun:20,kb:6,w:'ズドンッ'},s.x,s.y)}},
  hwk:{r:30,R:10,move(s){if(s.y>=-8)s.dead=1},draw:s=>hawk(s.x,s.y,1,Math.sign(s.vx)||1,1),hit(s,o){hurt(s.o,o,{dmg:4,stun:14,kb:3,nog:1,w:'ザクッ'},s.x,s.y)}},
  gls:{r:24,R:7,move(s){s.vy+=.17;s.r+=.22;if(s.y>=-3){s.dead=1;burst(s.x,-4,5,['#d8f4ff','#fff'],3)}},draw:s=>{c.save();c.translate(s.x,s.y);c.rotate(s.r);path('#d8f4ffd0',2.5,()=>{c.moveTo(-11,7);c.lineTo(-3,-13);c.lineTo(12,3);c.lineTo(3,10);c.closePath()});c.restore()},hit(s,o){hurt(s.o,o,{dmg:3,stun:12,kb:2,env:1,w:'グサッ'},s.x,s.y)}}
@@ -577,7 +577,7 @@ function keep(){
 }
 function shots(){
  for(const s of G.shots){if(s.dead)continue;const o=G.f[0]===s.o?G.f[1]:G.f[0],S=SHOT[s.k];s.x+=s.vx;s.y+=s.vy;S.move(s);if(s.y<-460)s.dead=1;
-  if(!s.dead&&Math.abs(s.x-o.x)<S.r&&s.y>o.y-CH[o.ch].tall+38&&!overHead(o,s.y,S.R)&&!(CH[o.ch].head&&s.y<o.y-72&&Math.abs(s.x-o.x)>16+S.R)&&s.y<o.y-9&&G.ph==='fight'&&!CH[o.ch].inv?.(o.act)){if(s.k!=='gls'&&CH[o.ch].mirror?.(o.act)){s.o=o;s.vx*=-1.2;if(s.vy)s.vy=-Math.abs(s.vy)*.8;word(o.x,o.y-150,'反射！','#dfe6ff',30);sfx.brk()}else{s.dead=1;S.hit(s,o)}}
+  if(!s.dead&&Math.abs(s.x-o.x)<S.r&&s.y>o.y-CH[o.ch].tall+38&&!overHead(o,s.y,S.R)&&!(CH[o.ch].head&&s.y<o.y-72&&Math.abs(s.x-o.x)>16+S.R)&&s.y<o.y-9&&G.ph==='fight'&&!CH[o.ch].inv?.(o.act)){if(s.k!=='gls'&&CH[o.ch].mirror?.(o.act)){s.o=o;s.vx*=-1.2;if(s.k==='bul')s.r=0;if(s.vy)s.vy=-Math.abs(s.vy)*.8;word(o.x,o.y-150,'反射！','#dfe6ff',30);sfx.brk()}else{s.dead=1;S.hit(s,o)}}
   if(s.x<-60||s.x>W+60)s.dead=1}
  G.shots=G.shots.filter(s=>!s.dead);
  const q=G.quake;if(q){q.t++;const o=G.f[0]===q.o?G.f[1]:G.f[0];if(!calm)G.shake=Math.max(G.shake,7);
@@ -1114,10 +1114,12 @@ const ITEMS=[
  {id:'naru',q:'SSR',p:1,ch:7,name:'ナルマイ',use:'新キャラ'}];
 const GIFTS=[{id:'hello',t:'ガチャ開始記念',d:'みんなに1枚プレゼント！',n:1}]; /* 配るときはここに足す（id は使い回さない） */
 const LIMITED={id:'ny27',end:Date.UTC(2027,0,7,15)}; /* 日本時間 1/7 いっぱい */
+const STEP=100,prize=m=>m%500?1:3;
+function peaks2(){const l=[];let next=0;for(let m=START+STEP;m<=4000;m+=STEP){if(bag.got['r'+m])continue;if(m<=bag.peak||next++<3||m%500===0&&!l.some(x=>x>bag.peak&&x%500===0))l.push(m);if(next>=3&&l.some(x=>x>bag.peak&&x%500===0))break}return l}
 const newDay=()=>Math.floor((Date.now()+4*36e5)/864e5); /* 日本時間の朝5時に切りかわる */
 function cleanBag(v){const n=(x,m=1e6)=>Number.isInteger(x)&&x>=0?Math.min(x,m):0,o=v&&typeof v==='object'?v:{},a4=x=>[0,1,2,3].map(i=>n(Array.isArray(x)?x[i]:0,999)),y=o.day||{},g={};for(const k in o.got||{})if(/^[a-z0-9:]{1,12}$/.test(k)&&Object.keys(g).length<200)g[k]=1;
  const dev=+!!o.dev,own=ITEMS.filter(i=>dev||Array.isArray(o.own)&&o.own.includes(i.id)).map(i=>i.id),mask=ITEMS.reduce((m,i)=>i.ac&&own.includes(i.id)?m|i.ac:m,0),q=o.cn||{};
- return{dev,rev:n(o.rev),tk:n(o.tk,9999),fr:n(o.fr,4),own,ac:n(o.ac,7)&mask,got:g,cn:{s1:n(q.s1),s2:n(q.s2),s3:n(q.s3),ny:n(q.ny),pull:n(q.pull)},day:{d:n(y.d),s:a4(y.s),o:a4(y.o),cs:+!!y.cs,co:+!!y.co}}}
+ return{dev,rev:n(o.rev),tk:n(o.tk,9999),fr:n(o.fr,4),own,ac:n(o.ac,7)&mask,got:g,peak:n(o.peak,4000),cn:{s1:n(q.s1),s2:n(q.s2),s3:n(q.s3),ny:n(q.ny),pull:n(q.pull)},day:{d:n(y.d),s:a4(y.s),o:a4(y.o),cs:+!!y.cs,co:+!!y.co}}}
 let bag;try{bag=cleanBag(JSON.parse(localStorage[BAGK]||'{}'))}catch(e){bag=cleanBag({})}
 const keepBag=()=>{bag.rev++;try{localStorage[BAGK]=JSON.stringify(bag)}catch(e){}badges()};
 const hasCh=i=>i<DAY0||!!CH[i]&&bag.own.includes(CH[i].id),hasMap=i=>i<MAP0||bag.own.includes('m'+i),hard=()=>!!bag.dev||bag.cn.s2>=10; /* bag.dev は調整用データ：全部解放のかわりに、オンライン対戦とランキングへの登録ができない */
@@ -1132,6 +1134,7 @@ const LISTS=()=>[
  {t:'毎日ミッション（ひとりで対戦）',s:'4つ全部クリアで1枚。毎朝5時に入れ替え。相手が「おまかせ」のときだけ進みます',day:'s'},
  {t:'毎日ミッション（オンライン）',s:'4つ全部クリアで1枚。毎朝5時に入れ替え',day:'o',on:1},
  {t:'総合ミッション（ひとりで対戦）',s:'相手が「おまかせ」のときだけ進みます',l:[{id:'s1',t:'「ふつう」を10回倒す',n:10,v:bag.cn.s1,k:1},{id:'s2',t:'「つよい」を10回倒す（めちゃつよを解放）',n:10,v:bag.cn.s2,k:1},{id:'s3',t:'「めちゃつよ」を10回倒す',n:10,v:bag.cn.s3,k:2}]},
+ {t:'レート報酬',s:`最高レート ${bag.peak}。100上がるごとに1枚、500ごとは3枚。1つにつき1回だけ`,on:1,l:peaks2().map(m=>({id:'r'+m,t:`レート${m}に到達`,n:m,v:bag.peak,k:prize(m)}))},
  {t:'総合ミッション（オンライン）',on:1,l:[{id:'o10',t:'10回対戦する',n:10,v:games(RK.me),k:1},...[10,20,30,50].map(n=>({id:'w'+n,t:n+'回勝利する',n,v:RK.me[4],k:1}))]}].filter(x=>!x.hide&&!(x.on&&window.claude));
 const dayRows=k=>[`${k==='s'?'「ふつう」に5勝':'1回対戦'}する`,`${k==='s'?'「つよい」に3勝':'3勝'}する`,`「${MAPS[dayMap()].name}」で勝つ`,`「${CH[dayCh()].name}」で勝つ`].map((t,i)=>({t,n:NEED[k==='s'?0:1][i],v:today()[k][i]}));
 const dayOk=k=>dayRows(k).every(x=>x.v>=x.n)&&!today()['c'+k];
@@ -1141,7 +1144,7 @@ function progress(fn){const a=ready();fn(today());keepBag();const b=ready();if(b
 /* ひとりで対戦に勝った（難しさごとに数える） */
 const soloWin=()=>progress(d=>{const k=G.lv;if(k){bag.cn['s'+k]++;if(k<3)d.s[k-1]++}if(G.map===dayMap())d.s[2]++;if(G.f[0].ch===dayCh())d.s[3]++});
 /* オンライン対戦の結果が付いた（切断での勝ち負けも含む） */
-const onlineEnd=(win,ch)=>progress(d=>{if(Date.now()<LIMITED.end)bag.cn.ny++;d.o[0]++;if(win){d.o[1]++;if(G.map===dayMap())d.o[2]++;if(ch===dayCh())d.o[3]++}});
+const onlineEnd=(win,ch)=>progress(d=>{bag.peak=Math.max(bag.peak,RK.me[3]);if(Date.now()<LIMITED.end)bag.cn.ny++;d.o[0]++;if(win){d.o[1]++;if(G.map===dayMap())d.o[2]++;if(ch===dayCh())d.o[3]++}});
 function missions(){
  $('mlist').innerHTML=LISTS().map(x=>{const rows=x.day?dayRows(x.day):x.l,done=x.day&&today()['c'+x.day];
   return`<section><h3>${x.t}${x.s?`<small>${x.s}</small>`:''}</h3>${rows.map(m=>{const ok=m.v>=m.n,g=m.id&&bag.got[m.id];return`<div class="mi${ok?' ok':''}">${m.t}<span>${m.id&&ok?`<button type="button" class="btn${g?'':' hot'}" data-m="${m.id}" ${g?'disabled':''}><span>${g?'受取済み':`受け取る（${m.k}枚）`}</span></button>`:`${Math.min(m.v,m.n)} / ${m.n}`}</span><u style="--v:${Math.min(1,m.v/m.n)*100}%"></u></div>`}).join('')}${x.day?`<button type="button" class="btn${dayOk(x.day)?' hot':''}" data-d="${x.day}" ${dayOk(x.day)?'':'disabled'}><span>${done?'今日は受取済み':'チケットを受け取る（1枚）'}</span></button>`:''}</section>`}).join('')}
@@ -1204,7 +1207,10 @@ const card=()=>({rk:1,id:RK.me[0],rt:RK.me[3]});
 /* 試合の始まりで両者のレートを控え、終わったら1回だけ動かす。score：勝ち1、引き分け0.5、負け0 */
 function stake(){const N=net;if(!N||!G.mm)return;N.bet=N.opId&&N.opId!==RK.me[0]?[RK.me[3],N.opRt]:null;pend()}
 function settle(score){const N=net,b=N&&N.bet;if(!b)return'';N.bet=null;const t=rate(b,score,G.pick[0]);N.r.presence(card()).catch(()=>{});tell(N,true);return t}
-function rate(b,score,ch){unpend();const m=RK.me,old=m[3];m[3]=clamp(Math.round(b[0]+32*(score-1/(1+10**((b[1]-b[0])/400)))),0,4000);m[score===1?4:score?6:5]++;m[2]=okCh(ch);m[7]=Date.now();mineRec();keepRank();push();onlineEnd(score===1,okCh(ch));const d=m[3]-old;return`レート ${old} → ${m[3]}（${d>0?'+':d<0?'':'±'}${d}）`}
+/* レートの動き。勝ちは最大32（互角なら20）、負けは最大28（互角なら14）で、上がりやすくしてある。
+   データベースの規則が「1000±32×試合数」までしか受け付けないので、1試合で32を超えて動かさない */
+function move(b,score){const d=score-1/(1+10**((b[1]-b[0])/400));return d>0?Math.min(32,Math.max(score===1?5:0,Math.round(40*d))):Math.round(28*d)}
+function rate(b,score,ch){unpend();const m=RK.me,old=m[3];m[3]=clamp(b[0]+move(b,score),0,4000);m[score===1?4:score?6:5]++;m[2]=okCh(ch);m[7]=Date.now();mineRec();keepRank();push();onlineEnd(score===1,okCh(ch));const d=m[3]-old;return`レート ${old} → ${m[3]}（${d>0?'+':d<0?'':'±'}${d}）`}
 /* 対戦中の印を端末に残す。結果が出ないまま消えた（タブを閉じた・電源が切れた）なら、次に開いたとき負けにする */
 const unpend=()=>{try{localStorage.removeItem(RKEY+'bet')}catch(e){}};
 function pend(){const N=net;if(N&&N.bet)try{localStorage[RKEY+'bet']=JSON.stringify({b:N.bet,ch:G.pick[0],t:Date.now()})}catch(e){}}
@@ -1248,7 +1254,7 @@ function ranking(){
  const show=l.slice(0,200);if(games(m)&&!show.includes(m))show.push(m);
  $('klist').replaceChildren(...show.map(e=>{const li=document.createElement('li'),g=new Image();g.src=faceURL[e[2]];g.alt=CH[e[2]].name;if(e===m)li.className='me';li.append(el('i',e===m&&far?'—':at(e)),g,el('b',e[1]||(e===m?'あなた':'名前なし')),el('span',`${e[4]}勝 ${e[5]}敗`),el('u',e[3]));return li}));
 }
-setTimeout(()=>{let q;try{q=sessionStorage.eggnet}catch(e){}if(!q)overdue();syncMe()},1500);
+setTimeout(()=>{let q;try{q=sessionStorage.eggnet}catch(e){}if(!q)overdue();syncMe().finally(()=>{if(!bag.dev&&RK.me[3]>bag.peak){bag.peak=RK.me[3];keepBag()}})},1500);
 $('m9').onclick=()=>{audio();sfx.ok();ranking();show('rank');load()};$('kback').onclick=()=>{sfx.cur();title()};
 /* ---------- データ引き継ぎ ---------- コード＝TAMAGO1.<中身>.<打ちまちがい検査> */
 {const sum=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36)};
@@ -1360,6 +1366,7 @@ $('m1').onclick=()=>{audio();sfx.ok();select('cpu')};$('m2').onclick=()=>{audio(
 if(window.claude){$('m6').hidden=$('m9').hidden=true;$('modes').className='few';$('mrow').className='row'}
 /* 更新履歴。新しいものを上に足す：[番号, 日時, 見出し, [内容…]] */
 const NEWS=[
+ ['1.19','12/26 01:22','レート報酬',['レートが上がりやすくなりました（互角の相手なら勝ち+20、負け-14）','レートが100上がるごとにチケット1枚、500ごとは3枚。1つにつき1回だけもらえます','野獣の「渾身のパンチ」でつかめる範囲が広がりました','卵の「ヌンチャク銃」は、弾が遠くへ飛ぶほど威力が落ちます']],
  ['1.18','12/26 01:07','更新のお知らせ',['新しい版が出ると、タイトルの左上に更新ボタンが出ます']],
  ['1.17','12/26 01:01','野獣の強化',['必殺技「渾身のパンチ」の威力と突き進む距離が上がりました']],
  ['1.16','12/26 00:57','ミッションの条件',['ひとりで対戦のミッションは、相手が「おまかせ」のときだけ進むようになりました','相手を選ぶ画面に、ミッションが進むかどうかを表示します']],
