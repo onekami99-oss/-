@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>激突たまご拳</title>
 <meta name="claude:search" content="A Japanese 2D one-on-one fighting game with an arcade-style title, character select, VS splash and result screens. Play the computer, a friend on the same phone with a pad at each end, or someone in a numbered online room. Fighters include a bespectacled brawler who throws rotten eggs and causes earthquakes, an egg with nunchaku and a golden beam, a small shaggy-haired kickboxer whose flash whites out the screen, and a lean wrestler in trunks who teleports and raises mountain storms. Bright seaside cartoon stage with a fried-egg sun and hens. Versus fighter, 格闘ゲーム.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
@@ -13,7 +13,8 @@ html.rot{--t:env(safe-area-inset-right,0px);--r:env(safe-area-inset-bottom,0px);
 html.rot body{position:fixed;left:0;top:0;width:calc(100*var(--vw));height:calc(100*var(--vh));transform-origin:0 0;transform:translateX(calc(100*var(--vh))) rotate(90deg)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:var(--deep);color:var(--white);font:500 16px/1.45 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;overflow:hidden;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+body{background:var(--deep);color:var(--white);font:500 16px/1.45 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;overflow:hidden;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;overscroll-behavior:none}
+html{touch-action:none;overscroll-behavior:none}#how,#how *,#grid,#grid *{touch-action:pan-x pan-y}
 button{font:800 16px/1.2 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;color:var(--ink);border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:2px}
 [hidden]{display:none!important}
@@ -888,6 +889,13 @@ $('rgo').onclick=()=>{if(net&&net.host&&net.op){sfx.ok();fight()}};
 $('ralt').onclick=()=>{sfx.ok();select('duo')};
 $('rch').onclick=()=>select('net');
 $('rout').onclick=()=>net?leave(''):title();
+
+/* 2本指やダブルタップでページが拡大されるのを止める。iPhone の Safari は viewport の指定を無視するので、イベント側でも止める */
+{const no=e=>{if(e.cancelable)e.preventDefault()},hard={passive:false};
+ for(const x of['gesturestart','gesturechange','gestureend'])document.addEventListener(x,no,hard);
+ document.addEventListener('touchmove',e=>{if(e.touches.length>1||G.scr==='fight')no(e)},hard);
+ for(const p of[$('pad0'),$('pad1'),cv])p.addEventListener('touchstart',no,hard);
+ document.addEventListener('dblclick',no,hard)}
 
 /* ---------- 起動 ---------- */
 try{const s=JSON.parse(localStorage.eggfight||'{}');G.pick=[okCh(s.me),s.op===null?null:Number.isInteger(s.op)?okCh(s.op):(okCh(s.me)+1)%CH.length];if([0,1,2].includes(s.lv))G.lv=s.lv}catch(e){}
