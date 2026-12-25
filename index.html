@@ -779,9 +779,11 @@ async function getSong(u){if(u.startsWith('data:')){const b=atob(u.slice(u.index
 /* 鳴らし方は2通り。el：<audio>（別ファイルのmp3用）、buf：効果音と同じ WebAudio（埋め込んだ曲と、el が使えない環境用） */
 const on4=t=>t.buf?!!t.s:!!t.a&&!t.a.paused;
 function halt(t){if(!t.a)return;if(t.buf){if(t.s){t.s.stop();t.s=null;t.pos=(t.pos+ac.currentTime-t.t0)%t.buf.duration}}else if(!t.a.paused)t.a.pause()} /* 止めた位置を残し、戻ったら続きから流す */
+/* キャラの曲は続きからではなく、毎回最初から流す（アプリを切りかえて戻ったときだけは続きから） */
+function rewind(t){halt(t);t.pos=0;if(t.a&&!t.buf&&t.a.currentTime)t.a.currentTime=0}
 function music(){
  const want=bgmOn&&ac&&BGM[place()];
- for(const k in BGM)if(BGM[k]!==want||document.hidden)halt(BGM[k]);
+ for(const k in BGM)if(k!=='title'&&k!==place())rewind(BGM[k]);else if(BGM[k]!==want||document.hidden)halt(BGM[k]);
  if(!want||document.hidden||!want.ok||!touched&&ac.state!=='running'||on4(want))return;
  if(!bg){bg=ac.createGain();bg.gain.value=loud();bg.connect(ac.destination)}
  if(want.buf){const s=want.s=ac.createBufferSource();s.buffer=want.buf;s.loop=true;s.connect(bg);want.t0=ac.currentTime;s.start(0,want.pos);return}
@@ -878,7 +880,7 @@ const FN={'゛':'濁点','゜':'半濁点','小':'小文字','×':'けす'},BIG=
  $('m7').onclick=()=>{audio();sfx.ok();done()};$('eback').onclick=()=>title()}
 
 /* キャラ選択。turn 0 が1P、1 が相手（CPU か 2P）。pick が null なら「おまかせ」 */
-function select(mode,mm=false){G.mode=mode;G.mm=mm;G.turn=0;G.ph='sel';G.round=1;G.paused=false;sync2();show('select')}
+function select(mode,mm=false){G.mode=mode;G.mm=mm;G.turn=0;G.ph='sel';G.round=1;G.paused=false;sync2();for(const k in BGM)if(k!=='title')rewind(BGM[k]);show('select')}
 function sync2(){
  const p=G.pick,solo=G.mode==='net';G.show=[p[0],solo?null:G.turn?p[1]:null];
  setup(p[0],p[1]??(p[0]+1)%CH.length);G.f.forEach(f=>f.win=0);
