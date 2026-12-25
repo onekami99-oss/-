@@ -26,7 +26,7 @@ html.rot body{position:fixed;left:0;top:0;width:calc(100*var(--vw));height:calc(
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--deep);color:var(--white);font:500 16px/1.45 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;overflow:hidden;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;overscroll-behavior:none}
-html{touch-action:none;overscroll-behavior:none}#how,#how *,#set,#set *,#cbgm,#cbgm *,#rank,#rank *,#grid,#grid *{touch-action:pan-x pan-y}
+html{touch-action:none;overscroll-behavior:none}#how,#how *,#set,#set *,#cbgm,#cbgm *,#move,#move *,#rank,#rank *,#grid,#grid *{touch-action:pan-x pan-y}
 button{font:800 16px/1.2 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;color:var(--ink);border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:2px}
 [hidden]{display:none!important}
@@ -204,7 +204,8 @@ html.port #npad{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:46p
   <div class="opt"><b>BGM</b><button type="button" class="btn" id="m5" aria-pressed="true"><span>オン</span></button></div>
   <div class="opt"><b>BGM音量</b><div id="vol" role="group" aria-label="BGMの音量"><button type="button" id="vd" aria-label="小さく">－</button><div id="vb" role="img"></div><button type="button" id="vu" aria-label="大きく">＋</button></div></div>
   <div class="opt"><b>効果音</b><button type="button" class="btn" id="snd" aria-pressed="true"><span>オン</span></button></div>
-  <div class="opt"><b>キャラのBGM</b><button type="button" class="btn" id="m8"><span>曲を選ぶ</span></button></div></div>
+  <div class="opt"><b>キャラのBGM</b><button type="button" class="btn" id="m8"><span>曲を選ぶ</span></button></div>
+  <div class="opt"><b>データ</b><button type="button" class="btn" id="m10"><span>引き継ぎ</span></button></div></div>
 </section>
 <style>
 #cbgm{overflow-y:auto;background:#22090af2}#cbgm .in{max-width:720px;margin:0 auto;display:grid;gap:10px}#cbgm p{margin:0;font-size:13.5px;line-height:1.5}
@@ -235,6 +236,20 @@ html.port #npad{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:46p
   <div id="kme"></div><ol id="klist"></ol>
   <p>「オンライン対戦」で勝つとレートが上がり、負けると下がります。最初は1000で、強い相手に勝つほど大きく上がります。対戦の途中で「タイトルへ」を押すと負けになります。回線が切れた対戦は数えません。</p>
   <p>記録はそれぞれの端末にあり、ネットで対戦した人どうしで交換して広がります。まだ記録が届いていない人は載りません。</p></div>
+</section>
+<style>
+#move{overflow-y:auto;background:#22090af2}#move .in{max-width:720px;margin:0 auto;display:grid;gap:10px}#move p{margin:0;font-size:13.5px;line-height:1.5}#vhead{display:flex;justify-content:space-between;align-items:center}
+#vbox{display:grid;gap:12px}html.land #vbox{grid-template-columns:1fr 1fr;gap:16px}#vbox>div{display:flex;flex-direction:column;gap:9px;border:3px solid #7a3323;padding:10px 12px}#vbox h3{margin:0;font:400 16px/1.3 var(--big);color:var(--yolk)}
+#vbox textarea{font:500 16px/1.35 ui-monospace,Menlo,monospace;width:100%;height:74px;resize:none;border:3px solid var(--ink);border-radius:0;background:var(--white);color:var(--ink);padding:6px 8px;word-break:break-all;user-select:text;-webkit-user-select:text}
+#vbox .btn{min-height:44px;padding:0 10px;font-size:15px;box-shadow:3px 3px 0 var(--ink)}#vrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}#move #vmsg{font-weight:800;color:var(--yolk)}
+</style>
+<section id="move" class="scr" hidden>
+  <div class="in"><div id="vhead"><button type="button" class="btn back" id="vback"><span>もどる</span></button><h2>データ引き継ぎ</h2></div>
+  <p id="vmsg" role="status"></p>
+  <div id="vbox"><div><h3>1. 前の端末でコピー</h3><textarea id="vout" readonly aria-label="引き継ぎコード"></textarea><button type="button" class="btn hot" id="vcopy"><span>コードをコピー</span></button></div>
+  <div><h3>2. 新しい端末で入れる</h3><textarea id="vin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここにコードを貼る" aria-label="コードの入力"></textarea><div id="vrow"><button type="button" class="btn" id="vpaste"><span>貼り付け</span></button><button type="button" class="btn hot" id="vgo"><span>引き継ぐ</span></button></div></div></div>
+  <p>名前、レート、勝敗、音の設定、使っているキャラを移せます。自分で選んだBGMと、ほかの人のランキング記録は移りません（ほかの人の記録は、対戦するとまた届きます）。</p>
+  <p>コードを知っている人は、あなたの成績を使えます。人に見せないでください。引き継いだあとは、前の端末で対戦しないでください。</p></div>
 </section>
 <section id="name" class="scr" hidden>
   <div id="ntop"><button type="button" class="btn back" id="nback"><span>やめる</span></button><input id="myname" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="8文字まで" aria-label="名前"><button type="button" class="btn hot" id="nok"><span>けってい</span></button></div>
@@ -757,7 +772,7 @@ function size(){const r={width:cv.clientWidth,height:cv.clientHeight};if(!r.widt
  G.VW=Math.min(W,Math.max(G.scr!=='fight'?460:coarse&&!L.port&&G.mode!=='duo'?700:440,(G.split?270:G.scr==='fight'&&coarse&&!L.port&&G.mode!=='duo'?360:320)*r.width/h));G.VH=G.VW*h/r.width;const f=G.scr==='fight',q=getComputedStyle(probe),u=G.VW/r.width;
  G.edge=f&&coarse&&!L.port&&G.mode!=='duo'?G.VW*.24:0;G.cam=camOK(G.cam);G.safe=parseFloat(q.paddingTop||0)*u;const own=f&&coarse&&G.mode==='duo'&&!L.port;G.sl=own?0:parseFloat(q.paddingLeft||0)*u;G.sr=own?0:parseFloat(q.paddingRight||0)*u}
 const ro=new ResizeObserver(size);ro.observe(cv);
-const SCR=['title','select','room','over','how','set','name','cbgm','rank'];
+const SCR=['title','select','room','over','how','set','name','cbgm','rank','move'];
 function show(v){G.scr=v;for(const s of SCR)$(s).hidden=s!==v;const f=v==='fight',duo=G.mode==='duo';document.body.className=f&&coarse?duo?'duo':'solo':'';$('pad0').hidden=!(f&&coarse);$('pad1').hidden=!(f&&coarse&&duo);$('pause').hidden=!f;layout();size();if(f)drop();music()}
 const label=(id,t)=>{$(id).firstElementChild.textContent=t};
 function save(){try{localStorage.eggfight=JSON.stringify({me:G.pick[0],op:G.pick[1],lv:G.lv})}catch(e){}}
@@ -779,12 +794,13 @@ async function getSong(u){if(u.startsWith('data:')){const b=atob(u.slice(u.index
 /* 鳴らし方は2通り。el：<audio>（別ファイルのmp3用）、buf：効果音と同じ WebAudio（埋め込んだ曲と、el が使えない環境用） */
 const on4=t=>t.buf?!!t.s:!!t.a&&!t.a.paused;
 function halt(t){if(!t.a)return;if(t.buf){if(t.s){t.s.stop();t.s=null;t.pos=(t.pos+ac.currentTime-t.t0)%t.buf.duration}}else if(!t.a.paused)t.a.pause()} /* 止めた位置を残し、戻ったら続きから流す */
-/* キャラの曲は続きからではなく、毎回最初から流す（アプリを切りかえて戻ったときだけは続きから） */
+/* 別の曲が流れたら、前の曲は頭に戻す（全曲共通）。キャラの曲は、流れる場面から離れただけでも頭に戻す。アプリを切りかえて戻ったときは続きから */
 function rewind(t){halt(t);t.pos=0;if(t.a&&!t.buf&&t.a.currentTime)t.a.currentTime=0}
 function music(){
  const want=bgmOn&&ac&&BGM[place()];
  for(const k in BGM)if(k!=='title'&&k!==place())rewind(BGM[k]);else if(BGM[k]!==want||document.hidden)halt(BGM[k]);
  if(!want||document.hidden||!want.ok||!touched&&ac.state!=='running'||on4(want))return;
+ for(const k in BGM)if(BGM[k]!==want)rewind(BGM[k]);
  if(!bg){bg=ac.createGain();bg.gain.value=loud();bg.connect(ac.destination)}
  if(want.buf){const s=want.s=ac.createBufferSource();s.buffer=want.buf;s.loop=true;s.connect(bg);want.t0=ac.currentTime;s.start(0,want.pos);return}
  if(!want.n){want.n=ac.createMediaElementSource(want.a);want.n.connect(bg)}
@@ -859,6 +875,25 @@ function ranking(){
  $('klist').replaceChildren(...show.map(e=>{const li=document.createElement('li'),g=new Image();g.src=faceURL[e[2]];g.alt=CH[e[2]].name;if(e===m)li.className='me';li.append(el('i',at(e)),g,el('b',e[1]||(e===m?'あなた':'名前なし')),el('span',`${e[4]}勝 ${e[5]}敗`),el('u',e[3]));return li}));
 }
 $('m9').onclick=()=>{audio();sfx.ok();ranking();show('rank')};$('kback').onclick=()=>{sfx.cur();title()};
+/* ---------- データ引き継ぎ ---------- コード＝TAMAGO1.<中身>.<打ちまちがい検査> */
+{const sum=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36)};
+ const pack=()=>{const b=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify([mineRec(),vol,+bgmOn,+sound,G.pick[0]])))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');return`TAMAGO1.${b}.${sum(b)}`};
+ const unpack=t=>{const m=/TAMAGO1\.([\w-]+)\.([0-9a-z]+)/.exec(String(t).normalize('NFKC').replace(/\s/g,''));if(!m||sum(m[1])!==m[2])return null;
+  try{const v=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))),me=okRec(v[0]);return me&&{me,vol:v[1],bgm:!!v[2],snd:!!v[3],ch:v[4]}}catch(e){return null}};
+ const tell=t=>{$('vmsg').textContent=t},el=$('vin');let sure='';if(coarse)el.inputMode='none';
+ const what=e=>`${e[1]||'名前なし'}（レート ${e[3]}、${e[4]}勝 ${e[5]}敗）`;
+ const open=()=>{sure='';el.value='';label('vgo','引き継ぐ');$('vout').value=pack();tell(`この端末のデータ：${what(mineRec())}`)};
+ $('m10').onclick=()=>{sfx.ok();open();show('move')};$('vback').onclick=()=>{sfx.cur();el.blur();show('set')};
+ $('vcopy').onclick=async()=>{sfx.ok();const o=$('vout');let ok=false;try{await navigator.clipboard.writeText(o.value);ok=true}catch(e){o.focus();o.setSelectionRange(0,o.value.length);try{ok=document.execCommand('copy')}catch(x){}}
+  tell(ok?'コピーしました。LINEの自分だけのトークやメモで、新しい端末に送ってください。':'コピーできませんでした。コードを長押しして、すべて選んでコピーしてください。')};
+ $('vpaste').onclick=async()=>{sfx.cur();try{el.value=await navigator.clipboard.readText();el.oninput();tell(unpack(el.value)?'貼り付けました。「引き継ぐ」を押してください。':'コピーした文字は引き継ぎコードではないようです。')}catch(e){el.focus();tell('コードの欄を長押しして「ペースト」を選んでください。')}};
+ el.oninput=()=>{sure='';label('vgo','引き継ぐ')};
+ $('vgo').onclick=()=>{const v=unpack(el.value);if(!v){sfx.cur();return tell(el.value.trim()?'コードが正しくありません。はじめから終わりまで全部コピーしてください。':'先にコードを貼ってください。')}
+  const same=v.me[0]===RK.me[0];
+  if(!same&&games(RK.me)&&sure!==el.value){sfx.cur();sure=el.value;label('vgo','上書きする');return tell(`この端末の成績 ${what(mineRec())} は消えて、${what(v.me)} になります。よければ「上書きする」を押してください。`)}
+  const old=same&&games(RK.me)>games(v.me);if(!old)RK.me=v.me;RK.all.delete(RK.me[0]);myName=v.me[1];try{localStorage.eggname=myName}catch(e){}keep();
+  G.pick[0]=okCh(v.ch);save();if(Number.isInteger(v.vol)){vol=clamp(v.vol,0,10);volume(0);try{localStorage.eggvol2=vol}catch(e){}}if(v.bgm!==bgmOn)$('m5').onclick();if(v.snd!==sound)$('snd').onclick();label('ename',myName||'付けていません');
+  sfx.ok();el.blur();open();tell(old?`この端末のほうが新しい成績だったので、成績はそのままにしました：${what(RK.me)}`:`引き継ぎました！ ${what(RK.me)}`)}}
 /* 名前の入力。スマホはゲーム内の文字盤で横画面のまま打てる。漢字だけは端末のキーボードを使うので、その間は端末の向きに戻す */
 const KEYS=[['かな','あかさたなはまやらわ゛いきしちにひみ　り　゜うくすつぬふむゆるを小えけせてねへめ　れ　×おこそとのほもよろんー'],
  ['カナ','アカサタナハマヤラワ゛イキシチニヒミ　リ　゜ウクスツヌフムユルヲ小エケセテネヘメ　レ　×オコソトノホモヨロンー'],
