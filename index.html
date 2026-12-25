@@ -431,12 +431,12 @@ const CH=[
   p:{dur:20,on:5,off:8,reach:60,dmg:5.5,stun:14,kb:4,w:'ドスッ'},
   k:{dur:30,on:10,off:13,reach:64,dmg:7.5,stun:20,kb:6.5,w:'ドゴッ'},
   s:{name:'強烈なパンチ',note:'出は遅いが重い一撃',dur:36,cd:80,far:70,max:130,run(f,o,A){const t=A.t;if(t>=9&&t<=14)f.vx=f.face*8;if(!A.hit&&t>=13&&t<=17&&near(f,o,72)&&!overHead(o,f.y-86,11)){A.hit=1;hurt(f,o,{dmg:10.5,stun:26,kb:10,w:'ドゴォン'},mid(f,o),o.y-84)}}},
-  x:{name:'渾身のパンチ',note:'相手を巻きこんで突き進む',dur:70,dodge:'u',ok:()=>true,run(f,o,A){const t=A.t;if(t<14||t>50||A.no)return;f.vx=t<48?f.face*12.5:0;if(t%3===0)spray(f.x-f.face*20,f.y-rnd(10,110),2,['#fff','#ffb04a'],4);
-   if(!A.hit){if(t<48&&near(f,o,54)){if(hurt(f,o,{dmg:4,stun:24,kb:0,sup:1,w:'ドガッ'},mid(f,o),o.y-84)==='hit')A.hit=1;else A.no=1}return}
-   if(t<48){o.x=f.x+f.face*50;o.y=Math.min(o.y,-4);o.vy=0;o.stun=Math.max(o.stun,10);if(t%8===0)hurt(f,o,{dmg:2.6,stun:20,kb:0,sup:1,w:'ドドッ'},o.x,o.y-84)}
-   else if(!A.end){A.end=1;f.vx=0;hurt(f,o,{dmg:9,stun:30,kb:14,up:10,sup:1,w:'ドッカァン'},o.x,o.y-84)}}},
+  x:{name:'渾身のパンチ',note:'相手を巻きこんで突き進む',dur:78,dodge:'u',ok:()=>true,run(f,o,A){const t=A.t;if(t<14||t>58||A.no)return;f.vx=t<56?f.face*14.5:0;if(t%3===0)spray(f.x-f.face*20,f.y-rnd(10,110),2,['#fff','#ffb04a'],4);
+   if(!A.hit){if(t<56&&near(f,o,62)){if(hurt(f,o,{dmg:5,stun:24,kb:0,sup:1,w:'ドガッ'},mid(f,o),o.y-84)==='hit')A.hit=1;else A.no=1}return}
+   if(t<56){o.x=f.x+f.face*50;o.y=Math.min(o.y,-4);o.vy=0;o.stun=Math.max(o.stun,10);if(t%8===0)hurt(f,o,{dmg:3,stun:20,kb:0,sup:1,w:'ドドッ'},o.x,o.y-84)}
+   else if(!A.end){A.end=1;f.vx=0;hurt(f,o,{dmg:14,stun:34,kb:17,up:12,sup:1,w:'ドッカァン'},o.x,o.y-84)}}},
   pose(A,p){const t=A.t;if(A.k==='s'){if(t<12){p.hf=[-26,-92];p.l=-14;p.d=6}else if(t<24){p.hf=[66,-90];p.l=18;p.ff=[30,0];p.fb=[-30,0]}}
-   else if(t<14){p.hf=[-30,-88];p.l=-16;p.d=12;p.ff=[26,0];p.fb=[-24,0]}else if(t<56){p.hf=[64,-90];p.hb=[-26,-74];p.l=20;p.d=6;p.ff=[34,-4];p.fb=[-36,-10]}},
+   else if(t<14){p.hf=[-30,-88];p.l=-16;p.d=12;p.ff=[26,0];p.fb=[-24,0]}else if(t<64){p.hf=[64,-90];p.hb=[-26,-74];p.l=20;p.d=6;p.ff=[34,-4];p.fb=[-36,-10]}},
   draw:(f,P)=>yaju(f,P)},
  {id:'naru',name:'ナルマイ',col:'#8a3fb0',dark:'#2c0f3f',speed:3.7,tall:172,bust:[4,-121,1.6],cut:300,hat:[3,-139,1],
   p:{dur:18,on:4,off:8,reach:70,dmg:7,stun:17,kb:4.5,w:'パァンッ'},
@@ -889,7 +889,7 @@ function yaju(f,P){const v=f.alt;
   head(x,h,sk,sd){path(sk,3,()=>c.roundRect(x-17,h-19,36,42,13));path(sk,2.5,()=>c.ellipse(x-14,h+3,4.5,6.5,0,0,7));
    path('#17120f',2.5,()=>{c.moveTo(x-18,h-1);c.quadraticCurveTo(x-21,h-24,x+1,h-25);c.quadraticCurveTo(x+21,h-24,x+19.5,h-9);c.lineTo(x+13,h-13);c.lineTo(x-9,h-13);c.lineTo(x-13,h-1);c.closePath()});c.strokeStyle='#ffffff30';c.lineWidth=2.5;c.beginPath();c.moveTo(x-10,h-19);c.quadraticCurveTo(x+1,h-22,x+11,h-19);c.stroke();
    eyes(x+6,h+1,7.5,f);if(!(f.stun>0||f.down)){c.strokeStyle='#17120f';c.lineWidth=4.5;c.beginPath();c.moveTo(x-6,h-7);c.lineTo(x+4,h-5);c.moveTo(x+9,h-5);c.lineTo(x+18,h-8);c.stroke()}
-   lip(f,x,h+1)},hand(H){const A=f.act;if(A&&(A.k==='x'?A.t>12&&A.t<56:A.k==='s'&&A.t>10&&A.t<24)){c.save();c.globalAlpha=.75;const z=26+Math.sin(G.frame*1.3)*5;const g=c.createRadialGradient(H[0]+6,H[1],4,H[0]+6,H[1],z);g.addColorStop(0,'#fff6c0');g.addColorStop(.5,'#ff9d1c');g.addColorStop(1,'#ff3a1c00');c.fillStyle=g;c.fillRect(H[0]-30,H[1]-36,72,72);c.restore()}}})}
+   lip(f,x,h+1)},hand(H){const A=f.act;if(A&&(A.k==='x'?A.t>12&&A.t<64:A.k==='s'&&A.t>10&&A.t<24)){c.save();c.globalAlpha=.75;const z=26+Math.sin(G.frame*1.3)*5;const g=c.createRadialGradient(H[0]+6,H[1],4,H[0]+6,H[1],z);g.addColorStop(0,'#fff6c0');g.addColorStop(.5,'#ff9d1c');g.addColorStop(1,'#ff3a1c00');c.fillStyle=g;c.fillRect(H[0]-30,H[1]-36,72,72);c.restore()}}})}
 function naru(f,P){const v=f.alt,on=f.pow>0,h1=v?'#3fae6a':'#ff7a1c',s1=on?'#1c1424':v?'#1f6f82':'#7a35a0',s2=on?'#0f0a14':v?'#154d5a':'#55226f';
  human(f,P,{sk:'#fbf6f0',sd:'#d9cfc8',sy:-98,hy:-53,w:19,ww:14,arm:27,leg:27,aw:12.5,lw:14,hr:8.5,hh:26,top:s1,td:s2,glove:'#fffaf0',pt:s1,pd:s2,shoe:on?'#8a1220':'#d92e1c',fl:33,
   chest(L,sy,hy){path('#fffaf0',2,()=>{c.moveTo(L-5,sy-7);c.lineTo(L+14,sy-6);c.lineTo(6,sy+27);c.closePath()});path(s2,2,()=>{c.moveTo(L-7,sy-7);c.lineTo(L-14,sy+7);c.lineTo(4,sy+30);c.lineTo(L-2,sy+2);c.closePath()});for(const y of[30,38])path('#ffc62b',1.5,()=>c.arc(5,sy+y,2.6,0,7));path(on?'#d9142a':'#ffc62b',2.5,()=>{const x=L+5,y=sy-1;c.moveTo(x,y);c.lineTo(x-13,y-8);c.lineTo(x-13,y+8);c.closePath();c.moveTo(x,y);c.lineTo(x+13,y-8);c.lineTo(x+13,y+8);c.closePath()});path('#d92e1c',2,()=>c.arc(L+5,sy-1,4,0,7))},
@@ -1358,6 +1358,7 @@ $('m1').onclick=()=>{audio();sfx.ok();select('cpu')};$('m2').onclick=()=>{audio(
 if(window.claude){$('m6').hidden=$('m9').hidden=true;$('modes').className='few';$('mrow').className='row'}
 /* 更新履歴。新しいものを上に足す：[番号, 日時, 見出し, [内容…]] */
 const NEWS=[
+ ['1.17','12/26 01:01','野獣の強化',['必殺技「渾身のパンチ」の威力と突き進む距離が上がりました']],
  ['1.16','12/26 00:57','ミッションの条件',['ひとりで対戦のミッションは、相手が「おまかせ」のときだけ進むようになりました','相手を選ぶ画面に、ミッションが進むかどうかを表示します']],
  ['1.15','12/26 00:43','調整',['鷹斬りの鷹の攻撃では、必殺ゲージがたまらなくなりました','ひとりで対戦の相手は、持っているキャラだけになりました','青い帽子の文字をDに変えました']],
  ['1.14','12/26 00:27','ガチャとミッション',['チケットで引く「たまごガチャ」を始めました','新キャラ「黒マスク」「鷹斬り」「野獣」「ナルマイ」','新マップ「牢獄」「学校」','アクセサリー「アザラシのぬいぐるみ」「Dの青い帽子」「紫のオーラ」','ミッションとプレゼントボックスを追加しました','ひとりで対戦に「めちゃつよ」を追加（「つよい」を10回倒すと解放）','卵のパンチとキックを少し強くしました','名前入力の「やめる」が効かない不具合を直しました']],
