@@ -150,6 +150,7 @@ html.short #map{padding-top:calc(8px + var(--t));padding-bottom:calc(10px + var(
   <div id="ahead"><button type="button" class="btn back" id="aback"><span>もどる</span></button><h2 id="attl">マップを選ぶ</h2></div>
   <div id="abox"><p id="amsg" role="status"></p><div id="agrid" role="group" aria-label="マップ"></div><button type="button" class="btn hot" id="aok"><span>けってい</span></button></div>
 </section>
+<p id="toast" role="status" hidden></p>
 <section id="room" class="scr" hidden>
   <div id="rhead"><button type="button" class="btn back" id="rout"><span>もどる</span></button><h2 id="rttl">ルーム対戦</h2></div>
   <div id="rbox">
@@ -247,11 +248,12 @@ html.port #npad{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:46p
 #klist li.me{background:#7a5a1e}#klist i{font:400 18px/1 var(--big);text-align:right;color:var(--yolk)}#klist img{width:38px;height:38px;background:#6d2a1b;border:2px solid var(--ink);display:block}
 #klist b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#klist span{font-size:13px;white-space:nowrap}#klist u{font:400 18px/1 var(--big);text-decoration:none;text-align:right}
 #tip{white-space:pre-line}
+#toast{position:absolute;z-index:9;left:50%;top:calc(10px + var(--t));transform:translateX(-50%);width:max-content;max-width:88%;margin:0;padding:10px 16px;background:#22090af2;border:3px solid var(--yolk);font-weight:800;font-size:15px;text-align:center;pointer-events:none}
 </style>
 <section id="rank" class="scr" hidden>
   <div class="in"><div id="kbar"><button type="button" class="btn back" id="kback"><span>もどる</span></button><h2>ランキング</h2></div>
   <div id="kme"></div><p id="kmsg" role="status"></p><ol id="klist"></ol>
-  <p>「オンライン対戦」で勝つとレートが上がり、負けると下がります。最初は1000で、強い相手に勝つほど大きく上がります。対戦の途中で「タイトルへ」を押すと負けになります。回線が切れても45秒以内なら続きから戻れます。戻れなかった対戦は数えません。</p>
+  <p>「オンライン対戦」で勝つとレートが上がり、負けると下がります。最初は1000で、強い相手に勝つほど大きく上がります。対戦の途中で「タイトルへ」を押すと負けになります。回線が切れても45秒以内なら続きから戻れます。戻らなければ、切れたほうが負けになります。</p>
   <p>「オンライン対戦」を1回でもした人が、全員載ります（上位200人まで表示）。</p></div>
 </section>
 <style>
@@ -932,8 +934,16 @@ function hear(list){const N=net;if(!N)return;let hit=false;for(const a of list.s
 function tell(N,only){if(!N.r.gossip)return;const l=(games(RK.me)?[mineRec()]:[]).concat(only?[]:latest().slice(0,RSEND-1));for(let i=0;i<l.length;i+=40)N.r.gossip(l.slice(i,i+40))}
 const card=()=>({rk:1,id:RK.me[0],rt:RK.me[3]});
 /* 試合の始まりで両者のレートを控え、終わったら1回だけ動かす。score：勝ち1、引き分け0.5、負け0 */
-function stake(){const N=net;if(!N||!G.mm)return;N.bet=N.opId&&N.opId!==RK.me[0]?[RK.me[3],N.opRt]:null}
-function settle(score){const N=net,b=N&&N.bet;if(!b)return'';N.bet=null;const m=RK.me,old=m[3];m[3]=clamp(Math.round(b[0]+32*(score-1/(1+10**((b[1]-b[0])/400)))),0,4000);m[score===1?4:score?6:5]++;m[2]=G.pick[0];m[7]=Date.now();mineRec();keepRank();push();N.r.presence(card()).catch(()=>{});tell(N,true);const d=m[3]-old;return`レート ${old} → ${m[3]}（${d>0?'+':d<0?'':'±'}${d}）`}
+function stake(){const N=net;if(!N||!G.mm)return;N.bet=N.opId&&N.opId!==RK.me[0]?[RK.me[3],N.opRt]:null;pend()}
+function settle(score){const N=net,b=N&&N.bet;if(!b)return'';N.bet=null;const t=rate(b,score,G.pick[0]);N.r.presence(card()).catch(()=>{});tell(N,true);return t}
+function rate(b,score,ch){unpend();const m=RK.me,old=m[3];m[3]=clamp(Math.round(b[0]+32*(score-1/(1+10**((b[1]-b[0])/400)))),0,4000);m[score===1?4:score?6:5]++;m[2]=okCh(ch);m[7]=Date.now();mineRec();keepRank();push();const d=m[3]-old;return`レート ${old} → ${m[3]}（${d>0?'+':d<0?'':'±'}${d}）`}
+/* 対戦中の印を端末に残す。結果が出ないまま消えた（タブを閉じた・電源が切れた）なら、次に開いたとき負けにする */
+const unpend=()=>{try{localStorage.removeItem(RKEY+'bet')}catch(e){}};
+function pend(){const N=net;if(N&&N.bet)try{localStorage[RKEY+'bet']=JSON.stringify({b:N.bet,ch:G.pick[0],t:Date.now()})}catch(e){}}
+function overdue(now){let v;try{v=JSON.parse(localStorage[RKEY+'bet']||'null')}catch(e){}if(!v||!Array.isArray(v.b)||!v.b.every(Number.isFinite)||net&&net.bet)return;const w=v.t+GRACE+8000-Date.now();if(!now&&w>0){setTimeout(()=>overdue(),w+200);return}toast(`前の対戦は、切断したので負けになりました。${rate(v.b,0,v.ch)}`)}
+/* 自分のネットが生きているか */
+async function online(){const t=u=>{const c=new AbortController();setTimeout(()=>c.abort(),4000);return fetch(u,{cache:'no-store',signal:c.signal,mode:'no-cors'})};try{await Promise.any([t(CLOUD+'/rank/testtesttest.json'),t('https://0.peerjs.com/')]);return true}catch(e){return false}}
+function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.z);toast.z=setTimeout(()=>{e.hidden=true},9000)}
 /* ---------- 全体ランキング ---------- Firebase Realtime Database に、オンライン対戦をした人の成績を1人1件で置く。
    key/番号＝本人だけが知る合言葉（読めない・変えられない）、proof/番号＝合言葉＋今回の印。両方そろったときだけ rank/番号 を書ける（規則は src/rules.json）
    通信できないときは、これまで交換した記録だけを見せる */
@@ -970,7 +980,7 @@ function ranking(){
  const show=l.slice(0,200);if(games(m)&&!show.includes(m))show.push(m);
  $('klist').replaceChildren(...show.map(e=>{const li=document.createElement('li'),g=new Image();g.src=faceURL[e[2]];g.alt=CH[e[2]].name;if(e===m)li.className='me';li.append(el('i',e===m&&far?'—':at(e)),g,el('b',e[1]||(e===m?'あなた':'名前なし')),el('span',`${e[4]}勝 ${e[5]}敗`),el('u',e[3]));return li}));
 }
-setTimeout(()=>syncMe(),1500);
+setTimeout(()=>{let q;try{q=sessionStorage.eggnet}catch(e){}if(!q)overdue();syncMe()},1500);
 $('m9').onclick=()=>{audio();sfx.ok();ranking();show('rank');load()};$('kback').onclick=()=>{sfx.cur();title()};
 /* ---------- データ引き継ぎ ---------- コード＝TAMAGO1.<中身>.<打ちまちがい検査> */
 {const sum=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36)};
@@ -1056,7 +1066,7 @@ function countVote(q){const N=net,V=N.vt;if(!V||V.r!==null||G.scr!=='map')return
  V.r===null?ballot():reveal()}
 function fight(){
  if(net&&!net.host)return;audio();G.paused=false;G.round=1;const a=G.pick[0],b=net?net.opCh:G.pick[1]??Math.random()*CH.length|0;
- setup(a,b);G.f.forEach(f=>{f.win=0;f.ga=0});G.show=[a,b];G.ph='vs';if(net){net.vt=null;net.r.presence({vt:null}).catch(()=>{})}stake();show('fight');
+ setup(a,b);G.f.forEach(f=>{f.win=0;f.ga=0});G.show=[a,b];G.ph='vs';if(net){net.fault=false;net.vt=null;net.r.presence({vt:null}).catch(()=>{})}stake();show('fight');
 }
 function finish(){
  const[a,b]=G.f,d=a.win===b.win,w=a.win>b.win?a:b,my=G.f[mine()],r=$('res'),rate=settle(d?.5:w===my?1:0);G.ph='end';
@@ -1068,11 +1078,11 @@ function finish(){
  label('again','もう一度');$('again').hidden=!!net&&!net.host;$('resel').hidden=false;label('resel',net?G.mm?'次の相手をさがす':'部屋にもどる':'キャラを選びなおす');label('back',net&&!G.mm?'部屋を出る':'タイトルへ');show('over')}
 function pause(){
  if(idle()||G.ph==='end'||G.paused||G.scr!=='fight')return;
- if(net)net.peek=true;else G.paused=true;$('res').textContent=net?'対戦中':'ポーズ';$('tip').textContent=net?net.bet?'ネット対戦は止まりません\nここでやめると負けになります':'ネット対戦は止まりません':`技の確認：${CH[G.f[0].ch].s.name}（${CH[G.f[0].ch].s.note}）／${CH[G.f[0].ch].x.name}（${CH[G.f[0].ch].x.note}）`;
+ if(net)net.peek=true;else G.paused=true;$('res').textContent=net?'対戦中':'ポーズ';$('tip').textContent=net?net.bet?net.lost?'相手が戻るのを待っています\n待てば勝ちになります。いまやめると数えません':'ネット対戦は止まりません\nここでやめると負けになります':'ネット対戦は止まりません':`技の確認：${CH[G.f[0].ch].s.name}（${CH[G.f[0].ch].s.note}）／${CH[G.f[0].ch].x.name}（${CH[G.f[0].ch].x.note}）`;
  $('again').hidden=false;label('again',net?'つづける':'再開');$('resel').hidden=!!net;label('resel','キャラを選びなおす');label('back',net?'部屋を出る':'タイトルへ');show('over')}
 $('again').onclick=()=>{audio();if(net&&net.peek){net.peek=false;show('fight')}else if(G.paused){G.paused=false;show('fight')}else{sfx.ok();fight()}};
 $('resel').onclick=()=>net?G.mm?seek():lobby():select(G.mode);
-$('back').onclick=()=>{if(net&&!G.mm)return leave('');if(net&&net.bet){settle(0);net.r.presence({bye:1}).catch(()=>{});net.late=true}title()}; /* オンライン対戦を途中でやめたら負け */
+$('back').onclick=()=>{if(net&&!G.mm)return leave('');if(net&&net.bet&&net.lost){const b=net.bet,f=net.fault,ch=G.pick[0];net.bet=null;title();online().then(on=>{if(on&&!f)unpend();else toast('切断したので負けになりました。'+rate(b,0,ch))});return}if(net&&net.bet){settle(0);net.r.presence({bye:1}).catch(()=>{});net.late=true}title()}; /* オンライン対戦を途中でやめたら負け */
 $('pause').onclick=pause;
 $('m1').onclick=()=>{audio();sfx.ok();select('cpu')};$('m2').onclick=()=>{audio();sfx.ok();select('duo')};$('m3').onclick=()=>{audio();sfx.ok();select('net')};$('m6').onclick=()=>{audio();sfx.ok();select('net',true)};
 /* Claudeのページの中では外部と通信できないので、オンライン対戦は外のサイトに置いたときだけ出す */
@@ -1119,18 +1129,18 @@ function p2p(){
  /* 再接続：作った側は、相手だけに教える秘密の番号（裏口）でも待つ。切れたら入った側がそこへかけ直す。
     door を渡して join すると、ページを開き直したあとの復帰になる */
  return{mm:true,async join(name,host,ms=15000,door=''){
-  await load();let P=host&&name?new Peer(name):new Peer(),D=null,conn=null,mine={},far=null,last=0,dead=false,quiet=false,full=false,left=false,held=false,dialing=false,dr=door,hearing=null,fns=new Set(),timer=0;
+  await load();let P=host&&name?new Peer(name):new Peer(),D=null,conn=null,mine={},far=null,last=0,dead=false,quiet=false,full=false,left=false,held=false,dialing=false,dr=door,hearing=null,doorAt=0,tries=0,why='',fns=new Set(),timer=0;
   const wait=(o,ev,ms)=>new Promise((ok,no)=>{const z=setTimeout(()=>no({code:'timeout'}),ms),bad=e=>{clearTimeout(z);no({code:e.type==='unavailable-id'?'taken':e.type==='peer-unavailable'?'missing':'upstream_error'})};P.on('error',bad);o.on('error',bad);o.on(ev,()=>{clearTimeout(z);ok()})});
   const fire=()=>fns.forEach(f=>f()),send=()=>{if(conn&&conn.open)try{conn.send(JSON.stringify(mine))}catch(e){}};
-  const gone=()=>{conn=null;far=null;fire();dial()};
+  const gone=()=>{conn=null;far=null;tries=0;why='';fire();dial()};
   const take=k=>{conn=k;left=false;last=Date.now();k.on('data',d=>{if(k!==conn||typeof d!=='string'||d.length>6000)return;last=Date.now();let v;try{v=JSON.parse(d)}catch(e){return}if(!v||typeof v!=='object')return;if(v.full&&!host){full=true;return}if(v.quit){left=true;if(!host)dr='';return gone()}if(Array.isArray(v.gossip)){if(hearing)hearing(v.gossip);return}if(!host&&/^tgd-[a-z0-9]{24}$/.test(v.door))dr=v.door;far=v;fire()});k.on('close',()=>{if(k===conn)gone()});k.on('error',()=>{if(k===conn)gone()})};
   const guard=()=>{const p=P;p.on('disconnected',()=>{if(!dead&&!quiet&&p===P)setTimeout(()=>{if(!dead&&!quiet&&p===P&&!p.destroyed&&p.disconnected)try{p.reconnect()}catch(e){}},1500)})};
   async function dial(){if(host||dead||dialing||!dr)return;dialing=true;
-   while(!dead&&dr&&!conn){try{if(P.destroyed||P.disconnected){const o=P;P=new Peer();o.destroy();guard();await wait(P,'open',6000)}if(dead)break;const k=P.connect(dr,{reliable:true});take(k);await wait(k,'open',5000)}catch(e){conn=null;await nap(900)}}
+   while(!dead&&dr&&!conn){try{if(P.destroyed||P.disconnected){const o=P;P=new Peer();o.destroy();guard();await wait(P,'open',6000)}if(dead)break;const k=P.connect(dr,{reliable:true});take(k);await wait(k,'open',5000)}catch(e){conn=null;why=e.code;await nap(900)}}
    dialing=false;if(dead)P.destroy();else send()}
-  function back(id){const d=D=new Peer(id);d.on('connection',k=>{const o=conn;take(k);k.on('open',()=>{send();fire()});if(o)try{o.close()}catch(e){}});
+  function back(id){const d=D=new Peer(id);d.on('open',()=>{doorAt=Date.now()});d.on('connection',k=>{tries++;const o=conn;take(k);k.on('open',()=>{send();fire()});if(o)try{o.close()}catch(e){}});
    d.on('error',e=>{if(e.type==='unavailable-id'&&!dead)setTimeout(()=>{if(!dead&&d===D){d.destroy();back(id)}},1500)});
-   d.on('disconnected',()=>setTimeout(()=>{if(!dead&&d===D&&!d.destroyed&&d.disconnected)try{d.reconnect()}catch(e){}},1500))}
+   d.on('disconnected',()=>{doorAt=0;setTimeout(()=>{if(!dead&&d===D&&!d.destroyed&&d.disconnected)try{d.reconnect()}catch(e){}},1500)})}
   try{await wait(P,'open',12000);
    if(host)P.on('connection',k=>{if(conn||held){k.on('open',()=>{k.send('{"full":true}');setTimeout(()=>k.close(),600)});return}take(k);k.on('open',send)});
    else if(!door){const k=P.connect(name,{reliable:true});take(k);await wait(k,'open',ms)}
@@ -1142,6 +1152,8 @@ function p2p(){
    seal(){quiet=true;P.disconnect()}, /* 待ち合わせ番号を空ける。つながった相手との通信は続く */
    door(){if(host&&!dr){dr='tgd-'+[...crypto.getRandomValues(new Uint8Array(24))].map(b=>(b%36).toString(36)).join('');back(dr)}return dr},
    lock(v){held=v},left:()=>left,
+   /* 戻ってこなかったとき、いなくなったのはどちらか。'they'＝相手、'me'＝自分、'?'＝両方いるのにつながらない */
+   blame:()=>host?!doorAt||Date.now()-doorAt<GRACE*.2?'me':tries?'?':'they':'they',
    wake(){setTimeout(()=>{if(!dead&&conn&&Date.now()-last>1800)stale()},1600)}, /* アプリに戻ったとき、切れていたらすぐかけ直す */
    peers:()=>[{peer:host?'H':'G',sameTab:true,kind:'viewer',presence:mine},...(conn&&far?[{peer:host?'G':'H',sameTab:false,kind:'viewer',presence:far}]:[])],
    isFull:()=>full,onPeers(f){fns.add(f);return()=>fns.delete(f)},
@@ -1171,13 +1183,13 @@ function remember(){const N=net;if(!N||!N.op||!N.r.door||!N.r.door())return;try{
 addEventListener('pagehide',()=>{if(net&&!net.lost)remember()});
 let backT=0;
 async function resume(){
- let v;try{v=JSON.parse(sessionStorage.eggnet||'null')}catch(e){}if(!v||!(Date.now()-v.t<GRACE-5000)||!/^tgd-[a-z0-9]{24}$/.test(v.door)||!room||!room.mm)return forget();
+ let v;try{v=JSON.parse(sessionStorage.eggnet||'null')}catch(e){}if(!v||!(Date.now()-v.t<GRACE-5000)||!/^tgd-[a-z0-9]{24}$/.test(v.door)||!room||!room.mm){forget();overdue(true);return}
  const t=++backT;G.mm=!!v.mm;G.pick[0]=okCh(v.ch);lobby('前の対戦に再接続しています…');for(const k of['rin','rseek','rch','mmn'])$(k).hidden=true;
- let R;try{R=await room.join(v.host&&!v.mm?'tamagoken2-'+v.code:'',v.host,15000,v.door)}catch(e){if(t===backT&&G.scr==='room'){forget();lobby('再接続できませんでした。')}return}
+ let R;try{R=await room.join(v.host&&!v.mm?'tamagoken2-'+v.code:'',v.host,15000,v.door)}catch(e){if(t===backT&&G.scr==='room'){forget();lobby('再接続できませんでした。');overdue(true)}return}
  if(t!==backT||G.scr!=='room'){R.leave();return}
- if(!v.host){const end=v.t+GRACE;while(R.peers().length<2&&Date.now()<end&&t===backT&&!R.left())await nap(200);if(t!==backT||R.peers().length<2){R.leave();if(t===backT){forget();lobby('再接続できませんでした。相手がいなくなったようです。')}return}}
+ if(!v.host){const end=v.t+GRACE;while(R.peers().length<2&&Date.now()<end&&t===backT&&!R.left())await nap(200);if(t!==backT||R.peers().length<2){R.leave();if(t===backT){forget();lobby('再接続できませんでした。');overdue(true)}return}}
  attach(R,v.host,v.code);const N=net;N.vk=v.host?+v.vk||0:0;
- if(v.host){N.op='G';R.lock(true);N.lost=v.t;N.opCh=okCh(v.op[0]);N.opName=clean(v.op[1]);N.opId=String(v.op[2]||'');N.opRt=+v.op[3]||START;N.seq=(+v.seq||0)+50;N.bet=Array.isArray(v.bet)?v.bet:null;R.presence({with:'G'});
+ if(v.host){N.op='G';R.lock(true);N.lost=v.t;N.fault=true;N.gapAt=Date.now();N.opCh=okCh(v.op[0]);N.opName=clean(v.op[1]);N.opId=String(v.op[2]||'');N.opRt=+v.op[3]||START;N.seq=(+v.seq||0)+50;N.bet=Array.isArray(v.bet)?v.bet:null;R.presence({with:'G'});
   if(v.s)restore(v.s);else{if(v.vote)N.go=Date.now()+1500;lobby('相手が戻るのを待っています…')}}
 }
 /* 控えておいた試合の続きを組み立てる（計算する側だけ） */
@@ -1221,13 +1233,22 @@ function attach(r,host,code){
  net.tick=setInterval(sync,700);lobby();
 }
 const mkcode=()=>String(1000+Math.random()*9000|0),okCh=v=>Number.isInteger(v)&&v>=0&&v<CH.length?v:0;
+/* 45秒たっても戻らなかった対戦の決着。切れたほうが負け、待っていたほうが勝ち */
+async function judge(N,left){
+ N.judge=true;const on=await online();if(net!==N||!N.bet)return;const w=!on||N.fault?'me':left?'?':N.r.blame();
+ if(w==='they')return leave('相手が切断したので、あなたの勝ちです。'+settle(1));
+ if(w==='me')return leave('接続が切れたままだったので、負けになりました。'+settle(0));
+ N.bet=null;unpend();leave('相手とつながらなくなりました。この対戦は数えません。')}
 function sync(){
  const N=net;if(!N)return;const all=N.r.peers(),me=all.find(p=>p.sameTab),them=all.filter(p=>!p.sameTab&&p.kind==='viewer');
  if(!N.host&&N.r.isFull&&N.r.isFull())return leave('その部屋は満員です。');
  let o=them.find(p=>p.peer===N.op);
+ /* 自分のタイマーが長く止まっていた＝アプリを閉じていたのは自分 */
+ {const n=Date.now(),g=N.at?n-N.at:0;N.at=n;if(g>8000){N.gapAt=n;N.gap=g;if(g>GRACE/3)N.fault=true}}
  if(N.op&&!o){
-  if(!N.lost){N.lost=Date.now();for(const f of G.f)f.held={};if(N.r.door&&G.scr==='room')lobby('相手との接続が切れました。戻るのを待っています…')}
+  if(N.judge)return;if(!N.lost){N.lost=N.gapAt&&Date.now()-N.gapAt<9000?N.gapAt-N.gap+8000:Date.now();for(const f of G.f)f.held={};if(N.r.door&&G.scr==='room')lobby('相手との接続が切れました。戻るのを待っています…')}
   const gone=N.r.left?.();if(Date.now()-N.lost<(gone?G.scr==='over'&&!N.peek?4000:0:N.r.door?GRACE:4000))return;
+  if(G.mm&&N.bet){judge(N,gone);return}
   if(N.host&&!G.mm){N.op=null;N.lost=0;N.away=false;N.peek=false;N.vt=null;N.go=0;N.r.lock?.(false);forget();N.r.presence({with:null,s:null,vt:null}).catch(()=>{});lobby('相手が部屋を出ました')}else leave(G.mm?'相手との接続が切れました':'相手が部屋を出ました');return}
  const again=N.lost>0;
  N.lost=0;
@@ -1240,12 +1261,14 @@ function sync(){
   N.opCh=okCh(o.presence.ch);N.opName=clean(o.presence.name);N.opRt=Number.isInteger(o.presence.rt)?clamp(o.presence.rt,0,4000):START;N.opId=/^[a-z0-9]{12}$/.test(o.presence.id)?o.presence.id:'';if(o.presence.rk===1)tell(N);if(G.mm){stopMM();sfx.ok()}if(G.scr==='room')lobby();
   if(G.mm&&N.host){N.go=Date.now()+2200;setTimeout(sync,2250)}
  }
+ if(again||N.fault&&Date.now()-N.gapAt>10000)N.fault=false;
  if(again){sfx.ok();if(G.scr==='room')lobby()}
  const q=o.presence,ch=okCh(q.ch);if(q.sid!==N.sid){N.sid=q.sid;N.seen={};if(q.in&&typeof q.in==='object')for(const k of'lrugpksx')N.seen[k]=+q.in[k]||0}N.away=!!q.away;N.opRt=Number.isInteger(q.rt)?clamp(q.rt,0,4000):START;
  if(q.bye&&N.bet){const t=settle(1);return leave('相手が途中でやめたので、あなたの勝ちです。'+t)}if(ch!==N.opCh){N.opCh=ch;if(G.scr==='room')lobby()}
  if(!N.host&&Array.isArray(q.vt)&&Number.isInteger(q.vt[0])&&q.vt[0]!==N.vk&&(idle()||G.ph==='end')){N.vk=q.vt[0];openVote(N.vk)}
  if(N.host&&N.go&&Date.now()>N.go){N.go=0;if(G.scr==='room')startVote()}
  if(N.vt)countVote(q);
+ pend();
  if(N.host&&N.vt&&N.vt.go&&Date.now()>N.vt.go&&G.scr==='map')fight();
  remember();
  if(N.host){const i=q.in;if(i&&typeof i==='object'&&!idle()){const f=G.f[1],h=String(i.h||'');for(const k of'lrugpksx'){f.held[k]=h.includes(k);const v=+i[k]||0;if(v>(N.seen[k]||0))tap(f,k);N.seen[k]=v}}}
@@ -1294,7 +1317,7 @@ $('keys').onclick=e=>{const b=e.target.closest('[data-n]'),q=$('rnum');if(!b)ret
 $('rgo').onclick=()=>{if(net&&net.host&&net.op){sfx.ok();startVote()}};
 $('ralt').onclick=()=>{sfx.ok();select('duo')};
 $('rch').onclick=()=>select('net',G.mm);
-$('rout').onclick=()=>net&&!G.mm?leave(''):title();
+$('rout').onclick=()=>{if(net&&!G.mm)return leave('');const b=G.mm&&!net&&!mmOn;title();if(b)overdue(true)};
 $('rseek').onclick=()=>{audio();sfx.ok();if(room&&room.mm)seek()};
 
 /* 2本指やダブルタップでページが拡大されるのを止める。iPhone の Safari は viewport の指定を無視するので、イベント側でも止める */
