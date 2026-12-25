@@ -68,6 +68,7 @@ html.short #title .row .btn{min-height:44px}
 #tap{position:absolute;inset:0;width:100%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(9*var(--vh) + var(--b))}
 #tap span{font:400 clamp(20px,calc(3.4*var(--vw)),30px)/1.2 var(--big);color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;animation:blink .8s infinite alternate ease-in}@keyframes blink{60%{opacity:1}to{opacity:.25}}
 #title:not(.wait) #tap,#title.wait nav,#title.wait #m11{display:none}
+#upd{position:absolute;z-index:3;top:calc(8px + var(--t));left:calc(12px + var(--l));min-height:44px;padding:0 14px;background:var(--red);border:3px solid var(--yolk);color:#fff;font:800 14px/1.3 "M PLUS Rounded 1c",sans-serif}
 #grow .btn{position:relative}#grow i{position:absolute;right:-7px;top:-9px;min-width:23px;height:23px;padding:0 5px;border-radius:12px;background:var(--red);border:2px solid var(--ink);color:#fff;font:800 13px/19px sans-serif;font-style:normal;text-align:center;transform:skewX(8deg)}html.short #title nav{gap:9px}
 #m11{position:absolute;top:calc(8px + var(--t));right:calc(12px + var(--r));min-height:40px;padding:0 12px;background:#22090ab8;border:2px solid #fffaf080;color:#fff;font:800 13px/1 "M PLUS Rounded 1c",sans-serif}#m11 i{margin-left:7px;padding:2px 5px;background:var(--red);font-style:normal;font-size:11px}
 html #title.wait{flex-direction:column;justify-content:center;align-items:center;background:none}
@@ -83,6 +84,7 @@ html #title.wait h1{flex:none;margin:0 0 calc(12*var(--vh));font-size:clamp(56px
     <div class="row tri" id="grow"><button type="button" class="btn hot" id="m12"><span>ガチャ</span><i hidden></i></button><button type="button" class="btn" id="m13"><span>ミッション</span><i hidden></i></button><button type="button" class="btn" id="m14"><span>プレゼント</span><i hidden></i></button></div>
     <div class="row tri" id="mrow"><button type="button" class="btn" id="m9"><span>ランキング</span></button><button type="button" class="btn" id="m4"><span>あそびかた</span></button><button type="button" class="btn" id="m7"><span>設定</span></button></div>
   </nav>
+  <button type="button" id="upd" hidden></button>
   <button type="button" id="m11">更新履歴<i id="m11n" hidden>NEW</i></button>
   <button type="button" id="tap"><span>タップしてスタート</span></button>
 </section>
@@ -1250,8 +1252,8 @@ setTimeout(()=>{let q;try{q=sessionStorage.eggnet}catch(e){}if(!q)overdue();sync
 $('m9').onclick=()=>{audio();sfx.ok();ranking();show('rank');load()};$('kback').onclick=()=>{sfx.cur();title()};
 /* ---------- データ引き継ぎ ---------- コード＝TAMAGO1.<中身>.<打ちまちがい検査> */
 {const sum=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36)};
- const pack=()=>{const b=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify([mineRec(),vol,+bgmOn,+sound,G.pick[0],fxv,1,CK.key,+CK.reg,bag])))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');return`TAMAGO1.${b}.${sum(b)}`};
- const unpack=t=>{const m=/TAMAGO1\.([\w-]+)\.([0-9a-z]+)/.exec(String(t).normalize('NFKC').replace(/\s/g,''));if(!m||sum(m[1])!==m[2])return null;
+ const pack=()=>{const b=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify([mineRec(),vol,+bgmOn,+sound,G.pick[0],fxv,1,CK.key,+CK.reg,bag])))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');return`TAMAGO${bag.dev?2:1}.${b}.${sum(b)}`};
+ const unpack=t=>{const m=/TAMAGO[12]\.([\w-]+)\.([0-9a-z]+)/.exec(String(t).normalize('NFKC').replace(/\s/g,''));if(!m||sum(m[1])!==m[2])return null;
   try{const v=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))),me=okRec(v[0]);const L=n=>Number.isInteger(n)&&!v[6]?rescale(n):n;return me&&{me,vol:L(v[1]),bgm:!!v[2],snd:!!v[3],ch:v[4],fx:L(v[5]),key:/^[a-z0-9]{24}$/.test(v[7])?v[7]:'',reg:!!v[8],bag:v[9]?cleanBag(v[9]):null}}catch(e){return null}};
  const OLDK=BAGK+'old',tell=t=>{$('vmsg').textContent=t},el=$('vin');let sure='',undo=false;$('vold').onclick=()=>{let q='';try{q=localStorage[OLDK]||''}catch(e){}if(!unpack(q)){sfx.cur();return tell('元のデータが見つかりませんでした。')}el.value=q;undo=true;$('vgo').onclick();if(!bag.dev)try{localStorage.removeItem(OLDK)}catch(e){}};if(coarse)el.inputMode='none';
  const what=e=>`${e[1]||'名前なし'}（レート ${e[3]}、${e[4]}勝 ${e[5]}敗）`;
@@ -1266,7 +1268,7 @@ $('m9').onclick=()=>{audio();sfx.ok();ranking();show('rank');load()};$('kback').
   const dev=v.bag&&v.bag.dev;if(dev&&!bag.dev)try{localStorage[OLDK]=pack()}catch(e){return tell('元のデータを保存できないので、中止しました。')}
   if(!dev&&!back&&!same&&(games(RK.me)||bag.own.length||bag.tk)&&sure!==el.value){sfx.cur();sure=el.value;label('vgo','上書きする');return tell(`この端末の成績 ${what(mineRec())} は消えて、${what(v.me)} になります。チケットやガチャの持ち物も入れかわります。よければ「上書きする」を押してください。`)}
   const old=same&&games(RK.me)>games(v.me);if(!old)RK.me=v.me;RK.all.delete(RK.me[0]);if(v.key){CK.key=v.key;CK.reg=v.reg;CK.sent=''}else if(!same){CK.key=rid(24);CK.reg=false;CK.sent=''}keepKey();setTimeout(syncMe);myName=v.me[1];try{localStorage.eggname=myName}catch(e){}keepRank();
-  if(v.bag&&(!same||v.bag.rev>=bag.rev)){bag=v.bag;keepBag()}G.pick[0]=hasCh(okCh(v.ch))?okCh(v.ch):0;save();if(Number.isInteger(v.vol)){vol=clamp(v.vol,0,10);volume(0);try{localStorage.eggvol4=vol}catch(e){}}if(Number.isInteger(v.fx)){fxv=clamp(v.fx,0,10);fxVolume(0);try{localStorage.eggfxv2=fxv}catch(e){}}if(v.bgm!==bgmOn)$('m5').onclick();if(v.snd!==sound)$('snd').onclick();label('ename',myName||'付けていません');
+  if(v.bag&&(dev||back||!same||v.bag.rev>=bag.rev)){bag=v.bag;keepBag()}G.pick[0]=hasCh(okCh(v.ch))?okCh(v.ch):0;save();if(Number.isInteger(v.vol)){vol=clamp(v.vol,0,10);volume(0);try{localStorage.eggvol4=vol}catch(e){}}if(Number.isInteger(v.fx)){fxv=clamp(v.fx,0,10);fxVolume(0);try{localStorage.eggfxv2=fxv}catch(e){}}if(v.bgm!==bgmOn)$('m5').onclick();if(v.snd!==sound)$('snd').onclick();label('ename',myName||'付けていません');
   sfx.ok();el.blur();open();tell(old?`この端末のほうが新しい成績だったので、成績はそのままにしました：${what(RK.me)}`:dev?'テスト用データに切りかえました。元のデータは取ってあるので、下のボタンで戻せます。':`${back?'元のデータに戻しました！':'引き継ぎました！'} ${what(RK.me)}`)}}
 /* 名前の入力。スマホはゲーム内の文字盤で横画面のまま打てる。漢字だけは端末のキーボードを使うので、その間は端末の向きに戻す */
 const KEYS=[['かな','あかさたなはまやらわ゛いきしちにひみ　り　゜うくすつぬふむゆるを小えけせてねへめ　れ　×おこそとのほもよろんー'],
@@ -1353,11 +1355,12 @@ $('again').onclick=()=>{audio();if(net&&net.peek){net.peek=false;show('fight')}e
 $('resel').onclick=()=>G.warm?lobby():net?G.mm?seek():lobby():select(G.mode);
 $('back').onclick=()=>{if(net&&!G.mm)return leave('');if(net&&net.bet&&net.lost){const b=net.bet,f=net.fault,ch=G.pick[0];net.bet=null;title();online().then(on=>{if(on&&!f)unpend();else toast('切断したので負けになりました。'+rate(b,0,ch))});return}if(net&&net.bet){settle(0);net.r.presence({bye:1}).catch(()=>{});net.late=true}title()}; /* オンライン対戦を途中でやめたら負け */
 $('pause').onclick=pause;
-$('m1').onclick=()=>{audio();sfx.ok();select('cpu')};$('m2').onclick=()=>{audio();sfx.ok();select('duo')};$('m3').onclick=()=>{audio();sfx.ok();select('net')};$('m6').onclick=()=>{if(bag.dev)return;audio();sfx.ok();select('net',true)};
+$('m1').onclick=()=>{audio();sfx.ok();select('cpu')};$('m2').onclick=()=>{audio();sfx.ok();select('duo')};$('m3').onclick=()=>{audio();sfx.ok();select('net')};$('m6').onclick=()=>{if(bag.dev)return;if(newer)toast('新しい版が出ています。左上のボタンで更新してから対戦してください。');audio();sfx.ok();select('net',true)};
 /* Claudeのページの中では外部と通信できないので、オンライン対戦は外のサイトに置いたときだけ出す */
 if(window.claude){$('m6').hidden=$('m9').hidden=true;$('modes').className='few';$('mrow').className='row'}
 /* 更新履歴。新しいものを上に足す：[番号, 日時, 見出し, [内容…]] */
 const NEWS=[
+ ['1.18','12/26 01:07','更新のお知らせ',['新しい版が出ると、タイトルの左上に更新ボタンが出ます']],
  ['1.17','12/26 01:01','野獣の強化',['必殺技「渾身のパンチ」の威力と突き進む距離が上がりました']],
  ['1.16','12/26 00:57','ミッションの条件',['ひとりで対戦のミッションは、相手が「おまかせ」のときだけ進むようになりました','相手を選ぶ画面に、ミッションが進むかどうかを表示します']],
  ['1.15','12/26 00:43','調整',['鷹斬りの鷹の攻撃では、必殺ゲージがたまらなくなりました','ひとりで対戦の相手は、持っているキャラだけになりました','青い帽子の文字をDに変えました']],
@@ -1379,6 +1382,11 @@ const NEWS=[
 $('nlist').innerHTML=NEWS.map(([v,d,t,l])=>`<li><h3>${t}</h3><time>ver ${v}　${d}</time><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></li>`).join('');
 {let seen='';try{seen=localStorage.eggnews||''}catch(e){}$('m11n').hidden=seen===NEWS[0][0]}
 $('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('wback').onclick=()=>{sfx.cur();title()};
+/* 古い版のまま遊び続けないように、サイトに置いた ver.json と見くらべる（ビルドのときに NEWS の先頭の番号で作られる） */
+let newer='';const num2=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
+async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2(NEWS[0][0])){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
+$('upd').onclick=()=>location.replace(location.pathname+'?v='+newer);
+checkVer();setInterval(()=>{if(!document.hidden&&['title','room','over'].includes(G.scr))checkVer()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('m4').onclick=()=>show('how');$('hback').onclick=title;
 $('snd').onclick=()=>{sound=!sound;if(sound){audio();sfx.ok()}label('snd',sound?'オン':'オフ');$('snd').setAttribute('aria-pressed',sound);try{localStorage.eggsfx=sound?'on':'off'}catch(e){}};
 try{if(localStorage.eggsfx==='off'){sound=false;label('snd','オフ');$('snd').setAttribute('aria-pressed',false)}}catch(e){}
