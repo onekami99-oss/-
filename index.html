@@ -457,7 +457,7 @@ const SHOT={
  bul:{r:30,R:5,move(s){for(const e of G.shots)if(e.k==='egg'&&e.o!==s.o&&!e.dead&&Math.hypot(e.x-s.x,e.y-s.y)<26){e.dead=s.dead=1;splat(e.x,e.y);word(e.x,e.y-20,'パリン','#c8f0a0',22)}},draw:s=>bullet(s),
   hit(s,o){hurt(s.o,o,{dmg:3,stun:14,kb:2.4,w:'バンッ'},s.x,s.y)}},
  snp:{r:32,R:4,move(){},draw:s=>{const d=Math.sign(s.vx);c.strokeStyle='#ffd84a';c.lineWidth=4;c.lineCap='round';c.globalAlpha=.6;c.beginPath();c.moveTo(s.x-d*70,s.y);c.lineTo(s.x,s.y);c.stroke();c.globalAlpha=1;path('#e8c060',2.5,()=>c.ellipse(s.x,s.y,10,4,0,0,7))},hit(s,o){hurt(s.o,o,{dmg:8,stun:20,kb:6,w:'ズドンッ'},s.x,s.y)}},
- hwk:{r:30,R:10,move(s){if(s.y>=-8)s.dead=1},draw:s=>hawk(s.x,s.y,1,Math.sign(s.vx)||1,1),hit(s,o){hurt(s.o,o,{dmg:4,stun:14,kb:3,w:'ザクッ'},s.x,s.y)}},
+ hwk:{r:30,R:10,move(s){if(s.y>=-8)s.dead=1},draw:s=>hawk(s.x,s.y,1,Math.sign(s.vx)||1,1),hit(s,o){hurt(s.o,o,{dmg:4,stun:14,kb:3,nog:1,w:'ザクッ'},s.x,s.y)}},
  gls:{r:24,R:7,move(s){s.vy+=.17;s.r+=.22;if(s.y>=-3){s.dead=1;burst(s.x,-4,5,['#d8f4ff','#fff'],3)}},draw:s=>{c.save();c.translate(s.x,s.y);c.rotate(s.r);path('#d8f4ffd0',2.5,()=>{c.moveTo(-11,7);c.lineTo(-3,-13);c.lineTo(12,3);c.lineTo(3,10);c.closePath()});c.restore()},hit(s,o){hurt(s.o,o,{dmg:3,stun:12,kb:2,env:1,w:'グサッ'},s.x,s.y)}}
 };
 const LV=[{wait:25,atk:.35,def:.12},{wait:14,atk:.6,def:.42},{wait:8,atk:.85,def:.74},{wait:2,atk:1,def:.95}],LN=['よわい','ふつう','つよい','めちゃつよ'];
@@ -515,7 +515,7 @@ function hurt(a,d,o,x,y){
   return'guard'}
  if(!o.env){a.hits=d.stun>0?a.hits+1:1;a.hitT=70}
  d.hp=Math.max(0,d.hp-o.dmg);d.stun=o.stun;d.act=null;d.dash=0;d.vx=dir*o.kb;if(o.up)d.vy=-o.up;
- if(!o.sup&&!o.env)a.ga=clamp(a.ga+o.dmg*1.5,0,100);d.ga=clamp(d.ga+o.dmg*1.1,0,100);
+ if(!o.sup&&!o.env&&!o.nog)a.ga=clamp(a.ga+o.dmg*1.5,0,100);d.ga=clamp(d.ga+o.dmg*1.1,0,100);
  G.stop=o.dmg>7?7:4;if(!calm)G.shake=Math.max(G.shake,o.dmg*.7);
  burst(x,y,10,['#fff','#ffc62b','#ff6a3a']);if(o.w)word(x,y-26,o.w,'#fff36b',o.dmg>7?32:25);sfx.hit();
  if(d.hp<=0)ko(a,d);
@@ -899,7 +899,7 @@ function naru(f,P){const v=f.alt,on=f.pow>0,h1=v?'#3fae6a':'#ff7a1c',s1=on?'#1c1
 function hawk(x,y,k,d,dive){c.save();c.translate(x,y);c.scale(d*k,k);if(dive)c.rotate(.75);const w=dive?-.5:Math.sin(G.frame*.35);path('#6b4423',2.5,()=>{c.moveTo(-4,-2);c.quadraticCurveTo(-22,-14-w*20,-46,-8-w*26);c.quadraticCurveTo(-26,4-w*8,-6,6)});path('#8a5a30',2.5,()=>{c.moveTo(-20,2);c.lineTo(-36,-3);c.lineTo(-34,8);c.closePath();c.ellipse(0,2,20,8.5,.08,0,7)});path('#8a5a30',2.5,()=>{c.moveTo(6,-3);c.quadraticCurveTo(0,-18-w*22,-22,-20-w*30);c.quadraticCurveTo(-12,-2-w*6,-8,5)});path('#fffaf0',2.5,()=>c.arc(18,-3,8,0,7));path('#ffc62b',2,()=>{c.moveTo(24,-6);c.lineTo(34,-1);c.lineTo(24,2);c.closePath()});path(INK,0,()=>c.arc(20,-5,1.9,0,7));c.restore()}
 /* ---------- アクセサリー ---------- ac：1 ぬいぐるみ、2 帽子、4 オーラ。hat は帽子のつばの高さ */
 function plush(x,y,k){c.save();c.translate(x,y);c.scale(k,k);path('#e8eef4',2.5,()=>{c.moveTo(-17,4);c.quadraticCurveTo(-28,-4,-29,5);c.quadraticCurveTo(-30,14,-17,10)});path('#f7fafc',2.5,()=>c.ellipse(0,2,20,13.5,-.12,0,7));path('#f7fafc',2.5,()=>c.arc(13,-7,12,0,7));path('#dfe7ee',2,()=>c.ellipse(4,13,8,4,.5,0,7));for(const e of[10,19])path(INK,0,()=>c.arc(e,-9,2.1,0,7));path(INK,0,()=>c.ellipse(15,-4,2.4,1.8,0,0,7));c.fillStyle='#ffb3b8';c.fillRect(5,-5,4,2.4);c.restore()}
-function cap(x,y,k,a=0){c.save();c.translate(x,y);c.rotate(a);c.scale(k,k);path('#1f56c0',3,()=>{c.moveTo(-24,2);c.quadraticCurveTo(-26,-27,0,-28);c.quadraticCurveTo(25,-27,24,2);c.closePath()});path('#163f90',3,()=>{c.moveTo(8,3);c.quadraticCurveTo(30,-3,45,4);c.quadraticCurveTo(44,10,24,8);c.lineTo(-23,6);c.lineTo(-24,1);c.closePath()});c.fillStyle='#fff';c.font=`400 19px ${FONT}`;c.textAlign='center';c.fillText('G',4,-5);c.restore()}
+function cap(x,y,k,a=0){c.save();c.translate(x,y);c.rotate(a);c.scale(k,k);path('#1f56c0',3,()=>{c.moveTo(-24,2);c.quadraticCurveTo(-26,-27,0,-28);c.quadraticCurveTo(25,-27,24,2);c.closePath()});path('#163f90',3,()=>{c.moveTo(8,3);c.quadraticCurveTo(30,-3,45,4);c.quadraticCurveTo(44,10,24,8);c.lineTo(-23,6);c.lineTo(-24,1);c.closePath()});c.fillStyle='#fff';c.font=`400 19px ${FONT}`;c.textAlign='center';c.fillText('D',4,-5);c.restore()}
 const HAT={suzuki:[3,-133,1],egg:[6,-109,1.12],castella:[2,-108,.92],soto:[4,-142,1]};
 function wear(f,P){const C=CH[f.ch],H=C.hat||HAT[C.id];if(f.ac&2)cap(H[0]+P.l*(C.id==='castella'?.86:1),H[1]+P.d,H[2],0);if(f.ac&1)plush(P.hb[0]+(C.id==='egg'?-6:-2),P.hb[1]+6,.95)}
 function aura(f){const T=CH[f.ch].tall;c.save();const g=c.createRadialGradient(0,-T*.45,8,0,-T*.45,T*.68);g.addColorStop(0,'#b45cff');g.addColorStop(.55,'#8a2be270');g.addColorStop(1,'#8a2be200');c.globalAlpha=.62+.12*Math.sin(G.frame*.12);c.fillStyle=g;c.fillRect(-T,-T*1.2,T*2,T*1.4);
@@ -1100,7 +1100,7 @@ const pname=i=>net?i===mine()?myName:net.opName:i?'':myName,pshow=i=>pname(i)||C
 const BAGK='eggbag',DAY0=4,MAP0=3; /* 最初から使えるキャラとマップの数 */
 const ITEMS=[
  {id:'plush',q:'N',p:22,ac:1,name:'アザラシのぬいぐるみ',use:'手に持つアクセサリー'},
- {id:'cap',q:'N',p:20,ac:2,name:'Gの青い帽子',use:'頭にかぶるアクセサリー'},
+ {id:'cap',q:'N',p:20,ac:2,name:'Dの青い帽子',use:'頭にかぶるアクセサリー'},
  {id:'m3',q:'R',p:15,map:3,name:'マップ「牢獄」',use:'マップ選びに追加'},
  {id:'kuro',q:'R',p:12,ch:4,name:'黒マスク',use:'新キャラ'},
  {id:'aura',q:'R',p:10,ac:4,name:'紫のオーラ',use:'体にまとうアクセサリー'},
@@ -1119,6 +1119,7 @@ const keepBag=()=>{bag.rev++;try{localStorage[BAGK]=JSON.stringify(bag)}catch(e)
 const hasCh=i=>i<DAY0||!!CH[i]&&bag.own.includes(CH[i].id),hasMap=i=>i<MAP0||bag.own.includes('m'+i),hard=()=>bag.cn.s2>=10;
 const myMaps=()=>MAPS.reduce((m,_,i)=>hasMap(i)?m|1<<i:m,0);
 /* 今えらべるマップ。ネット対戦では、2人のどちらかが持っていれば出る */
+const anyCh=()=>{const l=[...CH.keys()].filter(hasCh);return l[dice(l.length)]};
 const pool=()=>[...MAPS.keys()].filter(i=>hasMap(i)||net&&net.op&&(net.opMp>>i&1)),anyMap=()=>{const l=pool();return l[dice(l.length)]};
 function today(){const d=newDay();if(bag.day.d!==d)bag.day={d,s:[0,0,0,0],o:[0,0,0,0],cs:0,co:0};return bag.day}
 const dayMap=()=>newDay()%MAP0,dayCh=()=>newDay()%DAY0,NEED=[[5,3,1,1],[1,3,1,1]];
@@ -1295,12 +1296,12 @@ function sync2(){
  $('info').innerHTML=[0,1].map(i=>{const id=i&&solo?undefined:i&&!G.turn?undefined:p[i],C=CH[id],now=i===G.turn?' now':'',tag=i?G.mode==='cpu'?'CPU':'2P':'1P';
   if(!C)return`<div class="card${now}"><b><i>${solo?'相手':tag}</i>${id===null?'おまかせ':'？'}</b>${id===null?'<p>だれが来るかはお楽しみ</p>':`<p>${solo?'部屋で決まります':'次に選びます'}</p>`}</div>`;
   return`<div class="card${now}"><b><i>${solo?'':tag}</i>${C.name}</b>${bar('パワー',(C.p.dmg+C.k.dmg)/18)}${bar('スピード',C.speed/3.8)}${bar('リーチ',C.p.reach/90)}<p><em>技</em>${C.s.name}<br><em>必殺</em>${C.x.name}</p></div>`}).join('');
- $('grid').innerHTML=Array.from({length:n},(_,i)=>{const C=CH[i],q=!C&&i===CH.length&&rnd1,a=C&&p[0]===i,b=G.turn&&!solo&&(C?p[1]===i:q&&p[1]===null),lk=C&&!hasCh(i)&&!rnd1;
+ $('grid').innerHTML=Array.from({length:n},(_,i)=>{const C=CH[i],q=!C&&i===CH.length&&rnd1,a=C&&p[0]===i,b=G.turn&&!solo&&(C?p[1]===i:q&&p[1]===null),lk=C&&!hasCh(i);
   return`<button type="button" ${(C||q)&&!lk?`data-i="${q?-1:i}"`:'disabled'} class="${a?'p0 ':''}${b?'p1 ':''}${lk?'lk':''}" aria-label="${C?C.name:q?'おまかせ':'追加予定'}">${C?`<img alt="" src="${faceURL[i]}">`:q?'おまかせ':'<span class="q">？</span>'}${a?'<s>1P</s>':''}${b?`<s class="b">${G.mode==='cpu'?'CPU':'2P'}</s>`:''}</button>`}).join('');
 }
 const faceURL=faces.map(e=>e.toDataURL());
 $('grid').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;audio();sfx.cur();G.pick[G.turn]=i<0?null:i;save();sync2();music()};
-$('sok').onclick=()=>{audio();sfx.ok();if(G.mode==='net'){if(net)net.r.presence({ch:G.pick[0]}).catch(()=>{});lobby();return}if(!G.turn){G.turn=1;if(G.mode==='duo'&&(G.pick[1]===null||!hasCh(G.pick[1])))G.pick[1]=0;sync2();return}mapPick()};
+$('sok').onclick=()=>{audio();sfx.ok();if(G.mode==='net'){if(net)net.r.presence({ch:G.pick[0]}).catch(()=>{});lobby();return}if(!G.turn){G.turn=1;if(G.pick[1]!==null&&!hasCh(G.pick[1]))G.pick[1]=0;if(G.mode==='duo'&&(G.pick[1]===null||!hasCh(G.pick[1])))G.pick[1]=0;sync2();return}mapPick()};
 $('sback').onclick=()=>{sfx.cur();if(G.turn){G.turn=0;sync2()}else if(net)lobby();else title()};
 for(const i of[0,1,2,3])$('l'+i).onclick=()=>{G.lv=i;sfx.cur();save();sync2()};
 
@@ -1328,7 +1329,7 @@ function countVote(q){const N=net,V=N.vt;if(!V||V.r!==null||G.scr!=='map')return
  else{const v=q.vt;if(!Array.isArray(v)||v[0]!==V.k)return;V.end=Date.now()+clamp(+v[1]||0,0,15)*1000;if(ok(v[3]))V.me=v[3];if(ok(v[2])){if(V.op===null)sfx.cur();V.op=v[2]}if(ok(v[4]))V.r=v[4]}
  V.r===null?ballot():reveal()}
 function fight(){
- if(net&&!net.host)return;audio();G.paused=false;G.round=1;const a=G.pick[0],b=net?net.opCh:G.warm?dice(CH.length):G.pick[1]??Math.random()*CH.length|0;
+ if(net&&!net.host)return;audio();G.paused=false;G.round=1;const a=G.pick[0],b=net?net.opCh:G.warm?anyCh():G.pick[1]??anyCh();
  setup(a,b);G.f.forEach(f=>{f.win=0;f.ga=0});G.show=[a,b];G.ph='vs';if(net){net.fault=false;net.vt=null;net.r.presence({vt:null}).catch(()=>{})}stake();show('fight');
 }
 function finish(){
@@ -1352,7 +1353,8 @@ $('m1').onclick=()=>{audio();sfx.ok();select('cpu')};$('m2').onclick=()=>{audio(
 if(window.claude){$('m6').hidden=$('m9').hidden=true;$('modes').className='few';$('mrow').className='row'}
 /* 更新履歴。新しいものを上に足す：[番号, 日時, 見出し, [内容…]] */
 const NEWS=[
- ['1.14','12/26 00:27','ガチャとミッション',['チケットで引く「たまごガチャ」を始めました','新キャラ「黒マスク」「鷹斬り」「野獣」「ナルマイ」','新マップ「牢獄」「学校」','アクセサリー「アザラシのぬいぐるみ」「Gの青い帽子」「紫のオーラ」','ミッションとプレゼントボックスを追加しました','ひとりで対戦に「めちゃつよ」を追加（「つよい」を10回倒すと解放）','卵のパンチとキックを少し強くしました','名前入力の「やめる」が効かない不具合を直しました']],
+ ['1.15','12/26 00:43','調整',['鷹斬りの鷹の攻撃では、必殺ゲージがたまらなくなりました','ひとりで対戦の相手は、持っているキャラだけになりました','青い帽子の文字をDに変えました']],
+ ['1.14','12/26 00:27','ガチャとミッション',['チケットで引く「たまごガチャ」を始めました','新キャラ「黒マスク」「鷹斬り」「野獣」「ナルマイ」','新マップ「牢獄」「学校」','アクセサリー「アザラシのぬいぐるみ」「Dの青い帽子」「紫のオーラ」','ミッションとプレゼントボックスを追加しました','ひとりで対戦に「めちゃつよ」を追加（「つよい」を10回倒すと解放）','卵のパンチとキックを少し強くしました','名前入力の「やめる」が効かない不具合を直しました']],
  ['1.13','12/25 23:08','カステラの当たり判定',['カステラの髪の毛に攻撃が当たらなくなりました']],
  ['1.12','12/25 23:00','更新履歴',['タイトルから、これまでの更新を見られるようにしました']],
  ['1.11','12/25 22:43','待ち時間のCPU戦',['オンライン対戦の相手をさがす間、CPUと対戦できます','カステラのホワイトアウトが長くなり、相手のスピードも封印します']],
