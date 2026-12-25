@@ -251,6 +251,7 @@ html.port #npad{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:46p
 #rank{overflow-y:auto;background:#22090af2}#rank .in{max-width:640px;margin:0 auto;display:grid;gap:10px}#rank p{margin:0;font-size:13.5px;line-height:1.55}
 #kbar{display:flex;justify-content:space-between;align-items:center}
 #kme{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px;border:3px solid var(--yolk);padding:9px 14px;font-weight:800}#kme b{font:400 26px/1.1 var(--big);color:var(--yolk)}
+#ktab{display:flex;gap:12px}#ktab .btn{min-height:44px;padding:0 20px;font-size:15px}#ktab .btn[aria-selected=true]{background:var(--yolk)}#kbar{gap:10px}#kme b small{font:800 13px/1 "M PLUS Rounded 1c",sans-serif;margin-left:3px}
 #rank #kmsg{font-weight:800;color:var(--yolk)}#rank #kmsg:empty{display:none}
 #klist{list-style:none;margin:0;padding:0;display:grid;gap:5px}
 #klist li{display:grid;grid-template-columns:2.6em 38px minmax(0,1fr) auto 3.4em;gap:10px;align-items:center;background:#4a1a14;padding:5px 12px 5px 6px;font-variant-numeric:tabular-nums}
@@ -260,10 +261,9 @@ html.port #npad{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:46p
 #toast{position:absolute;z-index:9;left:50%;top:calc(10px + var(--t));transform:translateX(-50%);width:max-content;max-width:88%;margin:0;padding:10px 16px;background:#22090af2;border:3px solid var(--yolk);font-weight:800;font-size:15px;text-align:center;pointer-events:none}
 </style>
 <section id="rank" class="scr" hidden>
-  <div class="in"><div id="kbar"><button type="button" class="btn back" id="kback"><span>もどる</span></button><h2>ランキング</h2></div>
+  <div class="in"><div id="kbar"><button type="button" class="btn back" id="kback"><span>もどる</span></button><div id="ktab" role="tablist"><button type="button" class="btn" role="tab" id="kw"><span>週間</span></button><button type="button" class="btn" role="tab" id="ka"><span>通算</span></button></div><h2>ランキング</h2></div>
   <div id="kme"></div><p id="kmsg" role="status"></p><ol id="klist"></ol>
-  <p>「オンライン対戦」で勝つとレートが上がり、負けると下がります。最初は1000で、強い相手に勝つほど大きく上がります（勝ちのほうが大きく動きます）。レートが100上がるごとにチケット1枚、500ごとは3枚が、ミッションで1回だけもらえます。対戦の途中で「タイトルへ」を押すと負けになります。回線が切れても45秒以内なら続きから戻れます。戻らなければ、切れたほうが負けになります。</p>
-  <p>「オンライン対戦」を1回でもした人が、全員載ります（上位200人まで表示）。</p></div>
+  <p id="khow"></p></div>
 </section>
 <style>
 #move{overflow-y:auto;background:#22090af2}#move .in{max-width:720px;margin:0 auto;display:grid;gap:10px}#move p{margin:0;font-size:13.5px;line-height:1.5}#vhead{display:flex;justify-content:space-between;align-items:center}
@@ -1189,15 +1189,23 @@ for(const b of document.querySelectorAll('[data-home]'))b.onclick=()=>{sfx.cur()
    サーバーがないので、記録は端末ごとに持ち、ネット対戦でつながるたびに交換する。1件＝[番号,名前,キャラ,レート,勝,負,分,時刻]
    同じ人の記録は対戦数の多いほうを残す。自分の記録は、ほかの人から届いても上書きしない */
 const RKEY='eggrank',START=1000,RMAX=300,RSEND=200;
-const RK={me:null,all:new Map()},games=e=>e[4]+e[5]+e[6];
+const RK={wk:null,me:null,all:new Map()},games=e=>e[4]+e[5]+e[6];
 const okRec=a=>{if(!Array.isArray(a)||a.length!==8||typeof a[0]!=='string'||!/^[a-z0-9]{12}$/.test(a[0]))return null;const n=(v,b)=>Number.isInteger(v)&&v>=0&&v<=b;
  if(!n(a[2],CH.length-1)||!n(a[3],4000)||!n(a[4],99999)||!n(a[5],99999)||!n(a[6],99999)||!Number.isFinite(a[7])||a[7]<0)return null;return[a[0],clean(a[1]),a[2],a[3],a[4],a[5],a[6],Math.min(a[7],Date.now())]};
-try{const v=JSON.parse(localStorage[RKEY]||'{}');RK.me=okRec(v.me);for(const a of Array.isArray(v.all)?v.all:[]){const e=okRec(a);if(e)RK.all.set(e[0],e)}}catch(e){}
+try{const v=JSON.parse(localStorage[RKEY]||'{}');RK.me=okRec(v.me);RK.wk=okWk(v.wk);for(const a of Array.isArray(v.all)?v.all:[]){const e=okRec(a);if(e)RK.all.set(e[0],e)}}catch(e){}
 if(!RK.me)RK.me=[[...crypto.getRandomValues(new Uint8Array(12))].map(b=>(b%36).toString(36)).join(''),myName,0,START,0,0,0,0];
 const latest=()=>[...RK.all.values()].sort((a,b)=>b[7]-a[7]);
-function keepRank(){if(RK.all.size>RMAX)RK.all=new Map(latest().slice(0,RMAX).map(e=>[e[0],e]));try{localStorage[RKEY]=JSON.stringify({me:RK.me,all:[...RK.all.values()]})}catch(e){}}
+function keepRank(){if(RK.all.size>RMAX)RK.all=new Map(latest().slice(0,RMAX).map(e=>[e[0],e]));try{localStorage[RKEY]=JSON.stringify({me:RK.me,wk:RK.wk,all:[...RK.all.values()]})}catch(e){}}
 keepRank();
 const mineRec=()=>{RK.me[1]=myName;return RK.me};
+/* ---------- 週間レート ----------
+   レート（me[3]）は週ごと。毎週月曜の朝5時（日本時間）に1000へ戻る。勝敗の数（me[4]〜[6]）は通算でずっと残る
+   RK.wk＝[週番号,今週の勝,負,分]。サーバーへは、印（k）の頭に「週.勝.負.分.」を付けて送る（規則を変えずに済むように） */
+const WEEK1=2973; /* この仕組みを始めた週（2026/12/21〜）。それまでの成績はすべてこの週のもの */
+const weekNo=(t=Date.now())=>Math.floor((Math.floor((t+4*36e5)/864e5)+3)/7);
+const okWk=v=>Array.isArray(v)&&v.length===4&&v.every(x=>Number.isInteger(x)&&x>=0&&x<1e5)?v:null;
+/* 週が変わっていたらレートを戻す。戻したら true */
+function roll(){const W=weekNo(),m=RK.me;if(RK.wk&&RK.wk[0]===W)return false;if(!RK.wk&&W===WEEK1){RK.wk=[W,m[4],m[5],m[6]];keepRank();return false}RK.wk=[W,0,0,0];m[3]=START;keepRank();return true}
 /* 届いた記録を取りこむ */
 function hear(list){const N=net;if(!N)return;let hit=false;for(const a of list.slice(0,RSEND)){const e=okRec(a);if(!e||e[0]===RK.me[0]||!games(e))continue;
   if(e[0]!==N.opId&&(N.heard=(N.heard||0)+1)>RSEND)continue; /* 1回の接続で受け取る数に上限をつける */
@@ -1206,12 +1214,12 @@ function hear(list){const N=net;if(!N)return;let hit=false;for(const a of list.s
 function tell(N,only){if(!N.r.gossip)return;const l=(games(RK.me)?[mineRec()]:[]).concat(only?[]:latest().slice(0,RSEND-1));for(let i=0;i<l.length;i+=40)N.r.gossip(l.slice(i,i+40))}
 const card=()=>({rk:1,id:RK.me[0],rt:RK.me[3]});
 /* 試合の始まりで両者のレートを控え、終わったら1回だけ動かす。score：勝ち1、引き分け0.5、負け0 */
-function stake(){const N=net;if(!N||!G.mm)return;N.bet=N.opId&&N.opId!==RK.me[0]?[RK.me[3],N.opRt]:null;pend()}
+function stake(){const N=net;if(!N||!G.mm)return;if(!N.bet)roll();N.bet=N.opId&&N.opId!==RK.me[0]?[RK.me[3],N.opRt]:null;pend()}
 function settle(score){const N=net,b=N&&N.bet;if(!b)return'';N.bet=null;const t=rate(b,score,G.pick[0]);N.r.presence(card()).catch(()=>{});tell(N,true);return t}
 /* レートの動き。勝ちは最大32（互角なら20）、負けは最大28（互角なら14）で、上がりやすくしてある。
    データベースの規則が「1000±32×試合数」までしか受け付けないので、1試合で32を超えて動かさない */
 function move(b,score){const d=score-1/(1+10**((b[1]-b[0])/400));return d>0?Math.min(32,Math.max(score===1?5:0,Math.round(40*d))):Math.round(28*d)}
-function rate(b,score,ch){unpend();const m=RK.me,old=m[3];m[3]=clamp(b[0]+move(b,score),0,4000);m[score===1?4:score?6:5]++;m[2]=okCh(ch);m[7]=Date.now();mineRec();keepRank();push();onlineEnd(score===1,okCh(ch));const d=m[3]-old;return`レート ${old} → ${m[3]}（${d>0?'+':d<0?'':'±'}${d}）`}
+function rate(b,score,ch){unpend();roll();const m=RK.me,old=m[3],q=score===1?4:score?6:5;m[3]=clamp(old+move([old,b[1]],score),0,4000);m[q]++;RK.wk[q-3]++;m[2]=okCh(ch);m[7]=Date.now();mineRec();keepRank();push();onlineEnd(score===1,okCh(ch));const d=m[3]-old;return`レート ${old} → ${m[3]}（${d>0?'+':d<0?'':'±'}${d}）`}
 /* 対戦中の印を端末に残す。結果が出ないまま消えた（タブを閉じた・電源が切れた）なら、次に開いたとき負けにする */
 const unpend=()=>{try{localStorage.removeItem(RKEY+'bet')}catch(e){}};
 function pend(){const N=net;if(N&&N.bet)try{localStorage[RKEY+'bet']=JSON.stringify({b:N.bet,ch:G.pick[0],t:Date.now()})}catch(e){}}
@@ -1227,14 +1235,16 @@ const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>(b%36).toStri
 const CK={key:'',reg:false,sent:''};try{const v=JSON.parse(localStorage[RKEY+'key']||'{}');if(/^[a-z0-9]{24}$/.test(v.key)){CK.key=v.key;CK.reg=!!v.reg;CK.sent=String(v.sent||'')}}catch(e){}
 if(!CK.key)CK.key=rid(24);const keepKey=()=>{try{localStorage[RKEY+'key']=JSON.stringify(CK)}catch(e){}};keepKey();
 async function cloud(path,opt){const c=new AbortController(),z=setTimeout(()=>c.abort(),9000);try{const q=await fetch(CLOUD+path,{...opt,signal:c.signal,cache:'no-store'});return{ok:q.ok,status:q.status,v:await q.json()}}finally{clearTimeout(z)}}
-const toRec=(id,o)=>o&&typeof o==='object'?okRec([id,o.n,Number.isInteger(o.c)&&o.c<CH.length?o.c:0,o.r,o.w,o.l,o.d,o.t]):null;
-const stamp=()=>mineRec().slice(0,7).join('|');
+function toRec(id,o){if(!o||typeof o!=='object')return null;const e=okRec([id,o.n,Number.isInteger(o.c)&&o.c<CH.length?o.c:0,o.r,o.w,o.l,o.d,o.t]);if(!e)return null;
+ const q=/^(\d+)\.(\d+)\.(\d+)\.(\d+)\./.exec(o.k);e.wk=q?okWk(q.slice(1).map(Number)):weekNo(e[7])===WEEK1?[WEEK1,e[4],e[5],e[6]]:null;return e}
+const stamp=()=>mineRec().slice(0,7).join('|')+'|'+(RK.wk||[]).join('.');
 let pushing=null,renamed=false;
 /* 自分の成績を送る。前と同じなら送らない。失敗したら次に開いたときや次の試合でまた送る */
 function push(){if(!CLOUD||bag.dev||!games(RK.me)||CK.sent===stamp())return Promise.resolve();return pushing=pushing||send().catch(()=>{}).finally(()=>{pushing=null})}
 async function send(){
+ roll();
  for(let n=0;n<4&&CK.sent!==stamp();n++){
-  const m=mineRec(),st=stamp(),id=m[0],k=rid(12),body=reg=>JSON.stringify({...(reg?{['key/'+id]:CK.key}:{}),['rank/'+id]:{n:m[1],c:m[2],r:m[3],w:m[4],l:m[5],d:m[6],t:{'.sv':'timestamp'},k},['proof/'+id]:CK.key+k}),go=reg=>cloud('/.json',{method:'PATCH',body:body(reg)});
+  const m=mineRec(),st=stamp(),id=m[0],k=[...RK.wk,rid(5)].join('.').slice(0,20),body=reg=>JSON.stringify({...(reg?{['key/'+id]:CK.key}:{}),['rank/'+id]:{n:m[1],c:m[2],r:m[3],w:m[4],l:m[5],d:m[6],t:{'.sv':'timestamp'},k},['proof/'+id]:CK.key+k}),go=reg=>cloud('/.json',{method:'PATCH',body:body(reg)});
   let q=await go(!CK.reg);if(!q.ok&&q.status===401){CK.reg=!CK.reg;q=await go(!CK.reg)}
   if(q.ok){CK.reg=true;if(RK.me[0]===id)CK.sent=st;keepKey();continue}
   if(q.status!==401)return;
@@ -1242,26 +1252,37 @@ async function send(){
   CK.reg=false;const g=await cloud(`/rank/${id}.json`);if(renamed||!g.ok||!g.v)return;renamed=true;RK.me[0]=rid(12);CK.key=rid(24);keepRank();keepKey()}
 }
 /* 開いたとき：サーバーのほうが対戦数が多ければ（別の端末で続きを遊んだなど）、そちらに合わせる */
-async function syncMe(){if(!CLOUD)return;if(games(RK.me))try{const id=RK.me[0],q=await cloud(`/rank/${id}.json`),e=q.ok&&toRec(id,q.v);if(e&&RK.me[0]===id&&games(e)>games(RK.me)&&!(net&&net.bet)){e[1]=myName;RK.me=e;keepRank()}}catch(e){}return push()}
+async function syncMe(){roll();if(!CLOUD)return;if(games(RK.me))try{const id=RK.me[0],q=await cloud(`/rank/${id}.json`),e=q.ok&&toRec(id,q.v);if(e&&RK.me[0]===id&&games(e)>games(RK.me)&&!(net&&net.bet)){e[1]=myName;RK.wk=e.wk;RK.me=[...e];roll();keepRank()}}catch(e){}return push()}
 let board=null,boardT=0;
 async function load(){if(!CLOUD)return;const t=++boardT;if(!board)$('kmsg').textContent='読みこんでいます…';
- try{await push();const q=await cloud('/rank.json?orderBy=%22r%22&limitToLast=200');if(!q.ok)throw 0;if(t!==boardT)return;board=Object.entries(q.v||{}).map(([id,o])=>toRec(id,o)).filter(e=>e&&games(e)&&e[0]!=='testtesttest');$('kmsg').textContent=board.length?'':'まだだれも載っていません。オンライン対戦で一番乗りしよう！'}
+ try{await push();const q=await cloud('/rank.json?orderBy=%22r%22&limitToLast=1000');if(!q.ok)throw 0;if(t!==boardT)return;board=Object.entries(q.v||{}).map(([id,o])=>toRec(id,o)).filter(e=>e&&games(e)&&e[0]!=='testtesttest');$('kmsg').textContent=''}
  catch(e){if(t!==boardT)return;$('kmsg').textContent=board?'新しい順位を読みこめませんでした。':'つながらないので、この端末にある記録だけを表示しています。'}
  if(G.scr==='rank')ranking()}
-setInterval(()=>{if(G.scr==='rank'&&!document.hidden)load()},15000);
+setInterval(()=>{if(G.scr==='rank'&&!document.hidden)load()},20000);
+let ktab='w';
 function ranking(){
- const full=!!board&&board.length>=200,m=RK.me,l=[...(games(m)?[mineRec()]:[]),...(board||RK.all).values()].filter((e,i,a)=>!i||e[0]!==m[0]||!games(m)).sort((a,b)=>b[3]-a[3]||games(b)-games(a)||(a[0]<b[0]?-1:1)),at=e=>1+l.filter(x=>x[3]>e[3]).length,box=$('kme'),el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e},far=full&&at(m)>200;
- box.replaceChildren(el('span',myName||'あなた'),el('b',m[3]),el('span',games(m)?`${far?'200位より下':at(m)+'位'}（${full?'200人以上':l.length+'人中'}）　${m[4]}勝 ${m[5]}敗${m[6]?` ${m[6]}分`:''}`:'まだオンライン対戦をしていません'));
- const show=l.slice(0,200);if(games(m)&&!show.includes(m))show.push(m);
- $('klist').replaceChildren(...show.map(e=>{const li=document.createElement('li'),g=new Image();g.src=faceURL[e[2]];g.alt=CH[e[2]].name;if(e===m)li.className='me';li.append(el('i',e===m&&far?'—':at(e)),g,el('b',e[1]||(e===m?'あなた':'名前なし')),el('span',`${e[4]}勝 ${e[5]}敗`),el('u',e[3]));return li}));
+ roll();const W=weekNo(),wk=ktab==='w',m=RK.me;mineRec();m.wk=RK.wk;const wg=e=>e.wk&&e.wk[0]===W?e.wk[1]+e.wk[2]+e.wk[3]:0;
+ for(const e of RK.all.values())if(!e.wk&&weekNo(e[7])===W&&W===WEEK1)e.wk=[W,e[4],e[5],e[6]];
+ const val=e=>wk?e[3]:e[4],tie=e=>wk?e.wk[1]-e.wk[2]:e[4]/Math.max(1,games(e)),mine=wk?wg(m):games(m);
+ const l=[...(mine?[m]:[]),...[...(board||RK.all).values()].filter(e=>e[0]!==m[0]&&(wk?wg(e):games(e)))].sort((a,b)=>val(b)-val(a)||tie(b)-tie(a)||(a[0]<b[0]?-1:1)),at=e=>1+l.filter(x=>val(x)>val(e)).length,box=$('kme'),el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e},wl=(w,x,d)=>`${w}勝 ${x}敗${d?` ${d}分`:''}`;
+ for(const[id,k]of[['kw','w'],['ka','a']])$(id).setAttribute('aria-selected',ktab===k);
+ const big=el('b',val(m));if(!wk)big.append(el('small','勝'));
+ box.replaceChildren(el('span',myName||'あなた'),big,el('span',mine?`${at(m)}位（${l.length}人中）　${wk?'今週 '+wl(...RK.wk.slice(1)):`${wl(m[4],m[5],m[6])}　勝率${Math.round(m[4]/games(m)*100)}%`}`:wk?'今週はまだオンライン対戦をしていません':'まだオンライン対戦をしていません'));
+ const show=l.slice(0,200);if(mine&&!show.includes(m))show.push(m);
+ $('klist').replaceChildren(...show.map(e=>{const li=document.createElement('li'),g=new Image();g.src=faceURL[e[2]];g.alt=CH[e[2]].name;if(e===m)li.className='me';li.append(el('i',at(e)),g,el('b',e[1]||(e===m?'あなた':'名前なし')),el('span',wk?wl(e.wk[1],e.wk[2],0):`${e[5]}敗　勝率${Math.round(e[4]/games(e)*100)}%`),el('u',wk?e[3]:e[4]+'勝'));return li}));
+ const left=Math.ceil((((W+1)*7-3)*864e5-4*36e5-Date.now())/36e5);
+ $('khow').textContent=wk?`今週のレートの順位です。毎週月曜の朝5時に、全員1000からやり直しになります（あと${left>=48?Math.floor(left/24)+'日':left+'時間'}）。オンライン対戦で勝つと上がり、負けると下がります。強い相手に勝つほど大きく上がります。レートが100上がるごとにチケット1枚、500ごとは3枚が、ミッションで1回だけもらえます。`:'これまでのオンライン対戦の勝利数の順位です。リセットされません。同じ勝利数なら、勝率の高い人が上に並びます。';
+ $('khow').textContent+='途中で「タイトルへ」を押すと負けになります。回線が切れても45秒以内なら続きから戻れます。戻らなければ、切れたほうが負けになります。';
+ if(!l.length&&board&&!$('kmsg').textContent)$('kmsg').textContent=wk?'今週はまだだれも載っていません。オンライン対戦で一番乗りしよう！':'まだだれも載っていません。';else if(l.length&&/載っていません/.test($('kmsg').textContent))$('kmsg').textContent='';
 }
+$('kw').onclick=()=>{ktab='w';sfx.cur();$('kmsg').textContent='';ranking()};$('ka').onclick=()=>{ktab='a';sfx.cur();$('kmsg').textContent='';ranking()};
 setTimeout(()=>{let q;try{q=sessionStorage.eggnet}catch(e){}if(!q)overdue();syncMe().finally(()=>{if(!bag.dev&&RK.me[3]>bag.peak){bag.peak=RK.me[3];keepBag()}})},1500);
 $('m9').onclick=()=>{audio();sfx.ok();ranking();show('rank');load()};$('kback').onclick=()=>{sfx.cur();title()};
 /* ---------- データ引き継ぎ ---------- コード＝TAMAGO1.<中身>.<打ちまちがい検査> */
 {const sum=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36)};
- const pack=()=>{const b=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify([mineRec(),vol,+bgmOn,+sound,G.pick[0],fxv,1,CK.key,+CK.reg,bag])))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');return`TAMAGO${bag.dev?2:1}.${b}.${sum(b)}`};
+ const pack=()=>{const b=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify([mineRec(),vol,+bgmOn,+sound,G.pick[0],fxv,1,CK.key,+CK.reg,bag,RK.wk])))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');return`TAMAGO${bag.dev?2:1}.${b}.${sum(b)}`};
  const unpack=t=>{const m=/TAMAGO[12]\.([\w-]+)\.([0-9a-z]+)/.exec(String(t).normalize('NFKC').replace(/\s/g,''));if(!m||sum(m[1])!==m[2])return null;
-  try{const v=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))),me=okRec(v[0]);const L=n=>Number.isInteger(n)&&!v[6]?rescale(n):n;return me&&{me,vol:L(v[1]),bgm:!!v[2],snd:!!v[3],ch:v[4],fx:L(v[5]),key:/^[a-z0-9]{24}$/.test(v[7])?v[7]:'',reg:!!v[8],bag:v[9]?cleanBag(v[9]):null}}catch(e){return null}};
+  try{const v=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))),me=okRec(v[0]);const L=n=>Number.isInteger(n)&&!v[6]?rescale(n):n;return me&&{me,vol:L(v[1]),bgm:!!v[2],snd:!!v[3],ch:v[4],fx:L(v[5]),key:/^[a-z0-9]{24}$/.test(v[7])?v[7]:'',reg:!!v[8],bag:v[9]?cleanBag(v[9]):null,wk:okWk(v[10])}}catch(e){return null}};
  const OLDK=BAGK+'old',tell=t=>{$('vmsg').textContent=t},el=$('vin');let sure='',undo=false;$('vold').onclick=()=>{let q='';try{q=localStorage[OLDK]||''}catch(e){}if(!unpack(q)){sfx.cur();return tell('元のデータが見つかりませんでした。')}el.value=q;undo=true;$('vgo').onclick();if(!bag.dev)try{localStorage.removeItem(OLDK)}catch(e){}};if(coarse)el.inputMode='none';
  const what=e=>`${e[1]||'名前なし'}（レート ${e[3]}、${e[4]}勝 ${e[5]}敗）`;
  const open=()=>{sure='';el.value='';label('vgo','引き継ぐ');$('vout').value=pack();{let q='';try{q=localStorage[OLDK]||''}catch(e){}$('vold').hidden=!bag.dev||!q}tell(`この端末のデータ：${what(mineRec())}`)};
@@ -1274,7 +1295,7 @@ $('m9').onclick=()=>{audio();sfx.ok();ranking();show('rank');load()};$('kback').
   const same=v.me[0]===RK.me[0];
   const dev=v.bag&&v.bag.dev;if(dev&&!bag.dev)try{localStorage[OLDK]=pack()}catch(e){return tell('元のデータを保存できないので、中止しました。')}
   if(!dev&&!back&&!same&&(games(RK.me)||bag.own.length||bag.tk)&&sure!==el.value){sfx.cur();sure=el.value;label('vgo','上書きする');return tell(`この端末の成績 ${what(mineRec())} は消えて、${what(v.me)} になります。チケットやガチャの持ち物も入れかわります。よければ「上書きする」を押してください。`)}
-  const old=same&&games(RK.me)>games(v.me);if(!old)RK.me=v.me;RK.all.delete(RK.me[0]);if(v.key){CK.key=v.key;CK.reg=v.reg;CK.sent=''}else if(!same){CK.key=rid(24);CK.reg=false;CK.sent=''}keepKey();setTimeout(syncMe);myName=v.me[1];try{localStorage.eggname=myName}catch(e){}keepRank();
+  const old=same&&games(RK.me)>games(v.me);if(!old){RK.me=v.me;RK.wk=v.wk;roll()}RK.all.delete(RK.me[0]);if(v.key){CK.key=v.key;CK.reg=v.reg;CK.sent=''}else if(!same){CK.key=rid(24);CK.reg=false;CK.sent=''}keepKey();setTimeout(syncMe);myName=v.me[1];try{localStorage.eggname=myName}catch(e){}keepRank();
   if(v.bag&&(dev||back||!same||v.bag.rev>=bag.rev)){bag=v.bag;keepBag()}G.pick[0]=hasCh(okCh(v.ch))?okCh(v.ch):0;save();if(Number.isInteger(v.vol)){vol=clamp(v.vol,0,10);volume(0);try{localStorage.eggvol4=vol}catch(e){}}if(Number.isInteger(v.fx)){fxv=clamp(v.fx,0,10);fxVolume(0);try{localStorage.eggfxv2=fxv}catch(e){}}if(v.bgm!==bgmOn)$('m5').onclick();if(v.snd!==sound)$('snd').onclick();label('ename',myName||'付けていません');
   sfx.ok();el.blur();open();tell(old?`この端末のほうが新しい成績だったので、成績はそのままにしました：${what(RK.me)}`:dev?'テスト用データに切りかえました。元のデータは取ってあるので、下のボタンで戻せます。':`${back?'元のデータに戻しました！':'引き継ぎました！'} ${what(RK.me)}`)}}
 /* 名前の入力。スマホはゲーム内の文字盤で横画面のまま打てる。漢字だけは端末のキーボードを使うので、その間は端末の向きに戻す */
@@ -1367,6 +1388,7 @@ $('m1').onclick=()=>{audio();sfx.ok();select('cpu')};$('m2').onclick=()=>{audio(
 if(window.claude){$('m6').hidden=$('m9').hidden=true;$('modes').className='few';$('mrow').className='row'}
 /* 更新履歴。新しいものを上に足す：[番号, 日時, 見出し, [内容…]] */
 const NEWS=[
+ ['1.21','12/26 01:53','週間ランキングと通算ランキング',['週間はレートの順位。毎週月曜の朝5時に全員1000へリセットされます','通算はこれまでの勝利数の順位で、リセットされません','今のレートは、今週のレートとしてそのまま続きます']],
  ['1.20','12/26 01:32','必殺技の調整',['必殺ゲージがたまる速さを、およそ3分の2にしました','お互いが同時に必殺技を出すと、どちらも最後まで効果が出ます','相手が必殺技を出す直前は、総統の「瞬間移動」が使えません','鷹斬りの掛け声が「うるさーい！」になりました']],
  ['1.19','12/26 01:22','レート報酬',['レートが上がりやすくなりました（互角の相手なら勝ち+20、負け-14）','レートが100上がるごとにチケット1枚、500ごとは3枚。1つにつき1回だけもらえます','野獣の「渾身のパンチ」でつかめる範囲が広がりました','卵の「ヌンチャク銃」は、弾が遠くへ飛ぶほど威力が落ちます']],
  ['1.18','12/26 01:07','更新のお知らせ',['新しい版が出ると、タイトルの左上に更新ボタンが出ます']],
