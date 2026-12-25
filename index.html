@@ -379,7 +379,7 @@ const CH=[
    if(A.k==='s'){if(t<14){p.hf=[-24,-118];p.l=-11}else if(t<24){p.hf=[50,-88];p.l=13}}
    else if(t<14){p.ff=[22,-50];p.hf=[30,-124];p.hb=[-26,-124];p.l=-8}else{p.d=16;p.ff=[28,0];p.fb=[-26,0];p.hf=[32,-44];p.hb=[-30,-52]}},
   draw:(f,P)=>boss(f,P)},
- {id:'egg',name:'卵',col:'#2f8f9d',dark:'#17525c',speed:3.2,tall:146,bust:[5,-84,1.12],cut:205,
+ {id:'egg',name:'卵',col:'#2f8f9d',dark:'#17525c',speed:3.2,jump:1.25,tall:146,bust:[5,-84,1.12],cut:205,
   p:{dur:23,on:7,off:10,reach:74,dmg:6,stun:18,kb:4,w:'ビシッ'},
   k:{dur:29,on:9,off:13,reach:62,dmg:8,stun:21,kb:7,w:'ドカッ'},
   s:{name:'ヌンチャク銃',note:'3連射。遠いほど威力が落ちる',dur:40,cd:85,far:130,run(f,o,A){if([12,19,26].includes(A.t)){shoot(f,'bul',74,-88,11.5,0);burst(f.x+f.face*74,f.y-88,4,['#fff36b','#ff9d1c'],3);sfx.shot()}}},
@@ -549,7 +549,7 @@ function update(f,o){
  if(f.stun>0){f.stun=Math.max(0,f.stun-(fast?2:1));f.vx*=.88}
  else if(f.act){
   /* 必殺のほかは、攻撃の途中でもジャンプできる。左右を入れていればその向きに跳ぶ */
-  if(free&&f.y===0&&f.buf.u&&f.act.k!=='x'){delete f.buf.u;f.vy=-JUMP;f.vx=((h.r?1:0)-(h.l?1:0))*CH[f.ch].speed*WALK*drag(f);sfx.jump()}
+  if(free&&f.y===0&&f.buf.u&&f.act.k!=='x'){delete f.buf.u;f.vy=-JUMP*(CH[f.ch].jump||1);f.vx=((h.r?1:0)-(h.l?1:0))*CH[f.ch].speed*WALK*drag(f);sfx.jump()}
   else if(f.y===0)f.vx*=.7;
   act(f,o);if(fast&&f.act)act(f,o)}
  else if(free){
@@ -558,10 +558,10 @@ function update(f,o){
   for(const k of['x','s','k','p'])if(f.buf[k]&&start(f,k)){delete f.buf[k];f.dash=0;did=true;break}
   if(!did){
    if(f.buf.d&&f.y===0&&!f.dash&&!f.seal&&f.dg>=DASHC){delete f.buf.d;f.dg-=DASHC;f.dash=DASHT;f.dd=h.r?1:h.l?-1:f.face;sfx.dash();burst(f.x-f.dd*18,f.y-6,7,['#fff','#ffe3b0'],4)}
-   if(f.dash>0&&f.y===0){f.dash--;f.vx=f.dd*(DASHV+CH[f.ch].speed)*(f.slow>0?.6:1);f.walk+=.5;if(f.buf.u){delete f.buf.u;f.dash=0;f.vy=-JUMP;sfx.jump()}}
+   if(f.dash>0&&f.y===0){f.dash--;f.vx=f.dd*(DASHV+CH[f.ch].speed)*(f.slow>0?.6:1);f.walk+=.5;if(f.buf.u){delete f.buf.u;f.dash=0;f.vy=-JUMP*(CH[f.ch].jump||1);sfx.jump()}}
    else if(h.g&&f.y===0&&!f.brk){f.guard=true;f.vx*=.6;f.gg-=.12;if(f.gg<=0){f.gg=0;f.brk=true;f.gw=70;f.guard=false;word(f.x,f.y-140,'ガード切れ','#8fe0ff',22)}}
    else{const m=(h.r?1:0)-(h.l?1:0);f.vx=m*CH[f.ch].speed*WALK*drag(f);f.walk+=Math.abs(f.vx)*.09*Math.sign(m*f.face||1);
-    if(f.buf.u&&f.y===0){delete f.buf.u;f.vy=-JUMP;sfx.jump()}}
+    if(f.buf.u&&f.y===0){delete f.buf.u;f.vy=-JUMP*(CH[f.ch].jump||1);sfx.jump()}}
   }
   if(f.y===0)f.ga=clamp(f.ga+.022,0,100);
  }else f.vx*=.8;
@@ -969,7 +969,9 @@ function render(){
 /* ナルマイの殺し屋化：背景だけを暗くする */
 let gloom=0;
 function scene(){
- const{VW,VH}=G,ttl=G.ph==='title',gy=(ttl||G.ph==='end')&&VH>VW?VH*(ttl?.56:.55):VH-(VH>420?66:G.split?26:G.edge?62:44),[a,b]=G.f;
+ const{VW,VH}=G,ttl=G.ph==='title',[a,b]=G.f;let gy=(ttl||G.ph==='end')&&VH>VW?VH*(ttl?.56:.55):VH-(VH>420?66:G.split?26:G.edge?62:44);
+ /* 高く跳んだら、頭が切れないぶんだけ景色ごと下げる */
+ if(!ttl&&G.ph!=='end')gy+=clamp(Math.max(...G.f.map(f=>CH[f.ch].tall-f.y))+6-gy,0,Math.max(0,VH-gy-16));
  const q=calm?0:G.shake;c.save();if(q>.4)c.translate(rnd(-q,q),rnd(-q,q)*.7);
  stage(gy);gloom=lerp(gloom,G.f.some(f=>CH[f.ch].dark2&&(f.pow>0||f.act&&f.act.k==='x'&&f.act.t>8))&&G.ph==='fight'?1:0,.12);if(gloom>.02){c.fillStyle=`rgba(12,2,18,${.72*gloom})`;c.fillRect(-20,-20,VW+40,VH+40);const g=c.createLinearGradient(0,0,0,gy);g.addColorStop(0,`rgba(150,0,24,${.4*gloom})`);g.addColorStop(1,'rgba(150,0,24,0)');c.fillStyle=g;c.fillRect(-20,-20,VW+40,gy+20)}
  c.save();c.translate(-G.cam,gy);
@@ -1388,6 +1390,7 @@ $('m1').onclick=()=>{audio();sfx.ok();select('cpu')};$('m2').onclick=()=>{audio(
 if(window.claude){$('m6').hidden=$('m9').hidden=true;$('modes').className='few';$('mrow').className='row'}
 /* 更新履歴。新しいものを上に足す：[番号, 日時, 見出し, [内容…]] */
 const NEWS=[
+ ['1.22','12/26 02:43','卵のジャンプが高くなった',['卵だけ、ジャンプの高さが約1.5倍になりました。相手を飛びこえやすくなります']],
  ['1.21','12/26 01:53','週間ランキングと通算ランキング',['週間はレートの順位。毎週月曜の朝5時に全員1000へリセットされます','通算はこれまでの勝利数の順位で、リセットされません','今のレートは、今週のレートとしてそのまま続きます']],
  ['1.20','12/26 01:32','必殺技の調整',['必殺ゲージがたまる速さを、およそ3分の2にしました','お互いが同時に必殺技を出すと、どちらも最後まで効果が出ます','相手が必殺技を出す直前は、総統の「瞬間移動」が使えません','鷹斬りの掛け声が「うるさーい！」になりました']],
  ['1.19','12/26 01:22','レート報酬',['レートが上がりやすくなりました（互角の相手なら勝ち+20、負け-14）','レートが100上がるごとにチケット1枚、500ごとは3枚。1つにつき1回だけもらえます','野獣の「渾身のパンチ」でつかめる範囲が広がりました','卵の「ヌンチャク銃」は、弾が遠くへ飛ぶほど威力が落ちます']],
