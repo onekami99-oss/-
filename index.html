@@ -364,7 +364,7 @@ const CH=[
    if(A.k==='s'){p.hf=[36,-88];p.hb=[30,-80];p.l=3;p.ff=[22,0];p.fb=[-20,0]}
    else{p.d=5;p.ff=[24,0];p.fb=[-24,0];if(t<24){p.hf=[-2,-92];p.hb=[-22,-86];p.l=-7}else{p.hf=[50,-94];p.hb=[56,-80];p.l=5}}},
   draw:(f,P)=>egg(f,P),over:f=>{if(f.act&&f.act.k==='x')beam(f)}},
- {id:'castella',name:'カステラ',col:'#2f5bd0',dark:'#162c70',speed:3.7,tall:142,bust:[3,-92,1.7],cut:222,trail:true,
+ {id:'castella',name:'カステラ',col:'#2f5bd0',dark:'#162c70',speed:3.7,tall:142,head:100,bust:[3,-92,1.7],cut:222,trail:true,
   p:{dur:17,on:4,off:7,reach:50,dmg:4,stun:14,kb:3.4,w:'シュッ'},
   k:{dur:28,on:8,off:12,reach:58,dmg:7,stun:20,kb:6,w:'バシィッ'},
   s:{name:'カーフキック',note:'当たると足が鈍る',dur:34,cd:70,far:88,max:150,run(f,o,A){const t=A.t;if(t>=3&&t<=12)f.vx=f.face*9.4;
@@ -394,9 +394,9 @@ const DASHC=36,DASHT=11,DASHV=8.5,DASHUP=.3,BREAK=75,GBACK=30;
 const BLIND=200,SEAL=150,MISS=.15; /* 必殺はガードを貫通。ガード中だけこの確率で必殺まるごとミス */
 /* 飛び道具。hit が当たったときの処理、draw が絵 */
 const SHOT={
- egg:{r:34,move(s){s.vy+=EGGFALL;s.r+=.25;if(s.y>=0){s.dead=1;splat(s.x,-4)}},draw:s=>rotten(s.x,s.y,s.r),
+ egg:{r:34,R:9,move(s){s.vy+=EGGFALL;s.r+=.25;if(s.y>=0){s.dead=1;splat(s.x,-4)}},draw:s=>rotten(s.x,s.y,s.r),
   hit(s,o){splat(s.x,s.y);if(hurt(s.o,o,{dmg:6,stun:20,kb:4,w:'グチャッ'},s.x,s.y)==='hit'&&o.hp>0){o.poison=300;word(o.x,o.y-145,'毒！','#d9a4ff',34)}}},
- bul:{r:30,move(s){for(const e of G.shots)if(e.k==='egg'&&e.o!==s.o&&!e.dead&&Math.hypot(e.x-s.x,e.y-s.y)<26){e.dead=s.dead=1;splat(e.x,e.y);word(e.x,e.y-20,'パリン','#c8f0a0',22)}},draw:s=>bullet(s),
+ bul:{r:30,R:5,move(s){for(const e of G.shots)if(e.k==='egg'&&e.o!==s.o&&!e.dead&&Math.hypot(e.x-s.x,e.y-s.y)<26){e.dead=s.dead=1;splat(e.x,e.y);word(e.x,e.y-20,'パリン','#c8f0a0',22)}},draw:s=>bullet(s),
   hit(s,o){hurt(s.o,o,{dmg:3,stun:14,kb:2.4,w:'バンッ'},s.x,s.y)}}
 };
 const LV=[{wait:25,atk:.35,def:.12},{wait:14,atk:.6,def:.42},{wait:8,atk:.85,def:.74}],LN=['よわい','ふつう','つよい'];
@@ -406,6 +406,8 @@ const G={ph:'title',mode:'cpu',turn:0,pick:[0,1],show:[0,1],t:0,time:60,round:1,
 const idle=()=>G.ph==='title'||G.ph==='sel';
 function fighter(ch,x,face){return{ch,x,y:0,vx:0,vy:0,face,hp:100,show:100,ga:0,stun:0,act:null,guard:false,poison:0,cd:0,win:0,held:{},buf:{},ai:{t:20},walk:0,down:false,cheer:false,slow:0,blind:0,miss:null,nun:0,ps:null,hits:0,hitT:0,gg:100,dg:100,gw:0,brk:false,dash:0,dd:1,seal:0}}
 /* 足の速さにかかる倍率。seal はスピード封印（ダッシュもできない）、slow は鈍足 */
+/* head：髪の毛を除いた頭のてっぺんの高さ。これより上に当たった攻撃は素通りする（書いていないキャラは今まで通り）。y＝当たる点、R＝その大きさ */
+const overHead=(o,y,R)=>CH[o.ch].head&&y+R<o.y-CH[o.ch].head;
 const drag=f=>f.seal>0?.4:f.slow>0?.5:1;
 function setup(a,b){
  const w=G.f.map(f=>f.win),ga=G.f.map(f=>f.ga),h=G.f.map(f=>f.held);
@@ -464,7 +466,7 @@ function start(f,k){
 function act(f,o){
  const A=f.act,m=CH[f.ch][A.k];A.t++;
  if(m.run)m.run(f,o,A);
- else if(!A.hit&&A.t>=m.on&&A.t<=m.off&&near(f,o,m.reach)){A.hit=1;hurt(f,o,m,mid(f,o),o.y-(A.k==='p'?88:66))}
+ else if(!A.hit&&A.t>=m.on&&A.t<=m.off&&near(f,o,m.reach)&&!overHead(o,f.y-(A.k==='p'?90:66),9)){A.hit=1;hurt(f,o,m,mid(f,o),o.y-(A.k==='p'?88:66))}
  if(A.t>=A.dur)f.act=null;
 }
 const near=(f,o,r)=>{const d=(o.x-f.x)*f.face;return d>-12&&d<r+18&&Math.abs(o.y-f.y)<72},mid=(f,o)=>o.x-f.face*18;
@@ -506,7 +508,7 @@ function keep(){
 }
 function shots(){
  for(const s of G.shots){if(s.dead)continue;const o=G.f[0]===s.o?G.f[1]:G.f[0],S=SHOT[s.k];s.x+=s.vx;s.y+=s.vy;S.move(s);
-  if(!s.dead&&Math.abs(s.x-o.x)<S.r&&s.y>o.y-CH[o.ch].tall+38&&s.y<o.y-9&&G.ph==='fight'&&!CH[o.ch].inv?.(o.act)){s.dead=1;S.hit(s,o)}
+  if(!s.dead&&Math.abs(s.x-o.x)<S.r&&s.y>o.y-CH[o.ch].tall+38&&!overHead(o,s.y,S.R)&&!(CH[o.ch].head&&s.y<o.y-72&&Math.abs(s.x-o.x)>16+S.R)&&s.y<o.y-9&&G.ph==='fight'&&!CH[o.ch].inv?.(o.act)){s.dead=1;S.hit(s,o)}
   if(s.x<-60||s.x>W+60)s.dead=1}
  G.shots=G.shots.filter(s=>!s.dead);
  const q=G.quake;if(q){q.t++;const o=G.f[0]===q.o?G.f[1]:G.f[0];if(!calm)G.shake=Math.max(G.shake,7);
@@ -1123,6 +1125,7 @@ $('m1').onclick=()=>{audio();sfx.ok();select('cpu')};$('m2').onclick=()=>{audio(
 if(window.claude){$('m6').hidden=$('m9').hidden=true;$('modes').className='few';$('mrow').className='row'}
 /* 更新履歴。新しいものを上に足す：[番号, 日時, 見出し, [内容…]] */
 const NEWS=[
+ ['1.13','12/25 23:08','カステラの当たり判定',['カステラの髪の毛に攻撃が当たらなくなりました']],
  ['1.12','12/25 23:00','更新履歴',['タイトルから、これまでの更新を見られるようにしました']],
  ['1.11','12/25 22:43','待ち時間のCPU戦',['オンライン対戦の相手をさがす間、CPUと対戦できます','カステラのホワイトアウトが長くなり、相手のスピードも封印します']],
  ['1.10','12/25 22:37','ガードゲージとダッシュ',['ガードで受け続けると「ガードブレイク」で動けなくなります','ダッシュとダッシュゲージを追加しました','歩く速さを少し下げました']],
