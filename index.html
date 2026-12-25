@@ -374,7 +374,7 @@ const CH=[
   p:{dur:19,on:5,off:8,reach:64,dmg:6,stun:16,kb:4,w:'バシッ'},
   k:{dur:29,on:9,off:13,reach:70,dmg:9,stun:22,kb:7,w:'ドカッ'},
   s:{name:'腐った生卵',note:'直撃で毒',dur:28,cd:62,far:130,run(f,o,A){if(A.t===14)shoot(f,'egg',30,-108,7.7,-5)}},
-  x:{name:'人工地震',note:'ジャンプでかわせる',dur:104,dodge:'u',ok:o=>o.y===0,run(f,o,A){if(A.t===16)G.quake={o:f,t:0}}},
+  x:{name:'人工地震',note:'ジャンプでかわせる',dur:104,dodge:'u',ok:o=>o.y===0,run(f,o,A){if(A.t===16)G.quake={o:f,t:0,both:!!G.quake&&G.quake.o!==f}}},
   pose(A,p){const t=A.t;
    if(A.k==='s'){if(t<14){p.hf=[-24,-118];p.l=-11}else if(t<24){p.hf=[50,-88];p.l=13}}
    else if(t<14){p.ff=[22,-50];p.hf=[30,-124];p.hb=[-26,-124];p.l=-8}else{p.d=16;p.ff=[28,0];p.fb=[-26,0];p.hf=[32,-44];p.hb=[-30,-52]}},
@@ -403,7 +403,7 @@ const CH=[
  {id:'soto',name:'総統',col:'#4f7d3a',dark:'#233f1b',speed:3.25,tall:172,bust:[4,-124,1.7],cut:306,
   p:{dur:20,on:5,off:9,reach:67,dmg:6,stun:16,kb:4,w:'ドスッ'},
   k:{dur:33,on:11,off:15,reach:68,dmg:9,stun:22,kb:7,w:'ドゴッ'},
-  s:{name:'瞬間移動',note:'相手の背後へ',dur:25,cd:90,far:120,run(f,o,A){if(A.t===2){sfx.warp();burst(f.x,f.y-70,12,['#c8f09a','#fff'],5)}
+  s:{name:'瞬間移動',note:'相手の背後へ。相手の必殺の直前は使えない',seal:1,dur:25,cd:90,far:120,run(f,o,A){if(A.t===2){sfx.warp();burst(f.x,f.y-70,12,['#c8f09a','#fff'],5)}
    if(A.t===12){const d=Math.sign(o.x-f.x)||f.face;let x=o.x+d*62;if(x<42||x>W-42)x=o.x-d*62;f.x=x;f.vx=0;f.face=o.x>=x?1:-1;burst(x,-70,12,['#c8f09a','#fff'],5)}}},
   x:{name:'山嵐',note:'どこにいても当たる',dur:108,dodge:'g',ok:()=>true,run(f,o,A){const t=A.t;if(!calm&&t>16&&t<96)G.shake=Math.max(G.shake,4);if(t<20||t>90||(t-20)%14)return;sfx.storm();const last=t===90;
    hurt(f,o,{dmg:last?6.5:3.6,stun:20,kb:last?9:1.6,up:last?10:0,sup:1,w:last?'ドガァッ':t%28<14?'ゴォッ':'ビュオッ'},o.x,o.y-80)}},
@@ -423,7 +423,7 @@ const CH=[
  {id:'taka',name:'鷹斬り',col:'#a86a2c',dark:'#4d2b10',speed:2.8,tall:160,bust:[4,-111,1.6],cut:268,hat:[4,-122,1.06],
   p:{dur:27,on:9,off:13,reach:98,dmg:8,stun:18,kb:5,w:'ズバッ'},
   k:{dur:29,on:10,off:14,reach:94,dmg:8.5,stun:20,kb:6,w:'ザシュッ'},
-  s:{name:'大喝',note:'大声で相手を押し返す',dur:34,cd:85,far:60,max:170,run(f,o,A){if(A.t!==11)return;sfx.roar();if(!calm)G.shake=Math.max(G.shake,6);word(f.x+f.face*50,f.y-150,'カァーッ！','#ffd84a',30);
+  s:{name:'大喝',note:'大声で相手を押し返す',dur:34,cd:85,far:60,max:170,run(f,o,A){if(A.t!==11)return;sfx.roar();if(!calm)G.shake=Math.max(G.shake,6);word(f.x+f.face*50,f.y-150,'うるさーい！','#ffd84a',30);
    const d=(o.x-f.x)*f.face;if(d>-12&&d<165&&o.y>-70)hurt(f,o,{dmg:4,stun:20,kb:15},o.x-f.face*18,o.y-80)}},
   x:{name:'鷹召喚',note:'10秒間、鷹が空から襲う',dur:54,dodge:'g',ok:()=>true,run(f,o,A){if(A.t===20){f.hawk=600;sfx.hawk();word(f.x,f.y-170,'鷹召喚！','#ffd84a',32)}}},
   atk(A,p){const t=A.t;if(A.k==='p'){if(t<9){p.hf=[2,-150];p.hb=[-6,-140];p.l=-8}else{p.hf=[50,-74];p.hb=[36,-72];p.l=14}}else{p.d=16;p.ff=[30,0];p.fb=[-28,0];if(t<10){p.hf=[-18,-40];p.l=-2}else{p.hf=[50,-34];p.l=12}p.hb=[p.hf[0]-12,p.hf[1]-3]}},
@@ -435,7 +435,7 @@ const CH=[
   s:{name:'強烈なパンチ',note:'出は遅いが重い一撃',dur:36,cd:80,far:70,max:130,run(f,o,A){const t=A.t;if(t>=9&&t<=14)f.vx=f.face*8;if(!A.hit&&t>=13&&t<=17&&near(f,o,72)&&!overHead(o,f.y-86,11)){A.hit=1;hurt(f,o,{dmg:10.5,stun:26,kb:10,w:'ドゴォン'},mid(f,o),o.y-84)}}},
   x:{name:'渾身のパンチ',note:'相手を巻きこんで突き進む',dur:78,dodge:'u',ok:()=>true,run(f,o,A){const t=A.t;if(t<14||t>58||A.no)return;f.vx=t<56?f.face*14.5:0;if(t%3===0)spray(f.x-f.face*20,f.y-rnd(10,110),2,['#fff','#ffb04a'],4);
    if(!A.hit){if(t<56&&near(f,o,82)){if(hurt(f,o,{dmg:5,stun:24,kb:0,sup:1,w:'ドガッ'},mid(f,o),o.y-84)==='hit')A.hit=1;else A.no=1}return}
-   if(t<56){o.x=f.x+f.face*50;o.y=Math.min(o.y,-4);o.vy=0;o.stun=Math.max(o.stun,10);if(t%8===0)hurt(f,o,{dmg:3,stun:20,kb:0,sup:1,w:'ドドッ'},o.x,o.y-84)}
+   if(t<56){o.x=f.x+f.face*50;o.y=Math.min(o.y,-4);o.vy=0;if(!inSup(o))o.stun=Math.max(o.stun,10);if(t%8===0)hurt(f,o,{dmg:3,stun:20,kb:0,sup:1,w:'ドドッ'},o.x,o.y-84)}
    else if(!A.end){A.end=1;f.vx=0;hurt(f,o,{dmg:14,stun:34,kb:17,up:12,sup:1,w:'ドッカァン'},o.x,o.y-84)}}},
   pose(A,p){const t=A.t;if(A.k==='s'){if(t<12){p.hf=[-26,-92];p.l=-14;p.d=6}else if(t<24){p.hf=[66,-90];p.l=18;p.ff=[30,0];p.fb=[-30,0]}}
    else if(t<14){p.hf=[-30,-88];p.l=-16;p.d=12;p.ff=[26,0];p.fb=[-24,0]}else if(t<64){p.hf=[64,-90];p.hb=[-26,-74];p.l=20;p.d=6;p.ff=[34,-4];p.fb=[-36,-10]}},
@@ -506,6 +506,7 @@ function word(x,y,s,col='#fffaf0',size=26){log('w',x|0,y|0,s,col,size);G.words.p
 function burst(x,y,n,cols,sp=5){log('b',x|0,y|0,n,cols.join(),sp);spray(x,y,n,cols,sp)}
 function spray(x,y,n,cols,sp){for(let i=0;i<n;i++){const a=rnd(0,6.28),v=rnd(1,sp);G.fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,r:rnd(2,6),col:cols[i%cols.length],t:0,life:rnd(18,38),g:.25})}}
 const shoot=(f,k,dx,y,v,vy)=>G.shots.push({k,o:f,x:f.x+f.face*dx,y:f.y+y,vx:f.face*v,vy,r:0});
+const inSup=f=>!!f.act&&f.act.k==='x';
 function hurt(a,d,o,x,y){
  /* 強化中（pow）の倍率と、黒マスクの反射。env はマップの仕掛けで、だれの攻撃でもない */
  {const A=!o.env&&a.pow>0?CH[a.ch].buff.atk:1,D=d.pow>0?CH[d.ch].buff.def:1;if(A!==1||D!==1)o={...o,dmg:o.dmg*A*D}}
@@ -513,13 +514,13 @@ function hurt(a,d,o,x,y){
  if(d.hp<=0||G.ph!=='fight'||CH[d.ch].inv?.(d.act))return'none';
  const dir=Math.sign(d.x-a.x)||a.face,blocked=d.guard&&(d.face!==dir||o.env);
  if(o.sup){if(a.miss)return'miss';if(blocked&&a.miss===null){a.miss=Math.random()<MISS;word(d.x,d.y-135,a.miss?'ミス！':'ガード貫通！',a.miss?'#bfe8f0':'#ff9a7a',26);if(a.miss){sfx.guard();return'miss'}}}
- else if(blocked){d.hp=Math.max(1,d.hp-o.dmg*.15);d.vx=dir*o.kb*.8;d.ga=clamp(d.ga+o.dmg*.5,0,100);G.stop=3;sfx.guard();burst(x,y,5,['#fff','#bfe8f0'],4);d.gw=45;d.gg-=9+o.dmg*1.5;
+ else if(blocked){d.hp=Math.max(1,d.hp-o.dmg*.15);d.vx=dir*o.kb*.8;d.ga=clamp(d.ga+o.dmg*.33,0,100);G.stop=3;sfx.guard();burst(x,y,5,['#fff','#bfe8f0'],4);d.gw=45;d.gg-=9+o.dmg*1.5;
   if(d.gg<=0){d.gg=0;d.brk=true;d.gw=70;d.guard=false;d.dash=0;d.stun=BREAK;d.act=null;G.stop=9;if(!calm)G.shake=Math.max(G.shake,8);burst(d.x,d.y-80,16,['#bfe8f0','#fff','#4aa8d8'],7);word(d.x,d.y-140,'ガードブレイク！','#8fe0ff',32);sfx.brk()}
   else word(x,y-20,'ガード','#bfe8f0',18);
   return'guard'}
  if(!o.env){a.hits=d.stun>0?a.hits+1:1;a.hitT=70}
- d.hp=Math.max(0,d.hp-o.dmg);d.stun=o.stun;d.act=null;d.dash=0;d.vx=dir*o.kb;if(o.up)d.vy=-o.up;
- if(!o.sup&&!o.env&&!o.nog)a.ga=clamp(a.ga+o.dmg*1.5,0,100);d.ga=clamp(d.ga+o.dmg*1.1,0,100);
+ d.hp=Math.max(0,d.hp-o.dmg);if(!((o.sup||o.nog)&&inSup(d))){d.stun=o.stun;d.act=null;d.dash=0;d.vx=dir*o.kb;if(o.up)d.vy=-o.up}
+ if(!o.sup&&!o.env&&!o.nog)a.ga=clamp(a.ga+o.dmg*1,0,100);d.ga=clamp(d.ga+o.dmg*.72,0,100);
  G.stop=o.dmg>7?7:4;if(!calm)G.shake=Math.max(G.shake,o.dmg*.7);
  burst(x,y,10,['#fff','#ffc62b','#ff6a3a']);if(o.w)word(x,y-26,o.w,'#fff36b',o.dmg>7?32:25);sfx.hit();
  if(d.hp<=0)ko(a,d);
@@ -529,7 +530,7 @@ function ko(a,d){d.down=true;d.vy=-7;d.stun=999;a.win++;G.ph='ko';G.t=0;G.cut=nu
 function start(f,k){
  const m=CH[f.ch][k];
  if(k==='x'){if(f.ga<100||f.y<0)return false;f.ga=0;f.vx=0;f.miss=null;G.cut={f,t:0};sfx.sup()}
- else if(k==='s'){if(f.cd>0||f.y<0)return false;f.cd=m.cd;sfx.swing()}else sfx.swing();
+ else if(k==='s'){if(f.cd>0||f.y<0)return false;{const o=G.f[0]===f?G.f[1]:G.f[0];if(m.seal&&inSup(o)&&o.act.t<=30){delete f.buf.s;word(f.x,f.y-150,'封じられた！','#ffb09a',24);sfx.guard();return false}}f.cd=m.cd;sfx.swing()}else sfx.swing();
  f.act={k,t:0,dur:m.dur,hit:0};return true;
 }
 function act(f,o){
@@ -562,7 +563,7 @@ function update(f,o){
    else{const m=(h.r?1:0)-(h.l?1:0);f.vx=m*CH[f.ch].speed*WALK*drag(f);f.walk+=Math.abs(f.vx)*.09*Math.sign(m*f.face||1);
     if(f.buf.u&&f.y===0){delete f.buf.u;f.vy=-JUMP;sfx.jump()}}
   }
-  if(f.y===0)f.ga=clamp(f.ga+.035,0,100);
+  if(f.y===0)f.ga=clamp(f.ga+.022,0,100);
  }else f.vx*=.8;
  if(f.gw>0)f.gw--;else if(!f.guard)f.gg=Math.min(100,f.gg+.4);if(f.brk&&f.gg>=GBACK)f.brk=false;
  f.y+=f.vy;if(f.y<0)f.vy+=FALL;else{if(f.down&&f.vy>3)f.vy=-f.vy*.3;else f.vy=0;f.y=0}
@@ -582,18 +583,18 @@ function shots(){
  G.shots=G.shots.filter(s=>!s.dead);
  const q=G.quake;if(q){q.t++;const o=G.f[0]===q.o?G.f[1]:G.f[0];if(!calm)G.shake=Math.max(G.shake,7);
   if(q.t%20===1){sfx.quake();dust();const last=q.t>60;
-   if(o.y===0)hurt(q.o,o,{dmg:last?9:5,stun:26,kb:last?8:1,up:last?9:0,sup:1,w:last?'ドゴォッ':'ゴゴッ'},o.x,-40)}
+   const H={dmg:last?9:5,stun:26,kb:last?8:1,up:last?9:0,sup:1,w:last?'ドゴォッ':'ゴゴッ'};if(o.y===0)hurt(q.o,o,H,o.x,-40);if(q.both&&q.o.y===0)hurt(o,q.o,H,q.o.x,-40)}
   if(q.t>=78)G.quake=null}
 }
 function dust(){for(let i=0;i<9;i++)spray(rnd(20,W-20),-3,2,['#8a5a3a','#c98d5b'],7)}
-function tap(f,k){f.buf[k]=9}
+function tap(f,k){f.buf[k]=k==='x'?18:9} /* 必殺は押した入力を長めに覚え、同時押しを取りこぼさない */
 function think(f,o){
  const L=f.brk||f.gg<22?{...LV[G.lv],def:LV[G.lv].def*.15}:LV[G.lv],C=CH[f.ch],a=f.ai,h=f.held,d=Math.abs(o.x-f.x),to=o.x>f.x?'r':'l',aw=to==='r'?'l':'r';
  const sh=G.shots.find(s=>s.o!==f&&Math.abs(s.x-f.x)<130&&(f.x-s.x)*s.vx>0),ox=o.act&&o.act.k==='x'&&CH[o.ch].x.dodge;
  if(--a.t>0)return;
  a.t=L.wait*rnd(.6,1.4)|0;h.l=h.r=h.g=false;const r=Math.random();
  if(f.blind>0){if(r<.45)h[r<.22?'l':'r']=true;else if(r<.75)tap(f,r<.6?'p':'k');return}
- if((ox==='u'||G.quake&&G.quake.o!==f)&&r<L.def*.45){tap(f,'u');a.t=8;return}
+ if((ox==='u'||G.quake&&(G.quake.o!==f||G.quake.both))&&r<L.def*.45){tap(f,'u');a.t=8;return}
  if(ox==='g'&&r<L.def){h.g=true;a.t=40;return}
  if(sh&&C.mirror&&!f.cd&&r<L.def*.8){tap(f,'s');a.t=30;return}
  if(sh&&r<L.def){h.g=true;a.t=24;return}
@@ -1366,6 +1367,7 @@ $('m1').onclick=()=>{audio();sfx.ok();select('cpu')};$('m2').onclick=()=>{audio(
 if(window.claude){$('m6').hidden=$('m9').hidden=true;$('modes').className='few';$('mrow').className='row'}
 /* 更新履歴。新しいものを上に足す：[番号, 日時, 見出し, [内容…]] */
 const NEWS=[
+ ['1.20','12/26 01:32','必殺技の調整',['必殺ゲージがたまる速さを、およそ3分の2にしました','お互いが同時に必殺技を出すと、どちらも最後まで効果が出ます','相手が必殺技を出す直前は、総統の「瞬間移動」が使えません','鷹斬りの掛け声が「うるさーい！」になりました']],
  ['1.19','12/26 01:22','レート報酬',['レートが上がりやすくなりました（互角の相手なら勝ち+20、負け-14）','レートが100上がるごとにチケット1枚、500ごとは3枚。1つにつき1回だけもらえます','野獣の「渾身のパンチ」でつかめる範囲が広がりました','卵の「ヌンチャク銃」は、弾が遠くへ飛ぶほど威力が落ちます']],
  ['1.18','12/26 01:07','更新のお知らせ',['新しい版が出ると、タイトルの左上に更新ボタンが出ます']],
  ['1.17','12/26 01:01','野獣の強化',['必殺技「渾身のパンチ」の威力と突き進む距離が上がりました']],
