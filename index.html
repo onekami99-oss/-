@@ -26,7 +26,7 @@ html.rot body{position:fixed;left:0;top:0;width:calc(100*var(--vw));height:calc(
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--deep);color:var(--white);font:500 16px/1.45 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;overflow:hidden;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;overscroll-behavior:none}
-html{touch-action:none;overscroll-behavior:none}#how,#how *,#set,#set *,#cbgm,#cbgm *,#move,#move *,#rank,#rank *,#grid,#grid *{touch-action:pan-x pan-y}
+html{touch-action:none;overscroll-behavior:none}#how,#how *,#set,#set *,#cbgm,#cbgm *,#news,#news *,#move,#move *,#rank,#rank *,#grid,#grid *{touch-action:pan-x pan-y}
 button{font:800 16px/1.2 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;color:var(--ink);border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:2px}
 [hidden]{display:none!important}
@@ -67,7 +67,8 @@ html.short #title .row .btn{min-height:44px}
 <style>
 #tap{position:absolute;inset:0;width:100%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(9*var(--vh) + var(--b))}
 #tap span{font:400 clamp(20px,calc(3.4*var(--vw)),30px)/1.2 var(--big);color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;animation:blink .8s infinite alternate ease-in}@keyframes blink{60%{opacity:1}to{opacity:.25}}
-#title:not(.wait) #tap,#title.wait nav{display:none}
+#title:not(.wait) #tap,#title.wait nav,#title.wait #m11{display:none}
+#m11{position:absolute;top:calc(8px + var(--t));right:calc(12px + var(--r));min-height:40px;padding:0 12px;background:#22090ab8;border:2px solid #fffaf080;color:#fff;font:800 13px/1 "M PLUS Rounded 1c",sans-serif}#m11 i{margin-left:7px;padding:2px 5px;background:var(--red);font-style:normal;font-size:11px}
 html #title.wait{flex-direction:column;justify-content:center;align-items:center;background:none}
 html #title.wait h1{flex:none;margin:0 0 calc(12*var(--vh));font-size:clamp(56px,calc(12*var(--vw)),130px)}
 </style>
@@ -80,6 +81,7 @@ html #title.wait h1{flex:none;margin:0 0 calc(12*var(--vh));font-size:clamp(56px
     <button type="button" class="btn" id="m3"><span>ルーム対戦<small>友達と番号で</small></span></button></div>
     <div class="row tri" id="mrow"><button type="button" class="btn" id="m9"><span>ランキング</span></button><button type="button" class="btn" id="m4"><span>あそびかた</span></button><button type="button" class="btn" id="m7"><span>設定</span></button></div>
   </nav>
+  <button type="button" id="m11">更新履歴<i id="m11n" hidden>NEW</i></button>
   <button type="button" id="tap"><span>タップしてスタート</span></button>
 </section>
 
@@ -270,6 +272,14 @@ html.port #npad{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:46p
   <div><h3>2. 新しい端末で入れる</h3><textarea id="vin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここにコードを貼る" aria-label="コードの入力"></textarea><div id="vrow"><button type="button" class="btn" id="vpaste"><span>貼り付け</span></button><button type="button" class="btn hot" id="vgo"><span>引き継ぐ</span></button></div></div></div>
   <p>名前、レート、勝敗、音の設定、使っているキャラを移せます。自分で選んだBGMは移りません。</p>
   <p>コードを知っている人は、あなたの成績を使えます。人に見せないでください。引き継いだあとは、前の端末で対戦しないでください。</p></div>
+</section>
+<style>
+#news{overflow-y:auto;background:#22090af2}#news .in{max-width:640px;margin:0 auto;display:grid;gap:14px}#nhead{display:flex;justify-content:space-between;align-items:center}
+#nlist{list-style:none;margin:0;padding:0;display:grid;gap:12px}#nlist li{border-left:5px solid #7a3323;padding:2px 0 2px 14px}#nlist li:first-child{border-color:var(--yolk)}
+#nlist h3{margin:0;font:400 17px/1.35 var(--big);color:var(--yolk)}#nlist time{font:800 13px/1.4 "M PLUS Rounded 1c",sans-serif;opacity:.75}#nlist ul{margin:4px 0 0;padding-left:1.2em;font-size:15px;line-height:1.55}#nlist ul li{border:0;padding:0}
+</style>
+<section id="news" class="scr" hidden>
+  <div class="in"><div id="nhead"><button type="button" class="btn back" id="nback"><span>もどる</span></button><h2>更新履歴</h2></div><ol id="nlist"></ol></div>
 </section>
 <section id="name" class="scr" hidden>
   <div id="ntop"><button type="button" class="btn back" id="nback"><span>やめる</span></button><input id="myname" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="8文字まで" aria-label="名前"><button type="button" class="btn hot" id="nok"><span>けってい</span></button></div>
@@ -861,7 +871,7 @@ function size(){const r={width:cv.clientWidth,height:cv.clientHeight};if(!r.widt
  G.VW=Math.min(W,Math.max(G.scr!=='fight'?460:coarse&&!L.port&&G.mode!=='duo'?700:440,(G.split?270:G.scr==='fight'&&coarse&&!L.port&&G.mode!=='duo'?360:320)*r.width/h));G.VH=G.VW*h/r.width;const f=G.scr==='fight',q=getComputedStyle(probe),u=G.VW/r.width;
  G.edge=f&&coarse&&!L.port&&G.mode!=='duo'?G.VW*.24:0;G.cam=camOK(G.cam);G.safe=parseFloat(q.paddingTop||0)*u;const own=f&&coarse&&G.mode==='duo'&&!L.port;G.sl=own?0:parseFloat(q.paddingLeft||0)*u;G.sr=own?0:parseFloat(q.paddingRight||0)*u}
 const ro=new ResizeObserver(size);ro.observe(cv);
-const SCR=['title','select','room','over','how','set','name','cbgm','rank','move','map'];
+const SCR=['title','select','room','over','how','set','name','cbgm','rank','move','map','news'];
 function show(v){G.scr=v;for(const s of SCR)$(s).hidden=s!==v;const f=v==='fight',duo=G.mode==='duo';document.body.className=f&&coarse?duo?'duo':'solo':'';$('pad0').hidden=!(f&&coarse);$('pad1').hidden=!(f&&coarse&&duo);$('pause').hidden=!f;layout();size();if(f)drop();music()}
 const label=(id,t)=>{$(id).firstElementChild.textContent=t};
 function save(){try{localStorage.eggfight=JSON.stringify({me:G.pick[0],op:G.pick[1],lv:G.lv})}catch(e){}}
@@ -1111,6 +1121,24 @@ $('pause').onclick=pause;
 $('m1').onclick=()=>{audio();sfx.ok();select('cpu')};$('m2').onclick=()=>{audio();sfx.ok();select('duo')};$('m3').onclick=()=>{audio();sfx.ok();select('net')};$('m6').onclick=()=>{audio();sfx.ok();select('net',true)};
 /* Claudeのページの中では外部と通信できないので、オンライン対戦は外のサイトに置いたときだけ出す */
 if(window.claude){$('m6').hidden=$('m9').hidden=true;$('modes').className='few';$('mrow').className='row'}
+/* 更新履歴。新しいものを上に足す：[番号, 日時, 見出し, [内容…]] */
+const NEWS=[
+ ['1.12','12/25 23:00','更新履歴',['タイトルから、これまでの更新を見られるようにしました']],
+ ['1.11','12/25 22:43','待ち時間のCPU戦',['オンライン対戦の相手をさがす間、CPUと対戦できます','カステラのホワイトアウトが長くなり、相手のスピードも封印します']],
+ ['1.10','12/25 22:37','ガードゲージとダッシュ',['ガードで受け続けると「ガードブレイク」で動けなくなります','ダッシュとダッシュゲージを追加しました','歩く速さを少し下げました']],
+ ['1.9','12/25 20:45','切断のルール',['オンライン対戦で切断して45秒以内に戻らないと、負けになります']],
+ ['1.8','12/25 20:21','全体ランキング',['オンライン対戦をした全員の順位を、だれでも見られます']],
+ ['1.7','12/25 19:56','マップと再接続',['「夜まつり」「巨大キッチン」を追加しました','オンラインとルームでは、マップを投票で決めます','ステージを広げ、両端に壁を付けました。離れるとカメラが自分を追います','画面の外に出てしまう不具合を直しました','電波が切れても、45秒以内なら続きに戻れます']],
+ ['1.6','12/25 18:50','音量の調整',['BGMと効果音の最初の音量を下げました','効果音の音量を設定で変えられます']],
+ ['1.5','12/25 18:30','データ引き継ぎ',['名前や成績を、コードで別のスマホに移せます','BGMは、別の曲が流れたあとは最初から始まります']],
+ ['1.4','12/25 18:05','レートとアモーレ鈴木のBGM',['オンライン対戦にレートとランキングが付きました','アモーレ鈴木を選ぶと、専用のBGMが流れます']],
+ ['1.3','12/25 17:42','キャラのBGM',['キャラごとに、好きな曲を自分の端末で選べます','リンクを送ると、サムネイルが出ます']],
+ ['1.2','12/25 17:25','オンライン対戦',['知らない人と自動でつながる「オンライン対戦」を追加しました','名前と設定画面を追加しました','攻撃の途中でもジャンプできます','全体の動きを速くし、必殺技の威力を下げました']],
+ ['1.1','12/25 16:37','操作の改善',['2本指で画面が拡大されないようにしました']],
+ ['1.0','12/25','公開',['アモーレ鈴木、卵、カステラ、総統の4人で登場','ひとり、ふたり、ルーム対戦で遊べます']]];
+$('nlist').innerHTML=NEWS.map(([v,d,t,l])=>`<li><h3>${t}</h3><time>ver ${v}　${d}</time><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></li>`).join('');
+{let seen='';try{seen=localStorage.eggnews||''}catch(e){}$('m11n').hidden=seen===NEWS[0][0]}
+$('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('nback').onclick=()=>{sfx.cur();title()};
 $('m4').onclick=()=>show('how');$('hback').onclick=title;
 $('snd').onclick=()=>{sound=!sound;if(sound){audio();sfx.ok()}label('snd',sound?'オン':'オフ');$('snd').setAttribute('aria-pressed',sound);try{localStorage.eggsfx=sound?'on':'off'}catch(e){}};
 try{if(localStorage.eggsfx==='off'){sound=false;label('snd','オフ');$('snd').setAttribute('aria-pressed',false)}}catch(e){}
