@@ -161,6 +161,7 @@ html.short #map{padding-top:calc(8px + var(--t));padding-bottom:calc(10px + var(
   <div id="abox"><p id="amsg" role="status"></p><div id="agrid" role="group" aria-label="マップ"></div><button type="button" class="btn hot" id="aok"><span>けってい</span></button></div>
 </section>
 <p id="toast" role="status" hidden></p>
+<p id="fps" hidden></p>
 <section id="room" class="scr" hidden>
   <div id="rhead"><button type="button" class="btn back" id="rout"><span>もどる</span></button><button type="button" class="btn back" id="rmis"><span>ミッション</span><i hidden></i></button><h2 id="rttl">ルーム対戦</h2></div>
   <div id="rbox">
@@ -232,6 +233,8 @@ html.port #npad{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:46p
   <div class="opt"><b>BGM</b><button type="button" class="btn" id="m5" aria-pressed="true"><span>オン</span></button></div>
   <div class="opt"><b>BGM音量</b><div class="vol" role="group" aria-label="BGMの音量"><button type="button" id="vd" aria-label="小さく">－</button><div class="vb" id="vb" role="img"></div><button type="button" id="vu" aria-label="大きく">＋</button></div></div>
   <div class="opt"><b>画質</b><button type="button" class="btn" id="mq"><span>自動</span></button></div>
+  <div class="opt"><b>なめらかさ</b><button type="button" class="btn" id="mfp"><span>最大</span></button></div>
+  <div class="opt"><b>fps表示</b><button type="button" class="btn" id="mfv"><span>オフ</span></button></div>
   <div class="opt"><b>効果音</b><button type="button" class="btn" id="snd" aria-pressed="true"><span>オン</span></button></div>
   <div class="opt"><b>効果音量</b><div class="vol" role="group" aria-label="効果音の音量"><button type="button" id="fd" aria-label="小さく">－</button><div class="vb" id="fb" role="img"></div><button type="button" id="fu" aria-label="大きく">＋</button></div></div>
   <div class="opt"><b>キャラのBGM</b><button type="button" class="btn" id="m8"><span>曲を選ぶ</span></button></div>
@@ -262,7 +265,7 @@ html.port #npad{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:46p
 #klist li.me{background:#7a5a1e}#klist i{font:400 18px/1 var(--big);text-align:right;color:var(--yolk)}#klist img{width:38px;height:38px;background:#6d2a1b;border:2px solid var(--ink);display:block}
 #klist b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#klist span{font-size:13px;white-space:nowrap}#klist u{font:400 18px/1 var(--big);text-decoration:none;text-align:right}
 #tip{white-space:pre-line}
-#toast{position:absolute;z-index:9;left:50%;top:calc(10px + var(--t));transform:translateX(-50%);width:max-content;max-width:88%;margin:0;padding:10px 16px;background:#22090af2;border:3px solid var(--yolk);font-weight:800;font-size:15px;text-align:center;pointer-events:none}
+#fps{position:absolute;z-index:8;left:50%;bottom:calc(2px + var(--b));transform:translateX(-50%);margin:0;padding:1px 8px;background:#22090ab0;color:#8fe89a;font:800 12px/1.4 sans-serif;pointer-events:none}#toast{position:absolute;z-index:9;left:50%;top:calc(10px + var(--t));transform:translateX(-50%);width:max-content;max-width:88%;margin:0;padding:10px 16px;background:#22090af2;border:3px solid var(--yolk);font-weight:800;font-size:15px;text-align:center;pointer-events:none}
 </style>
 <section id="rank" class="scr" hidden>
   <div class="in"><div id="kbar"><button type="button" class="btn back" id="kback"><span>もどる</span></button><div id="ktab" role="tablist"><button type="button" class="btn" role="tab" id="kw"><span>週間</span></button><button type="button" class="btn" role="tab" id="ka"><span>通算</span></button></div><h2>ランキング</h2></div>
@@ -697,7 +700,7 @@ function pose(f){
  return p;
 }
 function draw(f){
- const on=f.ac&32&&!f.down,t=on?ride(f,pose(f)):pose(f);if(!f.ps)f.ps=t;const P=f.ps,q=G.still?0:.42;
+ const on=f.ac&32&&!f.down,t=on?ride(f,pose(f)):pose(f);if(!f.ps)f.ps=t;const P=f.ps,q=G.still?0:ez(.42);
  for(const k of['l','d','r'])P[k]=lerp(P[k],t[k],k==='r'?q*.36:q);for(const k of['hf','hb','ff','fb'])P[k]=[lerp(P[k][0],t[k][0],q),lerp(P[k][1],t[k][1],q)];
  if(CH[f.ch].trail)echo(f,P);const v=CH[f.ch].vis?.(f)??1;if(v<.03)return;
  c.save();c.translate(f.x,f.y);c.scale(f.face*v,2-v);c.rotate(P.r);if(P.r<-.2)c.translate(0,-14*Math.min(1,-P.r));c.lineJoin=c.lineCap='round';
@@ -870,7 +873,7 @@ function txt(s,x,y,z,col,al='center',lw=5){c.font=`400 ${z}px ${F}`;c.textAlign=
 /* 残像：少し前の姿を別の板に描いてから薄く重ねる */
 let ec=null;
 function echo(f,P){
- const T=f.tr=f.tr||[];if(!G.still){if(f.act&&f.act.k==='s'){T.push({x:f.x,y:f.y,face:f.face,P:structuredClone(P)});if(T.length>13)T.shift()}else T.shift()}
+ const T=f.tr=f.tr||[];if(!G.still&&TICK){if(f.act&&f.act.k==='s'){T.push({x:f.x,y:f.y,face:f.face,P:structuredClone(P)});if(T.length>13)T.shift()}else T.shift()}
  if(!ec){ec=document.createElement('canvas');ec.width=ec.height=480}
  const q=ec.getContext('2d'),b=c;for(const[i,a]of[[0,.16],[4,.28],[8,.42]]){const g=T[T.length-13+i];if(!g||Math.abs(g.x-f.x)<3&&!f.act)continue;
   q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,480,480);q.setTransform(2*g.face,0,0,2,240,400);q.lineJoin=q.lineCap='round';c=q;CH[f.ch].draw(f,g.P);c=b;
@@ -1096,7 +1099,7 @@ function pointer(gy){if(G.mode==='duo'||G.cut)return;const o=G.f[1-mine()],x=o.x
 function mapScene(){const{VW,VH}=G,gy=VH-(VH>420?66:44);stage(gy);c.save();c.translate(-G.cam,gy);for(const f of G.f)path('#35120d40',0,()=>c.ellipse(f.x,1,36,7,0,0,7));draw(G.f[0]);if(!net&&G.pick[1]===null)txt('？',G.f[1].x,-44,96,'#fffaf0','center',11);else draw(G.f[1]);c.restore()}
 function render(){
  const{VW}=G,k=cv.width/VW,H=cv.height,[a,b]=G.f;G.still=false;
- if(!G.cut)G.cam=lerp(G.cam,G.ph==='end'&&VW>G.VH?clamp((b.win>a.win?b:a).x-VW*.3,-280,W):camOK(focus(a,b)-VW*(G.edge?.485:.5)),.14);
+ if(!G.cut)G.cam=lerp(G.cam,G.ph==='end'&&VW>G.VH?clamp((b.win>a.win?b:a).x-VW*.3,-280,W):camOK(focus(a,b)-VW*(G.edge?.485:.5)),ez(.14));
  const go=G.scr==='promo'&&film?filmScene:G.scr==='map'?mapScene:G.ph==='sel'?selScene:G.ph==='vs'?vsScene:scene;
  if(!G.split){c.setTransform(k,0,0,k,0,0);go();return}
  for(const i of[0,1]){G.view=i;c.save();i?c.setTransform(-k,0,0,-k,cv.width,H/2):c.setTransform(k,0,0,k,0,H/2);c.beginPath();c.rect(0,0,VW,G.VH);c.clip();go();c.restore();G.still=true}
@@ -1104,12 +1107,14 @@ function render(){
 }
 /* ナルマイの殺し屋化：背景だけを暗くする */
 let gloom=0;
+/* RDT：前に描いてからの時間（60分の1秒を1とする）。描く回数が増えても、なめらかに寄せる動きの速さを同じに保つ。TICK：この描画の前に計算が進んだか */
+let RDT=1,TICK=true;const ez=q=>1-(1-q)**RDT;
 function scene(){
  const{VW,VH}=G,ttl=G.ph==='title',[a,b]=G.f;let gy=(ttl||G.ph==='end')&&VH>VW?VH*(ttl?.56:.55):VH-(VH>420?66:G.split?26:G.edge?62:44);
  /* 高く跳んだら、頭が切れないぶんだけ景色ごと下げる */
  if(!ttl&&G.ph!=='end')gy+=clamp(Math.max(...G.f.map(f=>CH[f.ch].tall-f.y))+6-gy,0,Math.max(0,VH-gy-16));
  const q=calm?0:G.shake;c.save();if(q>.4)c.translate(rnd(-q,q),rnd(-q,q)*.7);
- stage(gy);gloom=lerp(gloom,G.f.some(f=>CH[f.ch].dark2&&(f.pow>0||f.act&&f.act.k==='x'&&f.act.t>8))&&G.ph==='fight'?1:0,.12);if(gloom>.02){c.fillStyle=`rgba(12,2,18,${.72*gloom})`;c.fillRect(-20,-20,VW+40,VH+40);const g=c.createLinearGradient(0,0,0,gy);g.addColorStop(0,`rgba(150,0,24,${.4*gloom})`);g.addColorStop(1,'rgba(150,0,24,0)');c.fillStyle=g;c.fillRect(-20,-20,VW+40,gy+20)}
+ stage(gy);gloom=lerp(gloom,G.f.some(f=>CH[f.ch].dark2&&(f.pow>0||f.act&&f.act.k==='x'&&f.act.t>8))&&G.ph==='fight'?1:0,ez(.12));if(gloom>.02){c.fillStyle=`rgba(12,2,18,${.72*gloom})`;c.fillRect(-20,-20,VW+40,VH+40);const g=c.createLinearGradient(0,0,0,gy);g.addColorStop(0,`rgba(150,0,24,${.4*gloom})`);g.addColorStop(1,'rgba(150,0,24,0)');c.fillStyle=g;c.fillRect(-20,-20,VW+40,gy+20)}
  c.save();c.translate(-G.cam,gy);
  if(!ttl||VH>VW)for(const f of G.f)path('#35120d40',0,()=>c.ellipse(f.x,1,36+f.y*.08,7,0,0,7));
  const Q=G.quake;if(Q){for(let i=0;i<W/54;i++){const x=20+i*54,h=Math.max(0,Math.sin((Q.t+i*7)*.17))*(46+i%4*14);if(h>3)path(i%2?'#a86b42':'#c98d5b',3,()=>{c.moveTo(x-19,3);c.lineTo(x-9,-h*.8);c.lineTo(x+3,-h);c.lineTo(x+12,-h*.6);c.lineTo(x+20,3);c.closePath()})}
@@ -1166,7 +1171,9 @@ const ro=new ResizeObserver(size);ro.observe(cv);
 const SCR=['promo','title','select','room','over','how','set','name','cbgm','rank','move','map','news','gacha','mis','gift'];
 /* misOn：待機画面の上にミッションを重ねて見ている（通信や相手さがしは続く。試合や投票が始まると自動で閉じる） */
 let misOn=false;
-function show(v){G.scr=v;if(v!=='room')misOn=false;for(const s of SCR)$(s).hidden=s!==v&&!(misOn&&s==='mis');const f=v==='fight',duo=G.mode==='duo';document.body.className=f&&coarse?duo?'duo':'solo':'';$('pad0').hidden=!(f&&coarse);$('pad1').hidden=!(f&&coarse&&duo);$('pause').hidden=!f;layout();size();if(f)drop();music()}
+/* オンラインで相手が決まったら、もどるボタンを隠す（相手との接続が切れている間だけ出す） */
+const locked=()=>!!(G.mm&&net&&net.op&&!net.lost),backs=()=>{const v=locked()?'hidden':'';$('rout').style.visibility=$('aback').style.visibility=v};
+function show(v){G.scr=v;backs();if(v!=='room')misOn=false;for(const s of SCR)$(s).hidden=s!==v&&!(misOn&&s==='mis');const f=v==='fight',duo=G.mode==='duo';document.body.className=f&&coarse?duo?'duo':'solo':'';$('pad0').hidden=!(f&&coarse);$('pad1').hidden=!(f&&coarse&&duo);$('pause').hidden=!f;layout();size();if(f)drop();music()}
 const label=(id,t)=>{$(id).firstElementChild.textContent=t};
 function save(){try{localStorage.eggfight=JSON.stringify({me:G.pick[0],op:G.pick[1],lv:G.lv})}catch(e){}}
 function title(){G.warm=false;backT++;forget();if(!mmKeep)stopMM();net&&quit();G.ph='title';G.paused=false;G.round=1;setup(G.pick[0],G.pick[1]!==null&&hasCh(G.pick[1])?G.pick[1]:nextCh(G.pick[0]));show('title');badges();loginBonus()}
@@ -1213,6 +1220,7 @@ const store=(mode,fn)=>new Promise((ok,no)=>{const q=indexedDB.open('tamagoken-b
 function songs(){for(const e of document.querySelectorAll('.song')){const t=BGM[e.dataset.k];e.querySelector('.n').textContent=t.bad?'この曲は再生できません':t.local?t.local.name:t.src?'最初の曲':'曲なし';e.querySelector('button').disabled=!t.local}}
 function bgmLabel(){label('m5',!bgmOn?'オフ':BGM.title.bad?'曲が読めません':BGM.title.src.startsWith('data:')&&!BGM.title.ok?'準備中':'オン');$('m5').setAttribute('aria-pressed',bgmOn)}
 const QN=['自動','軽い','きれい'];$('mq').onclick=()=>{qual=(qual+1)%3;audio();sfx.cur();try{localStorage.eggqual=qual}catch(e){}label('mq',QN[qual]);size()};label('mq',QN[qual]);
+{const f=()=>{label('mfp',fpsMax?'60まで':'最大');label('mfv',fpsShow?'オン':'オフ');$('fps').hidden=!fpsShow};$('mfp').onclick=()=>{fpsMax=fpsMax?0:1;hiOff=false;hiN=0;audio();sfx.cur();try{localStorage.eggfps=fpsMax?'60':'max'}catch(e){}f()};$('mfv').onclick=()=>{fpsShow=!fpsShow;audio();sfx.cur();try{localStorage.eggfpsv=fpsShow?'on':'off'}catch(e){}f()};setTimeout(f)}
 $('m5').onclick=()=>{bgmOn=!bgmOn;audio();sfx.cur();bgmLabel();music();try{localStorage.eggbgm2=bgmOn?'on':'off'}catch(e){}};bgmLabel();
 function bars(k,v){$(k+'b').innerHTML=Array.from({length:10},(_,i)=>`<i style="height:${40+i*6}%"${i<v?' class="on"':''}></i>`).join('');$(k+'b').setAttribute('aria-label',`音量 ${v}`);$(k+'d').disabled=!v;$(k+'u').disabled=v>9}
 function fxVolume(d){fxv=clamp(fxv+d,0,10);if(fx)fx.gain.value=fxl();bars('f',fxv);if(d){audio();if(d>0&&!sound)$('snd').onclick();sfx.hit();try{localStorage.eggfxv2=fxv}catch(e){}}}
@@ -1308,7 +1316,7 @@ function loginBonus(){const d=newDay();if(!touched||bag.lg>=d)return;bag.lg=d;ba
 /* 完封：ノーダメージで1ラウンド取るごとに1枚。オンライン対戦か、おまかせの「つよい」以上だけ。回復しても、一度でも減っていたら対象外 */
 function flawless(){
  if(G.scr!=='fight')return;for(const f of G.f)if(f.hp<100)f.hurt=true;if(G.ph!=='ko'){G.pf=false;return}if(G.pf)return;G.pf=true;
- const i=mine(),me=G.f[i],o=G.f[1-i];if(me.hurt||o.hp>99.5||!(G.mode==='net'?G.mm:G.mode==='cpu'&&G.lv>1&&(G.warm||G.pick[1]===null)))return;
+ const i=mine(),me=G.f[i],o=G.f[1-i];if(me.hurt||o.hp>99.5||net&&(net.odd||lazy(net)||(vsDay().m[net.opId]||0)>=12)||!(G.mode==='net'?G.mm:G.mode==='cpu'&&G.lv>1&&(G.warm||G.pick[1]===null)))return;
  bag.tk++;bag.cn.pf++;keepBag();sfx.sup();toast('完封！ チケット +1枚',3200)}
 /* ひとりで対戦に勝った（難しさごとに数える） */
 const soloWin=()=>progress(d=>{const k=G.lv;if(k){bag.cn['s'+k]++;if(k<3)d.s[k-1]++;if(k>1)winCh('s',G.f[0].ch)}if(G.map===dayMap())d.s[2]++;if(G.f[0].ch===dayCh())d.s[3]++;bag.mw|=1<<G.map});
@@ -1381,8 +1389,12 @@ const RKEY='eggrank',START=1000,RMAX=300,RSEND=200;
 const RK={wk:null,me:null,all:new Map()},games=e=>e[4]+e[5]+e[6];
 const okRec=a=>{if(!Array.isArray(a)||a.length!==8||typeof a[0]!=='string'||!/^[a-z0-9]{12}$/.test(a[0]))return null;const n=(v,b)=>Number.isInteger(v)&&v>=0&&v<=b;
  if(!n(a[2],CH.length-1)||!n(a[3],4000)||!n(a[4],99999)||!n(a[5],99999)||!n(a[6],99999)||!Number.isFinite(a[7])||a[7]<0)return null;return[a[0],clean(a[1]),a[2],a[3],a[4],a[5],a[6],Math.min(a[7],Date.now())]};
-try{const v=JSON.parse(localStorage[RKEY]||'{}');RK.me=okRec(v.me);RK.wk=okWk(v.wk);for(const a of Array.isArray(v.all)?v.all:[]){const e=okRec(a);if(e)RK.all.set(e[0],e)}}catch(e){}
+try{const v=JSON.parse(localStorage[RKEY]||'{}');RK.me=okRec(v.me);RK.wk=okWk(v.wk);if(RK.me)RK.wk=mend(RK.me,RK.wk);for(const a of Array.isArray(v.all)?v.all:[]){const e=okRec(a);if(e)RK.all.set(e[0],e)}}catch(e){}
 if(!RK.me)RK.me=[[...crypto.getRandomValues(new Uint8Array(12))].map(b=>(b%36).toString(36)).join(''),myName,0,START,0,0,0,0];
+/* 運営の判断で取り消した不正な勝ち。week の週の記録で、勝ちが from 以上なら、cut 勝ぶんを引いてレートを r にする（1回直れば条件から外れる）
+   s107…：2026/12/26、0勝17敗のアカウントに17連勝した分。前後の記録から計算すると、その前は14勝18敗・レート1019 */
+const MEND={s107hwnusgfp:{week:2973,from:32,cut:17,r:1045,top:1221}};
+function mend(e,wk){const M=MEND[e[0]];if(!M||!wk||wk[0]!==M.week||e[4]<M.from)return wk;e[3]=clamp(e[3]-(M.top-M.r),0,4000);e[4]-=M.cut;return[wk[0],Math.max(0,wk[1]-M.cut),wk[2],wk[3]]}
 const latest=()=>[...RK.all.values()].sort((a,b)=>b[7]-a[7]);
 function keepRank(){if(RK.all.size>RMAX)RK.all=new Map(latest().slice(0,RMAX).map(e=>[e[0],e]));try{localStorage[RKEY]=JSON.stringify({me:RK.me,wk:RK.wk,all:[...RK.all.values()]})}catch(e){}}
 keepRank();
@@ -1401,14 +1413,41 @@ function hear(list){const N=net;if(!N)return;let hit=false;for(const a of list.s
   const o=RK.all.get(e[0]);if(o&&(games(o)>games(e)||games(o)===games(e)&&o[7]>=e[7]))continue;RK.all.set(e[0],e);hit=true}
  if(hit){keepRank();if(G.scr==='rank')ranking()}}
 function tell(N,only){if(!N.r.gossip)return;const l=(games(RK.me)?[mineRec()]:[]).concat(only?[]:latest().slice(0,RSEND-1));for(let i=0;i<l.length;i+=40)N.r.gossip(l.slice(i,i+40))}
-const card=()=>({rk:1,id:RK.me[0],rt:RK.me[3]});
+const card=()=>({rk:1,id:RK.me[0],rt:RK.me[3],gm:games(RK.me)});
+/* ---------- 不正なレート上げの対策 ----------
+   1. 同じ相手・始めたばかりの人ばかりに勝ち続けても、レートが上がりにくくする（その日の回数で数える）
+   2. 相手が操作していない試合、短すぎる試合の勝ちは記録しない
+   3. ありえない減り方（一瞬で体力の45以上）があった試合は、負けた側を守るため記録しない
+   4. 端末の記録を書きかえても、サーバーの記録と合わなければサーバーのほうに戻す（cheat）
+   5. サーバー側でも、試合数と時間に合わない書きこみを受け付けない（src/rules.json） */
+const VS={d:0,m:{},n:0};try{const v=JSON.parse(localStorage[RKEY+'vs']||'{}');if(v.d===newDay()&&v.m&&typeof v.m==='object'){VS.d=v.d;VS.n=+v.n||0;for(const k of Object.keys(v.m).slice(0,300))VS.m[k]=+v.m[k]||0}}catch(e){}
+function vsDay(){const d=newDay();if(VS.d!==d){VS.d=d;VS.m={};VS.n=0}return VS}
+/* 今日この相手に勝った回数 n、始めたばかりの人に勝った回数 w から、勝ちの上がり幅の割合を決める */
+const same=n=>n<6?1:n<12?.5:0,fresh=w=>w<6?1:w<15?.5:0;
+/* 試合中の見張り。mv 相手が動いたコマ数、ft 戦ったコマ数、took 自分が受けた傷、odd ありえない動き */
+function watch(){const N=net;if(!N||!G.mm||G.scr!=='fight')return;const me=G.f[mine()],o=G.f[1-mine()];if(G.ph!=='fight'){N.hp0=me.hp;N.fr0=N.n;return}
+ N.ft=(N.ft||0)+1;if(Math.abs(o.vx)>.6||o.act||o.guard||o.y<0)N.mv=(N.mv||0)+1;const h=N.hp0??me.hp;if(me.hp<h){N.took=(N.took||0)+h-me.hp;if(!N.host&&h-me.hp>45&&!N.lost&&(N.n-(N.fr0||0))<20)N.odd=true}N.hp0=me.hp;N.fr0=N.n}
+const FTMIN=480,MVMIN=90,lazy=N=>(N.mv||0)<MVMIN&&(N.took||0)<1;
+/* 試合の結果をそのまま数えてよいか。f：上がり幅の割合、why：本人に見せる理由、skip：記録しない */
+function fair(N,score,cut){
+ if(N.odd)return{skip:1,why:'通信におかしな動きがあったので、この試合は記録しません。'};if(score!==1)return{f:1};
+ if(!cut){if((N.ft||0)<FTMIN)return{skip:1,why:'試合が短すぎるので、記録しません。'};if(lazy(N))return{skip:1,why:'相手が操作していなかったので、記録しません。'}}
+ const v=vsDay(),n=v.m[N.opId]||0,a=same(n),b=N.opGm!==undefined&&N.opGm<3?fresh(v.n):1;v.m[N.opId]=n+1;if(N.opGm!==undefined&&N.opGm<3)v.n++;try{localStorage[RKEY+'vs']=JSON.stringify(v)}catch(e){}
+ if(!a)return{skip:1,why:'今日は同じ相手に12回勝っているので、記録しません。明日の朝5時からまた数えます。'};const f=Math.min(a,b);return{f,why:f<1?a<=b?'同じ相手に何度も勝っているので、上がり幅が半分です。':f?'始めたばかりの相手が続いているので、上がり幅が半分です。':'始めたばかりの相手が続いているので、レートは上がりません。':''}}
+/* 端末の記録 m（週 wk）が、サーバーの記録 e から正しく続いているか。続いていなければ true */
+function cheat(m,wk,e){const g=games(m)-games(e);if(g<0)return false;for(const i of[4,5,6])if(m[i]<e[i])return true;if(g>4+(Date.now()-e[7])/2e4)return true;
+ return Math.abs(m[3]-(e.wk&&wk&&e.wk[0]===wk[0]?e[3]:START))>32*(e.wk&&wk&&e.wk[0]===wk[0]?g:wk?wk[1]+wk[2]+wk[3]:g)}
+function undo2(e){e[1]=myName;RK.wk=e.wk;RK.me=[...e];RK.me.length=8;roll();keepRank();if(bag.peak>RK.me[3]&&!bag.got['r'+(START+STEP)])bag.peak=Math.max(START,RK.me[3]);keepBag();toast('端末の記録がサーバーと合わなかったので、サーバーの記録に戻しました。');if(G.scr==='rank')ranking()}
+/* 数字のつじつまが合わない記録は、ランキングに出さない */
+const odd=e=>{const w=e.wk,n=w?w[1]+w[2]+w[3]:games(e);return w&&(w[1]>e[4]||w[2]>e[5]||w[3]>e[6]||w[0]>weekNo()+1)||Math.abs(e[3]-START)>32*n};
 /* 試合の始まりで両者のレートを控え、終わったら1回だけ動かす。score：勝ち1、引き分け0.5、負け0 */
-function stake(){const N=net;if(!N||!G.mm)return;if(!N.bet)roll();N.bet=N.opId&&N.opId!==RK.me[0]?[RK.me[3],N.opRt]:null;pend()}
-function settle(score){const N=net,b=N&&N.bet;if(!b)return'';N.bet=null;const t=rate(b,score,G.pick[0]);N.r.presence(card()).catch(()=>{});tell(N,true);return t}
+function stake(){const N=net;if(!N||!G.mm)return;if(!N.bet)roll();N.bet=N.opId&&N.opId!==RK.me[0]?[RK.me[3],N.opRt]:null;N.mv=N.ft=N.took=0;N.odd=false;N.hp0=undefined;pend()}
+/* cut：相手が途中でいなくなったので決まった試合 */
+function settle(score,cut){const N=net,b=N&&N.bet;if(!b)return'';N.bet=null;const q=fair(N,score,cut);if(q.skip){unpend();return q.why}const t=rate(b,score,G.pick[0],q.f)+(q.why?'　'+q.why:'');N.r.presence(card()).catch(()=>{});tell(N,true);return t}
 /* レートの動き。勝ちは最大32（互角なら20）、負けは最大28（互角なら14）で、上がりやすくしてある。
    データベースの規則が「1000±32×試合数」までしか受け付けないので、1試合で32を超えて動かさない */
 function move(b,score){const d=score-1/(1+10**((b[1]-b[0])/400));return d>0?Math.min(32,Math.max(score===1?5:0,Math.round(40*d))):Math.round(28*d)}
-function rate(b,score,ch){unpend();roll();const m=RK.me,old=m[3],q=score===1?4:score?6:5;m[3]=clamp(old+move([old,b[1]],score),0,4000);m[q]++;RK.wk[q-3]++;m[2]=okCh(ch);m[7]=Date.now();mineRec();keepRank();push();onlineEnd(score===1,okCh(ch));const d=m[3]-old;return`レート ${old} → ${m[3]}（${d>0?'+':d<0?'':'±'}${d}）`}
+function rate(b,score,ch,f=1){unpend();roll();const m=RK.me,old=m[3],q=score===1?4:score?6:5;m[3]=clamp(old+(score===1?Math.round(move([old,b[1]],1)*f):move([old,b[1]],score)),0,4000);m[q]++;RK.wk[q-3]++;m[2]=okCh(ch);m[7]=Date.now();mineRec();keepRank();push();onlineEnd(score===1,okCh(ch));const d=m[3]-old;return`レート ${old} → ${m[3]}（${d>0?'+':d<0?'':'±'}${d}）`}
 /* 対戦中の印を端末に残す。結果が出ないまま消えた（タブを閉じた・電源が切れた）なら、次に開いたとき負けにする */
 const unpend=()=>{try{localStorage.removeItem(RKEY+'bet')}catch(e){}};
 function pend(){const N=net;if(N&&N.bet)try{localStorage[RKEY+'bet']=JSON.stringify({b:N.bet,ch:G.pick[0],t:Date.now()})}catch(e){}}
@@ -1425,7 +1464,7 @@ const CK={key:'',reg:false,sent:''};try{const v=JSON.parse(localStorage[RKEY+'ke
 if(!CK.key)CK.key=rid(24);const keepKey=()=>{try{localStorage[RKEY+'key']=JSON.stringify(CK)}catch(e){}};keepKey();
 async function cloud(path,opt){const c=new AbortController(),z=setTimeout(()=>c.abort(),9000);try{const q=await fetch(CLOUD+path,{...opt,signal:c.signal,cache:'no-store'});return{ok:q.ok,status:q.status,v:await q.json()}}finally{clearTimeout(z)}}
 function toRec(id,o){if(!o||typeof o!=='object')return null;const e=okRec([id,o.n,Number.isInteger(o.c)&&o.c<CH.length?o.c:0,o.r,o.w,o.l,o.d,o.t]);if(!e)return null;
- const q=/^(\d+)\.(\d+)\.(\d+)\.(\d+)\./.exec(o.k);e.wk=q?okWk(q.slice(1).map(Number)):weekNo(e[7])===WEEK1?[WEEK1,e[4],e[5],e[6]]:null;return e}
+ const q=/^(\d+)\.(\d+)\.(\d+)\.(\d+)\./.exec(o.k);e.wk=mend(e,q?okWk(q.slice(1).map(Number)):weekNo(e[7])===WEEK1?[WEEK1,e[4],e[5],e[6]]:null);return e}
 const stamp=()=>mineRec().slice(0,7).join('|')+'|'+(RK.wk||[]).join('.');
 let pushing=null,renamed=false;
 /* 自分の成績を送る。前と同じなら送らない。失敗したら次に開いたときや次の試合でまた送る */
@@ -1433,18 +1472,19 @@ function push(){if(!CLOUD||bag.dev||!games(RK.me)||CK.sent===stamp())return Prom
 async function send(){
  roll();
  for(let n=0;n<4&&CK.sent!==stamp();n++){
+  if(CK.sent){const g=await cloud(`/rank/${RK.me[0]}.json`),e=g.ok&&g.v&&toRec(RK.me[0],g.v);if(e&&e.wk&&cheat(RK.me,RK.wk,e))return undo2(e)}
   const m=mineRec(),st=stamp(),id=m[0],k=[...RK.wk,rid(5)].join('.').slice(0,20),body=reg=>JSON.stringify({...(reg?{['key/'+id]:CK.key}:{}),['rank/'+id]:{n:m[1],c:m[2],r:m[3],w:m[4],l:m[5],d:m[6],t:{'.sv':'timestamp'},k},['proof/'+id]:CK.key+k}),go=reg=>cloud('/.json',{method:'PATCH',body:body(reg)});
   let q=await go(!CK.reg);if(!q.ok&&q.status===401){CK.reg=!CK.reg;q=await go(!CK.reg)}
   if(q.ok){CK.reg=true;if(RK.me[0]===id)CK.sent=st;keepKey();continue}
-  if(q.status!==401)return;
+  if(q.status!==401||CK.sent)return;
   /* この番号を別の合言葉が使っている（古いコードで引き継いだなど）。1回だけ番号を取り直す */
   CK.reg=false;const g=await cloud(`/rank/${id}.json`);if(renamed||!g.ok||!g.v)return;renamed=true;RK.me[0]=rid(12);CK.key=rid(24);keepRank();keepKey()}
 }
 /* 開いたとき：サーバーのほうが対戦数が多ければ（別の端末で続きを遊んだなど）、そちらに合わせる */
-async function syncMe(){roll();if(!CLOUD)return;if(games(RK.me))try{const id=RK.me[0],q=await cloud(`/rank/${id}.json`),e=q.ok&&toRec(id,q.v);if(e&&RK.me[0]===id&&games(e)>games(RK.me)&&!(net&&net.bet)){e[1]=myName;RK.wk=e.wk;RK.me=[...e];roll();keepRank()}}catch(e){}return push()}
+async function syncMe(){roll();if(!CLOUD)return;if(games(RK.me))try{const id=RK.me[0],q=await cloud(`/rank/${id}.json`),e=q.ok&&toRec(id,q.v);if(e&&RK.me[0]===id&&games(e)>games(RK.me)&&!(net&&net.bet)){e[1]=myName;RK.wk=e.wk;RK.me=[...e];roll();keepRank()}else if(e&&e.wk&&RK.me[0]===id&&!(net&&net.bet)&&cheat(RK.me,RK.wk,e))undo2(e)}catch(e){}return push()}
 let board=null,boardT=0;
 async function load(){if(!CLOUD)return;const t=++boardT;if(!board)$('kmsg').textContent='読みこんでいます…';
- try{await push();const q=await cloud('/rank.json?orderBy=%22r%22&limitToLast=1000');if(!q.ok)throw 0;if(t!==boardT)return;board=Object.entries(q.v||{}).map(([id,o])=>toRec(id,o)).filter(e=>e&&games(e)&&e[0]!=='testtesttest');$('kmsg').textContent=''}
+ try{await push();const q=await cloud('/rank.json?orderBy=%22r%22&limitToLast=1000');if(!q.ok)throw 0;if(t!==boardT)return;board=Object.entries(q.v||{}).map(([id,o])=>toRec(id,o)).filter(e=>e&&games(e)&&e[0]!=='testtesttest'&&!odd(e));$('kmsg').textContent=''}
  catch(e){if(t!==boardT)return;$('kmsg').textContent=board?'新しい順位を読みこめませんでした。':'つながらないので、この端末にある記録だけを表示しています。'}
  if(G.scr==='rank')ranking()}
 setInterval(()=>{if(G.scr==='rank'&&!document.hidden)load()},20000);
@@ -1461,7 +1501,7 @@ function ranking(){
  $('klist').replaceChildren(...show.map(e=>{const li=document.createElement('li'),g=new Image();g.src=faceURL[e[2]];g.alt=CH[e[2]].name;if(e===m)li.className='me';li.append(el('i',at(e)),g,el('b',e[1]||(e===m?'あなた':'名前なし')),el('span',wk?wl(e.wk[1],e.wk[2],0):`${e[5]}敗　勝率${Math.round(e[4]/games(e)*100)}%`),el('u',wk?e[3]:e[4]+'勝'));return li}));
  const left=Math.ceil((((W+1)*7-3)*864e5-4*36e5-Date.now())/36e5);
  $('khow').textContent=wk?`今週のレートの順位です。毎週月曜の朝5時に、全員1000からやり直しになります（あと${left>=48?Math.floor(left/24)+'日':left+'時間'}）。オンライン対戦で勝つと上がり、負けると下がります。強い相手に勝つほど大きく上がります。レートが100上がるごとにチケット1枚、500ごとは3枚が、ミッションで1回だけもらえます。`:'これまでのオンライン対戦の勝利数の順位です。リセットされません。同じ勝利数なら、勝率の高い人が上に並びます。';
- $('khow').textContent+='途中で「タイトルへ」を押すと負けになります。回線が切れても45秒以内なら続きから戻れます。戻らなければ、切れたほうが負けになります。';
+ $('khow').textContent+='途中で「タイトルへ」を押すと負けになります。回線が切れても45秒以内なら続きから戻れます。戻らなければ、切れたほうが負けになります。同じ相手に1日7回以上勝つと上がり幅が半分になり、13回目からは記録されません。操作していない相手や、短すぎる試合の勝ちも記録されません。';
  if(!l.length&&board&&!$('kmsg').textContent)$('kmsg').textContent=wk?'今週はまだだれも載っていません。オンライン対戦で一番乗りしよう！':'まだだれも載っていません。';else if(l.length&&/載っていません/.test($('kmsg').textContent))$('kmsg').textContent='';
 }
 $('kw').onclick=()=>{ktab='w';sfx.cur();$('kmsg').textContent='';ranking()};$('ka').onclick=()=>{ktab='a';sfx.cur();$('kmsg').textContent='';ranking()};
@@ -1472,9 +1512,9 @@ $('m9').onclick=()=>{audio();sfx.ok();ranking();show('rank');load()};$('kback').
  const pack=()=>{const b=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify([mineRec(),vol,+bgmOn,+sound,G.pick[0],fxv,1,CK.key,+CK.reg,bag,RK.wk])))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');return`TAMAGO${bag.dev?2:1}.${b}.${sum(b)}`};
  const unpack=t=>{const m=/TAMAGO[12]\.([\w-]+)\.([0-9a-z]+)/.exec(String(t).normalize('NFKC').replace(/\s/g,''));if(!m||sum(m[1])!==m[2])return null;
   try{const v=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))),me=okRec(v[0]);const L=n=>Number.isInteger(n)&&!v[6]?rescale(n):n;return me&&{me,vol:L(v[1]),bgm:!!v[2],snd:!!v[3],ch:v[4],fx:L(v[5]),key:/^[a-z0-9]{24}$/.test(v[7])?v[7]:'',reg:!!v[8],bag:v[9]?cleanBag(v[9]):null,wk:okWk(v[10])}}catch(e){return null}};
- const OLDK=BAGK+'old',tell=t=>{$('vmsg').textContent=t},el=$('vin');let sure='',undo=false;$('vold').onclick=()=>{let q='';try{q=localStorage[OLDK]||''}catch(e){}if(!unpack(q)){sfx.cur();return tell('元のデータが見つかりませんでした。')}el.value=q;undo=true;$('vgo').onclick();if(!bag.dev)try{localStorage.removeItem(OLDK)}catch(e){}};if(coarse)el.inputMode='none';
+ const OLDK=BAGK+'old',tell=t=>{$('vmsg').textContent=t},el=$('vin');let sure='',undo=false;$('vold').onclick=()=>{let q='';try{q=localStorage[OLDK]||''}catch(e){}if(!unpack(q)){sfx.cur();return tell('元のデータが見つかりませんでした。')}const now=bag.dev?'':pack();el.value=q;undo=true;$('vgo').onclick();try{if(now)localStorage[OLDK]=now;else if(!bag.dev)localStorage.removeItem(OLDK)}catch(e){}open();tell(`元のデータに戻しました！ ${what(RK.me)}${now?'　さっきまでのデータも取ってあるので、もう一度押すと入れかわります。':''}`)};if(coarse)el.inputMode='none';
  const what=e=>`${e[1]||'名前なし'}（レート ${e[3]}、${e[4]}勝 ${e[5]}敗）`;
- const open=()=>{sure='';el.value='';label('vgo','引き継ぐ');$('vout').value=pack();{let q='';try{q=localStorage[OLDK]||''}catch(e){}$('vold').hidden=!bag.dev||!q}tell(`この端末のデータ：${what(mineRec())}`)};
+ const open=()=>{sure='';el.value='';label('vgo','引き継ぐ');$('vout').value=pack();{let q='';try{q=localStorage[OLDK]||''}catch(e){}$('vold').hidden=!unpack(q);label('vold',bag.dev?'テスト用をやめて、元のデータにもどす':'引き継ぐ前のデータにもどす')}tell(`この端末のデータ：${what(mineRec())}`)};
  $('m10').onclick=()=>{sfx.ok();open();show('move')};$('vback').onclick=()=>{sfx.cur();el.blur();show('set')};
  $('vcopy').onclick=async()=>{sfx.ok();const o=$('vout');let ok=false;try{await navigator.clipboard.writeText(o.value);ok=true}catch(e){o.focus();o.setSelectionRange(0,o.value.length);try{ok=document.execCommand('copy')}catch(x){}}
   tell(ok?'コピーしました。LINEの自分だけのトークやメモで、新しい端末に送ってください。':'コピーできませんでした。コードを長押しして、すべて選んでコピーしてください。')};
@@ -1483,7 +1523,9 @@ $('m9').onclick=()=>{audio();sfx.ok();ranking();show('rank');load()};$('kback').
  $('vgo').onclick=()=>{const v=unpack(el.value),back=undo;undo=false;if(!v){sfx.cur();return tell(el.value.trim()?'コードが正しくありません。はじめから終わりまで全部コピーしてください。':'先にコードを貼ってください。')}
   const same=v.me[0]===RK.me[0];
   const dev=v.bag&&v.bag.dev;if(dev&&!bag.dev)try{localStorage[OLDK]=pack()}catch(e){return tell('元のデータを保存できないので、中止しました。')}
-  if(!dev&&!back&&!same&&(games(RK.me)||bag.own.length||bag.tk)&&sure!==el.value){sfx.cur();sure=el.value;label('vgo','上書きする');return tell(`この端末の成績 ${what(mineRec())} は消えて、${what(v.me)} になります。チケットやガチャの持ち物も入れかわります。よければ「上書きする」を押してください。`)}
+  const keepOld=!back&&!dev&&!bag.dev&&!same&&(games(RK.me)||bag.own.length||bag.tk)?pack():'';
+  if(!dev&&!back&&!same&&(games(RK.me)||bag.own.length||bag.tk)&&sure!==el.value){sfx.cur();sure=el.value;label('vgo','上書きする');return tell(`この端末の成績 ${what(mineRec())} は、${what(v.me)} に入れかわります。チケットやガチャの持ち物も入れかわります。今のデータはこの端末に取っておくので、あとから下のボタンで戻せます。よければ「上書きする」を押してください。`)}
+  if(keepOld)try{localStorage[OLDK]=keepOld}catch(e){}
   const old=same&&games(RK.me)>games(v.me);if(!old){RK.me=v.me;RK.wk=v.wk;roll()}RK.all.delete(RK.me[0]);if(v.key){CK.key=v.key;CK.reg=v.reg;CK.sent=''}else if(!same){CK.key=rid(24);CK.reg=false;CK.sent=''}keepKey();setTimeout(syncMe);myName=v.me[1];try{localStorage.eggname=myName}catch(e){}keepRank();
   if(v.bag&&(dev||back||!same||v.bag.rev>=bag.rev)){bag=v.bag;keepBag()}G.pick[0]=hasCh(okCh(v.ch))?okCh(v.ch):0;save();if(Number.isInteger(v.vol)){vol=clamp(v.vol,0,10);volume(0);try{localStorage.eggvol4=vol}catch(e){}}if(Number.isInteger(v.fx)){fxv=clamp(v.fx,0,10);fxVolume(0);try{localStorage.eggfxv2=fxv}catch(e){}}if(v.bgm!==bgmOn)$('m5').onclick();if(v.snd!==sound)$('snd').onclick();label('ename',myName||'付けていません');
   sfx.ok();el.blur();open();tell(old?`この端末のほうが新しい成績だったので、成績はそのままにしました：${what(RK.me)}`:dev?'テスト用データに切りかえました。元のデータは取ってあるので、下のボタンで戻せます。':`${back?'元のデータに戻しました！':'引き継ぎました！'} ${what(RK.me)}`)}}
@@ -1537,7 +1579,7 @@ $('agrid').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i
  if(net){const V=net.vt;if(!V||V.r!==null||V.me!==null||i<0)return;if(!hasMap(i)){sfx.cur();$('amsg').textContent=`「${MAPS[i].name}」は、ガチャで手に入れると選べます`;V.say=Date.now()+2200;return}sfx.ok();V.me=i;V.say=0;G.map=i;if(net.host)sync();else net.r.presence({vote:[V.k,i]}).catch(()=>{});ballot();return}
  sfx.cur();mapSel=i;if(i>=0)G.map=i;try{localStorage.eggmap=i}catch(x){}maps(i)};
 $('aok').onclick=()=>{sfx.ok();G.map=mapSel<0?anyMap():mapSel;fight()};
-$('aback').onclick=()=>{sfx.cur();if(net)return G.mm?title():leave('');G.turn=1;sync2();show('select')};
+$('aback').onclick=()=>{if(locked())return;sfx.cur();if(net)return G.mm?title():leave('');G.turn=1;sync2();show('select')};
 /* 投票。集計は部屋を作った側がして、結果を相手に送る。vt＝[回,残り秒,作った側の票,入った側の票,結果]（まだなら-1） */
 function openVote(k){const N=net;N.vt={k,end:Date.now()+15000,me:null,op:null,r:null};G.ph='sel';G.paused=false;N.peek=false;G.round=1;setup(N.host?G.pick[0]:N.opCh,N.host?N.opCh:G.pick[0]);G.f.forEach(f=>f.win=0);G.map=0;$('attl').textContent='マップ投票';$('aok').hidden=true;ballot();show('map')}
 function ballot(){const V=net.vt;if(V.r!==null)return;const s=Math.max(0,Math.ceil((V.end-Date.now())/1000));maps(V.me,[[V.me,0],[V.op,1]]);if(V.say>Date.now())return;$('amsg').textContent=`${V.me===null?'戦いたいマップをタップ！':V.op===null?'相手の投票を待っています':'集計中'}　あと${s}秒`}
@@ -1647,6 +1689,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['1.35','12/26 16:43','なめらか表示と不正対策',['120Hzなどの画面では、画面の速さに合わせてなめらかに動くようにしました。設定の「なめらかさ」で60までにもできます。「fps表示」も付けました','不正なレート上げの対策を入れました。同じ相手に勝ち続けると上がり幅が減り、操作していない相手や短すぎる試合の勝ちは記録されません','オンライン対戦で相手が見つかったあとは、もどるボタンを押せないようにしました','不正が確認された対戦の勝ちを取り消しました','引き継ぎで上書きする前のデータを、この端末に取っておくようにしました。引き継ぎの画面から戻せます']],
  ['1.34','12/26 16:02','オンライン対戦をつながりやすく',['相手さがしを作り直しました。探し始めてすぐ、ほかの人から見つけてもらえるようになります','探しながらメニューを見られるようになりました。見つかると自動で始まります','だれかが待っていると、タイトルの「オンライン対戦」ボタンで分かります','待っている間は画面が消えないようにしました','古い版のまま探そうとすると、自動で新しい版に更新します']],
  ['1.33','12/26 15:34','八つ橋を少し強化',['パンチ、キック、猫パンチの威力と届く距離を少し上げました','猫パンチを少し早くまた使えるようにしました','必殺技はそのままです']],
  ['1.32','12/26 15:23','キャラ別ミッションの変更',['キャラごとに、「ひとりで5勝」と「オンラインで3勝」の両方を達成すると1枚もらえる形に変えました','これまでの勝ち数はそのまま引き継ぎます。前の形ですでに受け取ったキャラは、受取済みになります']],
@@ -1857,7 +1900,7 @@ function m6Text(){const b=$('m6'),t=bag.dev?'テスト用は使えません':mmO
 /* 版が違うと当たらないことがあるので、探す前に最新にする。更新したら続きから（s キャラ選び、l そのまま探す） */
 function renew(k){if(!newer||mmOn)return false;try{if(sessionStorage.eggupd===newer)return false;sessionStorage.eggupd=newer;sessionStorage.eggseek=k}catch(e){return false}toast('新しい版に更新してから、相手をさがします…');location.replace(location.pathname+'?v='+newer);return true}
 function clock(){if(!mmOn)return;const n=(Date.now()-mmAt)/1000|0;$('mmt').textContent=`${n/60|0}:${String(n%60).padStart(2,'0')}`;if(n%20===0&&n&&G.scr==='room'&&!net)say(mmNat?'相手は見つかりましたが、回線の相性でつながりませんでした。ほかの人をさがしています。Wi-Fiとモバイル通信を切りかえると、つながることがあります。':'まだだれもいないようです。CPU戦やメニューを見ながらでも待てます。')}
-setInterval(()=>{clock();if(G.scr==='title'&&mmOn)m6Text();awake();look()},1000);
+setInterval(()=>{clock();backs();if(G.scr==='title'&&mmOn)m6Text();awake();look()},1000);
 async function enter(host,code,n=0){
  audio();$('rmake').disabled=$('rjoin').disabled=true;say('接続しています…');let r;
  try{r=await room.join('tamagoken5-'+code,host);
@@ -1877,7 +1920,7 @@ const mkcode=()=>String(1000+Math.random()*9000|0),okCh=v=>Number.isInteger(v)&&
 /* 45秒たっても戻らなかった対戦の決着。切れたほうが負け、待っていたほうが勝ち */
 async function judge(N,left){
  N.judge=true;const on=await online();if(net!==N||!N.bet)return;const w=!on||N.fault?'me':left?'?':N.r.blame();
- if(w==='they')return leave('相手が切断したので、あなたの勝ちです。'+settle(1));
+ if(w==='they')return leave('相手が切断したので、あなたの勝ちです。'+settle(1,true));
  if(w==='me')return leave('接続が切れたままだったので、負けになりました。'+settle(0));
  N.bet=null;unpend();leave('相手とつながらなくなりました。この対戦は数えません。')}
 function sync(){
@@ -1899,13 +1942,13 @@ function sync(){
    if(h&&h.presence.with&&me&&h.presence.with!==me.peer&&Date.now()-N.born>1500)return leave('その部屋は満員です。');
    if(!h||!me||h.presence.with!==me.peer){if(Date.now()-N.born>7000)leave('その番号の部屋が見つかりません。');return}
    o=h;N.op=h.peer}
-  N.opAc=(+o.presence.ac||0)&127;N.opMp=(+o.presence.mp||0)&255;N.opCh=okCh(o.presence.ch);N.opName=clean(o.presence.name);N.opRt=Number.isInteger(o.presence.rt)?clamp(o.presence.rt,0,4000):START;N.opId=/^[a-z0-9]{12}$/.test(o.presence.id)?o.presence.id:'';if(o.presence.rk===1)tell(N);if(G.mm){stopMM();sfx.ok()}if(G.scr==='room')lobby();
+  N.opAc=(+o.presence.ac||0)&127;N.opMp=(+o.presence.mp||0)&255;N.opCh=okCh(o.presence.ch);N.opName=clean(o.presence.name);N.opRt=Number.isInteger(o.presence.rt)?clamp(o.presence.rt,0,4000):START;N.opGm=Number.isInteger(o.presence.gm)?o.presence.gm:undefined;N.opId=/^[a-z0-9]{12}$/.test(o.presence.id)?o.presence.id:'';if(o.presence.rk===1)tell(N);if(G.mm){stopMM();sfx.ok()}if(G.scr==='room')lobby();
   if(G.mm&&N.host){N.go=Date.now()+2200;setTimeout(sync,2250)}
  }
  if(again||N.fault&&Date.now()-N.gapAt>10000)N.fault=false;
  if(again){sfx.ok();if(G.scr==='room')lobby()}
  const q=o.presence,ch=okCh(q.ch);if(q.sid!==N.sid){N.sid=q.sid;N.seen={};if(q.in&&typeof q.in==='object')for(const k of'lrugpksxd')N.seen[k]=+q.in[k]||0}N.away=!!q.away;N.opRt=Number.isInteger(q.rt)?clamp(q.rt,0,4000):START;
- if(q.bye&&N.bet){const t=settle(1);return leave('相手が途中でやめたので、あなたの勝ちです。'+t)}if(ch!==N.opCh){N.opCh=ch;if(G.scr==='room')lobby()}
+ if(q.bye&&N.bet){const t=settle(1,true);return leave('相手が途中でやめたので、あなたの勝ちです。'+t)}if(ch!==N.opCh){N.opCh=ch;if(G.scr==='room')lobby()}
  if(!N.host&&Array.isArray(q.vt)&&Number.isInteger(q.vt[0])&&q.vt[0]!==N.vk&&(idle()||G.ph==='end')){N.vk=q.vt[0];openVote(N.vk)}
  if(N.host&&N.go&&Date.now()>N.go){N.go=0;if(G.scr==='room')startVote()}
  if(N.vt)countVote(q);
@@ -1958,7 +2001,7 @@ $('keys').onclick=e=>{const b=e.target.closest('[data-n]'),q=$('rnum');if(!b)ret
 $('rgo').onclick=()=>{if(net&&net.host&&net.op){sfx.ok();startVote()}};
 $('ralt').onclick=()=>{sfx.ok();select('duo')};
 $('rch').onclick=()=>select('net',G.mm);
-$('rout').onclick=()=>{mmKeep=false;if(net&&!G.mm)return leave('');const b=G.mm&&!net&&!mmOn;title();if(b)overdue(true)};
+$('rout').onclick=()=>{if(locked())return;mmKeep=false;if(net&&!G.mm)return leave('');const b=G.mm&&!net&&!mmOn;title();if(b)overdue(true)};
 /* 相手をさがしたまま、CPUと戦う。見つかったら attach() → lobby() がこの試合を打ち切る */
 function warmup(){G.warm=true;G.mode='cpu';G.map=anyMap();fight()}
 $('mcpu').onclick=()=>{if(!mmOn||net)return;audio();sfx.ok();warmup()};
@@ -1981,10 +2024,21 @@ const COVER=new Set(['how','set','name','cbgm','rank','move','news','mis','gift'
 /* 重いときは、絵の細かさを自動で1段ずつ下げる（qual：0 自動、1 軽い、2 きれい）。省電力で30コマに固定されているだけのときは下げない */
 const pc={at:0,gap:16,cost:0,n:0};
 function pace(t,ms){const g=t-pc.at;pc.at=t;if(G.scr!=='fight'||g>250){pc.n=0;pc.gap=16;pc.cost=0;return}pc.gap+=(g-pc.gap)*.03;pc.cost+=(ms-pc.cost)*.03;if(++pc.n<150||qual||fine>=FINE.length-1)return;if(pc.gap>21&&(pc.cost>9||pc.gap<30||pc.gap>37)){fine++;pc.n=0;pc.gap=16;size()}}
+/* 60より多く描ける画面（120Hzなど）では、計算と計算の間の位置を補って、画面の速さで描く。試合の計算はいつも毎秒60回で、強さや通信は変わらない。
+   描くのが間に合わない端末では、自動で60に戻す。fpsMax：0 自動（最大）、1 60まで */
+let fpsMax=0,fpsShow=false,lastR=0,vs=16.7,hiN=0,hiOff=false;try{fpsMax=localStorage.eggfps==='60'?1:0;fpsShow=localStorage.eggfpsv==='on'}catch(e){}
+const movers=()=>[...G.f,...G.shots,...G.fx];
+function mark(){for(const o of movers()){o.px=o.x;o.py=o.y}}
+function between(k){const l=[];for(const o of movers()){if(o.px===undefined)continue;const dx=o.x-o.px,dy=o.y-o.py;if(!dx&&!dy||Math.abs(dx)>70||Math.abs(dy)>70)continue;l.push([o,o.x,o.y]);o.x=o.px+dx*k;o.y=o.py+dy*k}render();for(const[o,x,y]of l){o.x=x;o.y=y}}
+const fpsC={n:0,t:0};function fpsTick(t){if(!fpsShow)return;fpsC.n++;if(t-fpsC.t>500){$('fps').textContent=Math.round(fpsC.n*1000/(t-fpsC.t))+' fps';fpsC.n=0;fpsC.t=t}}
 let last=0,acc=0;
-function loop(t){requestAnimationFrame(loop);acc=Math.min(acc+(t-last)/1000,.1);last=t;let did=false;const N=net,hold=N&&(N.away||N.lost)&&!idle()&&G.ph!=='end';
- while(acc>=1/60){acc-=1/60;if(N&&!N.host&&!idle()&&G.ph!=='end'){if(!hold)ghost()}else if(G.scr==='promo')filmTick();else if(!G.paused&&!hold)step();did=true;if(N&&N.host&&!idle()&&++N.k%3===0)N.r.presence({s:snap()}).catch(()=>{})}
- if(did){const v=G.ph==='vs'&&!L.port&&G.mode!=='duo'?'hidden':'';if($('pad0').style.visibility!==v)$('pad0').style.visibility=$('pad1').style.visibility=v;flawless();const t0=performance.now();if(G.scr==='gacha')gachaDraw();else if(!(COVER.has(G.scr)||misOn)||G.frame%12===0)render();pace(t,performance.now()-t0);if(hold)txt(N.lost?`再接続しています… ${Math.max(0,Math.ceil((GRACE-Date.now()+N.lost)/1000))}`:'相手を待っています…',G.VW/2,G.VH*.3,26,'#fffaf0','center',8)}}
+function loop(t){requestAnimationFrame(loop);const gap=t-last;if(gap>0&&gap<60)vs+=(gap-vs)*.05;acc=Math.min(acc+gap/1000,.1);last=t;let did=false;const N=net,hold=N&&(N.away||N.lost)&&!idle()&&G.ph!=='end',hi=!fpsMax&&!hiOff&&vs<14;
+ while(acc>=1/60){acc-=1/60;if(hi)mark();if(N&&!N.host&&!idle()&&G.ph!=='end'){if(!hold)ghost()}else if(G.scr==='promo')filmTick();else if(!G.paused&&!hold)step();did=true;if(N&&N.host&&!idle()&&++N.k%3===0)N.r.presence({s:snap()}).catch(()=>{})}
+ if(did){const v=G.ph==='vs'&&!L.port&&G.mode!=='duo'?'hidden':'';if($('pad0').style.visibility!==v)$('pad0').style.visibility=$('pad1').style.visibility=v;flawless();watch()}
+ const cover=COVER.has(G.scr)||misOn;if(!did&&(!hi||cover||G.scr==='gacha'||t-lastR<5.9))return;
+ RDT=hi?clamp((t-lastR)/16.667,.2,3):1;TICK=did;lastR=t;fpsTick(t);const t0=performance.now();if(G.scr==='gacha')gachaDraw();else if(!cover||G.frame%12===0)hi&&!cover?between(clamp(acc*60,0,1)):render();const ms=performance.now()-t0;
+ if(did)pace(t,ms);if(hi&&G.scr==='fight'){hiN=ms>5.5?hiN+1:Math.max(0,hiN-1);if(hiN>240)hiOff=true}
+ if(hold)txt(N.lost?`再接続しています… ${Math.max(0,Math.ceil((GRACE-Date.now()+N.lost)/1000))}`:'相手を待っています…',G.VW/2,G.VH*.3,26,'#fffaf0','center',8)}
 requestAnimationFrame(loop);
 }
 </script>
