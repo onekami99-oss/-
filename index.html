@@ -1196,18 +1196,27 @@ async function getSong(u){if(u.startsWith('data:')){const b=atob(u.slice(u.index
  const q=await fetch(u);if(!q.ok)throw 0;return q.arrayBuffer()}
 /* 鳴らし方は2通り。el：<audio>（別ファイルのmp3用）、buf：効果音と同じ WebAudio（埋め込んだ曲と、el が使えない環境用） */
 const on4=t=>t.buf?!!t.s:!!t.a&&!t.a.paused;
-function halt(t){if(!t.a)return;if(t.buf){if(t.s){t.s.stop();t.s=null;t.pos=(t.pos+ac.currentTime-t.t0)%t.buf.duration}}else if(!t.a.paused)t.a.pause()} /* 止めた位置を残し、戻ったら続きから流す */
+function halt(t){if(t.out){clearTimeout(t.out.z);t.out=null}if(!t.a)return;if(t.buf){if(t.s){t.s.stop();t.s=null;t.pos=(t.pos+ac.currentTime-t.t0)%t.buf.duration}}else if(!t.a.paused)t.a.pause()} /* 止めた位置を残し、戻ったら続きから流す */
 /* 別の曲が流れたら、前の曲は頭に戻す（全曲共通）。キャラの曲は、流れる場面から離れただけでも頭に戻す。アプリを切りかえて戻ったときは続きから */
 function rewind(t){halt(t);t.pos=0;if(t.a&&!t.buf&&t.a.currentTime)t.a.currentTime=0}
+/* 曲の移り変わり：前の曲を小さくしながら、次の曲をだんだん大きくする。t.g がその曲だけの音量、t.out は小さくしている途中（reset なら止めたあと頭に戻す） */
+const FIN=1,FOUT=.7;
+function ramp(t,v,n){const g=t.g.gain,x=g.value,a=ac.currentTime;g.cancelScheduledValues(a);g.setValueAtTime(x,a);g.linearRampToValueAtTime(v,a+n)}
+function fadeOut(t,reset){
+ if(t.out){t.out.reset=t.out.reset||reset;return}if(!on4(t)||!t.g||!ac||ac.state!=='running')return reset?rewind(t):halt(t);
+ const o=t.out={reset};ramp(t,0,FOUT);o.z=setTimeout(()=>{if(t.out!==o)return;o.reset?rewind(t):halt(t);music()},FOUT*1000+40)}
 function music(){
- const want=bgmOn&&ac&&BGM[place()];if(want&&!want.a&&!want.bad&&want.src){prepare(place());if(touched)want.a.load()} /* はじめて使うときに読みこむ */
- for(const k in BGM)if(k!=='title'&&k!==place())rewind(BGM[k]);else if(BGM[k]!==want||document.hidden)halt(BGM[k]);
- if(!want||document.hidden||!want.ok||!touched&&ac.state!=='running'||on4(want))return;
- for(const k in BGM)if(BGM[k]!==want)rewind(BGM[k]);
+ const want=bgmOn&&ac&&BGM[place()],cut=document.hidden||!bgmOn,stop=(t,r)=>cut?r?rewind(t):halt(t):fadeOut(t,r);if(want&&!want.a&&!want.bad&&want.src){prepare(place());if(touched)want.a.load()} /* はじめて使うときに読みこむ */
+ const wait=!cut&&want&&want.src&&!want.ok&&!want.bad; /* 次の曲の読みこみ中は、前の曲を流したまま待つ */
+ for(const k in BGM){const t=BGM[k];if(t===want&&!cut||wait&&on4(t)&&!t.out)continue;stop(t,k!=='title'&&k!==place())}
+ if(!want||cut||!want.ok||!touched&&ac.state!=='running'||on4(want)&&!want.out)return;
+ if(want.out){if(want.out.reset)return;clearTimeout(want.out.z);want.out=null;ramp(want,1,FIN);return}
+ for(const k in BGM)if(BGM[k]!==want)stop(BGM[k],true);
  if(!bg){bg=ac.createGain();bg.gain.value=loud();bg.connect(ac.destination)}
- if(want.buf){const s=want.s=ac.createBufferSource();s.buffer=want.buf;s.loop=true;s.connect(bg);want.t0=ac.currentTime;s.start(0,want.pos);return}
- if(!want.n){want.n=ac.createMediaElementSource(want.a);want.n.connect(bg)}
- want.a.play().catch(()=>{});
+ if(!want.g){want.g=ac.createGain();want.g.connect(bg)}want.g.gain.cancelScheduledValues(0);want.g.gain.setValueAtTime(0,ac.currentTime);
+ if(want.buf){const s=want.s=ac.createBufferSource();s.buffer=want.buf;s.loop=true;s.connect(want.g);want.t0=ac.currentTime;s.start(0,want.pos);ramp(want,1,FIN);return}
+ if(!want.n){want.n=ac.createMediaElementSource(want.a);want.n.connect(want.g)}
+ const a=want.a;a.play().then(()=>{if(want.a===a&&!want.out&&on4(want))ramp(want,1,FIN)}).catch(()=>{});
 }
 async function decode(t){const a=t.a;try{if(!ac)audio();const b=await getSong(t.src),v=b.buffer||b,d=await new Promise((ok,no)=>ac.decodeAudioData(v,ok,no)?.catch(no));if(t.a!==a)return;t.buf=d;t.pos=0;t.ok=true;t.bad=false}catch(e){if(t.a!==a)return;t.ok=false;t.bad=true}bgmLabel();music()}
 /* 曲を用意する */
@@ -1216,7 +1225,7 @@ function prepare(k){
  if(!t.src)return;const a=t.a=new Audio();a.loop=true;a.preload='auto';
  const use=(b,type)=>{if(t.a!==a)return;a.onerror=()=>{if(t.a===a&&!t.buf){t.ok=false;decode(t)}};a.src=URL.createObjectURL(new Blob([b],{type:type||'audio/mpeg'}));t.ok=true;music()};
  if(t.src.startsWith('data:'))setTimeout(()=>decode(t));
- else getSong(t.src).then(use).catch(()=>{if(t.a===a){t.bad=true;bgmLabel()}});
+ else getSong(t.src).then(use).catch(()=>{if(t.a===a){t.bad=true;bgmLabel();music()}});
 }
 function bgmLabel(){label('m5',!bgmOn?'オフ':BGM.title.bad?'曲が読めません':BGM.title.src.startsWith('data:')&&!BGM.title.ok?'準備中':'オン');$('m5').setAttribute('aria-pressed',bgmOn)}
 const QN=['自動','軽い','きれい'];$('mq').onclick=()=>{qual=(qual+1)%3;audio();sfx.cur();try{localStorage.eggqual=qual}catch(e){}label('mq',QN[qual]);size()};label('mq',QN[qual]);
@@ -1607,7 +1616,7 @@ const FN={'゛':'濁点','゜':'半濁点','小':'小文字','×':'けす'},BIG=
  $('m7').onclick=()=>{audio();sfx.ok();done()};$('eback').onclick=()=>title()}
 
 /* キャラ選択。turn 0 が1P、1 が相手（CPU か 2P）。pick が null なら「おまかせ」 */
-function select(mode,mm=false){if(mmOn&&!mm)stopMM();G.warm=false;G.mode=mode;G.mm=mm;G.turn=0;G.ph='sel';G.round=1;G.paused=false;sync2();for(const k in BGM)if(k!=='title')rewind(BGM[k]);show('select')}
+function select(mode,mm=false){if(mmOn&&!mm)stopMM();G.warm=false;G.mode=mode;G.mm=mm;G.turn=0;G.ph='sel';G.round=1;G.paused=false;sync2();for(const k in BGM)if(k!=='title')fadeOut(BGM[k],true);show('select')}
 function sync2(){
  const p=G.pick,solo=G.mode==='net';G.show=[p[0],solo?null:G.turn?p[1]:null];
  setup(p[0],p[1]??nextCh(p[0]));G.f.forEach(f=>f.win=0);
@@ -1754,6 +1763,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['1.41','12/26 19:26','BGMの移り変わり',['キャラを変えたときやタイトルに戻ったときに、BGMがなめらかに入れかわるようにしました']],
  ['1.40','12/26 18:43','紹介ムービーの早送り',['ガチャの紹介ムービーは、右にスライドすると次のアイテムへ、左にスライドすると前のアイテムへ飛べます']],
  ['1.39','12/26 18:18','ヒカ玉とBGM',['「卵」の名前が「ヒカ玉」になりました。強さや技は同じです','ヒカ玉を選ぶと、専用のBGMが流れます','ヒカ玉のビームの色を、薄い灰色にしました','キャラの曲を自分で選ぶ機能をなくしました']],
  ['1.38','12/26 18:02','野獣の技',['「強烈なパンチ」を、ジャンプ中でも打てるようになりました']],
