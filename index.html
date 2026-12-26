@@ -279,8 +279,9 @@ html.port #npad{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:46p
 #nlist{list-style:none;margin:0;padding:0;display:grid;gap:12px}#nlist li{border-left:5px solid #7a3323;padding:2px 0 2px 14px}#nlist li:first-child{border-color:var(--yolk)}
 #nlist h3{margin:0;font:400 17px/1.35 var(--big);color:var(--yolk)}#nlist time{font:800 13px/1.4 "M PLUS Rounded 1c",sans-serif;opacity:.75}#nlist ul{margin:4px 0 0;padding-left:1.2em;font-size:15px;line-height:1.55}#nlist ul li{border:0;padding:0}#nlist .btn{margin:8px 0 4px;min-height:44px;padding:0 16px;font-size:14px}
 #pskip{position:absolute;top:calc(10px + var(--t));right:calc(16px + var(--r));min-height:44px;padding:0 18px;font-size:15px}
+#phint{position:absolute;top:calc(16px + var(--t));left:calc(16px + var(--l));margin:0;padding:7px 12px;background:#22090ab8;color:#fffaf0;font-size:13px;font-weight:800;line-height:1.3;pointer-events:none}
 </style>
-<section id="promo" class="scr" hidden><button type="button" class="btn" id="pskip"><span>スキップ</span></button></section>
+<section id="promo" class="scr" hidden><p id="phint"></p><button type="button" class="btn" id="pskip"><span>スキップ</span></button></section>
 <section id="news" class="scr" hidden>
   <div class="in"><div id="nhead"><button type="button" class="btn back" id="wback"><span>もどる</span></button><h2>更新履歴</h2></div><ol id="nlist"></ol></div>
 </section>
@@ -1691,6 +1692,14 @@ function filmStart(P,back){
 }
 function filmEnd(){if(!film)return;const b=film.back;film=null;G.mode='cpu';G.map=0;sfx.cur();title();if(b)show(b)}
 $('pskip').onclick=()=>filmEnd();
+/* 右にスライドで次のもの、左で前のものへ。1つのもの（名前の画面と実演）はまとめて飛ばす */
+function filmGo(d){const F=film;if(!F)return;const id=i=>{const S=F.L[i];return S&&(S.I?S.I.id:S.k)},now=id(F.i);let i=F.i;
+ if(d>0){while(i<F.L.length&&id(i)===now)i++;if(i>=F.L.length)return filmEnd()}else{while(i>0&&id(i)===now)i--;while(i>0&&id(i-1)===id(i))i--}
+ F.i=i;sfx.cur();filmIn()}
+{let D=null;const e=$('promo');$('phint').textContent=coarse?'右にスライドで次へ':'→ キーで次へ';
+ e.addEventListener('pointerdown',v=>{if(!v.target.closest('button'))D={id:v.pointerId,x:v.clientX,y:v.clientY}});
+ addEventListener('pointermove',v=>{if(!D||D.id!==v.pointerId)return;let x=v.clientX-D.x,y=v.clientY-D.y;if(L.rot)[x,y]=[y,-x];if(Math.abs(x)<45||Math.abs(x)<Math.abs(y)*1.2)return;D=null;filmGo(x>0?1:-1)});
+ for(const t of['pointerup','pointercancel'])addEventListener(t,()=>{D=null})}
 /* 場面の始まり */
 function filmIn(){
  const F=film,S=F.L[F.i],I=S.I;F.t=0;F.solo=false;G.round=1;G.ph='fight';let a=0,b=1;
@@ -1745,6 +1754,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['1.40','12/26 18:43','紹介ムービーの早送り',['ガチャの紹介ムービーは、右にスライドすると次のアイテムへ、左にスライドすると前のアイテムへ飛べます']],
  ['1.39','12/26 18:18','ヒカ玉とBGM',['「卵」の名前が「ヒカ玉」になりました。強さや技は同じです','ヒカ玉を選ぶと、専用のBGMが流れます','ヒカ玉のビームの色を、薄い灰色にしました','キャラの曲を自分で選ぶ機能をなくしました']],
  ['1.38','12/26 18:02','野獣の技',['「強烈なパンチ」を、ジャンプ中でも打てるようになりました']],
  ['1.37','12/26 17:39','データの統一・ボタン配置',['1つのアカウントに、データが1つになりました。どの端末で遊んでも、同じ続きから始まります','引き継ぎコードが短くなり、ずっと同じコードを使えます','設定に「操作ボタン」を追加。大きさ、場所、濃さを変えられます（ひとり対戦・オンライン）','チケットやガチャの持ち物もサーバーに保存されるので、端末のデータが消えてもコードで元に戻せます']],
@@ -1836,7 +1846,7 @@ for(const p of[$('pad0'),$('pad1')]){p.addEventListener('contextmenu',e=>e.preve
 addEventListener('pointermove',e=>{const o=held.get(e.pointerId);if(!o)return;if(!o.el.dataset.k)return stick(o,e);const n=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-k]');if(n&&n!==o.el&&n.parentNode===o.el.parentNode){o.el.classList.remove('on');press(who(o.pad),o.el.dataset.k,false);o.el=n;n.classList.add('on');press(who(o.pad),n.dataset.k,true)}});
 for(const x of['pointerup','pointercancel'])addEventListener(x,e=>free(e.pointerId));
 const K1={KeyA:'l',KeyD:'r',KeyW:'u',KeyS:'g',KeyF:'p',KeyG:'k',KeyH:'s',KeyT:'x',KeyR:'d'},K2={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'g',KeyK:'p',KeyL:'k',KeyJ:'s',KeyI:'x',KeyU:'d'};let twice=['',0];
-function key(e,on){if(G.scr==='promo'){if(on&&!e.repeat&&['Escape','Enter','Space'].includes(e.code)){e.preventDefault();filmEnd()}return}if(G.scr!=='fight'||e.ctrlKey||e.metaKey)return;if(e.code==='Escape'&&on)return pause();const two=K2[e.code],k=K1[e.code]||two;if(!k)return;e.preventDefault();if(e.repeat)return;const i=net?mine():two&&G.mode==='duo'?1:0;press(i,k,on);if(on&&(k==='l'||k==='r')){const n=performance.now(),d=twice[0]===i+k&&n-twice[1]<240;twice=[i+k,d?0:n];if(d){press(i,'d',true);press(i,'d',false)}}} /* 左右の2度押しでもダッシュ */
+function key(e,on){if(G.scr==='promo'){if(on&&(e.code==='ArrowRight'||e.code==='ArrowLeft')){e.preventDefault();filmGo(e.code==='ArrowRight'?1:-1)}else if(on&&!e.repeat&&['Escape','Enter','Space'].includes(e.code)){e.preventDefault();filmEnd()}return}if(G.scr!=='fight'||e.ctrlKey||e.metaKey)return;if(e.code==='Escape'&&on)return pause();const two=K2[e.code],k=K1[e.code]||two;if(!k)return;e.preventDefault();if(e.repeat)return;const i=net?mine():two&&G.mode==='duo'?1:0;press(i,k,on);if(on&&(k==='l'||k==='r')){const n=performance.now(),d=twice[0]===i+k&&n-twice[1]<240;twice=[i+k,d?0:n];if(d){press(i,'d',true);press(i,'d',false)}}} /* 左右の2度押しでもダッシュ */
 addEventListener('keydown',e=>key(e,true));addEventListener('keyup',e=>key(e,false));
 addEventListener('blur',drop);
 document.addEventListener('visibilitychange',()=>{if(net){net.r.presence({away:document.hidden}).catch(()=>{});if(!document.hidden)net.r.wake?.()}else if(document.hidden)pause()});
