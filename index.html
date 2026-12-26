@@ -461,11 +461,11 @@ const CH=[
   pose(A,p){const t=A.t;if(A.k==='s'){if(t<28){p.hf=[22,-128];p.hb=[14,-120];p.l=-3;p.d=4}}else if(t<30){p.hf=[16,-162];p.hb=[-18,-158];p.l=-4}else{p.hf=[34,-120];p.hb=[-32,-118];p.l=2}},
   draw:(f,P)=>kuro(f,P),over:f=>{if(CH[f.ch].mirror(f.act)){const t=f.act.t;c.strokeStyle='#dfe6ff';c.lineWidth=5;c.globalAlpha=.55+.35*Math.sin(t);c.beginPath();c.ellipse(f.x+f.face*24,f.y-86,20,78,0,0,7);c.stroke();c.fillStyle='#9fb0ff40';c.fill();c.globalAlpha=1}}},
  {id:'taka',name:'鷹斬り',col:'#a86a2c',dark:'#4d2b10',speed:2.8,tall:160,bust:[4,-111,1.6],cut:268,hat:[4,-122,1.06],
-  p:{dur:28,on:9,off:13,reach:94,dmg:7.5,stun:18,kb:5,w:'ズバッ'},
-  k:{dur:30,on:10,off:14,reach:90,dmg:8,stun:20,kb:6,w:'ザシュッ'},
+  p:{dur:28,on:9,off:13,reach:90,dmg:7,stun:18,kb:5,w:'ズバッ'},
+  k:{dur:30,on:10,off:14,reach:87,dmg:7.5,stun:20,kb:6,w:'ザシュッ'},
   s:{name:'大喝',note:'大声で相手を押し返す',dur:34,cd:85,far:60,max:170,run(f,o,A){if(A.t!==11)return;sfx.roar();if(!calm)G.shake=Math.max(G.shake,6);word(f.x+f.face*50,f.y-150,'うるさーい！','#ffd84a',30);
    const d=(o.x-f.x)*f.face;if(d>-12&&d<165&&o.y>-70)hurt(f,o,{dmg:4,stun:20,kb:15},o.x-f.face*18,o.y-80)}},
-  x:{name:'鷹召喚',note:'10秒間、鷹が空から襲う',dur:54,dodge:'g',ok:()=>true,run(f,o,A){if(A.t===20){f.hawk=600;sfx.hawk();word(f.x,f.y-170,'鷹召喚！','#ffd84a',32)}}},
+  x:{name:'鷹召喚',note:'8秒間、鷹が空から襲う',dur:54,dodge:'g',ok:()=>true,run(f,o,A){if(A.t===20){f.hawk=480;sfx.hawk();word(f.x,f.y-170,'鷹召喚！','#ffd84a',32)}}},
   atk(A,p){const t=A.t;if(A.k==='p'){if(t<9){p.hf=[2,-150];p.hb=[-6,-140];p.l=-8}else{p.hf=[50,-74];p.hb=[36,-72];p.l=14}}else{p.d=16;p.ff=[30,0];p.fb=[-28,0];if(t<10){p.hf=[-18,-40];p.l=-2}else{p.hf=[50,-34];p.l=12}p.hb=[p.hf[0]-12,p.hf[1]-3]}},
   pose(A,p){const t=A.t;if(A.k==='s'){if(t<11){p.l=-12;p.hf=[16,-60]}else{p.l=14;p.hf=[24,-52];p.hb=[-26,-60];p.ff=[24,0]}}else{p.hf=[12,-168];p.hb=[-24,-62];p.l=-3}},
   draw:(f,P)=>taka(f,P),over:f=>{if(f.hawk>0){const a=G.frame*.05;hawk(f.x+Math.cos(a)*90,f.y-205+Math.sin(a*2)*12,.8,Math.cos(a+1.57)>0?1:-1)}}},
@@ -1854,6 +1854,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['1.49','12/27 00:45','鷹斬りの調整',['パンチとキックの威力と届く距離を、少し下げました','必殺「鷹召喚」の時間を10秒から8秒に短くしました（鷹の攻撃は8回から6回になります）','技「大喝」はそのままです']],
  ['1.48','12/27 00:11','オンラインの観戦',['オンライン対戦のキャラ選択の右下に「観戦」を付けました。いま対戦中の試合を選んで見られます','見ている人がいると、対戦している2人の画面に目のマークと人数が出ます','ルーム対戦は、観戦の一覧に出ません']],
  ['1.47','12/26 22:59','中継の待ち時間',['通信が遅い回線でも、中継での接続が時間切れになりにくくしました']],
  ['1.46','12/26 22:49','中継を安定させました',['中継でつないだとき、回線によっては続きが届かず切れてしまうことがあったのを直しました']],
