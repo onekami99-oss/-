@@ -203,7 +203,7 @@ html.short #over{flex-direction:row;align-items:center;gap:20px;background:linea
   <div><h3>ネット対戦</h3><p>「オンライン対戦」は、いま同じ画面で待っている人と自動でつながります。待っている間はCPUと対戦できます。友達と遊ぶなら「ルーム対戦」で番号を合わせてください。ランキングに数えるのは「オンライン対戦」だけです。マップは2人の投票で決まり、票が割れたらランダムです。投票できるのは、自分が持っているマップだけです。電波が切れたりページを開き直したりしても、45秒以内なら自動で続きに戻ります。</p></div>
   <div><h3>勝ち方</h3><p>60秒の2本先取。攻撃したり受けたりするとゲージがたまり、満タンで必殺技が使えます。必殺技はガードを貫通しますが、ガード中はまれにミスになります。</p></div>
   <div><h3>ガードとダッシュ</h3><p>ガードゲージ（青）は、ガードで受けるたびに減り、構えているだけでも少しずつ減ります。攻撃を受けて空になると「ガードブレイク」で約1秒動けません。ガードをやめるとたまります。ダッシュゲージ（緑）は、1回で約3分の1使い、時間でたまります。ダッシュの途中で攻撃やジャンプもできます。</p></div>
-  <div><h3>ガチャとミッション</h3><p>ミッションをクリアするとチケットがもらえ、1枚でガチャを1回引けます。ひとりで対戦のミッションは、相手を「おまかせ」にしたときだけ進みます。新しいキャラ、マップ、アクセサリーが当たります。アクセサリーは見た目だけで、強さは変わりません。持ち物はこの端末の中に保存されるので、機種を変えるときは設定の「引き継ぎ」を使ってください。</p></div>
+  <div><h3>ガチャとミッション</h3><p>ミッションのほか、1日1枚のログインボーナスと、ノーダメージで1ラウンド取る「完封」（オンラインか、おまかせの「つよい」以上）でチケットがもらえ、1枚でガチャを1回引けます。ひとりで対戦のミッションは、相手を「おまかせ」にしたときだけ進みます。新しいキャラ、マップ、アクセサリーが当たります。アクセサリーは見た目だけで、強さは変わりません。持ち物はこの端末の中に保存されるので、機種を変えるときは設定の「引き継ぎ」を使ってください。</p></div>
   <div id="hchars"></div>
   <p id="bcr"></p></div>
 </section>
@@ -301,15 +301,23 @@ html.port #npad{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:46p
 #glist{list-style:none;margin:0;padding:0;display:grid;gap:6px}#glist li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;background:#4a1a14;padding:5px 9px 5px 5px}#glist li.no img{filter:brightness(.28)}#glist img{width:44px;height:44px;border:2px solid var(--ink);object-fit:cover;display:block;background:#6d2a1b}
 #glist b{display:block;font-size:15px;line-height:1.3}#glist small{font-size:12.5px;opacity:.9}#glist em{font:400 12px/1 var(--big);font-style:normal;margin-right:6px}#glist .btn{min-height:40px;padding:0 10px;font-size:13px;box-shadow:3px 3px 0 var(--ink)}#glist .btn[aria-pressed=true]{background:var(--yolk)}
 .gn{color:#e8d8c8}.gr{color:#7fd0ff}.gs{color:#d79cff}.gu{color:#ffc62b}.gnote{margin:0;font-size:13px;line-height:1.5}
-#mlist{display:grid;gap:14px}html.land #mlist{grid-template-columns:1fr 1fr;align-items:start}#mlist section{border:3px solid #7a3323;padding:9px 12px 11px;display:grid;gap:7px}#mlist h3{margin:0;font:400 17px/1.3 var(--big);color:var(--yolk)}#mlist h3 small{font:800 12.5px/1.4 "M PLUS Rounded 1c",sans-serif;color:#fff;opacity:.85;display:block}
-.mi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;font-size:14.5px;line-height:1.35}.mi u{grid-column:1/3;height:7px;background:#ffffff26;display:block}.mi u::before{content:"";display:block;height:100%;width:var(--v);background:var(--yolk)}.mi.ok u::before{background:#6fdc7c}.mi span{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
-#mlist .btn,#blist .btn{min-height:42px;font-size:14px;padding:0 12px;box-shadow:3px 3px 0 var(--ink)}#mlist .btn:disabled,#blist .btn:disabled{background:#5b2116;color:#c9a89c}
+#mtop{position:sticky;top:0;z-index:2;background:#22090a;padding:0 0 10px;display:grid;gap:10px}#mis{padding-top:0!important}#mtop::before{content:"";height:calc(6px + var(--t));margin-bottom:-8px}
+#mtk{margin:0 0 0 auto;font-weight:800;font-size:14px;white-space:nowrap}#mtk b{font:400 21px/1 var(--big);color:var(--yolk);margin:0 3px}#mall{min-height:44px;padding:0 14px;font-size:14px;white-space:nowrap}#mall:disabled{background:#3a1713;color:#a87868}
+#mtabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;padding:0 6px}#mtabs .btn{position:relative;min-height:44px;font-size:15px;padding:0;background:#5b2116;color:#fff;box-shadow:3px 3px 0 var(--ink)}#mtabs .btn[aria-selected=true]{background:var(--yolk);color:var(--ink)}#mtabs i{position:absolute;right:-6px;top:-8px;min-width:23px;height:23px;padding:0 5px;border-radius:12px;background:var(--red);border:2px solid var(--ink);color:#fff;font:800 13px/19px sans-serif;text-align:center}
+#mlist{display:grid;gap:12px;padding-bottom:calc(14px + var(--b))}html.land #mlist{grid-template-columns:1fr 1fr;align-items:start}#mlist .mnote{grid-column:1/-1;margin:0;font-size:13.5px;font-weight:800;opacity:.9}#mlist q{quotes:none;font:800 13.5px/1.3 "M PLUS Rounded 1c",sans-serif;font-variant-numeric:tabular-nums;color:#ffe9b0;white-space:nowrap}
+#mlist section{background:#3a1611;border:3px solid #7a3323;padding:10px 12px 12px;display:grid;gap:8px}#mlist section.hit{border-color:var(--yolk)}#mlist .wide{grid-column:1/-1}#mlist h3{margin:0;font:400 17px/1.3 var(--big);color:var(--yolk);display:flex;justify-content:space-between;align-items:center;gap:8px}#mlist section>small{font-weight:800;font-size:12.5px;line-height:1.4;opacity:.85;margin-top:-5px}
+#mlist .auto{grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;border-color:#6fdc7c;padding:8px 12px}#mlist .auto p{margin:0;font-size:13px;line-height:1.45;grid-row:2}#mlist .auto b{font-size:14px;color:#8fe89a;text-align:right;align-self:center}#mlist .auto span{font-weight:800;font-size:13px;text-align:right;align-self:center}
+.mi{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:10px;align-items:center;min-height:42px}.mi p,.mc p,.ck p{margin:0;font-size:14.5px;line-height:1.35;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.mi p{flex-wrap:wrap}.mi small{font-size:11.5px;color:#8fe89a;font-weight:800;order:3;flex:1 0 100%}#mlist u{height:8px;background:#ffffff26;display:block;margin-top:4px}#mlist u::before{content:"";display:block;height:100%;width:var(--v);background:var(--yolk)}#mlist .ok u::before,#mlist .got u::before{background:#6fdc7c}.mi.got,.mc .got{opacity:.55}#mlist .tk,#mlist .dn{font:800 13.5px/1.2 "M PLUS Rounded 1c",sans-serif;text-align:center;justify-self:center}#mlist .tk{padding:4px 10px;border:2px dashed #c98a5a;color:#ffd9a0}
+.ck{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:9px;align-items:center}.ck i{width:20px;height:20px;border:2px solid #c98a5a;font:800 15px/16px sans-serif;text-align:center;color:var(--ink)}.ck.ok i{background:#6fdc7c;border-color:#6fdc7c}.ck.ok p{opacity:.7}
+#mch{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:10px}.mc{background:#3a1611;border:3px solid #7a3323;padding:8px 10px 10px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px 10px;align-items:center}.mc img{width:44px;height:44px;border:2px solid var(--ink)}#mlist .mc h3{font-size:16px}.mc>div{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:2px 9px;align-items:center}.mc>div p,.mc>div u{grid-column:1}.mc>div>:last-child{grid-column:2;grid-row:1/3}.mc p{font-size:13.5px}
+#mmap{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}html.port #mmap{grid-template-columns:repeat(4,minmax(0,1fr))}#mmap div{position:relative;border:2px solid var(--ink);background:#22090a}#mmap img{display:block;width:100%;aspect-ratio:1.7;object-fit:cover;filter:brightness(.45)}#mmap .ok{border-color:#6fdc7c}#mmap .ok img{filter:none}#mmap .no img{filter:brightness(.2)}#mmap b{display:block;font-size:10.5px;line-height:1.6;text-align:center;white-space:nowrap;overflow:hidden}#mmap i{position:absolute;inset:auto 0 18px 0;font:800 11px/1.3 sans-serif;text-align:center;color:#ffd9a0}#mmap .ok i{inset:-3px -3px auto auto;width:21px;height:21px;border-radius:11px;background:#6fdc7c;color:var(--ink);font:800 15px/21px sans-serif}
+#mlist .btn,#blist .btn{min-height:42px;font-size:14px;padding:0 8px;white-space:nowrap;box-shadow:3px 3px 0 var(--ink)}#mlist .btn:disabled,#blist .btn:disabled{background:#5b2116;color:#c9a89c}
 #blist{list-style:none;margin:0;padding:0;display:grid;gap:9px}#blist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border:3px solid #7a3323;padding:10px 12px}#blist b{display:block;font:400 17px/1.35 var(--big);color:var(--yolk)}
 </style>
 <section id="gacha" class="scr" hidden><div class="gin"><div class="ghead"><button type="button" class="btn back" data-home><span>もどる</span></button><h2>たまごガチャ</h2></div>
   <div id="gbox"><div id="gl"><canvas id="gcv" width="620" height="400" role="img" aria-label="にわとりが卵を産むガチャ"></canvas><p id="gtk"></p><button type="button" class="btn hot" id="gpull"><span>1回引く（チケット1枚）</span></button><p id="gmsg" role="status"></p></div>
   <div><ol id="glist"></ol><p class="gnote" style="margin-top:9px">かぶると「ユカイナカケラ」が1個もらえ、5個でチケット1枚に自動で変わります。チケットはミッションとプレゼントでもらえます。お金はかかりません。</p></div></div></div></section>
-<section id="mis" class="scr" hidden><div class="gin"><div class="ghead"><button type="button" class="btn back" data-home><span>もどる</span></button><h2>ミッション</h2></div><div id="mlist"></div></div></section>
+<section id="mis" class="scr" hidden><div class="gin"><div id="mtop"><div class="ghead"><button type="button" class="btn back" data-home><span>もどる</span></button><h2>ミッション</h2><p id="mtk"></p><button type="button" class="btn" id="mall"><span></span></button></div><div id="mtabs" role="tablist"></div></div><div id="mlist"></div></div></section>
 <section id="gift" class="scr" hidden><div class="gin"><div class="ghead"><button type="button" class="btn back" data-home><span>もどる</span></button><h2>プレゼントボックス</h2></div><ul id="blist"></ul></div></section>
 <section id="name" class="scr" hidden>
   <div id="ntop"><button type="button" class="btn back" id="nback"><span>やめる</span></button><input id="myname" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="8文字まで" aria-label="名前"><button type="button" class="btn hot" id="nok"><span>けってい</span></button></div>
@@ -1159,7 +1167,7 @@ let misOn=false;
 function show(v){G.scr=v;if(v!=='room')misOn=false;for(const s of SCR)$(s).hidden=s!==v&&!(misOn&&s==='mis');const f=v==='fight',duo=G.mode==='duo';document.body.className=f&&coarse?duo?'duo':'solo':'';$('pad0').hidden=!(f&&coarse);$('pad1').hidden=!(f&&coarse&&duo);$('pause').hidden=!f;layout();size();if(f)drop();music()}
 const label=(id,t)=>{$(id).firstElementChild.textContent=t};
 function save(){try{localStorage.eggfight=JSON.stringify({me:G.pick[0],op:G.pick[1],lv:G.lv})}catch(e){}}
-function title(){G.warm=false;backT++;forget();stopMM();net&&quit();G.ph='title';G.paused=false;G.round=1;setup(G.pick[0],G.pick[1]!==null&&hasCh(G.pick[1])?G.pick[1]:nextCh(G.pick[0]));show('title');badges()}
+function title(){G.warm=false;backT++;forget();stopMM();net&&quit();G.ph='title';G.paused=false;G.round=1;setup(G.pick[0],G.pick[1]!==null&&hasCh(G.pick[1])?G.pick[1]:nextCh(G.pick[0]));show('title');badges();loginBonus()}
 
 /* ---------- BGM ----------
    title は待機（タイトル・ルーム待ち）。キャラの曲は名簿の bgm に書くと、そのキャラを選んだ選択画面と対戦で流れる。
@@ -1214,7 +1222,7 @@ $('vd').onclick=()=>volume(-1);$('vu').onclick=()=>volume(1);volume(0);
 function wake(){audio();if(!touched){touched=true;for(const k in BGM)if(BGM[k].a&&!BGM[k].ok&&!BGM[k].src?.startsWith('data:'))BGM[k].a.load()}music()}
 for(const x of['pointerup','keydown','click'])addEventListener(x,wake);audio();music();
 $('tap').firstElementChild.textContent=coarse?'タップしてスタート':'クリックしてスタート';
-$('tap').onclick=()=>{$('title').classList.remove('wait');wake();sfx.ok();$('m1').focus({preventScroll:true});resume();const P=PROMOS[0];let seen='';try{seen=localStorage.eggpromo||''}catch(e){}if(P&&G.scr==='title'&&seen!==P.v)filmStart(seen!==PROMOS[1]?.v&&PROMOS[1]&&!P.t?{...P,items:[...P.items,...PROMOS[1].items]}:P)};
+$('tap').onclick=()=>{$('title').classList.remove('wait');wake();sfx.ok();$('m1').focus({preventScroll:true});resume();const P=PROMOS[0];let seen='';try{seen=localStorage.eggpromo||''}catch(e){}if(P&&G.scr==='title'&&seen!==P.v)filmStart(seen!==PROMOS[1]?.v&&PROMOS[1]&&!P.t?{...P,items:[...P.items,...PROMOS[1].items]}:P);else if(G.scr==='title')loginBonus()};
 document.addEventListener('visibilitychange',music);
 $('bcr').textContent=Object.values(BGM).map(d=>d.credit).filter(Boolean).join('\n');
 for(const[i,C]of CH.entries()){const k='c:'+C.id,e=document.createElement('div');e.className='song';e.dataset.k=k;
@@ -1233,7 +1241,8 @@ try{myName=clean(localStorage.eggname)}catch(e){}
 const pname=i=>net?i===mine()?myName:net.opName:i?'':myName,pshow=i=>pname(i)||CH[G.f[i].ch].name;
 /* ---------- 持ち物（ガチャ・ミッション・プレゼント） ----------
    すべてこの端末の中（localStorage の eggbag）にある。rev は保存のたびに増え、引き継ぎで新しいほうを選ぶのに使う
-   tk チケット、fr ユカイナカケラ、own 当たったもの、ac 付けているアクセサリー、got 受け取り済み、cn 通算、cw キャラ別の勝ち数（s ひとりで「つよい」以上、o オンライン）、day 今日の進み具合 */
+   tk チケット、fr ユカイナカケラ、own 当たったもの、ac 付けているアクセサリー、got 受け取り済み、cn 通算、cw キャラ別の勝ち数（s ひとりで「つよい」以上、o オンライン）、day 今日の進み具合
+   lg 最後にログインボーナスを配った日、mw 勝ったことのあるマップ（2進数）。cn.pf 完封の回数、cn.lg ログインした日数 */
 const BAGK='eggbag',DAY0=4,MAP0=3; /* 最初から使えるキャラとマップの数 */
 const ITEMS=[ /* レア度の低い順。p は%で、合計100 */
  {id:'plush',q:'N',p:11,ac:1,name:'アザラシのぬいぐるみ',use:'手に持つアクセサリー'},
@@ -1260,7 +1269,7 @@ function peaks2(){const l=[];let next=0;for(let m=START+STEP;m<=4000;m+=STEP){if
 const newDay=()=>Math.floor((Date.now()+4*36e5)/864e5); /* 日本時間の朝5時に切りかわる */
 function cleanBag(v){const n=(x,m=1e6)=>Number.isInteger(x)&&x>=0?Math.min(x,m):0,o=v&&typeof v==='object'?v:{},a4=x=>[0,1,2,3].map(i=>n(Array.isArray(x)?x[i]:0,999)),y=o.day||{},g={},w=o.cw||{},cw=x=>{const q={};for(const C of CH){const v=n(x&&x[C.id],9999);if(v)q[C.id]=v}return q};for(const k in o.got||{})if(/^[a-z0-9:]{1,12}$/.test(k)&&Object.keys(g).length<200)g[k]=1;
  const dev=+!!o.dev,own=ITEMS.filter(i=>dev||Array.isArray(o.own)&&o.own.includes(i.id)).map(i=>i.id),mask=ITEMS.reduce((m,i)=>i.ac&&own.includes(i.id)?m|i.ac:m,0),q=o.cn||{};
- return{dev,rev:n(o.rev),tk:n(o.tk,9999),fr:n(o.fr,4),own,ac:(q=>q&8?q&~1:q)(n(o.ac,127)&mask),got:g,peak:n(o.peak,4000),cn:{s1:n(q.s1),s2:n(q.s2),s3:n(q.s3),ny:n(q.ny),pull:n(q.pull)},cw:{s:cw(w.s),o:cw(w.o)},day:{d:n(y.d),s:a4(y.s),o:a4(y.o),cs:+!!y.cs,co:+!!y.co}}}
+ return{dev,rev:n(o.rev),tk:n(o.tk,9999),fr:n(o.fr,4),own,ac:(q=>q&8?q&~1:q)(n(o.ac,127)&mask),got:g,peak:n(o.peak,4000),cn:{s1:n(q.s1),s2:n(q.s2),s3:n(q.s3),ny:n(q.ny),pull:n(q.pull),pf:n(q.pf),lg:n(q.lg)},lg:n(o.lg),mw:n(o.mw,1023),cw:{s:cw(w.s),o:cw(w.o)},day:{d:n(y.d),s:a4(y.s),o:a4(y.o),cs:+!!y.cs,co:+!!y.co}}}
 let bag;try{bag=cleanBag(JSON.parse(localStorage[BAGK]||'{}'))}catch(e){bag=cleanBag({})}
 const keepBag=()=>{bag.rev++;try{localStorage[BAGK]=JSON.stringify(bag)}catch(e){}badges()};
 const hasCh=i=>i<DAY0||!!CH[i]&&bag.own.includes(CH[i].id),hasMap=i=>i<MAP0||bag.own.includes('m'+i),hard=()=>!!bag.dev||bag.cn.s2>=10; /* bag.dev は調整用データ：全部解放のかわりに、オンライン対戦とランキングへの登録ができない */
@@ -1273,28 +1282,57 @@ const pool=()=>[...MAPS.keys()].filter(i=>hasMap(i)||net&&net.op&&(net.opMp>>i&1
 function today(){const d=newDay();if(bag.day.d!==d)bag.day={d,s:[0,0,0,0],o:[0,0,0,0],cs:0,co:0};return bag.day}
 const dayMap=()=>newDay()%MAP0,dayCh=()=>newDay()%DAY0,NEED=[[5,3,1,1],[1,3,1,1]];
 const byCh=(k,t,n)=>CH.filter((_,i)=>hasCh(i)).map(C=>({id:`c${k}:${C.id}`,t:`${C.name}：${t}`,n,v:bag.cw[k][C.id]||0,k:1})),winCh=(k,i)=>{const id=CH[i].id;bag.cw[k][id]=(bag.cw[k][id]||0)+1};
+const bits=v=>{let n=0;for(;v;v&=v-1)n++;return n},conq=()=>bits(bag.mw&myMaps());
+/* ミッションの一覧。tab：day 毎日、all 総合、ch キャラ別、rt レート。on：オンラインのもの（Claude版では出さない） */
 const LISTS=()=>[
- {t:'期間限定',s:'1月7日まで',on:1,hide:Date.now()>LIMITED.end&&!(bag.cn.ny>=10&&!bag.got[LIMITED.id]),l:[{id:LIMITED.id,t:'オンラインで10回対戦する',n:10,v:bag.cn.ny,k:1}]},
- {t:'毎日ミッション（ひとりで対戦）',s:'4つ全部クリアで1枚。毎朝5時に入れ替え。相手が「おまかせ」のときだけ進みます',day:'s'},
- {t:'毎日ミッション（オンライン）',s:'4つ全部クリアで1枚。毎朝5時に入れ替え',day:'o',on:1},
- {t:'総合ミッション（ひとりで対戦）',s:'相手が「おまかせ」のときだけ進みます',l:[{id:'s1',t:'「ふつう」を10回倒す',n:10,v:bag.cn.s1,k:1},{id:'s2',t:'「つよい」を10回倒す（めちゃつよを解放）',n:10,v:bag.cn.s2,k:1},{id:'s3',t:'「めちゃつよ」を10回倒す',n:10,v:bag.cn.s3,k:2}]},
- {t:'レート報酬',s:`最高レート ${bag.peak}。100上がるごとに1枚、500ごとは3枚。1つにつき1回だけ`,on:1,l:peaks2().map(m=>({id:'r'+m,t:`レート${m}に到達`,n:m,v:bag.peak,k:prize(m)}))},
- {t:'総合ミッション（オンライン）',on:1,l:[{id:'o10',t:'10回対戦する',n:10,v:games(RK.me),k:1},...[10,20,30,50].map(n=>({id:'w'+n,t:n+'回勝利する',n,v:RK.me[4],k:1}))]},
- {t:'総合ミッション（ひとりで対戦・キャラ別）',s:'持っているキャラごとに1枚。「つよい」以上で、相手が「おまかせ」のときだけ進みます',l:byCh('s','「つよい」以上に5勝',5)},
- {t:'総合ミッション（オンライン・キャラ別）',s:'持っているキャラごとに1枚。オンライン対戦の勝ちを数えます',on:1,l:byCh('o','オンラインで3勝',3)}].filter(x=>!x.hide&&!(x.on&&window.claude));
+ {tab:'day',t:'期間限定',s:'1月7日まで',on:1,hide:Date.now()>LIMITED.end&&!(bag.cn.ny>=10&&!bag.got[LIMITED.id]),l:[{id:LIMITED.id,t:'オンラインで10回対戦する',n:10,v:bag.cn.ny,k:1}]},
+ {tab:'day',t:'ひとりで対戦',s:'4つクリアで1枚。相手は「おまかせ」だけ',day:'s'},
+ {tab:'day',t:'オンライン',s:'4つクリアで1枚',day:'o',on:1},
+ {tab:'all',t:'マップ制覇',s:'ちがうマップで勝つほどもらえる。ひとり（おまかせ）でもオンラインでもOK',maps:1,l:MAPS.map((_,i)=>i+1).filter(n=>n>=MAP0&&n<=bits(myMaps())).map(n=>({id:'mp'+n,t:`${n}種類のマップで勝つ`,n,v:conq(),k:1}))},
+ {tab:'all',t:'ひとりで対戦',s:'相手は「おまかせ」だけ',l:[{id:'s1',t:'「ふつう」を10回倒す',n:10,v:bag.cn.s1,k:1},{id:'s2',t:'「つよい」を10回倒す',x:'めちゃつよ解放',n:10,v:bag.cn.s2,k:1},{id:'s3',t:'「めちゃつよ」を10回倒す',n:10,v:bag.cn.s3,k:2}]},
+ {tab:'all',t:'オンライン',on:1,l:[{id:'o10',t:'10回対戦する',n:10,v:games(RK.me),k:1},...[10,20,30,50].map(n=>({id:'w'+n,t:n+'回勝利する',n,v:RK.me[4],k:1}))]},
+ {tab:'ch',ch:'s',l:byCh('s','「つよい」以上に5勝',5)},{tab:'ch',ch:'o',on:1,l:byCh('o','オンラインで3勝',3)},
+ {tab:'rt',t:'レート報酬',s:`最高レート ${bag.peak}。1つにつき1回だけ`,on:1,l:peaks2().map(m=>({id:'r'+m,t:`レート${m}に到達`,n:m,v:bag.peak,k:prize(m)}))}].filter(x=>!x.hide&&!(x.on&&window.claude));
 const dayRows=k=>[`${k==='s'?'「ふつう」に5勝':'1回対戦'}する`,`${k==='s'?'「つよい」に3勝':'3勝'}する`,`「${MAPS[dayMap()].name}」で勝つ`,`「${CH[dayCh()].name}」で勝つ`].map((t,i)=>({t,n:NEED[k==='s'?0:1][i],v:today()[k][i]}));
 const dayOk=k=>dayRows(k).every(x=>x.v>=x.n)&&!today()['c'+k];
-const ready=()=>LISTS().reduce((a,x)=>a+(x.day?+dayOk(x.day):x.l.filter(m=>m.v>=m.n&&!bag.got[m.id]).length),0),gifts=()=>GIFTS.filter(g=>!bag.got['g:'+g.id]&&!(g.end<=Date.now()));
+const can=m=>m.v>=m.n&&!bag.got[m.id],readyIn=t=>LISTS().reduce((a,x)=>a+(t&&x.tab!==t?0:x.day?+dayOk(x.day):x.l.filter(can).length),0),ready=()=>readyIn();
+const gifts=()=>GIFTS.filter(g=>!bag.got['g:'+g.id]&&!(g.end<=Date.now()));
 function badges(){const f=(id,n)=>{const e=$(id).querySelector('i');e.hidden=!n;e.textContent=n>99?'99+':n};f('m12',bag.tk);f('m13',ready());f('rmis',ready());f('m14',gifts().length);$('m6').disabled=!!bag.dev;$('m6').querySelector('small').textContent=bag.dev?'テスト用は使えません':'だれかとネットで'}
 function progress(fn){const a=ready();fn(today());keepBag();const b=ready();if(b>a)toast('ミッション達成！ タイトルの「ミッション」でチケットを受け取れます。')}
+/* ログインボーナス：1日1枚（朝5時に切りかわる）。タイトルに来たとき自動で入る */
+function loginBonus(){const d=newDay();if(!touched||bag.lg>=d)return;bag.lg=d;bag.cn.lg++;bag.tk++;keepBag();sfx.ok();const e=$('toast');toast(`${e.hidden?'':e.textContent+'　'}ログインボーナス！ チケットを1枚もらいました（いま${bag.tk}枚）`,6000)}
+/* 完封：ノーダメージで1ラウンド取るごとに1枚。オンライン対戦か、おまかせの「つよい」以上だけ。回復しても、一度でも減っていたら対象外 */
+function flawless(){
+ if(G.scr!=='fight')return;for(const f of G.f)if(f.hp<100)f.hurt=true;if(G.ph!=='ko'){G.pf=false;return}if(G.pf)return;G.pf=true;
+ const i=mine(),me=G.f[i],o=G.f[1-i];if(me.hurt||o.hp>99.5||!(G.mode==='net'?G.mm:G.mode==='cpu'&&G.lv>1&&(G.warm||G.pick[1]===null)))return;
+ bag.tk++;bag.cn.pf++;keepBag();sfx.sup();toast('完封！ チケット +1枚',3200)}
 /* ひとりで対戦に勝った（難しさごとに数える） */
-const soloWin=()=>progress(d=>{const k=G.lv;if(k){bag.cn['s'+k]++;if(k<3)d.s[k-1]++;if(k>1)winCh('s',G.f[0].ch)}if(G.map===dayMap())d.s[2]++;if(G.f[0].ch===dayCh())d.s[3]++});
+const soloWin=()=>progress(d=>{const k=G.lv;if(k){bag.cn['s'+k]++;if(k<3)d.s[k-1]++;if(k>1)winCh('s',G.f[0].ch)}if(G.map===dayMap())d.s[2]++;if(G.f[0].ch===dayCh())d.s[3]++;bag.mw|=1<<G.map});
 /* オンライン対戦の結果が付いた（切断での勝ち負けも含む） */
-const onlineEnd=(win,ch)=>progress(d=>{bag.peak=Math.max(bag.peak,RK.me[3]);if(Date.now()<LIMITED.end)bag.cn.ny++;d.o[0]++;if(win){winCh('o',ch);d.o[1]++;if(G.map===dayMap())d.o[2]++;if(ch===dayCh())d.o[3]++}});
-function missions(){
- $('mlist').innerHTML=LISTS().map(x=>{const rows=x.day?dayRows(x.day):x.l,done=x.day&&today()['c'+x.day];
-  return`<section><h3>${x.t}${x.s?`<small>${x.s}</small>`:''}</h3>${rows.map(m=>{const ok=m.v>=m.n,g=m.id&&bag.got[m.id];return`<div class="mi${ok?' ok':''}">${m.t}<span>${m.id&&ok?`<button type="button" class="btn${g?'':' hot'}" data-m="${m.id}" ${g?'disabled':''}><span>${g?'受取済み':`受け取る（${m.k}枚）`}</span></button>`:`${Math.min(m.v,m.n)} / ${m.n}`}</span><u style="--v:${Math.min(1,m.v/m.n)*100}%"></u></div>`}).join('')}${x.day?`<button type="button" class="btn${dayOk(x.day)?' hot':''}" data-d="${x.day}" ${dayOk(x.day)?'':'disabled'}><span>${done?'今日は受取済み':'チケットを受け取る（1枚）'}</span></button>`:''}</section>`}).join('')}
-$('mlist').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const m=b.dataset.m&&LISTS().flatMap(x=>x.l||[]).find(x=>x.id===b.dataset.m);let n=0;if(m&&m.v>=m.n&&!bag.got[m.id]){bag.got[m.id]=1;n=m.k}else if(b.dataset.d&&dayOk(b.dataset.d)){today()['c'+b.dataset.d]=1;n=1}if(!n)return missions();bag.tk+=n;keepBag();sfx.sup();toast(`チケットを${n}枚もらいました！（いま${bag.tk}枚）`);missions()};
+const onlineEnd=(win,ch)=>progress(d=>{bag.peak=Math.max(bag.peak,RK.me[3]);if(Date.now()<LIMITED.end)bag.cn.ny++;d.o[0]++;if(win){winCh('o',ch);bag.mw|=1<<G.map;d.o[1]++;if(G.map===dayMap())d.o[2]++;if(ch===dayCh())d.o[3]++}});
+let mtab='day';const TABS=[['day','毎日'],['all','総合'],['ch','キャラ別'],['rt','レート']];
+function missions(auto){
+ const L=LISTS(),tabs=TABS.filter(([k])=>L.some(x=>x.tab===k));if(auto===true)mtab=(tabs.find(([k])=>readyIn(k))||tabs[0])[0];
+ const all=claims().reduce((a,c)=>a+c.k,0);$('mtk').innerHTML=`チケット<b>${bag.tk}</b>枚`;$('mall').disabled=!all;$('mall').firstElementChild.textContent=all?`全部受け取る（${all}枚）`:'受け取りなし';$('mall').classList.toggle('hot',!!all);
+ $('mtabs').innerHTML=tabs.map(([k,t])=>{const n=readyIn(k);return`<button type="button" class="btn" role="tab" data-t="${k}" aria-selected="${k===mtab}"><span>${t}</span>${n?`<i>${n}</i>`:''}</button>`}).join('');
+ const tk=k=>`<em class="tk">${k}枚</em>`,bar=(v,n)=>`<u style="--v:${Math.min(1,v/n)*100}%"></u>`,
+  btn=m=>bag.got[m.id]?'<b class="dn">受取済み</b>':can(m)?`<button type="button" class="btn hot" data-m="${m.id}"><span>${m.k}枚もらう</span></button>`:tk(m.k),
+  row=m=>{const g=bag.got[m.id];return`<div class="mi${can(m)?' ok':''}${g?' got':''}"><div><p>${m.t}${m.x?`<small>${m.x}</small>`:''}<q>${Math.min(m.v,m.n)} / ${m.n}</q></p>${bar(m.v,m.n)}</div>${btn(m)}</div>`},rank=m=>bag.got[m.id]?2:can(m)?0:1;
+ let h='';
+ if(mtab==='day'){const w=(Math.floor((Date.now()+4*36e5)/864e5)+1)*864e5-4*36e5-Date.now();h+=`<p class="mnote">毎日ミッションは朝5時に入れ替わります（あと${w>36e5?Math.floor(w/36e5)+'時間':Math.ceil(w/6e4)+'分'}）</p><section class="auto"><h3>ログインボーナス</h3><p>1日1枚。タイトルを開くと自動で入ります</p><b>${bag.lg>=newDay()?'今日の分は受取済み':'まだ'}</b><span>これまで ${bag.cn.lg}日</span></section>`}
+ if(mtab==='all')h+=`<section class="auto"><h3>完封ボーナス</h3><p>ノーダメージで1ラウンド取るたびに1枚、自動で入ります。オンラインか、おまかせの「つよい」以上で</p><b>1回につき1枚</b><span>これまで ${bag.cn.pf}回</span></section>`;
+ if(mtab==='ch'){const S=L.filter(x=>x.ch);h+=`<p class="mnote">持っているキャラごとに、それぞれ1枚。「ひとり」は相手が「おまかせ」で「つよい」以上のときだけ進みます</p><div id="mch">${CH.map((C,i)=>hasCh(i)?`<div class="mc"><img alt="" src="${faceURL[i]}"><h3>${C.name}</h3>${S.map(x=>{const m=x.l.find(m=>m.id===`c${x.ch}:${C.id}`),g=bag.got[m.id];return`<div class="${can(m)?'ok':''}${g?' got':''}"><p>${x.ch==='s'?'ひとり 5勝':'オンライン 3勝'}<q>${Math.min(m.v,m.n)} / ${m.n}</q></p>${bar(m.v,m.n)}${btn(m)}</div>`}).join('')}</div>`:'').join('')}</div>`}
+ else h+=L.filter(x=>x.tab===mtab).map(x=>{
+  if(x.day){const R=dayRows(x.day),done=today()['c'+x.day],ok=dayOk(x.day),c=R.filter(m=>m.v>=m.n).length;return`<section class="${ok?'hit':''}${done?' got':''}"><h3>${x.t}<q>${c} / 4</q></h3><small>${x.s}</small>${R.map(m=>`<div class="ck${m.v>=m.n?' ok':''}"><i>${m.v>=m.n?'✓':''}</i><p>${m.t}</p><q>${Math.min(m.v,m.n)} / ${m.n}</q></div>`).join('')}<button type="button" class="btn${ok?' hot':''}" data-d="${x.day}" ${ok?'':'disabled'}><span>${done?'今日は受取済み':ok?'1枚もらう':`あと${4-c}つで1枚`}</span></button></section>`}
+  const mp=x.maps?`<div id="mmap">${MAPS.map((M,i)=>`<div class="${hasMap(i)?bag.mw>>i&1?'ok':'':'no'}"><img alt="" src="${mapURL[i]}"><b>${M.name}</b><i>${hasMap(i)?bag.mw>>i&1?'✓':'':'ガチャ'}</i></div>`).join('')}</div>`:'';
+  return`<section class="${x.maps?'wide':''}"><h3>${x.t}</h3>${x.s?`<small>${x.s}</small>`:''}${mp}${[...x.l].sort((a,b)=>rank(a)-rank(b)).map(row).join('')}</section>`}).join('');
+ $('mlist').className=mtab;$('mlist').innerHTML=h}
+/* いま受け取れるもの */
+const claims=()=>LISTS().flatMap(x=>x.day?dayOk(x.day)?[{d:x.day,k:1}]:[]:x.l.filter(can).map(m=>({m:m.id,k:m.k})));
+function claim(l){let n=0;for(const c of l){if(c.m)bag.got[c.m]=1;else today()['c'+c.d]=1;n+=c.k}if(!n)return missions();bag.tk+=n;keepBag();sfx.sup();toast(`チケットを${n}枚もらいました！（いま${bag.tk}枚）`,3500);missions()}
+$('mall').onclick=()=>claim(claims());
+$('mtabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;sfx.cur();mtab=b.dataset.t;missions();$('mis').scrollTop=0};
+$('mlist').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)claim(claims().filter(c=>b.dataset.m?c.m===b.dataset.m:c.d===b.dataset.d))};
 function giftbox(){const l=gifts(),d=GIFTS.filter(g=>bag.got['g:'+g.id]);$('blist').innerHTML=(l.length?'':'<li><div>いま届いているプレゼントはありません。</div></li>')+[...l,...d].map(g=>{const u=bag.got['g:'+g.id];return`<li><div><b>${g.t}</b>${g.d}　ガチャチケット ${g.n}枚</div><button type="button" class="btn${u?'':' hot'}" data-g="${g.id}" ${u?'disabled':''}><span>${u?'受取済み':'受け取る'}</span></button></li>`}).join('')}
 $('blist').onclick=e=>{const b=e.target.closest('[data-g]'),g=b&&gifts().find(x=>x.id===b.dataset.g);if(!g)return;bag.got['g:'+g.id]=1;bag.tk+=g.n;keepBag();sfx.sup();toast(`チケットを${g.n}枚もらいました！（いま${bag.tk}枚）`);giftbox()};
 /* ---------- ガチャ ---------- 結果は引いた瞬間に保存し、演出はあとから見せる */
@@ -1328,9 +1366,9 @@ function gachaDraw(){
  else if(t<0)txt(bag.tk?'卵の色で、レア度が分かるよ':'チケットをためよう',w/2,190,14,'#fffaf0','center',5);
  c=o}
 $('m12').onclick=()=>{audio();sfx.ok();GA.on=0;$('gmsg').textContent='';gacha();$('gacha').scrollTop=0;show('gacha')};
-$('m13').onclick=()=>{audio();sfx.ok();$('toast').hidden=true;missions();$('mis').scrollTop=0;show('mis')};$('m14').onclick=()=>{audio();sfx.ok();giftbox();show('gift')};
+$('m13').onclick=()=>{audio();sfx.ok();$('toast').hidden=true;missions(true);$('mis').scrollTop=0;show('mis')};$('m14').onclick=()=>{audio();sfx.ok();giftbox();show('gift')};
 for(const b of document.querySelectorAll('[data-home]'))b.onclick=()=>{sfx.cur();GA.on=0;if(misOn){misOn=false;$('mis').hidden=true;return}title()};
-$('rmis').onclick=()=>{audio();sfx.ok();misOn=true;missions();$('mis').hidden=false;$('mis').scrollTop=0};
+$('rmis').onclick=()=>{audio();sfx.ok();misOn=true;missions(true);$('mis').hidden=false;$('mis').scrollTop=0};
 /* ---------- ランキング ----------
    サーバーがないので、記録は端末ごとに持ち、ネット対戦でつながるたびに交換する。1件＝[番号,名前,キャラ,レート,勝,負,分,時刻]
    同じ人の記録は対戦数の多いほうを残す。自分の記録は、ほかの人から届いても上書きしない */
@@ -1372,7 +1410,7 @@ function pend(){const N=net;if(N&&N.bet)try{localStorage[RKEY+'bet']=JSON.string
 function overdue(now){let v;try{v=JSON.parse(localStorage[RKEY+'bet']||'null')}catch(e){}if(!v||!Array.isArray(v.b)||!v.b.every(Number.isFinite)||net&&net.bet)return;const w=v.t+GRACE+8000-Date.now();if(!now&&w>0){setTimeout(()=>overdue(),w+200);return}toast(`前の対戦は、切断したので負けになりました。${rate(v.b,0,v.ch)}`)}
 /* 自分のネットが生きているか */
 async function online(){const t=u=>{const c=new AbortController();setTimeout(()=>c.abort(),4000);return fetch(u,{cache:'no-store',signal:c.signal,mode:'no-cors'})};try{await Promise.any([t(CLOUD+'/rank/testtesttest.json'),t('https://0.peerjs.com/')]);return true}catch(e){return false}}
-function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.z);toast.z=setTimeout(()=>{e.hidden=true},9000)}
+function toast(t,ms=9000){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.z);toast.z=setTimeout(()=>{e.hidden=true},ms)}
 /* ---------- 全体ランキング ---------- Firebase Realtime Database に、オンライン対戦をした人の成績を1人1件で置く。
    key/番号＝本人だけが知る合言葉（読めない・変えられない）、proof/番号＝合言葉＋今回の印。両方そろったときだけ rank/番号 を書ける（規則は src/rules.json）
    通信できないときは、これまで交換した記録だけを見せる */
@@ -1604,6 +1642,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['1.30','12/26 14:28','ログインボーナスと新しいミッション',['ログインボーナス：毎日1枚、タイトルを開くともらえます（朝5時に切りかわり）','完封ボーナス：ノーダメージで1ラウンド取るたびに1枚。オンラインか、おまかせの「つよい」以上が対象です','マップ制覇：ちがうマップで勝つほどもらえます','ミッション画面を「毎日」「総合」「キャラ別」「レート」に分け、まとめて受け取れるようにしました']],
  ['1.29','12/26 13:50','新アクセサリー「黒玉」',['ガチャに「黒玉」を追加しました（N 9.5%）。体のそばにふわふわ浮かびます','種類が増えたので、ほかの確率も少しずつ下げました（ナルマイは1%のまま）']],
  ['1.28','12/26 13:07','紹介ムービーの見出し',['最初の文字を「新アイテム 追加！」に変えました']],
  ['1.27','12/26 12:51','新要素の紹介ムービー',['ガチャに新しいキャラ・マップ・アイテムが増えたとき、タイトルから始めると紹介ムービーが1回流れます（スキップできます）','もう一度見たいときは、この更新履歴のボタンから見られます']],
@@ -1894,7 +1933,7 @@ try{document.fonts.load(`30px "Dela Gothic One"`,'第回戦はじめ！時間切
 let last=0,acc=0;
 function loop(t){requestAnimationFrame(loop);acc=Math.min(acc+(t-last)/1000,.1);last=t;let did=false;const N=net,hold=N&&(N.away||N.lost)&&!idle()&&G.ph!=='end';
  while(acc>=1/60){acc-=1/60;if(N&&!N.host&&!idle()&&G.ph!=='end'){if(!hold)ghost()}else if(G.scr==='promo')filmTick();else if(!G.paused&&!hold)step();did=true;if(N&&N.host&&!idle()&&++N.k%3===0)N.r.presence({s:snap()}).catch(()=>{})}
- if(did){const v=G.ph==='vs'&&!L.port&&G.mode!=='duo'?'hidden':'';if($('pad0').style.visibility!==v)$('pad0').style.visibility=$('pad1').style.visibility=v;G.scr==='gacha'?gachaDraw():render();if(hold)txt(N.lost?`再接続しています… ${Math.max(0,Math.ceil((GRACE-Date.now()+N.lost)/1000))}`:'相手を待っています…',G.VW/2,G.VH*.3,26,'#fffaf0','center',8)}}
+ if(did){const v=G.ph==='vs'&&!L.port&&G.mode!=='duo'?'hidden':'';if($('pad0').style.visibility!==v)$('pad0').style.visibility=$('pad1').style.visibility=v;flawless();G.scr==='gacha'?gachaDraw():render();if(hold)txt(N.lost?`再接続しています… ${Math.max(0,Math.ceil((GRACE-Date.now()+N.lost)/1000))}`:'相手を待っています…',G.VW/2,G.VH*.3,26,'#fffaf0','center',8)}}
 requestAnimationFrame(loop);
 }
 </script>
