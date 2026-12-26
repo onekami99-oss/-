@@ -201,7 +201,7 @@ html.short #over{flex-direction:row;align-items:center;gap:20px;background:linea
   <div class="in"><div id="hhead"><button type="button" class="btn back" id="hback"><span>もどる</span></button><h2>あそびかた</h2></div>
   <div><h3>スマホ</h3><p>横に持って遊びます（同じスマホの「ふたりで対戦」だけは縦のまま、向かい合って遊べます）。左の丸いスティックで動きます。上でジャンプ、下でガード、ななめ上でとびこみ。攻撃の途中でもジャンプできます（必殺を除く）。右のボタンで攻撃とダッシュ。ダッシュは左右を入れているほうへ、入れていなければ相手のほうへ進みます。</p></div>
   <div><h3>キーボード</h3><p>1P：A D 移動、W ジャンプ、S ガード、F パンチ、G キック、H 技、T 必殺、R ダッシュ<br>2P：矢印キー、K パンチ、L キック、J 技、I 必殺、U ダッシュ<br>左右の2度押しでもダッシュできます</p></div>
-  <div><h3>ネット対戦</h3><p>「オンライン対戦」は、いま同じ画面で待っている人と自動でつながります。待っている間はCPUと対戦できます。友達と遊ぶなら「ルーム対戦」で番号を合わせてください。ランキングに数えるのは「オンライン対戦」だけです。マップは2人の投票で決まり、票が割れたらランダムです。投票できるのは、自分が持っているマップだけです。電波が切れたりページを開き直したりしても、45秒以内なら自動で続きに戻ります。</p></div>
+  <div><h3>ネット対戦</h3><p>「オンライン対戦」は、いま同じ画面で待っている人と自動でつながります。オンラインにAIが混ざることがあります。待っている間はCPUと対戦できます。友達と遊ぶなら「ルーム対戦」で番号を合わせてください。ランキングに数えるのは「オンライン対戦」だけです。マップは2人の投票で決まり、票が割れたらランダムです。投票できるのは、自分が持っているマップだけです。電波が切れたりページを開き直したりしても、45秒以内なら自動で続きに戻ります。</p></div>
   <div><h3>勝ち方</h3><p>60秒の2本先取。攻撃したり受けたりするとゲージがたまり、満タンで必殺技が使えます。必殺技はガードを貫通しますが、ガード中はまれにミスになります。</p></div>
   <div><h3>ガードとダッシュ</h3><p>ガードゲージ（青）は、ガードで受けるたびに減り、構えているだけでも少しずつ減ります。攻撃を受けて空になると「ガードブレイク」で約1秒動けません。ガードをやめるとたまります。ダッシュゲージ（緑）は、1回で約3分の1使い、時間でたまります。ダッシュの途中で攻撃やジャンプもできます。</p></div>
   <div><h3>ガチャとミッション</h3><p>ミッションのほか、1日1枚のログインボーナスと、ノーダメージで1ラウンド取る「完封」（オンラインか、おまかせの「つよい」以上）でチケットがもらえ、1枚でガチャを1回引けます。ひとりで対戦のミッションは、相手を「おまかせ」にしたときだけ進みます。新しいキャラ、マップ、アクセサリーが当たります。アクセサリーは見た目だけで、強さは変わりません。持ち物はこの端末の中に保存されるので、機種を変えるときは設定の「引き継ぎ」を使ってください。</p></div>
@@ -639,8 +639,10 @@ function shots(){
 }
 function dust(){for(let i=0;i<9;i++)spray(rnd(20,W-20),-3,2,['#8a5a3a','#c98d5b'],7)}
 function tap(f,k){f.buf[k]=k==='x'?18:9} /* 必殺は押した入力を長めに覚え、同時押しを取りこぼさない */
-function think(f,o){
- const L=f.brk||f.gg<22?{...LV[G.lv],def:LV[G.lv].def*.15}:LV[G.lv],C=CH[f.ch],a=f.ai,h=f.held,d=Math.abs(o.x-f.x),to=o.x>f.x?'r':'l',aw=to==='r'?'l':'r';
+/* 強さ v は 0〜3。1.5 のような間の強さも作れる */
+const lvOf=v=>{const i=Math.min(2,v|0),a=LV[i],b=LV[i+1],k=v-i;return{wait:lerp(a.wait,b.wait,k),atk:lerp(a.atk,b.atk,k),def:lerp(a.def,b.def,k)}};
+function think(f,o,v=G.lv){
+ const B=lvOf(v),L=f.brk||f.gg<22?{...B,def:B.def*.15}:B,C=CH[f.ch],a=f.ai,h=f.held,d=Math.abs(o.x-f.x),to=o.x>f.x?'r':'l',aw=to==='r'?'l':'r';
  const sh=G.shots.find(s=>s.o!==f&&Math.abs(s.x-f.x)<130&&(f.x-s.x)*s.vx>0),ox=o.act&&o.act.k==='x'&&CH[o.ch].x.dodge;
  a.cpu=1;if(--a.t>0)return;
  a.t=L.wait*rnd(.6,1.4)|0;h.l=h.r=h.g=false;const r=Math.random();
@@ -669,7 +671,7 @@ function step(){
  if(G.ph==='vs'){if(G.t===26)sfx.quake();if(G.t>88){G.ph='intro';G.t=0}return}
  if(G.ph==='intro'){if(G.t===34)sfx.bell();if(G.t>62){G.ph='fight';G.t=0}}
  if(G.ph==='fight'){
-  if(G.mode==='cpu')think(b,a);
+  if(G.mode==='cpu')think(b,a);else if(net&&net.r.ai)think(b,a,net.r.ai.lv);
   G.time-=1/60;MAPS[G.map].tick?.();
   if(G.time<=0){G.time=0;G.ph='ko';G.t=0;G.msg='時間切れ';if(Math.abs(a.hp-b.hp)<.5)G.msg='引き分け';else(a.hp>b.hp?a:b).win++}
  }
@@ -1763,6 +1765,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['1.42','12/26 21:06','オンライン対戦',['オンラインにAIが混ざることがあります']],
  ['1.41','12/26 19:26','BGMの移り変わり',['キャラを変えたときやタイトルに戻ったときに、BGMがなめらかに入れかわるようにしました']],
  ['1.40','12/26 18:43','紹介ムービーの早送り',['ガチャの紹介ムービーは、右にスライドすると次のアイテムへ、左にスライドすると前のアイテムへ飛べます']],
  ['1.39','12/26 18:18','ヒカ玉とBGM',['「卵」の名前が「ヒカ玉」になりました。強さや技は同じです','ヒカ玉を選ぶと、専用のBGMが流れます','ヒカ玉のビームの色を、薄い灰色にしました','キャラの曲を自分で選ぶ機能をなくしました']],
@@ -1985,6 +1988,17 @@ async function seek(again){
  }
 }
 function found(r,host){mmSeat=null;if(G.scr!=='room'&&G.scr!=='fight')toast('相手が見つかりました！',3000);film=null;misOn=false;GA.on=0;document.activeElement?.blur?.();G.mm=true;attach(r,host,'')}
+/* ---------- オンラインのAI ----------
+   しばらく相手が見つからないとき、AIが相手になる（更新履歴と「あそびかた」に、混ざることがあると書いてある）。
+   list に1行足すと増える。id は12文字の英小文字と数字で、ほかと重ならないもの。name 名前、ch キャラの番号、rt レート、gm 試合数、ac アクセサリー、lv 強さ0〜3。wait は入ってくるまでの秒数（この間のどこか） */
+const AI={on:true,wait:[15,35],list:[/*@@AI*/]};
+let aiAt=0,aiLast='';
+function aiRoom(b){let mine={},vk=0;const pr={role:'guest',ch:b.ch,name:b.name,away:false,sid:1,ac:b.ac|0,mp:0,rk:1,id:b.id,rt:b.rt,gm:b.gm};
+ return{ai:b,peers:()=>[{peer:'H',sameTab:true,kind:'viewer',presence:mine},{peer:'G',sameTab:false,kind:'viewer',presence:pr}],onPeers:()=>()=>{},async leave(){},gossip(){},onGossip(){},left:()=>false,blame:()=>'?',
+  async presence(p){mine={...mine,...p};const v=mine.vt;if(v&&v[0]!==vk){vk=v[0];setTimeout(()=>{pr.vote=[vk,dice(MAP0)]},1500+Math.random()*4000)}}}}
+function aiIn(){
+ if(!AI.on||!AI.list.length||!mmOn||net||document.hidden)return;if(!aiAt||aiAt<mmAt)aiAt=mmAt+1000*(AI.wait[0]+Math.random()*(AI.wait[1]-AI.wait[0]));if(Date.now()<aiAt||mmSeat&&mmSeat.busy())return;
+ const l=AI.list.filter(b=>b.id!==RK.me[0]&&(VS.d!==newDay()||(VS.m[b.id]||0)<6)),m=l.length>1?l.filter(b=>b.id!==aiLast):l;if(!m.length)return;const b=m[dice(m.length)];aiLast=b.id;aiAt=0;stopMM();found(aiRoom(b),true)}
 /* スマホで画面を閉じると通信が止まり、つながらない席だけが残る。閉じる前に席を空け、戻ったら続きから探す */
 document.addEventListener('visibilitychange',()=>{if(!coarse||!mmOn||net)return;if(document.hidden){mmHide=true;mmT++;if(mmSeat){mmSeat.leave();mmSeat=null}}else if(mmHide)seek(2)});
 /* 探している間と対戦中は、画面が自動で消えないようにする */
@@ -1998,7 +2012,7 @@ function m6Text(){const b=$('m6'),t=bag.dev?'テスト用は使えません':mmO
 /* 版が違うと当たらないことがあるので、探す前に最新にする。更新したら続きから（s キャラ選び、l そのまま探す） */
 function renew(k){if(!newer||mmOn)return false;try{if(sessionStorage.eggupd===newer)return false;sessionStorage.eggupd=newer;sessionStorage.eggseek=k}catch(e){return false}toast('新しい版に更新してから、相手をさがします…');location.replace(location.pathname+'?v='+newer);return true}
 function clock(){if(!mmOn)return;const n=(Date.now()-mmAt)/1000|0;$('mmt').textContent=`${n/60|0}:${String(n%60).padStart(2,'0')}`;if(n%20===0&&n&&G.scr==='room'&&!net)say(mmNat?'相手は見つかりましたが、回線の相性でつながりませんでした。ほかの人をさがしています。Wi-Fiとモバイル通信を切りかえると、つながることがあります。':'まだだれもいないようです。CPU戦やメニューを見ながらでも待てます。')}
-setInterval(()=>{clock();backs();if(G.scr==='title'&&mmOn)m6Text();awake();look()},1000);
+setInterval(()=>{clock();aiIn();backs();if(G.scr==='title'&&mmOn)m6Text();awake();look()},1000);
 async function enter(host,code,n=0){
  audio();$('rmake').disabled=$('rjoin').disabled=true;say('接続しています…');let r;
  try{r=await room.join('tamagoken5-'+code,host);
@@ -2053,7 +2067,7 @@ function sync(){
  pend();
  if(N.host&&N.vt&&N.vt.go&&Date.now()>N.vt.go&&G.scr==='map')fight();
  remember();
- if(N.host){const i=q.in;if(i&&typeof i==='object'&&!idle()){const f=G.f[1],h=String(i.h||'');for(const k of'lrugpksxd'){f.held[k]=h.includes(k);const v=+i[k]||0;if(v>(N.seen[k]||0))tap(f,k);N.seen[k]=v}}}
+ if(N.host&&!N.r.ai){const i=q.in;if(i&&typeof i==='object'&&!idle()){const f=G.f[1],h=String(i.h||'');for(const k of'lrugpksxd'){f.held[k]=h.includes(k);const v=+i[k]||0;if(v>(N.seen[k]||0))tap(f,k);N.seen[k]=v}}}
  else if(q.s&&q.s.n!==N.n)apply(q.s);
 }
 let WORDS=null;const SRC=document.currentScript.textContent;
