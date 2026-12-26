@@ -1840,6 +1840,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['1.46','12/26 22:49','中継を安定させました',['中継でつないだとき、回線によっては続きが届かず切れてしまうことがあったのを直しました']],
  ['1.45','12/26 22:37','オンラインの予備の道',['回線の相性で直接つながらない相手とも、中継を通して対戦できるようにしました（動きが少し遅れることがあります）']],
  ['1.44','12/26 21:57','ガチャ演出をリニューアル',['ガチャの演出が、画面いっぱいになりました','卵の色では分からなくなり、割れるまでレア度はひみつです','SR以上のときだけ出る「確定演出」を3種類入れました。出ずにいきなりSR以上が来ることもあります','演出は、タップか「スキップ」で早送りできます。結果の画面から続けて引けます']],
  ['1.43','12/26 21:46','画面の重なりを修正',['せまい画面の端末で、ボタンや文字が重なったり切れたりしていたのを直しました（部屋の番号入力、相手さがし、キャラ選択、対戦中の表示、ふたり対戦のボタンなど）','お知らせの帯は、ボタンに重ならない場所に出るようにしました']],
@@ -1955,12 +1956,19 @@ else{room=p2p();roomState='ok'}
 let relayNo=false;
 function relay(id,side){
  const me=`${CLOUD}/rt/${id}/${side}`,h={},em=(e,v)=>(h[e]||[]).slice().forEach(f=>f(v)),o={open:false,on(e,f){(h[e]=h[e]||[]).push(f)}};let dead=false,n=0,got=0,qn=0,qg=-1,next=null,fly=0,at=0,tm=0,bad=0;
- const put=(k,v)=>fetch(`${me}/${k}.json?print=silent`,{method:'PUT',body:JSON.stringify(v),cache:'no-store'}).then(r=>{if(r.ok){bad=0;return}if(r.status===401)relayNo=true;throw r.status}),end=()=>{if(dead)return;dead=true;o.open=false;clearTimeout(tm);es.close();setTimeout(()=>fetch(me+'.json?print=silent',{method:'DELETE',keepalive:true}).catch(()=>{}),1500);em('close')};
+ const put=(k,v)=>fetch(`${me}/${k}.json?print=silent`,{method:'PUT',body:JSON.stringify(v),cache:'no-store'}).then(r=>{if(r.ok){bad=0;return}if(r.status===401)relayNo=true;throw r.status}),end=()=>{if(dead)return;dead=true;o.open=false;clearTimeout(tm);clearInterval(wd);es.close();setTimeout(()=>fetch(me+'.json?print=silent',{method:'DELETE',keepalive:true}).catch(()=>{}),1500);em('close')};
  const pump=()=>{if(dead||next===null||fly>2)return;const w=60-(Date.now()-at);if(w>0){tm=tm||setTimeout(()=>{tm=0;pump()},w);return}const v=`${++n}|${next}`;next=null;at=Date.now();fly++;put('s',v).catch(()=>{if(++bad>8)end()}).finally(()=>{fly--;pump()})};
  const hi=()=>{if(!o.open&&!dead){o.open=true;em('open')}},state=v=>{const i=String(v).indexOf('|'),k=+String(v).slice(0,i);if(!(k>got))return;got=k;hi();em('data',v.slice(i+1))},note=(k,v)=>{if(!(+k>qg)||typeof v!=='string')return;qg=+k;hi();if(v!=='hi')em('data',v)};
- const es=new EventSource(`${CLOUD}/rt/${id}/${side==='h'?'g':'h'}.json`);es.addEventListener('put',e=>{if(dead)return;let d;try{d=JSON.parse(e.data)}catch(x){return}const v=d.data;
+ /* 届くはずの知らせ（相手は毎秒送ってくる）が来ない回線では、自分から読みに行く。途中の機械が知らせをためこむことがあるため */
+ const you=`${CLOUD}/rt/${id}/${side==='h'?'g':'h'}`,wait=ms=>new Promise(z=>setTimeout(z,ms));let heard=Date.now(),poll=false;
+ async function pull(){if(poll||dead)return;poll=true;es.close();let miss=0,k=0,had=false;
+  const read=async p=>{const r=await fetch(`${you}/${p}.json`,{cache:'no-store'});if(!r.ok){if(r.status===401)relayNo=true;throw r.status}return r.json()};
+  const one=async()=>{while(!dead){const t=Date.now();try{const w=k++%12===0,v=await read(w?'q':'s');if(dead)return;miss=0;if(w){for(const n of Object.keys(v||{}).sort((a,b)=>a-b))note(n,v[n])}else if(v){had=true;state(v)}else if(had)return end()}catch(e){if(++miss>10)return end();await wait(400)}await wait(Math.max(10,110-(Date.now()-t)))}};
+  one();await wait(60);one()}
+ const wd=setInterval(()=>{if(Date.now()-heard>1900)pull()},300);
+ const es=new EventSource(you+'.json');es.addEventListener('put',e=>{if(dead||poll)return;heard=Date.now();let d;try{d=JSON.parse(e.data)}catch(x){return}const v=d.data;
   if(d.path==='/'){if(v===null){if(o.open)end();return}if(v.q)for(const k of Object.keys(v.q).sort((a,b)=>a-b))note(k,v.q[k]);if(v.s)state(v.s)}else if(d.path==='/s'){if(v)state(v)}else if(d.path==='/q'){for(const k of Object.keys(v||{}).sort((a,b)=>a-b))note(k,v[k])}else if(d.path.startsWith('/q/'))note(d.path.slice(3),v)});
- es.addEventListener('cancel',end);es.onerror=()=>{if(es.readyState===2)end()};put('q/0','hi').catch(()=>end());
+ es.addEventListener('cancel',end);es.onerror=()=>{if(es.readyState===2&&!poll)pull()};put('q/0','hi').catch(()=>end());
  o.send=x=>{if(dead)return;if(/^\{"(gossip|quit|full)"/.test(x))put('q/'+(++qn),x).catch(()=>{});else{next=x;pump()}};o.close=end;return o}
 /* 直接の電話 k を見守り、相手はいるのに開通しないときは中継に切りかえる。使い方は PeerJS の接続と同じ */
 function duo2(k,id,side,fast){
