@@ -237,6 +237,7 @@ html.port #npad{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:46p
   <div class="opt"><b>fps表示</b><button type="button" class="btn" id="mfv"><span>オフ</span></button></div>
   <div class="opt"><b>効果音</b><button type="button" class="btn" id="snd" aria-pressed="true"><span>オン</span></button></div>
   <div class="opt"><b>効果音量</b><div class="vol" role="group" aria-label="効果音の音量"><button type="button" id="fd" aria-label="小さく">－</button><div class="vb" id="fb" role="img"></div><button type="button" id="fu" aria-label="大きく">＋</button></div></div>
+  <div class="opt" id="opad"><b>操作ボタン</b><button type="button" class="btn" id="m15"><span>大きさ・配置</span></button></div>
   <div class="opt"><b>キャラのBGM</b><button type="button" class="btn" id="m8"><span>曲を選ぶ</span></button></div>
   <div class="opt"><b>データ</b><button type="button" class="btn" id="m10"><span>引き継ぎ</span></button></div></div>
 </section>
@@ -281,11 +282,12 @@ html.port #npad{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:46p
 <section id="move" class="scr" hidden>
   <div class="in"><div id="vhead"><button type="button" class="btn back" id="vback"><span>もどる</span></button><h2>データ引き継ぎ</h2></div>
   <p id="vmsg" role="status"></p>
-  <div id="vbox"><div><h3>1. 前の端末でコピー</h3><textarea id="vout" readonly aria-label="引き継ぎコード"></textarea><button type="button" class="btn hot" id="vcopy"><span>コードをコピー</span></button></div>
-  <div><h3>2. 新しい端末で入れる</h3><textarea id="vin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここにコードを貼る" aria-label="コードの入力"></textarea><div id="vrow"><button type="button" class="btn" id="vpaste"><span>貼り付け</span></button><button type="button" class="btn hot" id="vgo"><span>引き継ぐ</span></button></div></div></div>
+  <div id="vbox"><div><h3>1. あなたの引き継ぎコード</h3><textarea id="vout" readonly aria-label="引き継ぎコード"></textarea><button type="button" class="btn hot" id="vcopy"><span>コードをコピー</span></button></div>
+  <div><h3>2. ほかの端末で入れる</h3><textarea id="vin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここにコードを貼る" aria-label="コードの入力"></textarea><div id="vrow"><button type="button" class="btn" id="vpaste"><span>貼り付け</span></button><button type="button" class="btn hot" id="vgo"><span>引き継ぐ</span></button></div></div></div>
   <button type="button" class="btn hot" id="vold" hidden><span>テスト用をやめて、元のデータにもどす</span></button>
-  <p>名前、レート、勝敗、音の設定、使っているキャラ、チケット、ガチャの持ち物、ミッションの進み具合を移せます。自分で選んだBGMは移りません。</p>
-  <p>コードを知っている人は、あなたの成績を使えます。人に見せないでください。引き継いだあとは、前の端末で対戦しないでください。</p></div>
+  <p>データは1つのアカウントに1つです。コードを入れた端末は、どれも同じ続きから遊べます。コードはずっと変わらないので、一度メモしておけば機種変更のときも使えます。</p>
+  <p id="vkind"></p>
+  <p>コードを知っている人は、あなたのデータを使えます。人に見せないでください。音の設定と、自分で選んだBGMは端末ごとです。</p></div>
 </section>
 <style>
 #news{overflow-y:auto;background:#22090af2}#news .in{max-width:640px;margin:0 auto;display:grid;gap:14px}#nhead{display:flex;justify-content:space-between;align-items:center}
@@ -359,6 +361,18 @@ html.land body.solo #pad0>*{pointer-events:auto;opacity:.82}
 html.land body.solo .stick{width:min(calc(35*var(--vh)),170px)}
 html.land body.solo .acts{grid-template-columns:repeat(3,min(calc(14.5*var(--vh)),72px));gap:7px}
 html.land body.solo .acts :is([data-k=x],[data-k=d]){height:42px;margin-bottom:9px}
+html.land body.solo #pad0>*{opacity:var(--po,.82)}
+html.land body.solo .acts{pointer-events:none;scale:var(--pa,1);transform-origin:100% 100%}html.land body.solo .acts button{pointer-events:auto}
+html.land body.solo .stick{transform-origin:0 100%}
+html.land body.solo :is(.stick,.acts button){translate:calc(var(--dx,0)*var(--vh)) calc(var(--dy,0)*var(--vh));scale:var(--ps,1)}
+html.land body.solo .acts .on{translate:calc(var(--dx,0)*var(--vh)) calc(var(--dy,0)*var(--vh) + 5px)}
+body.edit #pad0 :is(.stick,button){outline:2px dashed #ffffffa0;outline-offset:2px}body.edit #pad0 .sel{outline:4px solid #7df0ff!important}
+#pads{z-index:6;pointer-events:none;padding-top:calc(8px + var(--t))}#pads .in{pointer-events:auto;width:min(100%,520px);margin:0 auto;display:grid;gap:7px;background:#22090ae6;border:3px solid #7a3323;padding:8px 10px}
+#pads .hd{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}#pads .hd b{text-align:center;font:400 15px/1.2 var(--big);color:var(--yolk)}
+#pads .btn{min-height:44px;padding:0 12px;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
+#pads .rw{display:grid;grid-template-columns:1fr 1fr;gap:10px}#pads .st{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;text-align:center;font-weight:800;font-size:13px;line-height:1.25;border:2px solid #7a3323}
+#pads .st button{height:44px;font:400 22px/1 var(--big);color:var(--yolk)}#pads .st button:disabled{opacity:.35}#pads .st b{display:block;color:var(--yolk);font-size:15px}
+#pads p{text-wrap:balance;margin:0;font-size:12.5px;line-height:1.4;text-align:center}
 html.land body.duo{flex-direction:row}
 html.land body.duo #pad0{order:-1}
 html.land body.duo .pad{width:clamp(170px,calc(25*var(--vw)),280px);flex-direction:column-reverse;justify-content:center;border-top:0;border-right:5px solid var(--yolk)}
@@ -369,6 +383,10 @@ html.land body.duo .acts :is([data-k=x],[data-k=d]){height:44px}
 </style>
 <section id="pad0" class="pad" data-p="0" hidden aria-label="1Pの操作"></section>
 <section id="pad1" class="pad" data-p="1" hidden aria-label="2Pの操作"></section>
+<section id="pads" class="scr" hidden aria-label="操作ボタンの大きさと配置"><div class="in">
+ <div class="hd"><button type="button" class="btn back" id="pdback"><span>もどる</span></button><b id="pdname"></b><button type="button" class="btn" id="pdall"><span>全部えらぶ</span></button></div>
+ <div class="rw"><div class="st"><button type="button" id="psd" aria-label="小さく">－</button><span>大きさ<b id="psv"></b></span><button type="button" id="psu" aria-label="大きく">＋</button></div><div class="st"><button type="button" id="pod" aria-label="うすく">－</button><span>濃さ<b id="pov"></b></span><button type="button" id="pou" aria-label="濃く">＋</button></div></div>
+ <div class="hd"><span></span><p>ボタンを指で動かせます。1つ押すと、その大きさだけ変えられます</p><button type="button" class="btn" id="pdre"><span>最初に戻す</span></button></div></div></section>
 
 <script>
 {
@@ -1161,19 +1179,19 @@ function layout(){
  for(const[k,v]of[['rot',L.rot],['port',L.port],['land',!L.port],['short',!L.port&&vh<=560]])e.classList.toggle(k,v);
  e.style.setProperty('--vw',vw/100+'px');e.style.setProperty('--vh',vh/100+'px');
 }
-addEventListener('resize',()=>{drop();layout();size()});
+addEventListener('resize',()=>{drop();layout();size();if(coarse&&/solo/.test(document.body.className))padSet()});
 const camOK=x=>clamp(x,-G.edge,Math.max(-G.edge,W-G.VW+G.edge));
 const FINE=[1,.75,.55];let fine=0,qual=0;try{const v=+localStorage.eggqual;if(v===1||v===2)qual=v}catch(e){}
 function size(){const r={width:cv.clientWidth,height:cv.clientHeight};if(!r.width||!r.height)return;const d=Math.min(devicePixelRatio||1,2)*(qual===2?1:qual?FINE[2]:FINE[fine]);cv.width=r.width*d;cv.height=r.height*d;G.split=G.scr==='fight'&&G.mode==='duo'&&coarse&&L.port;const h=G.split?r.height/2:r.height;
  G.VW=Math.min(W,Math.max(G.scr!=='fight'?460:coarse&&!L.port&&G.mode!=='duo'?700:440,(G.split?270:G.scr==='fight'&&coarse&&!L.port&&G.mode!=='duo'?360:320)*r.width/h));G.VH=G.VW*h/r.width;const f=G.scr==='fight',q=getComputedStyle(probe),u=G.VW/r.width;
  G.edge=f&&coarse&&!L.port&&G.mode!=='duo'?G.VW*.24:0;G.cam=camOK(G.cam);G.safe=parseFloat(q.paddingTop||0)*u;const own=f&&coarse&&G.mode==='duo'&&!L.port;G.sl=own?0:parseFloat(q.paddingLeft||0)*u;G.sr=own?0:parseFloat(q.paddingRight||0)*u}
 const ro=new ResizeObserver(size);ro.observe(cv);
-const SCR=['promo','title','select','room','over','how','set','name','cbgm','rank','move','map','news','gacha','mis','gift'];
+const SCR=['promo','title','select','room','over','how','set','name','cbgm','rank','move','map','news','gacha','mis','gift','pads'];
 /* misOn：待機画面の上にミッションを重ねて見ている（通信や相手さがしは続く。試合や投票が始まると自動で閉じる） */
 let misOn=false;
 /* オンラインで相手が決まったら、もどるボタンを隠す（相手との接続が切れている間だけ出す） */
 const locked=()=>!!(G.mm&&net&&net.op&&!net.lost),backs=()=>{const v=locked()?'hidden':'';$('rout').style.visibility=$('aback').style.visibility=v};
-function show(v){G.scr=v;backs();if(v!=='room')misOn=false;for(const s of SCR)$(s).hidden=s!==v&&!(misOn&&s==='mis');const f=v==='fight',duo=G.mode==='duo';document.body.className=f&&coarse?duo?'duo':'solo':'';$('pad0').hidden=!(f&&coarse);$('pad1').hidden=!(f&&coarse&&duo);$('pause').hidden=!f;layout();size();if(f)drop();music()}
+function show(v){G.scr=v;backs();if(v!=='room')misOn=false;for(const s of SCR)$(s).hidden=s!==v&&!(misOn&&s==='mis');const f=v==='fight',ed=v==='pads',duo=f&&G.mode==='duo';document.body.className=(f||ed)&&coarse?duo?'duo':ed?'solo edit':'solo':'';$('pad0').hidden=!((f||ed)&&coarse);$('pad1').hidden=!(f&&coarse&&duo);$('pause').hidden=!f;layout();size();if((f||ed)&&coarse&&!duo)padSet();if(f)drop();music()}
 const label=(id,t)=>{$(id).firstElementChild.textContent=t};
 function save(){try{localStorage.eggfight=JSON.stringify({me:G.pick[0],op:G.pick[1],lv:G.lv})}catch(e){}}
 function title(){G.warm=false;backT++;forget();if(!mmKeep)stopMM();net&&quit();G.ph='title';G.paused=false;G.round=1;setup(G.pick[0],G.pick[1]!==null&&hasCh(G.pick[1])?G.pick[1]:nextCh(G.pick[0]));show('title');badges();loginBonus()}
@@ -1282,7 +1300,9 @@ function cleanBag(v){const n=(x,m=1e6)=>Number.isInteger(x)&&x>=0?Math.min(x,m):
  const dev=+!!o.dev,own=ITEMS.filter(i=>dev||Array.isArray(o.own)&&o.own.includes(i.id)).map(i=>i.id),mask=ITEMS.reduce((m,i)=>i.ac&&own.includes(i.id)?m|i.ac:m,0),q=o.cn||{};
  return{dev,rev:n(o.rev),tk:n(o.tk,9999),fr:n(o.fr,4),own,ac:(q=>q&8?q&~1:q)(n(o.ac,127)&mask),got:g,peak:n(o.peak,4000),cn:{s1:n(q.s1),s2:n(q.s2),s3:n(q.s3),ny:n(q.ny),pull:n(q.pull),pf:n(q.pf),lg:n(q.lg)},lg:n(o.lg),mw:n(o.mw,1023),cw:{s:cw(w.s),o:cw(w.o)},day:{d:n(y.d),s:a4(y.s),o:a4(y.o),cs:+!!y.cs,co:+!!y.co}}}
 let bag;try{bag=cleanBag(JSON.parse(localStorage[BAGK]||'{}'))}catch(e){bag=cleanBag({})}
-const keepBag=()=>{bag.rev++;try{localStorage[BAGK]=JSON.stringify(bag)}catch(e){}badges()};
+const keepBag=()=>{bag.rev++;try{localStorage[BAGK]=JSON.stringify(bag)}catch(e){}badges();later()};
+/* 変わったら少し待ってサーバーにも保存する（中身は save のところ） */
+let syT=0;function later(ms=4000){clearTimeout(syT);syT=setTimeout(()=>{if(Date.now()-svNo>6e5)upload()},ms)}
 const hasCh=i=>i<DAY0||!!CH[i]&&bag.own.includes(CH[i].id),hasMap=i=>i<MAP0||bag.own.includes('m'+i),hard=()=>!!bag.dev||bag.cn.s2>=10; /* bag.dev は調整用データ：全部解放のかわりに、オンライン対戦とランキングへの登録ができない */
 const myMaps=()=>MAPS.reduce((m,_,i)=>hasMap(i)?m|1<<i:m,0);
 /* 画面に出すマップ。ネット対戦では2人のどちらかが持っていれば出るが、投票できるのは自分が持っているものだけ */
@@ -1360,7 +1380,7 @@ $('glist').onclick=e=>{const b=e.target.closest('[data-ac]');if(!b)return;{const
 const GA={on:0,t:0,i:-1,dup:false,raf:0};
 function draw1(){let x=Math.random()*100;for(let i=0;i<ITEMS.length;i++)if((x-=ITEMS[i].p)<0)return i;return 0}
 $('gpull').onclick=()=>{if(GA.on===1)return;audio();if(!bag.tk){$('gmsg').textContent='チケットがありません。ミッションでもらえます。';return}
- const i=draw1(),I=ITEMS[i],dup=bag.own.includes(I.id);bag.tk--;bag.cn.pull++;let m;if(dup){bag.fr++;m='もう持っていたので、ユカイナカケラ +1';if(bag.fr>=5){bag.fr=0;bag.tk++;m+='\n5個そろって、チケット1枚になりました！'}}else{bag.own.push(I.id);if(I.ac)bag.ac=onAc(bag.ac,I.ac);m=I.ac?'さっそく付けました。下の一覧で外せます。':I.map?'マップ選びで使えます。':'キャラ選択で使えます！'}
+ const i=draw1(),I=ITEMS[i],dup=bag.own.includes(I.id);bag.tk--;bag.cn.pull++;let m;if(dup){bag.fr++;m='もう持っていたので、ユカイナカケラ +1';if(bag.fr>=5){bag.fr=0;bag.tk++;m+='\n5個そろって、チケット1枚になりました！'}}else{bag.own.push(I.id);delete bag.got['x:'+I.id];if(I.ac)bag.ac=onAc(bag.ac,I.ac);m=I.ac?'さっそく付けました。下の一覧で外せます。':I.map?'マップ選びで使えます。':'キャラ選択で使えます！'}
  keepBag();Object.assign(GA,{on:1,t:0,i,dup,m});$('gmsg').textContent='';$('gpull').disabled=true;sfx.cur();$('gacha').scrollTop=0};
 $('gcv').onclick=()=>{if(GA.on&&GA.t<118)GA.t=118};
 function gachaDraw(){
@@ -1480,19 +1500,60 @@ async function send(){
   /* この番号を別の合言葉が使っている（古いコードで引き継いだなど）。1回だけ番号を取り直す */
   CK.reg=false;const g=await cloud(`/rank/${id}.json`);if(renamed||!g.ok||!g.v)return;renamed=true;RK.me[0]=rid(12);CK.key=rid(24);keepRank();keepKey()}
 }
-/* 不正な勝ちで得た報酬の取り消し（MEND の人だけ、1回だけ）。ガチャの引いた順は残っていないので、次のように計算する
-   K＝不正で増えたチケット：完封の回数、本当の勝ち数（15勝）では届かない勝利数・レート・キャラ別の報酬
-   先に手持ちのチケットから引き、足りない分は「引いた回数のうち不正なチケットで引いた割合」だけ、レア度の高い順に持ち物から外す。
-   ナルマイは不正の時間帯に初めて使っているので必ず外す。元のデータは eggbagcut に控える */
+/* 不正な勝ちで得たチケットの取り消し（MEND の人だけ、1回だけ）。完封の回数、本当の勝ち数では届かない勝利数・レート・キャラ別の報酬の枚数を、手持ちから引く。元のデータは eggbagcut に控える */
 function purge(){
  const M=MEND[RK.me[0]];if(!M||bag.dev||bag.got['mend:1'])return;try{localStorage[BAGK+'cut']=JSON.stringify(bag)}catch(e){}
  const g=bag.got,lost=k=>g[k]?(delete g[k],1):0;let K=bag.cn.pf;bag.cn.pf=0;for(const n of[20,30,50])K+=lost('w'+n);for(let m=START+STEP;m<=4000;m+=STEP)K+=g['r'+m]?(delete g['r'+m],prize(m)):0;bag.peak=Math.min(bag.peak,M.r);
  let c=M.cut;for(const id of Object.keys(bag.cw.o).sort((a,b)=>bag.cw.o[b]-bag.cw.o[a])){const v=Math.min(c,bag.cw.o[id]);bag.cw.o[id]-=v;c-=v;if(v&&bag.cw.o[id]<CHN.o)K+=lost('cc:'+id)}bag.day.o=[0,0,0,0];
- const t=Math.min(K,bag.tk),P=Math.max(1,bag.cn.pull),n=bag.own.length,R=Math.max(bag.own.includes('naru')?1:0,Math.min(n,Math.ceil(n*Math.min(P,K-t)/P)));bag.tk-=t;
- const out=[...ITEMS].reverse().filter(I=>bag.own.includes(I.id)).slice(0,R);for(const I of out){bag.own=bag.own.filter(x=>x!==I.id);if(I.ac)bag.ac&=~I.ac}g['mend:1']=1;if(!hasCh(G.pick[0])){G.pick[0]=0;save()}G.pick[1]=null;keepBag();
- toast(`不正が確認された対戦の報酬を取り消しました。チケット ${t}枚${out.length?'、'+out.map(I=>I.name).join('、'):''}`,15000)}
+ bag.tk-=Math.min(K,bag.tk);g['mend:1']=1;keepBag()}
+/* 運営が決めた持ち物の直し（番号ごとに1回だけ）。add 戻すもの、del 消すもの、cut 1.36の計算で外した分を控えから戻す */
+const FIX={s107hwnusgfp:{cut:1,add:['wing','bike'],del:['taka','kuro','naru','m4','m5','m6'],t:'不正が確認された対戦で得た持ち物を取り消しました'},
+ '0vzu0nihhjcv':{add:['plush','coffee','ball','yatsu','m3','kuro','aura','wing','taka','bike','m5','yaju'],del:[],t:'消えてしまった持ち物を元に戻しました'}};
+function fix(){
+ const F=FIX[RK.me[0]],g=bag.got;if(!F||bag.dev||g['fix:1'])return;const was=bag.own,nm=l=>l.map(i=>ITEMS.find(I=>I.id===i).name).join('、');let old=[];if(F.cut)try{old=cleanBag(JSON.parse(localStorage[BAGK+'cut']||'{}')).own}catch(e){}
+ bag.own=ITEMS.map(I=>I.id).filter(i=>(was.includes(i)||old.includes(i)||F.add.includes(i))&&!F.del.includes(i));for(const i of bag.own)delete g['x:'+i];for(const i of F.del)g['x:'+i]=1;bag.ac&=ITEMS.reduce((m,I)=>I.ac&&bag.own.includes(I.id)?m|I.ac:m,0);g['fix:1']=1;
+ if(!hasCh(G.pick[0])){G.pick[0]=0;save()}if(G.pick[1]!==null&&!hasCh(G.pick[1]))G.pick[1]=null;keepBag();
+ const a=bag.own.filter(i=>!was.includes(i)),d=was.filter(i=>!bag.own.includes(i));if(a.length||d.length)toast(`${F.t}。${d.length?'消えたもの：'+nm(d)+'。':''}${a.length?'戻ったもの：'+nm(a)+'。':''}`,15000)}
 /* 開いたとき：サーバーのほうが対戦数が多ければ（別の端末で続きを遊んだなど）、そちらに合わせる */
-async function syncMe(){roll();purge();if(!CLOUD)return;if(games(RK.me))try{const id=RK.me[0],q=await cloud(`/rank/${id}.json`),e=q.ok&&toRec(id,q.v);if(e&&RK.me[0]===id&&games(e)>games(RK.me)&&!(net&&net.bet)){e[1]=myName;RK.wk=e.wk;RK.me=[...e];roll();keepRank()}else if(e&&e.wk&&RK.me[0]===id&&!(net&&net.bet)&&cheat(RK.me,RK.wk,e))undo2(e)}catch(e){}return push()}
+async function syncMe(){roll();purge();fix();if(!CLOUD)return;if(games(RK.me))try{const id=RK.me[0],q=await cloud(`/rank/${id}.json`),e=q.ok&&toRec(id,q.v);if(e&&RK.me[0]===id&&games(e)>games(RK.me)&&!(net&&net.bet)){e[1]=myName;RK.wk=e.wk;RK.me=[...e];roll();keepRank()}else if(e&&e.wk&&RK.me[0]===id&&!(net&&net.bet)&&cheat(RK.me,RK.wk,e))undo2(e)}catch(e){}await push();return upload()}
+/* ---------- データの保存 ---------- 1つのアカウントに、データは1つ。サーバーの save/番号/合言葉 に置き、どの端末もそれを使う（読み書きできるのは合言葉を知る端末だけ）
+   own 持ち物、tk チケット、n 名前、d そのほか、v 保存した回数。Firebase の画面で own や tk を書きかえると、次に開いたとき本人の端末にも反映される
+   SY＝最後にサーバーとそろえた時の中身。それと比べて「この端末で変わった分」だけをサーバーのデータに足すので、2台で使っても片方が消えない */
+const SY={id:'',v:0,n:'',b:null};try{const v=JSON.parse(localStorage[BAGK+'sync']||'{}');if(v.b&&/^[a-z0-9]{12}$/.test(v.id))Object.assign(SY,{id:v.id,v:+v.v||0,n:clean(v.n),b:cleanBag(v.b)})}catch(e){}
+const setSy=(id,v,n,b)=>{Object.assign(SY,{id,v,n,b:cleanBag(b)});try{localStorage[BAGK+'sync']=JSON.stringify(SY)}catch(e){}},base=()=>SY.id===RK.me[0]&&SY.b?SY:null,saved=()=>!!CLOUD&&!bag.dev&&!!base()&&SY.v>0;
+const canon=b=>{const f=o=>o&&typeof o==='object'&&!Array.isArray(o)?Object.fromEntries(Object.keys(o).sort().map(k=>[k,f(o[k])])):o;return JSON.stringify(f({...b,rev:0,day:b.day.s.concat(b.day.o).some(Boolean)?b.day:0}))},dirty=()=>{const s=base();return!s||s.n!==myName||canon(s.b)!==canon(bag)};
+const fromSave=o=>{if(!o||typeof o!=='object')return null;let d={};try{d=JSON.parse(o.d)||{}}catch(e){}return{v:+o.v||0,n:clean(o.n),b:cleanBag({...d,dev:0,tk:Math.floor(Number(o.tk))||0,own:String(o.own??'').split(/[\s,]+/)})}};
+const toSave=v=>{const{own,tk,dev,...d}=bag;return{v,n:myName,own:own.join(),tk,d:JSON.stringify(d),t:{'.sv':'timestamp'}}};
+const dayOf=(o,D)=>o.day.d===D?o.day:{s:[0,0,0,0],o:[0,0,0,0],cs:0,co:0};
+/* b 前にそろえた時、l この端末、s サーバー */
+function mix(b,l,s){
+ const num=(x,y,z)=>Math.max(0,(z||0)+(y||0)-(x||0)),D=Math.max(l.day.d,s.day.d),[B,L,S]=[b,l,s].map(o=>dayOf(o,D)),each=f=>Object.fromEntries(Object.keys({...l[f],...s[f]}).map(k=>[k,num(b[f][k],l[f][k],s[f][k])])),r={...s,got:{}},I=o=>i=>o.own.includes(i);
+ for(const k of Object.keys({...l.got,...s.got}))if(s.got[k]?l.got[k]||!b.got[k]:!b.got[k])r.got[k]=1;
+ r.own=ITEMS.map(i=>i.id).filter(i=>I(s)(i)?I(l)(i)||!I(b)(i):I(l)(i)&&!I(b)(i));for(const i of b.own)if(I(l)(i)&&!I(s)(i))r.got['x:'+i]=1;
+ const twice=l.lg===s.lg&&s.lg!==b.lg||Object.keys(l.got).some(k=>s.got[k]&&!b.got[k]&&!/^(x|mend|fix):/.test(k))||['cs','co'].some(k=>L[k]&&S[k]&&!B[k]); /* 同じ報酬を両方で受け取っていたら、二重に足さない */
+ r.tk=twice?Math.max(l.tk,s.tk):num(b.tk,l.tk,s.tk);r.fr=num(b.fr,l.fr,s.fr);r.ac=l.ac===b.ac?s.ac:l.ac;r.peak=l.peak===b.peak?s.peak:s.peak===b.peak?l.peak:Math.max(l.peak,s.peak);r.cn=each('cn');r.cw={s:{},o:{}};for(const k of['s','o'])for(const C of CH)r.cw[k][C.id]=num(b.cw[k][C.id],l.cw[k][C.id],s.cw[k][C.id]);
+ r.lg=Math.max(l.lg,s.lg);r.mw=s.mw|l.mw&~b.mw;r.day={d:D,s:[0,1,2,3].map(i=>num(B.s[i],L.s[i],S.s[i])),o:[0,1,2,3].map(i=>num(B.o[i],L.o[i],S.o[i])),cs:L.cs|S.cs,co:L.co|S.co};r.rev=Math.max(l.rev,s.rev)+1;return cleanBag(r)}
+/* 初めてそろえるとき（前の版の2台が別々に進んでいた、古いコードを入れたなど）：新しいほうを土台にし、持ち物は両方を合わせる */
+function join(l,s,id){if(MEND[id])return cleanBag(s);const[h,o]=l.rev>s.rev?[l,s]:[s,l],r={...h,got:{...o.got,...h.got}},mx=f=>Object.fromEntries(Object.keys({...h[f],...o[f]}).map(k=>[k,Math.max(h[f][k]||0,o[f][k]||0)]));
+ r.own=ITEMS.map(i=>i.id).filter(i=>h.own.includes(i)||o.own.includes(i)&&!r.got['x:'+i]);r.cn=mx('cn');r.cw={s:{},o:{}};for(const k of['s','o'])for(const C of CH)r.cw[k][C.id]=Math.max(h.cw[k][C.id]||0,o.cw[k][C.id]||0);r.lg=Math.max(h.lg,o.lg);r.peak=Math.max(h.peak,o.peak);r.mw=h.mw|o.mw;if(o.day.d>h.day.d)r.day=o.day;r.rev=Math.max(h.rev,o.rev)+1;return cleanBag(r)}
+/* サーバーのデータ s を取りこむ */
+function adopt(id,s){
+ const p=base(),was=canon(bag),gone=p?p.b.own.filter(i=>bag.own.includes(i)&&!s.b.own.includes(i)):[];bag=p?mix(p.b,bag,s.b):join(bag,s.b,id);const nm=p&&myName!==p.n?myName:s.n||myName;setSy(id,s.v,s.n,s.b);
+ if(nm!==myName){myName=nm;try{localStorage.eggname=nm}catch(e){}mineRec();keepRank();label('ename',myName||'付けていません');push()}
+ try{localStorage[BAGK]=JSON.stringify(bag)}catch(e){}if(canon(bag)===was)return;if(!hasCh(G.pick[0])){G.pick[0]=0;save()}if(G.pick[1]!==null&&!hasCh(G.pick[1]))G.pick[1]=null;badges();if(G.scr==='gacha'&&GA.on!==1)gacha();if(G.scr==='mis')missions();if(G.scr==='gift')giftbox();
+ if(gone.length)toast(`運営が持ち物を変更しました。なくなったもの：${gone.map(i=>ITEMS.find(I=>I.id===i).name).join('、')}`,12000)}
+/* 規則がまだ save を許していないなどで断られたら、10分は自動で送らない（開き直す・引き継ぎ画面を開くと、また試す） */
+let syncing=null,svNo=0;function upload(){if(!CLOUD||bag.dev)return Promise.resolve(false);return syncing=syncing||sync1().catch(()=>false).finally(()=>{syncing=null})}
+async function sync1(){
+ purge();fix();if(!base()&&!bag.tk&&!bag.own.length&&!bag.cn.pull&&!games(RK.me))return false;
+ for(let n=0;n<4;n++){
+  const id=RK.me[0],key=CK.key,at=`save/${id}/${key}`,g=await cloud(`/${at}.json`);if(RK.me[0]!==id||CK.key!==key)continue;if(!g.ok&&g.status!==401)return false;
+  const s=g.ok?fromSave(g.v):null;if(s){const p=base();if((net||G.scr==='fight')&&(!p||canon(p.b)!==canon(s.b))){later(9000);return false}adopt(id,s);if(!dirty())return true}
+  const v=s?s.v+1:1,snap=JSON.parse(JSON.stringify(bag)),nm=myName,go=reg=>cloud('/.json',{method:'PATCH',body:JSON.stringify({...(reg?{['key/'+id]:key}:{}),[at]:toSave(v)})});
+  let q=await go(!CK.reg);if(!q.ok&&q.status===401){const w=await go(CK.reg);if(w.ok){q=w;CK.reg=true;keepKey()}}
+  if(q.ok){if(RK.me[0]!==id||CK.key!==key)continue;CK.reg=true;keepKey();setSy(id,v,nm,snap);if(!dirty())return true}else if(!s){if(n){svNo=Date.now();return false}await nap(900)}}
+ return false}
+let seenT=Date.now();document.addEventListener('visibilitychange',()=>{if(bag.dev)return;if(document.hidden){if(dirty())upload()}else if(!net&&Date.now()-seenT>2e4){seenT=Date.now();syncMe()}});
 let board=null,boardT=0;
 async function load(){if(!CLOUD)return;const t=++boardT;if(!board)$('kmsg').textContent='読みこんでいます…';
  try{await push();const q=await cloud('/rank.json?orderBy=%22r%22&limitToLast=1000');if(!q.ok)throw 0;if(t!==boardT)return;board=Object.entries(q.v||{}).map(([id,o])=>toRec(id,o)).filter(e=>e&&games(e)&&e[0]!=='testtesttest'&&!odd(e));$('kmsg').textContent=''}
@@ -1523,22 +1584,32 @@ $('m9').onclick=()=>{audio();sfx.ok();ranking();show('rank');load()};$('kback').
  const pack=()=>{const b=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify([mineRec(),vol,+bgmOn,+sound,G.pick[0],fxv,1,CK.key,+CK.reg,bag,RK.wk])))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');return`TAMAGO${bag.dev?2:1}.${b}.${sum(b)}`};
  const unpack=t=>{const m=/TAMAGO[12]\.([\w-]+)\.([0-9a-z]+)/.exec(String(t).normalize('NFKC').replace(/\s/g,''));if(!m||sum(m[1])!==m[2])return null;
   try{const v=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))),me=okRec(v[0]);const L=n=>Number.isInteger(n)&&!v[6]?rescale(n):n;return me&&{me,vol:L(v[1]),bgm:!!v[2],snd:!!v[3],ch:v[4],fx:L(v[5]),key:/^[a-z0-9]{24}$/.test(v[7])?v[7]:'',reg:!!v[8],bag:v[9]?cleanBag(v[9]):null,wk:okWk(v[10])}}catch(e){return null}};
+ /* 短いコード：TAMAGO3.番号.合言葉。中身はサーバーにあるので、ずっと同じ */
+ const short=t=>{const m=/TAMAGO3\.([a-z0-9]{12})\.([a-z0-9]{24})(?![a-z0-9])/.exec(String(t).normalize('NFKC').replace(/\s/g,''));return m&&{id:m[1],key:m[2]}},code=()=>saved()?`TAMAGO3.${RK.me[0]}.${CK.key}`:pack();
+ let got3=null;async function fetch3(q){const[a,r]=await Promise.all([cloud(`/save/${q.id}/${q.key}.json`),cloud(`/rank/${q.id}.json`)]),s=a.ok&&fromSave(a.v);if(a.status===401||a.ok&&!s)return'';if(!s||!r.ok)throw 0;const e=toRec(q.id,r.v),me=e?e.slice(0,8):[q.id,s.n,0,START,0,0,0,0];me[1]=s.n;return{me,wk:e?e.wk:null,ch:me[2],bgm:bgmOn,snd:sound,key:q.key,reg:true,bag:s.b,sv:s}}
  const OLDK=BAGK+'old',tell=t=>{$('vmsg').textContent=t},el=$('vin');let sure='',undo=false;$('vold').onclick=()=>{let q='';try{q=localStorage[OLDK]||''}catch(e){}if(!unpack(q)){sfx.cur();return tell('元のデータが見つかりませんでした。')}const now=bag.dev?'':pack();el.value=q;undo=true;$('vgo').onclick();try{if(now)localStorage[OLDK]=now;else if(!bag.dev)localStorage.removeItem(OLDK)}catch(e){}open();tell(`元のデータに戻しました！ ${what(RK.me)}${now?'　さっきまでのデータも取ってあるので、もう一度押すと入れかわります。':''}`)};if(coarse)el.inputMode='none';
  const what=e=>`${e[1]||'名前なし'}（レート ${e[3]}、${e[4]}勝 ${e[5]}敗）`;
- const open=()=>{sure='';el.value='';label('vgo','引き継ぐ');$('vout').value=pack();{let q='';try{q=localStorage[OLDK]||''}catch(e){}$('vold').hidden=!unpack(q);label('vold',bag.dev?'テスト用をやめて、元のデータにもどす':'引き継ぐ前のデータにもどす')}tell(`この端末のデータ：${what(mineRec())}`)};
- $('m10').onclick=()=>{sfx.ok();open();show('move')};$('vback').onclick=()=>{sfx.cur();el.blur();show('set')};
+ const open=()=>{sure='';el.value='';label('vgo','引き継ぐ');$('vout').value=code();$('vkind').textContent=bag.dev?'':saved()?'':'いまは、この端末のデータがまだサーバーに保存されていないので、長いコード（コピーした時点のデータ）が出ています。';{let q='';try{q=localStorage[OLDK]||''}catch(e){}$('vold').hidden=!unpack(q);label('vold',bag.dev?'テスト用をやめて、元のデータにもどす':'引き継ぐ前のデータにもどす')}tell(`この端末のデータ：${what(mineRec())}`)};
+ $('m10').onclick=()=>{sfx.ok();open();show('move');if(dirty()||!saved())upload().then(ok=>{if(ok&&G.scr==='move'&&!el.value)open()})};$('vback').onclick=()=>{sfx.cur();el.blur();show('set')};
  $('vcopy').onclick=async()=>{sfx.ok();const o=$('vout');let ok=false;try{await navigator.clipboard.writeText(o.value);ok=true}catch(e){o.focus();o.setSelectionRange(0,o.value.length);try{ok=document.execCommand('copy')}catch(x){}}
   tell(ok?'コピーしました。LINEの自分だけのトークやメモで、新しい端末に送ってください。':'コピーできませんでした。コードを長押しして、すべて選んでコピーしてください。')};
- $('vpaste').onclick=async()=>{sfx.cur();try{el.value=await navigator.clipboard.readText();el.oninput();tell(unpack(el.value)?'貼り付けました。「引き継ぐ」を押してください。':'コピーした文字は引き継ぎコードではないようです。')}catch(e){el.focus();tell('コードの欄を長押しして「ペースト」を選んでください。')}};
- el.oninput=()=>{sure='';label('vgo','引き継ぐ')};
- $('vgo').onclick=()=>{const v=unpack(el.value),back=undo;undo=false;if(!v){sfx.cur();return tell(el.value.trim()?'コードが正しくありません。はじめから終わりまで全部コピーしてください。':'先にコードを貼ってください。')}
+ $('vpaste').onclick=async()=>{sfx.cur();try{el.value=await navigator.clipboard.readText();el.oninput();tell(unpack(el.value)||short(el.value)?'貼り付けました。「引き継ぐ」を押してください。':'コピーした文字は引き継ぎコードではないようです。')}catch(e){el.focus();tell('コードの欄を長押しして「ペースト」を選んでください。')}};
+ el.oninput=()=>{sure='';got3=null;label('vgo','引き継ぐ')};
+ let wait3=false;$('vgo').onclick=()=>{const q=short(el.value);if(!q||undo)return go(unpack(el.value));if(wait3)return;const t=el.value;
+  if(q.id===RK.me[0]&&q.key===CK.key&&!bag.dev){sfx.ok();tell('この端末は、もうこのアカウントです。最新のデータにそろえています…');return syncMe().then(()=>{if(G.scr==='move'){open();tell(`最新のデータです：${what(mineRec())}`)}})}
+  if(got3&&got3.t===t)return go(got3.v);wait3=true;tell('データを読みこんでいます…');
+  fetch3(q).then(v=>{if(G.scr!=='move'||el.value!==t)return;if(!v){sfx.cur();return tell('このコードのデータが見つかりませんでした。はじめから終わりまで全部コピーしてあるか確かめてください。')}got3={t,v};go(v)}).catch(()=>{if(G.scr==='move')tell('データを読みこめませんでした。電波の良いところで、もう一度押してください。')}).finally(()=>{wait3=false})};
+ /* 合言葉の入っていないコード（運営が出す復元用など）は、先に番号を取れるか確かめる */
+ const lock=v=>{if(wait3)return;wait3=true;const t=el.value,key=rid(24);tell('確認しています…');cloud('/.json',{method:'PATCH',body:JSON.stringify({['key/'+v.me[0]]:key})}).then(q=>{if(q.ok){v.key=key;v.reg=true;if(G.scr==='move'&&el.value===t)go(v)}else tell('この番号は、まだ別の端末が使っています。コードを出した人に伝えてください。')}).catch(()=>tell('つながりませんでした。電波の良いところで、もう一度押してください。')).finally(()=>{wait3=false})};
+ const go=v=>{const back=undo;undo=false;if(!v){sfx.cur();return tell(el.value.trim()?'コードが正しくありません。はじめから終わりまで全部コピーしてください。':'先にコードを貼ってください。')}
   const same=v.me[0]===RK.me[0];
   const dev=v.bag&&v.bag.dev;if(dev&&!bag.dev)try{localStorage[OLDK]=pack()}catch(e){return tell('元のデータを保存できないので、中止しました。')}
   const keepOld=!back&&!dev&&!bag.dev&&!same&&(games(RK.me)||bag.own.length||bag.tk)?pack():'';
   if(!dev&&!back&&!same&&(games(RK.me)||bag.own.length||bag.tk)&&sure!==el.value){sfx.cur();sure=el.value;label('vgo','上書きする');return tell(`この端末の成績 ${what(mineRec())} は、${what(v.me)} に入れかわります。チケットやガチャの持ち物も入れかわります。今のデータはこの端末に取っておくので、あとから下のボタンで戻せます。よければ「上書きする」を押してください。`)}
+  if(!v.key&&!same&&!dev&&!back&&CLOUD)return lock(v);
   if(keepOld)try{localStorage[OLDK]=keepOld}catch(e){}
   const old=same&&games(RK.me)>games(v.me);if(!old){RK.me=v.me;RK.wk=v.wk;roll()}RK.all.delete(RK.me[0]);if(v.key){CK.key=v.key;CK.reg=v.reg;CK.sent=''}else if(!same){CK.key=rid(24);CK.reg=false;CK.sent=''}keepKey();setTimeout(syncMe);myName=v.me[1];try{localStorage.eggname=myName}catch(e){}keepRank();
-  if(v.bag&&(dev||back||!same||v.bag.rev>=bag.rev)){bag=v.bag;keepBag()}G.pick[0]=hasCh(okCh(v.ch))?okCh(v.ch):0;save();if(Number.isInteger(v.vol)){vol=clamp(v.vol,0,10);volume(0);try{localStorage.eggvol4=vol}catch(e){}}if(Number.isInteger(v.fx)){fxv=clamp(v.fx,0,10);fxVolume(0);try{localStorage.eggfxv2=fxv}catch(e){}}if(v.bgm!==bgmOn)$('m5').onclick();if(v.snd!==sound)$('snd').onclick();label('ename',myName||'付けていません');
+  if(v.sv)setSy(v.me[0],v.sv.v,v.sv.n,v.sv.b);if(v.bag&&(dev||back||!same||v.bag.rev>=bag.rev)){bag=v.sv?cleanBag(v.bag):v.bag;keepBag()}G.pick[0]=hasCh(okCh(v.ch))?okCh(v.ch):0;save();if(Number.isInteger(v.vol)){vol=clamp(v.vol,0,10);volume(0);try{localStorage.eggvol4=vol}catch(e){}}if(Number.isInteger(v.fx)){fxv=clamp(v.fx,0,10);fxVolume(0);try{localStorage.eggfxv2=fxv}catch(e){}}if(v.bgm!==bgmOn)$('m5').onclick();if(v.snd!==sound)$('snd').onclick();label('ename',myName||'付けていません');
   sfx.ok();el.blur();open();tell(old?`この端末のほうが新しい成績だったので、成績はそのままにしました：${what(RK.me)}`:dev?'テスト用データに切りかえました。元のデータは取ってあるので、下のボタンで戻せます。':`${back?'元のデータに戻しました！':'引き継ぎました！'} ${what(RK.me)}`)}}
 /* 名前の入力。スマホはゲーム内の文字盤で横画面のまま打てる。漢字だけは端末のキーボードを使うので、その間は端末の向きに戻す */
 const KEYS=[['かな','あかさたなはまやらわ゛いきしちにひみ　り　゜うくすつぬふむゆるを小えけせてねへめ　れ　×おこそとのほもよろんー'],
@@ -1556,7 +1627,7 @@ const FN={'゛':'濁点','゜':'半濁点','小':'小文字','×':'けす'},BIG=
  $('ntab').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;sfx.cur();const i=+b.dataset.i;if(i===3){G.kb=true;paint();layout();size();q.focus()}else{tab=i;G.kb=false;q.blur();paint();layout();size()}};
  $('npad').onclick=e=>{const c=e.target.closest('[data-c]')?.dataset.c;if(!c)return;sfx.cur();set(c==='del'?[...q.value].slice(0,-1).join(''):'゛゜小'.includes(c)?mark(q.value,c):q.value+c)};
  $('ename').onclick=()=>{sfx.ok();G.kb=false;q.value=myName;paint();show('name');if(!coarse)q.focus()};
- $('nok').onclick=()=>{myName=clean(q.value);try{localStorage.eggname=myName}catch(e){}push();sfx.ok();done()};$('nback').onclick=()=>{sfx.cur();done()};
+ $('nok').onclick=()=>{myName=clean(q.value);try{localStorage.eggname=myName}catch(e){}push();later(500);sfx.ok();done()};$('nback').onclick=()=>{sfx.cur();done()};
  q.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('nok').onclick()};
  $('m7').onclick=()=>{audio();sfx.ok();done()};$('eback').onclick=()=>title()}
 
@@ -1700,6 +1771,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['1.37','12/26 17:39','データの統一・ボタン配置',['1つのアカウントに、データが1つになりました。どの端末で遊んでも、同じ続きから始まります','引き継ぎコードが短くなり、ずっと同じコードを使えます','設定に「操作ボタン」を追加。大きさ、場所、濃さを変えられます（ひとり対戦・オンライン）','チケットやガチャの持ち物もサーバーに保存されるので、端末のデータが消えてもコードで元に戻せます']],
  ['1.36','12/26 16:57','不正な対戦の報酬',['不正が確認された対戦で得たチケットや持ち物を、取り消すようにしました','月曜以降、開き直すと週間レートが1000に戻ってしまう不具合を、起きる前に直しました']],
  ['1.35','12/26 16:43','なめらか表示と不正対策',['120Hzなどの画面では、画面の速さに合わせてなめらかに動くようにしました。設定の「なめらかさ」で60までにもできます。「fps表示」も付けました','不正なレート上げの対策を入れました。同じ相手に勝ち続けると上がり幅が減り、操作していない相手や短すぎる試合の勝ちは記録されません','オンライン対戦で相手が見つかったあとは、もどるボタンを押せないようにしました','不正が確認された対戦の勝ちを取り消しました','引き継ぎで上書きする前のデータを、この端末に取っておくようにしました。引き継ぎの画面から戻せます']],
  ['1.34','12/26 16:02','オンライン対戦をつながりやすく',['相手さがしを作り直しました。探し始めてすぐ、ほかの人から見つけてもらえるようになります','探しながらメニューを見られるようになりました。見つかると自動で始まります','だれかが待っていると、タイトルの「オンライン対戦」ボタンで分かります','待っている間は画面が消えないようにしました','古い版のまま探そうとすると、自動で新しい版に更新します']],
@@ -1755,18 +1827,36 @@ $('hchars').innerHTML=CH.map(C=>`<div><h3>${C.name}</h3>技：${C.s.name}（${C.
 /* ---------- 操作 ---------- */
 for(const i of[0,1])$('pad'+i).innerHTML='<div class="stick"><span>ジャンプ</span><span>ガード</span><svg viewBox="0 0 16 22"><path d="M15 1 2 11l13 10z"/></svg><svg viewBox="0 0 16 22"><path d="M1 1l13 10L1 21z"/></svg><div class="nub"></div></div><div class="acts"><button type="button" data-k="x">必殺</button><button type="button" data-k="d">ダッシュ</button><button type="button" data-k="p">パンチ</button><button type="button" data-k="k">キック</button><button type="button" data-k="s">技</button></div>';
 const sups=[...document.querySelectorAll('.acts [data-k=x]')],runs=[...document.querySelectorAll('.acts [data-k=d]')],held=new Map();
+/* 操作ボタンの大きさ・配置（ひとり・オンラインの横画面だけ。端末ごとに eggpad に保存）
+   a 右側のボタン全体の倍率、o 濃さ、k 1つずつの x,y（画面の高さの%）と s 倍率。st はスティック */
+const PK={st:'スティック',x:'必殺',d:'ダッシュ',p:'パンチ',k:'キック',s:'技'},PEL=Object.fromEntries(Object.keys(PK).map(k=>[k,$('pad0').querySelector(k==='st'?'.stick':`[data-k=${k}]`)]));
+const PAD={a:1,o:.82,k:{}};let psel='';{let v={};try{v=JSON.parse(localStorage.eggpad||'{}')||{}}catch(e){}const n=(x,a,b,d)=>Number.isFinite(x)?clamp(x,a,b):d;PAD.a=n(v.a,.6,2,1);PAD.o=n(v.o,.2,1,.82);for(const k in PK){const q=v.k&&v.k[k]||{};PAD.k[k]={x:n(q.x,-300,300,0),y:n(q.y,-100,100,0),s:n(q.s,.5,2.5,1)}}}
+const padKeep=()=>{try{localStorage.eggpad=JSON.stringify(PAD)}catch(e){}};
+/* 画面の中での四角（横向きに回しているときも、見た目の左上が原点） */
+const padBox=e=>{const r=e.getBoundingClientRect();return L.rot?{x:r.top,y:innerWidth-r.right,w:r.height,h:r.width}:{x:r.left,y:r.top,w:r.width,h:r.height}};
+function padPut(){const S=$('pad0').style;S.setProperty('--pa',PAD.a);S.setProperty('--po',PAD.o);for(const k in PK){const q=PAD.k[k],t=PEL[k].style;t.setProperty('--dx',q.x);t.setProperty('--dy',q.y);t.setProperty('--ps',q.s);PEL[k].classList.toggle('sel',G.scr==='pads'&&(!psel||psel===k))}}
+/* 画面の外に出たボタンを中に戻す */
+function padSet(){padPut();const W1=L.rot?innerHeight:innerWidth,H1=L.rot?innerWidth:innerHeight;let hit=false;for(const k in PK){const b=padBox(PEL[k]);if(!b.w)continue;const u=(k==='st'?1:PAD.a)*H1/100,dx=b.x<2?2-b.x:Math.min(0,W1-2-b.x-b.w),dy=b.y<2?2-b.y:Math.min(0,H1-2-b.y-b.h);if(Math.abs(dx)>.5||Math.abs(dy)>.5){PAD.k[k].x+=dx/u;PAD.k[k].y+=dy/u;hit=true}}if(hit)padPut();if(G.scr==='pads')padInfo()}
+function padInfo(){const v=psel?PAD.k[psel].s*(psel==='st'?1:PAD.a):PAD.a;$('pdname').textContent=psel?PK[psel]:'全部のボタン';$('psv').textContent=Math.round(v*100)+'%';$('pov').textContent=Math.round(PAD.o*100)+'%';$('psd').disabled=v<=.605;$('psu').disabled=v>=1.995;$('pod').disabled=PAD.o<=.22;$('pou').disabled=PAD.o>=.99;$('pdall').disabled=!psel}
+function padSize(d){sfx.cur();if(psel){const m=psel==='st'?1:PAD.a;PAD.k[psel].s=clamp(Math.round((PAD.k[psel].s*m+d)*10)/10,.6,2)/m}else{const o=PAD.a;PAD.a=clamp(Math.round((o+d)*10)/10,.6,2);PAD.k.st.s=clamp(PAD.k.st.s*PAD.a/o,.6,2)}padSet();padKeep()}
+$('psd').onclick=()=>padSize(-.1);$('psu').onclick=()=>padSize(.1);for(const[id,d]of[['pod',-.1],['pou',.1]])$(id).onclick=()=>{sfx.cur();PAD.o=clamp(Math.round((PAD.o+d)*10)/10,.2,1);padSet();padKeep()};
+$('pdall').onclick=()=>{sfx.cur();psel='';padSet()};$('pdre').onclick=()=>{sfx.cur();PAD.a=1;PAD.o=.82;for(const k in PK)PAD.k[k]={x:0,y:0,s:1};psel='';padSet();padKeep()};
+$('m15').onclick=()=>{sfx.ok();psel='';show('pads')};$('pdback').onclick=()=>{sfx.cur();show('set')};$('opad').hidden=!coarse;
+let pdrag=null;function padGrab(e,el){const k=el.dataset.k||'st';psel=k;pdrag={id:e.pointerId,k,x:e.clientX,y:e.clientY,ox:PAD.k[k].x,oy:PAD.k[k].y};padSet()}
+addEventListener('pointermove',e=>{const D=pdrag;if(!D||D.id!==e.pointerId)return;let x=e.clientX-D.x,y=e.clientY-D.y;if(L.rot)[x,y]=[y,-x];const u=(D.k==='st'?1:PAD.a)*(L.rot?innerWidth:innerHeight)/100;PAD.k[D.k].x=D.ox+x/u;PAD.k[D.k].y=D.oy+y/u;padSet()});
+for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{if(pdrag&&pdrag.id===e.pointerId){pdrag=null;padKeep()}});
 function press(i,k,on){if(net&&!net.host){const q=net.inp;q.h=q.h.replace(k,'')+(on?k:'');if(on)q[k]=(q[k]||0)+1;sendIn();return}
  const f=G.f[i];f.held[k]=on;if(on)tap(f,k)}
 const who=p=>net?mine():+p.dataset.p;
 function stick(o,e){
- const r=o.el.getBoundingClientRect(),R=r.width/2,flip=G.split&&o.pad.dataset.p==='1'?-1:1;let x=(e.clientX-r.left-R)/R*flip,y=(e.clientY-r.top-R)/R*flip;if(L.rot)[x,y]=[y,-x];const d=Math.hypot(x,y);if(d>.8){x*=.8/d;y*=.8/d}
- o.el.querySelector('.nub').style.transform=`translate(${x*R*.62}px,${y*R*.62}px)`;
+ const r=o.el.getBoundingClientRect(),R=r.width/2,z=o.el.offsetWidth/(r.width||1),flip=G.split&&o.pad.dataset.p==='1'?-1:1;let x=(e.clientX-r.left-R)/R*flip,y=(e.clientY-r.top-R)/R*flip;if(L.rot)[x,y]=[y,-x];const d=Math.hypot(x,y);if(d>.8){x*=.8/d;y*=.8/d}
+ o.el.querySelector('.nub').style.transform=`translate(${x*R*.62*z}px,${y*R*.62*z}px)`;
  const n={l:x<-.26,r:x>.26,u:y<-.4,g:y>.42&&Math.abs(x)<.62};for(const k in n)if(n[k]!==!!o.k[k]){o.k[k]=n[k];press(who(o.pad),k,n[k])}
 }
 function free(id){const o=held.get(id);if(!o)return;held.delete(id);if(o.el.dataset.k){o.el.classList.remove('on');press(who(o.pad),o.el.dataset.k,false)}else{for(const k in o.k)if(o.k[k])press(who(o.pad),k,false);o.el.querySelector('.nub').style.transform=''}}
 function drop(){for(const id of[...held.keys()])free(id);for(const f of G.f)f.held={};if(net){net.inp.h='';sendIn()}}
 for(const p of[$('pad0'),$('pad1')]){p.addEventListener('contextmenu',e=>e.preventDefault());
- p.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-k],.stick');if(!el)return;e.preventDefault();free(e.pointerId);const o={el,pad:p,k:{}};held.set(e.pointerId,o);if(el.dataset.k){el.classList.add('on');press(who(p),el.dataset.k,true)}else stick(o,e)})}
+ p.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-k],.stick');if(!el)return;e.preventDefault();if(G.scr==='pads')return padGrab(e,el);free(e.pointerId);const o={el,pad:p,k:{}};held.set(e.pointerId,o);if(el.dataset.k){el.classList.add('on');press(who(p),el.dataset.k,true)}else stick(o,e)})}
 addEventListener('pointermove',e=>{const o=held.get(e.pointerId);if(!o)return;if(!o.el.dataset.k)return stick(o,e);const n=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-k]');if(n&&n!==o.el&&n.parentNode===o.el.parentNode){o.el.classList.remove('on');press(who(o.pad),o.el.dataset.k,false);o.el=n;n.classList.add('on');press(who(o.pad),n.dataset.k,true)}});
 for(const x of['pointerup','pointercancel'])addEventListener(x,e=>free(e.pointerId));
 const K1={KeyA:'l',KeyD:'r',KeyW:'u',KeyS:'g',KeyF:'p',KeyG:'k',KeyH:'s',KeyT:'x',KeyR:'d'},K2={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'g',KeyK:'p',KeyL:'k',KeyJ:'s',KeyI:'x',KeyU:'d'};let twice=['',0];
