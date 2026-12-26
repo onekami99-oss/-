@@ -1840,6 +1840,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['1.45','12/26 22:37','オンラインの予備の道',['回線の相性で直接つながらない相手とも、中継を通して対戦できるようにしました（動きが少し遅れることがあります）']],
  ['1.44','12/26 21:57','ガチャ演出をリニューアル',['ガチャの演出が、画面いっぱいになりました','卵の色では分からなくなり、割れるまでレア度はひみつです','SR以上のときだけ出る「確定演出」を3種類入れました。出ずにいきなりSR以上が来ることもあります','演出は、タップか「スキップ」で早送りできます。結果の画面から続けて引けます']],
  ['1.43','12/26 21:46','画面の重なりを修正',['せまい画面の端末で、ボタンや文字が重なったり切れたりしていたのを直しました（部屋の番号入力、相手さがし、キャラ選択、対戦中の表示、ふたり対戦のボタンなど）','お知らせの帯は、ボタンに重ならない場所に出るようにしました']],
  ['1.42','12/26 21:06','オンライン対戦',['オンラインにAIが混ざることがあります']],
@@ -1948,6 +1949,27 @@ let room=null,roomState='wait';
 if(window.claude&&claude.use)claude.use('room').then(x=>{room=x;roomState=x?'ok':'no';if(G.scr==='room'&&!net)lobby()},()=>{roomState='no'});
 if(window.claude&&claude.use)setTimeout(()=>{if(roomState==='wait'){roomState='no';if(G.scr==='room'&&!net)lobby()}},8000);
 else{room=p2p();roomState='ok'}
+/* ---------- 予備の道（中継） ----------
+   直接つなげない回線どうしのとき、データベースの rt/番号/h（作った側）と rt/番号/g（入った側）を伝言板にして通信する。番号は毎回作る24文字で、つなぐ2人しか知らない。
+   s 最新の状態（上書き。「回|中身」）、q 上書きされると困る伝言。終わったら自分の側を消す */
+let relayNo=false;
+function relay(id,side){
+ const me=`${CLOUD}/rt/${id}/${side}`,h={},em=(e,v)=>(h[e]||[]).slice().forEach(f=>f(v)),o={open:false,on(e,f){(h[e]=h[e]||[]).push(f)}};let dead=false,n=0,got=0,qn=0,qg=-1,next=null,fly=0,at=0,tm=0,bad=0;
+ const put=(k,v)=>fetch(`${me}/${k}.json?print=silent`,{method:'PUT',body:JSON.stringify(v),cache:'no-store'}).then(r=>{if(r.ok){bad=0;return}if(r.status===401)relayNo=true;throw r.status}),end=()=>{if(dead)return;dead=true;o.open=false;clearTimeout(tm);es.close();setTimeout(()=>fetch(me+'.json?print=silent',{method:'DELETE',keepalive:true}).catch(()=>{}),1500);em('close')};
+ const pump=()=>{if(dead||next===null||fly>2)return;const w=60-(Date.now()-at);if(w>0){tm=tm||setTimeout(()=>{tm=0;pump()},w);return}const v=`${++n}|${next}`;next=null;at=Date.now();fly++;put('s',v).catch(()=>{if(++bad>8)end()}).finally(()=>{fly--;pump()})};
+ const hi=()=>{if(!o.open&&!dead){o.open=true;em('open')}},state=v=>{const i=String(v).indexOf('|'),k=+String(v).slice(0,i);if(!(k>got))return;got=k;hi();em('data',v.slice(i+1))},note=(k,v)=>{if(!(+k>qg)||typeof v!=='string')return;qg=+k;hi();if(v!=='hi')em('data',v)};
+ const es=new EventSource(`${CLOUD}/rt/${id}/${side==='h'?'g':'h'}.json`);es.addEventListener('put',e=>{if(dead)return;let d;try{d=JSON.parse(e.data)}catch(x){return}const v=d.data;
+  if(d.path==='/'){if(v===null){if(o.open)end();return}if(v.q)for(const k of Object.keys(v.q).sort((a,b)=>a-b))note(k,v.q[k]);if(v.s)state(v.s)}else if(d.path==='/s'){if(v)state(v)}else if(d.path==='/q'){for(const k of Object.keys(v||{}).sort((a,b)=>a-b))note(k,v[k])}else if(d.path.startsWith('/q/'))note(d.path.slice(3),v)});
+ es.addEventListener('cancel',end);es.onerror=()=>{if(es.readyState===2)end()};put('q/0','hi').catch(()=>end());
+ o.send=x=>{if(dead)return;if(/^\{"(gossip|quit|full)"/.test(x))put('q/'+(++qn),x).catch(()=>{});else{next=x;pump()}};o.close=end;return o}
+/* 直接の電話 k を見守り、相手はいるのに開通しないときは中継に切りかえる。使い方は PeerJS の接続と同じ */
+function duo2(k,id,side,fast){
+ const h={},em=(e,v)=>(h[e]||[]).slice().forEach(f=>f(v)),t0=Date.now();let L=null,dead=false,seen=side==='h';
+ const o={open:false,rel:false,ans:()=>seen,on(e,f){(h[e]=h[e]||[]).push(f)},send(x){o.rel?L&&L.send(x):k.send(x)},close(){if(dead)return;const c=L;fin();try{k.close()}catch(e){}if(c)c.close()}};
+ const look=()=>{if(k.peerConnection&&k.peerConnection.remoteDescription)seen=true},fin=()=>{if(dead)return;dead=true;clearInterval(z);o.open=false;em('close')};
+ const go=()=>{if(dead||o.open||o.rel||!seen||!CLOUD||relayNo||!window.EventSource||!/^[a-z0-9]{24}$/.test(id||''))return false;o.rel=true;clearInterval(z);try{k.close()}catch(e){}L=relay(id,side);L.on('open',()=>{if(!dead){o.open=true;em('open')}});L.on('data',v=>{if(!dead)em('data',v)});L.on('close',()=>{L=null;if(!dead){const w=o.open;if(!w)em('error',{type:'relay'});fin()}});return true};
+ const z=setInterval(()=>{look();if(!o.open&&Date.now()-t0>(fast?900:4500))go()},200);
+ k.on('open',()=>{if(o.rel||dead)return;clearInterval(z);o.open=true;em('open')});k.on('data',v=>{if(!o.rel&&!dead)em('data',v)});k.on('close',()=>{if(o.rel||dead)return;look();if(!o.open&&go())return;fin()});k.on('error',e=>{if(o.rel||dead)return;look();if(!o.open&&go())return;em('error',e)});return o}
 /* Claudeの外に置いたとき用：PeerJSで2台を直接つなぐ。ログイン不要 */
 function p2p(){
  let lib=null;const load=()=>window.Peer?Promise.resolve():lib=lib||new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';s.onload=ok;s.onerror=()=>{lib=null;s.remove();no({code:'upstream_error'})};document.head.append(s)});
@@ -1955,33 +1977,34 @@ function p2p(){
     door を渡して join すると、ページを開き直したあとの復帰になる */
  /* いくつかの席へ同時に電話して、最初に返事をくれた人とつながる。ok() は、つながる直前の最終確認。
     だれもいない席は、サーバーが「いない」と返すまで約5秒かかる。返事はあるのに開通しないときは nat（回線の相性） */
+ const call=(P,n,fast)=>{const id=rid(24),k=P.connect(n,{reliable:true,metadata:{r:id,f:fast?1:0}});return k&&duo2(k,id,'g',fast)},pick=k=>duo2(k,k.metadata&&String(k.metadata.r||''),'h',!!(k.metadata&&k.metadata.f));
  const many=(P,names,ok)=>new Promise((res,rej)=>{const ks=new Map(),nat=[],t0=Date.now();let done=false,z=0;
-  const end=(f,v)=>{if(done)return;done=true;clearInterval(z);for(const k of ks.values())if(k!==v.k)try{k.close()}catch(e){}f(v)},ans=k=>!!k.peerConnection?.remoteDescription;
+  const end=(f,v)=>{if(done)return;done=true;clearInterval(z);for(const k of ks.values())if(k!==v.k)try{k.close()}catch(e){}f(v)},ans=k=>k.ans();
   const drop=(n,late)=>{const k=ks.get(n);if(!k||done)return;ks.delete(n);if(late&&ans(k)&&!k.open)nat.push(n);try{k.close()}catch(e){}if(!ks.size)end(rej,{code:nat.length?'nat':'missing',names:nat})};
   P.on('error',e=>{if(done)return;if(e.type==='peer-unavailable'){const m=/peer (\S+)/.exec(e.message||'');drop(m?m[1]:names[0])}else if(['network','server-error','socket-error','socket-closed'].includes(e.type))end(rej,{code:'upstream_error'})});
-  for(const n of names){const k=P.connect(n,{reliable:true});if(!k)continue;ks.set(n,k);k.on('data',d=>{if(done)return;let v;try{v=JSON.parse(d)}catch(e){}if(!v||typeof v!=='object'||v.full||v.quit||!ok())return drop(n);end(res,{k,d})});k.on('close',()=>drop(n));k.on('error',()=>drop(n,1))}
-  if(!ks.size)return end(rej,{code:'upstream_error'});z=setInterval(()=>{const g=Date.now()-t0;for(const[n,k]of[...ks])if(g>(k.open||ans(k)?12000:6500))drop(n,1)},300)});
+  for(const n of names){const k=call(P,n);if(!k)continue;ks.set(n,k);k.on('data',d=>{if(done)return;let v;try{v=JSON.parse(d)}catch(e){}if(!v||typeof v!=='object'||v.full||v.quit||!ok())return drop(n);end(res,{k,d})});k.on('close',()=>drop(n));k.on('error',()=>drop(n,1))}
+  if(!ks.size)return end(rej,{code:'upstream_error'});z=setInterval(()=>{const g=Date.now()-t0;for(const[n,k]of[...ks])if(g>(k.open||ans(k)?16000:6500))drop(n,1)},300)});
  return{mm:true,
   /* だれかが席にいるかだけを見る（電話はかけない）。true いる、false いない、null 分からない */
   async probe(name){try{await load()}catch(e){return null}return new Promise(ok=>{const P=new Peer(name),z=setTimeout(()=>f(null),6000),f=v=>{clearTimeout(z);P.destroy();ok(v)};P.on('open',()=>f(false));P.on('error',e=>f(e.type==='unavailable-id'?true:null))})},
   async join(name,host,ms=15000,door='',ok=null){
-  await load();let P=host&&name?new Peer(name):new Peer(),D=null,conn=null,mine={},far=null,last=0,dead=false,quiet=false,full=false,left=false,held=false,dialing=false,dr=door,hearing=null,doorAt=0,tries=0,why='',fns=new Set(),timer=0;
+  await load();let P=host&&name?new Peer(name):new Peer(),D=null,conn=null,mine={},far=null,last=0,dead=false,quiet=false,full=false,left=false,held=false,dialing=false,dr=door,hearing=null,doorAt=0,tries=0,why='',viaR=false,fns=new Set(),timer=0;
   const wait=(o,ev,ms)=>new Promise((ok,no)=>{const z=setTimeout(()=>no({code:'timeout'}),ms),bad=e=>{clearTimeout(z);no({code:e.type==='unavailable-id'?'taken':e.type==='peer-unavailable'?'missing':'upstream_error'})};P.on('error',bad);o.on('error',bad);o.on(ev,()=>{clearTimeout(z);ok()})});
   const fire=()=>fns.forEach(f=>f()),send=()=>{if(conn&&conn.open)try{conn.send(JSON.stringify(mine))}catch(e){}};
-  const gone=()=>{conn=null;far=null;tries=0;why='';fire();dial()};
+  const gone=()=>{const k=conn;conn=null;if(k&&k.rel)k.close();far=null;tries=0;why='';fire();dial()};
   const eat=(k,d)=>{if(k!==conn||typeof d!=='string'||d.length>6000)return;last=Date.now();let v;try{v=JSON.parse(d)}catch(e){return}if(!v||typeof v!=='object')return;if(v.full&&!host){full=true;return}if(v.quit){left=true;if(!host)dr='';return gone()}if(Array.isArray(v.gossip)){if(hearing)hearing(v.gossip);return}if(!host&&/^tgd-[a-z0-9]{24}$/.test(v.door))dr=v.door;far=v;fire()};
-  const take=k=>{conn=k;left=false;last=Date.now();k.on('data',d=>eat(k,d));k.on('close',()=>{if(k===conn)gone()});k.on('error',()=>{if(k===conn)gone()})};
+  const take=k=>{conn=k;if(k.rel)viaR=true;k.on('open',()=>{if(k.rel)viaR=true});left=false;last=Date.now();k.on('data',d=>eat(k,d));k.on('close',()=>{if(k===conn)gone()});k.on('error',()=>{if(k===conn)gone()})};
   const guard=()=>{const p=P;p.on('disconnected',()=>{if(!dead&&!quiet&&p===P)setTimeout(()=>{if(!dead&&!quiet&&p===P&&!p.destroyed&&p.disconnected)try{p.reconnect()}catch(e){}},1500)})};
   async function dial(){if(host||dead||dialing||!dr)return;dialing=true;
-   while(!dead&&dr&&!conn){try{if(P.destroyed||P.disconnected){const o=P;P=new Peer();o.destroy();guard();await wait(P,'open',6000)}if(dead)break;const k=P.connect(dr,{reliable:true});take(k);await wait(k,'open',5000)}catch(e){conn=null;why=e.code;await nap(900)}}
+   while(!dead&&dr&&!conn){try{if(P.destroyed||P.disconnected){const o=P;P=new Peer();o.destroy();guard();await wait(P,'open',6000)}if(dead)break;const k=call(P,dr,viaR);take(k);await wait(k,'open',11000)}catch(e){conn=null;why=e.code;await nap(900)}}
    dialing=false;if(dead)P.destroy();else send()}
-  function back(id){const d=D=new Peer(id);d.on('open',()=>{doorAt=Date.now()});d.on('connection',k=>{tries++;const o=conn;take(k);k.on('open',()=>{send();fire()});if(o)try{o.close()}catch(e){}});
+  function back(id){const d=D=new Peer(id);d.on('open',()=>{doorAt=Date.now()});d.on('connection',k0=>{const k=pick(k0);tries++;const o=conn;take(k);k.on('open',()=>{send();fire()});if(o)try{o.close()}catch(e){}});
    d.on('error',e=>{if(e.type==='unavailable-id'&&!dead)setTimeout(()=>{if(!dead&&d===D){d.destroy();back(id)}},1500)});
    d.on('disconnected',()=>{doorAt=0;setTimeout(()=>{if(!dead&&d===D&&!d.destroyed&&d.disconnected)try{d.reconnect()}catch(e){}},1500)})}
   try{await wait(P,'open',12000);
-   if(host)P.on('connection',k=>k.on('open',()=>{if(conn||held){k.send('{"full":true}');setTimeout(()=>k.close(),600);return}take(k);send()})); /* 開通してから席を渡す（つながらない人に席をふさがれないように） */
+   if(host)P.on('connection',k0=>{const k=pick(k0);k.on('open',()=>{if(conn||held){k.send('{"full":true}');setTimeout(()=>k.close(),600);return}take(k);send()})}); /* 開通してから席を渡す（つながらない人に席をふさがれないように） */
    else if(ok){const w=await many(P,name,ok);take(w.k);eat(w.k,w.d);send()}
-   else if(!door){const k=P.connect(name,{reliable:true});take(k);await wait(k,'open',ms)}
+   else if(!door){const k=call(P,name);take(k);await wait(k,'open',ms)}
   }catch(e){if(door&&host&&name){P.destroy();P=new Peer()}else{dead=true;P.destroy();throw e}}
   guard();if(door)host?back(door):dial();
   const stale=()=>{const k=conn;if(k){gone();try{k.close()}catch(e){}}};
@@ -1989,7 +2012,7 @@ function p2p(){
   return{alive:()=>!P.destroyed&&!P.disconnected,
    seal(){quiet=true;P.disconnect()}, /* 待ち合わせ番号を空ける。つながった相手との通信は続く */
    door(){if(host&&!dr){dr='tgd-'+[...crypto.getRandomValues(new Uint8Array(24))].map(b=>(b%36).toString(36)).join('');back(dr)}return dr},
-   lock(v){held=v},busy:()=>!!conn,left:()=>left,
+   lock(v){held=v},busy:()=>!!conn,left:()=>left,relayed:()=>!!conn&&!!conn.rel,
    /* 戻ってこなかったとき、いなくなったのはどちらか。'they'＝相手、'me'＝自分、'?'＝両方いるのにつながらない */
    blame:()=>host?!doorAt||Date.now()-doorAt<GRACE*.2?'me':tries?'?':'they':'they',
    wake(){setTimeout(()=>{if(!dead&&conn&&Date.now()-last>1800)stale()},1600)}, /* アプリに戻ったとき、切れていたらすぐかけ直す */
@@ -1997,7 +2020,7 @@ function p2p(){
    isFull:()=>full,onPeers(f){fns.add(f);return()=>fns.delete(f)},
    gossip(l){if(conn&&conn.open)try{conn.send(JSON.stringify({gossip:l}))}catch(e){}},onGossip(f){hearing=f},
    async presence(p){mine={...mine,...p};for(const k in mine)if(mine[k]===null)delete mine[k];send()},
-   async leave(){if(dead)return;dead=true;clearInterval(timer);const o=conn&&conn.open;if(o)try{conn.send('{"quit":true}')}catch(e){}const end=()=>{P.destroy();if(D)D.destroy()};o?setTimeout(end,300):end()}}
+   async leave(){if(dead)return;dead=true;clearInterval(timer);const o=conn&&conn.open;if(o)try{conn.send('{"quit":true}')}catch(e){}const q=conn,end=()=>{if(q&&q.rel)q.close();P.destroy();if(D)D.destroy()};o?setTimeout(end,300):end()}}
  }}}
 const opLabel=()=>net.opName?`${net.opName}（${CH[net.opCh].name}）`:CH[net.opCh].name,meLabel=()=>myName?`${myName}（${CH[G.pick[0]].name}）`:CH[G.pick[0]].name;
 function lobby(msg){
@@ -2131,7 +2154,7 @@ function sync(){
    if(h&&h.presence.with&&me&&h.presence.with!==me.peer&&Date.now()-N.born>1500)return leave('その部屋は満員です。');
    if(!h||!me||h.presence.with!==me.peer){if(Date.now()-N.born>7000)leave('その番号の部屋が見つかりません。');return}
    o=h;N.op=h.peer}
-  N.opAc=(+o.presence.ac||0)&127;N.opMp=(+o.presence.mp||0)&255;N.opCh=okCh(o.presence.ch);N.opName=clean(o.presence.name);N.opRt=Number.isInteger(o.presence.rt)?clamp(o.presence.rt,0,4000):START;N.opGm=Number.isInteger(o.presence.gm)?o.presence.gm:undefined;N.opId=/^[a-z0-9]{12}$/.test(o.presence.id)?o.presence.id:'';if(o.presence.rk===1)tell(N);if(G.mm){stopMM();sfx.ok()}if(G.scr==='room')lobby();
+  N.opAc=(+o.presence.ac||0)&127;N.opMp=(+o.presence.mp||0)&255;N.opCh=okCh(o.presence.ch);N.opName=clean(o.presence.name);N.opRt=Number.isInteger(o.presence.rt)?clamp(o.presence.rt,0,4000):START;N.opGm=Number.isInteger(o.presence.gm)?o.presence.gm:undefined;N.opId=/^[a-z0-9]{12}$/.test(o.presence.id)?o.presence.id:'';if(o.presence.rk===1)tell(N);if(G.mm){stopMM();sfx.ok()}if(G.scr==='room')lobby();if(N.r.relayed&&N.r.relayed())toast('回線の相性で直接つながらないため、中継でつなぎました。動きが少し遅れることがあります。',6000);
   if(G.mm&&N.host){N.go=Date.now()+2200;setTimeout(sync,2250)}
  }
  if(again||N.fault&&Date.now()-N.gapAt>10000)N.fault=false;
