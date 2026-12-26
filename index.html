@@ -1840,6 +1840,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['1.47','12/26 22:59','中継の待ち時間',['通信が遅い回線でも、中継での接続が時間切れになりにくくしました']],
  ['1.46','12/26 22:49','中継を安定させました',['中継でつないだとき、回線によっては続きが届かず切れてしまうことがあったのを直しました']],
  ['1.45','12/26 22:37','オンラインの予備の道',['回線の相性で直接つながらない相手とも、中継を通して対戦できるようにしました（動きが少し遅れることがあります）']],
  ['1.44','12/26 21:57','ガチャ演出をリニューアル',['ガチャの演出が、画面いっぱいになりました','卵の色では分からなくなり、割れるまでレア度はひみつです','SR以上のときだけ出る「確定演出」を3種類入れました。出ずにいきなりSR以上が来ることもあります','演出は、タップか「スキップ」で早送りできます。結果の画面から続けて引けます']],
@@ -2016,14 +2017,14 @@ function p2p(){
   }catch(e){if(door&&host&&name){P.destroy();P=new Peer()}else{dead=true;P.destroy();throw e}}
   guard();if(door)host?back(door):dial();
   const stale=()=>{const k=conn;if(k){gone();try{k.close()}catch(e){}}};
-  timer=setInterval(()=>{send();if(conn&&Date.now()-last>5000)stale()},1000);
+  timer=setInterval(()=>{send();if(conn&&Date.now()-last>(conn.rel?12000:5000))stale()},1000);
   return{alive:()=>!P.destroyed&&!P.disconnected,
    seal(){quiet=true;P.disconnect()}, /* 待ち合わせ番号を空ける。つながった相手との通信は続く */
    door(){if(host&&!dr){dr='tgd-'+[...crypto.getRandomValues(new Uint8Array(24))].map(b=>(b%36).toString(36)).join('');back(dr)}return dr},
    lock(v){held=v},busy:()=>!!conn,left:()=>left,relayed:()=>!!conn&&!!conn.rel,
    /* 戻ってこなかったとき、いなくなったのはどちらか。'they'＝相手、'me'＝自分、'?'＝両方いるのにつながらない */
    blame:()=>host?!doorAt||Date.now()-doorAt<GRACE*.2?'me':tries?'?':'they':'they',
-   wake(){setTimeout(()=>{if(!dead&&conn&&Date.now()-last>1800)stale()},1600)}, /* アプリに戻ったとき、切れていたらすぐかけ直す */
+   wake(){setTimeout(()=>{if(!dead&&conn&&Date.now()-last>(conn.rel?6000:1800))stale()},1600)}, /* アプリに戻ったとき、切れていたらすぐかけ直す */
    peers:()=>[{peer:host?'H':'G',sameTab:true,kind:'viewer',presence:mine},...(conn&&far?[{peer:host?'G':'H',sameTab:false,kind:'viewer',presence:far}]:[])],
    isFull:()=>full,onPeers(f){fns.add(f);return()=>fns.delete(f)},
    gossip(l){if(conn&&conn.open)try{conn.send(JSON.stringify({gossip:l}))}catch(e){}},onGossip(f){hearing=f},
@@ -2160,7 +2161,7 @@ function sync(){
   if(N.host){o=them.find(p=>p.presence.role==='guest');if(!o)return;N.op=o.peer;N.r.lock?.(true);N.r.presence({with:o.peer}).catch(()=>{})}
   else{const h=them.find(p=>p.presence.role==='host');
    if(h&&h.presence.with&&me&&h.presence.with!==me.peer&&Date.now()-N.born>1500)return leave('その部屋は満員です。');
-   if(!h||!me||h.presence.with!==me.peer){if(Date.now()-N.born>7000)leave('その番号の部屋が見つかりません。');return}
+   if(!h||!me||h.presence.with!==me.peer){const far=N.r.relayed&&N.r.relayed();if(Date.now()-N.born>(far?25000:7000))leave('その番号の部屋が見つかりません。');else if(far&&G.scr==='room'&&Date.now()-N.born>1500)say('中継でつないでいます…');return}
    o=h;N.op=h.peer}
   N.opAc=(+o.presence.ac||0)&127;N.opMp=(+o.presence.mp||0)&255;N.opCh=okCh(o.presence.ch);N.opName=clean(o.presence.name);N.opRt=Number.isInteger(o.presence.rt)?clamp(o.presence.rt,0,4000):START;N.opGm=Number.isInteger(o.presence.gm)?o.presence.gm:undefined;N.opId=/^[a-z0-9]{12}$/.test(o.presence.id)?o.presence.id:'';if(o.presence.rk===1)tell(N);if(G.mm){stopMM();sfx.ok()}if(G.scr==='room')lobby();if(N.r.relayed&&N.r.relayed())toast('回線の相性で直接つながらないため、中継でつなぎました。動きが少し遅れることがあります。',6000);
   if(G.mm&&N.host){N.go=Date.now()+2200;setTimeout(sync,2250)}
