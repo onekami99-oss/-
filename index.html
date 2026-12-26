@@ -470,7 +470,7 @@ const CH=[
   pose(A,p){const t=A.t;p.ff=[24,0];p.fb=[-24,0];if(A.k==='s'){if(t<12){p.hf=[2,-146];p.l=-9}else{p.hf=[46,-84];p.l=13}}else if(t<31){p.hf=[12,-166];p.hb=[-24,-74];p.l=-6}else{p.hf=[50,-92];p.hb=[-28,-70];p.l=14}},
   draw:(f,P)=>ojou(f,P)}
 ];
-const STAND=300,SPUNCH={p:{dur:10,on:3,off:6,reach:118,dmg:1.05,stun:13,kb:2.4,nog:1,w:'ドッ'},k:{dur:16,on:6,off:10,reach:122,dmg:2,stun:17,kb:6,nog:1,w:'ドカァッ'}},standX=f=>f.x+f.face*64;
+const STAND=300,SPUNCH={p:{dur:12,on:4,off:7,reach:108,dmg:.9,stun:9,kb:2.6,nog:1,gd:2,w:'ドッ'},k:{dur:19,on:7,off:11,reach:112,dmg:1.3,stun:14,kb:6,nog:1,gd:3,w:'ドカァッ'}},standX=f=>f.x+f.face*64;
 /* ゲーム全体の速さ。WALK 歩き、JUMP/FALL ジャンプ（高さは同じまま滞空だけ短い）、QUICK は「何コマに1回、技・のけぞり・待ち時間を2コマぶん進めるか」 */
 const WALK=1.15,JUMP=13.2,FALL=.84,QUICK=4,CUT=42,EGGFALL=.375;
 /* ダッシュ：1回で DASHC 使い、DASHT コマのあいだ速く動く。ガードゲージ：空になるとガードブレイク（BREAK だけ動けない）。GBACK までたまると、またガードできる */
@@ -545,7 +545,7 @@ function hurt(a,d,o,x,y){
  if(d.stand>0){if(o.env)return'none';d.hp=Math.max(0,d.hp-o.dmg);if(!o.sup&&!o.nog)a.ga=clamp(a.ga+o.dmg,0,100);G.stop=3;sfx.guard();burst(standX(d),y,6,['#8ff0e6','#fff'],4);word(standX(d),y-24,'反映','#8ff0e6',22);if(d.hp<=0)ko(a,d);return'guard'}
  const dir=Math.sign(d.x-a.x)||a.face,blocked=d.guard&&(d.face!==dir||o.env);
  if(o.sup){if(a.miss)return'miss';if(blocked&&a.miss===null){a.miss=Math.random()<MISS;word(d.x,d.y-135,a.miss?'ミス！':'ガード貫通！',a.miss?'#bfe8f0':'#ff9a7a',26);if(a.miss){sfx.guard();return'miss'}}}
- else if(blocked){d.hp=Math.max(1,d.hp-o.dmg*.15);d.vx=dir*o.kb*.8;d.ga=clamp(d.ga+o.dmg*.33,0,100);G.stop=3;sfx.guard();burst(x,y,5,['#fff','#bfe8f0'],4);d.gw=45;d.gg-=9+o.dmg*1.5;
+ else if(blocked){d.hp=Math.max(1,d.hp-o.dmg*.15);d.vx=dir*o.kb*.8;d.ga=clamp(d.ga+o.dmg*.33,0,100);G.stop=3;sfx.guard();burst(x,y,5,['#fff','#bfe8f0'],4);d.gw=45;d.gg-=(o.gd??9)+o.dmg*1.5;
   if(d.gg<=0){d.gg=0;d.brk=true;d.gw=70;d.guard=false;d.dash=0;d.stun=BREAK;d.act=null;G.stop=9;if(!calm)G.shake=Math.max(G.shake,8);burst(d.x,d.y-80,16,['#bfe8f0','#fff','#4aa8d8'],7);word(d.x,d.y-140,'ガードブレイク！','#8fe0ff',32);sfx.brk()}
   else word(x,y-20,'ガード','#bfe8f0',18);
   return'guard'}
@@ -1527,6 +1527,7 @@ $('m1').onclick=()=>{audio();sfx.ok();select('cpu')};$('m2').onclick=()=>{audio(
 if(window.claude){$('m6').hidden=$('m9').hidden=true;$('modes').className='few';$('mrow').className='row'}
 /* 更新履歴。新しいものを上に足す：[番号, 日時, 見出し, [内容…]] */
 const NEWS=[
+ ['1.25','12/26 11:59','八つ橋の必殺技を弱く',['スタンドの威力・連打の速さ・届く距離を少し下げました','連打の合間にガードやジャンプで抜け出せるようになり、ガードも割られにくくなりました']],
  ['1.24','12/26 11:32','新キャラ2人とガチャ追加',['新キャラ「八つ橋」（猫パンチ・スタンド召喚）と「お嬢」（しびれ杖・紫電の波動）','新マップ「廃工場」（さびた鉄パイプが飛んでくる）と「マラカイボ湖」（雷がよく落ちる）','アクセサリー「ハンバーガー屋のコーヒー」「漆黒の翼」「バイク」','新キャラ登場記念にチケット2枚をプレゼント（受け取りは12月31日まで）','総合ミッションにキャラ別を追加。持っているキャラごとに、ひとりで「つよい」以上に5勝、オンラインで3勝すると1枚ずつもらえます','種類が増えたので、ガチャの確率を見直しました（ナルマイは1%のまま）','鷹斬りを少し弱くしました（刀の威力・届く距離・鷹の威力）','キャラ選択を2段にしました','オンラインの相手待ちとルームの待機画面で、ミッションを見られるようにしました','相手が「おまかせ」のとき、マップ選びの画面などに持っていないキャラが出ていたのを直しました']],
  ['1.23','12/26 02:55','マップ投票の変更',['オンライン対戦とルーム対戦で、持っていない限定マップには投票できなくなりました','相手が限定マップに投票したときは、今まで通り2人の票のどちらかに決まります']],
  ['1.22','12/26 02:43','卵のジャンプが高くなった',['卵だけ、ジャンプの高さが約1.5倍になりました。相手を飛びこえやすくなります']],
