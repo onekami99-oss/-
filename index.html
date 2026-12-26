@@ -467,12 +467,12 @@ const CH=[
  {id:'yaju',name:'野獣',col:'#c4702e',dark:'#4a240c',speed:4.05,tall:166,bust:[4,-116,1.7],cut:290,hat:[3,-129,1],
   p:{dur:20,on:5,off:8,reach:60,dmg:5.5,stun:14,kb:4,w:'ドスッ'},
   k:{dur:30,on:10,off:13,reach:64,dmg:7.5,stun:20,kb:6.5,w:'ドゴッ'},
-  s:{name:'強烈なパンチ',note:'出は遅いが重い一撃',dur:36,cd:80,far:70,max:130,run(f,o,A){const t=A.t;if(t>=9&&t<=14)f.vx=f.face*8;if(!A.hit&&t>=13&&t<=17&&near(f,o,72)&&!overHead(o,f.y-86,11)){A.hit=1;hurt(f,o,{dmg:10.5,stun:26,kb:10,w:'ドゴォン'},mid(f,o),o.y-84)}}},
+  s:{name:'強烈なパンチ',note:'出は遅いが重い一撃。ジャンプ中も打てる',air:1,dur:36,cd:80,far:70,max:130,run(f,o,A){const t=A.t;if(t>=9&&t<=14)f.vx=f.face*(f.y<0&&(aim(o)-f.x)*f.face<58?1:8);else if(t>14&&f.y<0)f.vx*=.92;if(!A.hit&&t>=13&&t<=(f.y<0?33:17)&&near(f,o,72)&&!overHead(o,f.y-86,11)){A.hit=1;hurt(f,o,{dmg:10.5,stun:26,kb:10,w:'ドゴォン'},mid(f,o),o.y-84)}}},
   x:{name:'渾身のパンチ',note:'相手を巻きこんで突き進む。出る前なら左右で向きを変えられる',dur:78,dodge:'u',ok:()=>true,run(f,o,A){const t=A.t;if(t<14){const h=f.held;if(f.ai.cpu)f.face=o.x>=f.x?1:-1;else if(!!h.l!==!!h.r)f.face=h.r?1:-1;return}if(t>58||A.no)return;f.vx=t<56?f.face*14.5:0;if(t%3===0)spray(f.x-f.face*20,f.y-rnd(10,110),2,['#fff','#ffb04a'],4);
    if(!A.hit){if(t<56&&near(f,o,82)){if(hurt(f,o,{dmg:5,stun:24,kb:0,sup:1,w:'ドガッ'},mid(f,o),o.y-84)==='hit')A.hit=1;else A.no=1}return}
    if(t<56){o.x=f.x+f.face*50;o.y=Math.min(o.y,-4);o.vy=0;if(!inSup(o))o.stun=Math.max(o.stun,10);if(t%8===0)hurt(f,o,{dmg:3,stun:20,kb:0,sup:1,w:'ドドッ'},o.x,o.y-84)}
    else if(!A.end){A.end=1;f.vx=0;hurt(f,o,{dmg:14,stun:34,kb:17,up:12,sup:1,w:'ドッカァン'},o.x,o.y-84)}}},
-  pose(A,p){const t=A.t;if(A.k==='s'){if(t<12){p.hf=[-26,-92];p.l=-14;p.d=6}else if(t<24){p.hf=[66,-90];p.l=18;p.ff=[30,0];p.fb=[-30,0]}}
+  pose(A,p){const t=A.t;if(A.k==='s'){if(t<12){p.hf=[-26,-92];p.l=-14;p.d=6}else if(t<31){p.hf=[66,-90];p.l=18;p.ff=[30,0];p.fb=[-30,0]}}
    else if(t<14){p.hf=[-30,-88];p.l=-16;p.d=12;p.ff=[26,0];p.fb=[-24,0]}else if(t<64){p.hf=[64,-90];p.hb=[-26,-74];p.l=20;p.d=6;p.ff=[34,-4];p.fb=[-36,-10]}},
   draw:(f,P)=>yaju(f,P)},
  {id:'naru',name:'ナルマイ',col:'#8a3fb0',dark:'#2c0f3f',speed:3.7,tall:172,bust:[4,-121,1.6],cut:300,hat:[3,-139,1],
@@ -593,7 +593,7 @@ function ko(a,d){d.down=true;d.vy=-7;d.stun=999;a.win++;G.ph='ko';G.t=0;G.cut=nu
 function start(f,k){
  const m=f.stand>0&&SPUNCH[k]||CH[f.ch][k];
  if(k==='x'){if(f.ga<100||f.y<0)return false;f.ga=0;f.vx=0;f.miss=null;G.cut={f,t:0};sfx.sup()}
- else if(k==='s'){if(f.cd>0||f.y<0)return false;{const o=G.f[0]===f?G.f[1]:G.f[0];if(m.seal&&inSup(o)&&o.act.t<=30){delete f.buf.s;word(f.x,f.y-150,'封じられた！','#ffb09a',24);sfx.guard();return false}}f.cd=m.cd;sfx.swing()}else sfx.swing();
+ else if(k==='s'){if(f.cd>0||f.y<0&&!m.air)return false;{const o=G.f[0]===f?G.f[1]:G.f[0];if(m.seal&&inSup(o)&&o.act.t<=30){delete f.buf.s;word(f.x,f.y-150,'封じられた！','#ffb09a',24);sfx.guard();return false}}f.cd=m.cd;sfx.swing()}else sfx.swing();
  f.act={k,t:0,dur:m.dur,hit:0};return true;
 }
 function act(f,o){
@@ -1771,6 +1771,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['1.38','12/26 18:02','野獣の技',['「強烈なパンチ」を、ジャンプ中でも打てるようになりました']],
  ['1.37','12/26 17:39','データの統一・ボタン配置',['1つのアカウントに、データが1つになりました。どの端末で遊んでも、同じ続きから始まります','引き継ぎコードが短くなり、ずっと同じコードを使えます','設定に「操作ボタン」を追加。大きさ、場所、濃さを変えられます（ひとり対戦・オンライン）','チケットやガチャの持ち物もサーバーに保存されるので、端末のデータが消えてもコードで元に戻せます']],
  ['1.36','12/26 16:57','不正な対戦の報酬',['不正が確認された対戦で得たチケットや持ち物を、取り消すようにしました','月曜以降、開き直すと週間レートが1000に戻ってしまう不具合を、起きる前に直しました']],
  ['1.35','12/26 16:43','なめらか表示と不正対策',['120Hzなどの画面では、画面の速さに合わせてなめらかに動くようにしました。設定の「なめらかさ」で60までにもできます。「fps表示」も付けました','不正なレート上げの対策を入れました。同じ相手に勝ち続けると上がり幅が減り、操作していない相手や短すぎる試合の勝ちは記録されません','オンライン対戦で相手が見つかったあとは、もどるボタンを押せないようにしました','不正が確認された対戦の勝ちを取り消しました','引き継ぎで上書きする前のデータを、この端末に取っておくようにしました。引き継ぎの画面から戻せます']],
