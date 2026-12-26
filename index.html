@@ -463,10 +463,10 @@ const CH=[
   pose(A,p){const t=A.t;if(A.k==='s'){p.hf=t<16?[26,-150]:[56,-104];p.hb=[-22,-70];p.l=t<16?-4:5}else if(t<34){p.hf=[14,-116];p.hb=[-2,-112];p.l=4;p.d=10}else{p.hf=[34,-60];p.hb=[-34,-60];p.l=-6}},
   draw:(f,P)=>naru(f,P),over:f=>{const A=f.act;if(A&&A.k==='s'&&A.t<18){c.strokeStyle='#ff2a3c';c.lineWidth=2;c.globalAlpha=.4+.4*(A.t%4>1);c.beginPath();c.moveTo(f.x-f.face*420,f.y-86);c.lineTo(f.x+f.face*700,f.y-86);c.stroke();c.globalAlpha=1}}},
  {id:'yatsu',name:'八つ橋',col:'#c98a4a',dark:'#5a2f14',speed:3.85,tall:116,sc:.7,bust:[2,-80,1.75],cut:215,hat:[3,-140,1.16],
-  p:{dur:17,on:4,off:7,reach:50,dmg:4,stun:14,kb:3.4,w:'ニャッ'},
-  k:{dur:26,on:8,off:12,reach:52,dmg:6,stun:19,kb:5.5,w:'ゲシッ'},
-  s:{name:'猫パンチ',note:'飛びこんで3連打',dur:34,cd:78,far:70,max:150,run(f,o,A){const t=A.t;if(t===2)sfx.meow();if(t>=4&&t<=9)f.vx=f.face*9;
-   const n=t>=8&&t<=10?1:t>=14&&t<=16?2:t>=20&&t<=22?3:0;if(n&&(A.n||0)<n&&near(f,o,58)&&!overHead(o,f.y-60,11)){A.n=n;hurt(f,o,{dmg:n===3?3.8:2.2,stun:n===3?22:16,kb:n===3?8:1,w:n===3?'バシーン':'ペシッ'},mid(f,o),o.y-72)}}},
+  p:{dur:17,on:4,off:7,reach:52,dmg:4.3,stun:14,kb:3.4,w:'ニャッ'},
+  k:{dur:26,on:8,off:12,reach:54,dmg:6.4,stun:19,kb:5.5,w:'ゲシッ'},
+  s:{name:'猫パンチ',note:'飛びこんで3連打',dur:33,cd:74,far:70,max:150,run(f,o,A){const t=A.t;if(t===2)sfx.meow();if(t>=4&&t<=9)f.vx=f.face*9;
+   const n=t>=8&&t<=10?1:t>=14&&t<=16?2:t>=20&&t<=22?3:0;if(n&&(A.n||0)<n&&near(f,o,60)&&!overHead(o,f.y-60,11)){A.n=n;hurt(f,o,{dmg:n===3?4.4:2.5,stun:n===3?22:16,kb:n===3?8:1,w:n===3?'バシーン':'ペシッ'},mid(f,o),o.y-72)}}},
   x:{name:'スタンド召喚',note:'5秒間、本体は無敵。スタンドで打ち放題',dur:44,dodge:'n',ok:()=>true,run(f,o,A){if(A.t!==22)return;f.stand=STAND;f.slow=f.blind=f.seal=0;sfx.meow();sfx.flash();burst(standX(f),-90,20,['#8ff0e6','#fff','#3fb8c8'],8);word(f.x,f.y-140,'出でよ！','#8ff0e6',34)}},
   atk(A,p){const t=A.t;if(A.k==='k'){if(t<8){p.ff=[16,-30];p.l=-4}else if(t<18){p.ff=[62,-46];p.l=-14}}},
   pose(A,p){const t=A.t;if(A.k==='s'){const n=t<4?0:Math.floor((t-4)/6)%2;p.l=t<4?-8:14;p.ff=[28,0];p.fb=[-28,0];p.hf=t<4?[-6,-96]:n?[16,-110]:[62,-88];p.hb=t<4?[-14,-90]:n?[56,-84]:[6,-104]}else{p.hf=[30,-150];p.hb=[-30,-148];p.l=-4}},
@@ -1647,6 +1647,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['1.33','12/26 15:34','八つ橋を少し強化',['パンチ、キック、猫パンチの威力と届く距離を少し上げました','猫パンチを少し早くまた使えるようにしました','必殺技はそのままです']],
  ['1.32','12/26 15:23','キャラ別ミッションの変更',['キャラごとに、「ひとりで5勝」と「オンラインで3勝」の両方を達成すると1枚もらえる形に変えました','これまでの勝ち数はそのまま引き継ぎます。前の形ですでに受け取ったキャラは、受取済みになります']],
  ['1.31','12/26 14:52','軽量化',['はじめの読み込みを約40分の1にしました。曲は、必要になったときに後から読みます','曲のファイルを約4分の3の大きさにしました','ミッションやランキングなどの画面では、裏の描画を止めて電池の減りを抑えます','動きが重いときは、画質を自動で少し下げます。設定の「画質」で選ぶこともできます']],
  ['1.30','12/26 14:28','ログインボーナスと新しいミッション',['ログインボーナス：毎日1枚、タイトルを開くともらえます（朝5時に切りかわり）','完封ボーナス：ノーダメージで1ラウンド取るたびに1枚。オンラインか、おまかせの「つよい」以上が対象です','マップ制覇：ちがうマップで勝つほどもらえます','ミッション画面を「毎日」「総合」「キャラ別」「レート」に分け、まとめて受け取れるようにしました']],
