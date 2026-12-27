@@ -551,7 +551,7 @@ let ac=null,sound=true;
 function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().then(()=>music(),()=>{})}catch(e){ac=null}}
 /* 効果音の音量。0〜10。真ん中の5がはじめの大きさで、BGMの5と同じくらいに聞こえる（実測で合わせた） */
 /* 保存した音量を読む。前の目盛り（2が今の5）で保存してあれば直す */
-const rescale=v=>Math.min(10,Math.round(v*2.5)),level=(k,old)=>{try{const g=n=>{const v=localStorage[n];return v&&+v>=0&&+v<=10?Math.round(+v):null},v=g(k);if(v!==null)return v;const o=g(old);if(o!==null){localStorage[k]=rescale(o);return rescale(o)}}catch(e){}return 5};
+const rescale=v=>Math.min(10,Math.round(v*2.5)),level=(k,old,initial=5)=>{try{const g=n=>{const v=localStorage[n];return v&&+v>=0&&+v<=10?Math.round(+v):null},v=g(k);if(v!==null)return v;const o=g(old);if(o!==null){localStorage[k]=rescale(o);return rescale(o)}}catch(e){}return initial};
 let fxv=level('eggfxv2','eggfxv'),fx=null;
 const fxl=()=>.455*(fxv/10)**2;
 function fxOut(){if(!fx){fx=ac.createGain();fx.gain.value=fxl();fx.connect(ac.destination)}return fx}
@@ -1212,8 +1212,8 @@ function title(){G.warm=false;backT++;forget();if(!mmKeep)stopMM();net&&quit();G
    title は待機（タイトル・ルーム待ち）。キャラの曲は名簿の bgm に書くと、そのキャラを選んだ選択画面と対戦で流れる。 */
 const BGM={title:{src:'bgm-title.mp3',credit:'Song: Razihel - Love U / Music provided by NoCopyrightSounds (ncs.io)'}};
 for(const C of CH)BGM['c:'+C.id]={...(C.bgm||{})};
-/* 音量は0〜10。真ん中の5がはじめの大きさ。小さいほうを細かく選べるように2乗にしてある */
-let vol=level('eggvol4','eggvol3');
+/* 音量は0〜10。初期値はBGMが6、効果音が5。小さいほうを細かく選べるように2乗にしてある */
+let vol=level('eggvol4','eggvol3',6);
 const loud=()=>.088*(vol/10)**2;
 let bgmOn=true,touched=false,bg=null;try{bgmOn=localStorage.eggbgm2!=='off'}catch(e){} /* 最初はオン。オフにした人だけ覚えておく */
 const place=()=>G.scr==='select'||G.scr==='map'?'c:'+CH[G.pick[0]].id:G.scr==='fight'||G.scr==='over'?'c:'+CH[G.f[G.mode==='net'?mine():0].ch].id:'title';
@@ -1854,6 +1854,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['1.52','12/27 17:15','BGMの音量',['BGMの初期音量を5から6に上げました。自分で設定した音量と効果音はそのままです']],
  ['1.51','12/27 17:04','全10キャラに専用BGM',['野獣、カステラ、黒マスク、総統、ナルマイ、八つ橋、鷹斬り、お嬢に専用BGMを追加しました']],
  ['1.50','12/27 01:38','オンラインのカクつき',['動きの遅い端末や遠い回線の相手と対戦したとき、画面がカクカクしにくくしました','対戦が決まったとき、動きの軽いほうの端末が試合を計算するようになりました','届いた画面と画面の間の動きを、なめらかにつなぐようにしました']],
  ['1.49','12/27 00:45','鷹斬りの調整',['パンチとキックの威力と届く距離を、少し下げました','必殺「鷹召喚」の時間を10秒から8秒に短くしました（鷹の攻撃は8回から6回になります）','技「大喝」はそのままです']],
