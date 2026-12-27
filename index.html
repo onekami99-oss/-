@@ -1210,11 +1210,11 @@ function title(){G.warm=false;backT++;forget();if(!mmKeep)stopMM();net&&quit();G
 
 /* ---------- BGM ----------
    title は待機（タイトル・ルーム待ち）。キャラの曲は名簿の bgm に書くと、そのキャラを選んだ選択画面と対戦で流れる。 */
-const BGM={title:{src:'bgm-title.mp3',credit:'Song: Razihel - Love U / Music provided by NoCopyrightSounds (ncs.io)'}};
+const BGM={title:{src:'bgm-title.mp3',gain:.864**2,credit:'Song: Razihel - Love U / Music provided by NoCopyrightSounds (ncs.io)'}};
 for(const C of CH)BGM['c:'+C.id]={...(C.bgm||{})};
-/* 音量は0〜10。初期値はどちらも5。BGMは0と10を固定し、5で従来の6と同じ音量にする */
+/* 音量は0〜10。初期値はどちらも5。5でキャラ曲は1.53の10、タイトルは1.53の8（0.864の2乗）。6以上は緩やかに上げる */
 let vol=level('eggvol4','eggvol3');
-const loud=()=>{const x=vol/10;return .088*(x+.4*x*(1-x))**2};
+const loud=()=>.088*(vol<=5?(vol/5)**2:1+.12*(vol-5));
 let bgmOn=true,touched=false,bg=null;try{bgmOn=localStorage.eggbgm2!=='off'}catch(e){} /* 最初はオン。オフにした人だけ覚えておく */
 const place=()=>G.scr==='select'||G.scr==='map'?'c:'+CH[G.pick[0]].id:G.scr==='fight'||G.scr==='over'?'c:'+CH[G.f[G.mode==='net'?mine():0].ch].id:'title';
 /* 曲を読む。data: で埋め込んだ曲は fetch を使わず直接ほどく（Safari対策） */
@@ -1854,6 +1854,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['1.54','12/27 17:40','BGMの音量を大きくしました',['目盛り5で、タイトル曲は前の8、キャラの曲は前の10と同じ音量になります。効果音はそのままです']],
  ['1.53','12/27 17:21','BGM音量の調整',['BGMの初期値を5に戻し、5でこれまでの6と同じ音量になるようにしました。無音と最大音量、効果音は変わりません']],
  ['1.52','12/27 17:15','BGMの音量',['BGMの初期音量を5から6に上げました。自分で設定した音量と効果音はそのままです']],
  ['1.51','12/27 17:04','全10キャラに専用BGM',['野獣、カステラ、黒マスク、総統、ナルマイ、八つ橋、鷹斬り、お嬢に専用BGMを追加しました']],
