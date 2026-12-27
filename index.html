@@ -549,11 +549,11 @@ function setup(a,b){
 /* ---------- 音 ---------- */
 let ac=null,sound=true;
 function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().then(()=>music(),()=>{})}catch(e){ac=null}}
-/* 効果音の音量。0〜10。真ん中の5がはじめの大きさで、BGMの5と同じくらいに聞こえる（実測で合わせた） */
+/* 効果音の音量。0〜10。初期値5では1.54のキャラ曲と同じ増幅率（25/9倍）。6からは従来の最大値まで均等に上げる */
 /* 保存した音量を読む。前の目盛り（2が今の5）で保存してあれば直す */
 const rescale=v=>Math.min(10,Math.round(v*2.5)),level=(k,old,initial=5)=>{try{const g=n=>{const v=localStorage[n];return v&&+v>=0&&+v<=10?Math.round(+v):null},v=g(k);if(v!==null)return v;const o=g(old);if(o!==null){localStorage[k]=rescale(o);return rescale(o)}}catch(e){}return initial};
 let fxv=level('eggfxv2','eggfxv'),fx=null;
-const fxl=()=>.455*(fxv/10)**2;
+const fxl=()=>{const mid=(5/6)**2;return .455*(fxv<=5?(fxv/6)**2:mid+(1-mid)*(fxv-5)/5)};
 function fxOut(){if(!fx){fx=ac.createGain();fx.gain.value=fxl();fx.connect(ac.destination)}return fx}
 function tone(f0,f1,d,type='square',v=.12,w=0){if(!ac||!sound)return;const t=ac.currentTime+w,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(fxOut());o.start(t);o.stop(t+d)}
 function noise(d,fq,v=.25){if(!ac||!sound)return;const n=ac.sampleRate*d|0,b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=ac.createBufferSource(),l=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;l.type='lowpass';l.frequency.value=fq;g.gain.value=v;s.connect(l).connect(g).connect(fxOut());s.start()}
@@ -1854,6 +1854,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['1.55','12/27 18:04','効果音の音量調整',['BGMに合わせて効果音を大きくしました。初期値は5のままです。無音と最大音量は変わりません']],
  ['1.54','12/27 17:40','BGMの音量を大きくしました',['目盛り5で、タイトル曲は前の8、キャラの曲は前の10と同じ音量になります。効果音はそのままです']],
  ['1.53','12/27 17:21','BGM音量の調整',['BGMの初期値を5に戻し、5でこれまでの6と同じ音量になるようにしました。無音と最大音量、効果音は変わりません']],
  ['1.52','12/27 17:15','BGMの音量',['BGMの初期音量を5から6に上げました。自分で設定した音量と効果音はそのままです']],
