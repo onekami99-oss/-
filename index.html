@@ -429,7 +429,7 @@ const CH=[
    if(A.k==='s'){p.hf=[36,-88];p.hb=[30,-80];p.l=3;p.ff=[22,0];p.fb=[-20,0]}
    else{p.d=5;p.ff=[24,0];p.fb=[-24,0];if(t<24){p.hf=[-2,-92];p.hb=[-22,-86];p.l=-7}else{p.hf=[50,-94];p.hb=[56,-80];p.l=5}}},
   draw:(f,P)=>egg(f,P),over:f=>{if(f.act&&f.act.k==='x')beam(f)}},
- {id:'castella',name:'カステラ',col:'#2f5bd0',dark:'#162c70',speed:3.7,tall:142,head:100,bust:[3,-92,1.7],cut:222,trail:true,
+ {id:'castella',name:'カステラ',bgm:{src:'bgm-castella.mp3',gain:1.55,credit:'カステラのBGM: Concrete Glides（sarumuya9）'},col:'#2f5bd0',dark:'#162c70',speed:3.7,tall:142,head:100,bust:[3,-92,1.7],cut:222,trail:true,
   p:{dur:17,on:4,off:7,reach:50,dmg:4,stun:14,kb:3.4,w:'シュッ'},
   k:{dur:28,on:8,off:12,reach:58,dmg:7,stun:20,kb:6,w:'バシィッ'},
   s:{name:'カーフキック',note:'当たると足が鈍る',dur:34,cd:70,far:88,max:150,run(f,o,A){const t=A.t;if(t>=3&&t<=12)f.vx=f.face*9.4;
@@ -440,7 +440,7 @@ const CH=[
    if(A.k==='s'){if(t<9){p.ff=[-14,-18];p.l=-6}else if(t<21){p.ff=[74,-20];p.fb=[-12,0];p.l=-13}}
    else if(t<44){p.hf=[22,-150];p.hb=[-22,-78];p.l=t<28?-6:4}},
   draw:(f,P)=>miura(f,P),over:f=>{if(f.act&&f.act.k==='x')flare(f)}},
- {id:'soto',name:'総統',col:'#4f7d3a',dark:'#233f1b',speed:3.25,tall:172,bust:[4,-124,1.7],cut:306,
+ {id:'soto',name:'総統',bgm:{src:'bgm-soto.mp3',gain:1.862,credit:'総統のBGM: それゆけ！！和んだぁらんど！！'},col:'#4f7d3a',dark:'#233f1b',speed:3.25,tall:172,bust:[4,-124,1.7],cut:306,
   p:{dur:20,on:5,off:9,reach:67,dmg:6,stun:16,kb:4,w:'ドスッ'},
   k:{dur:33,on:11,off:15,reach:68,dmg:9,stun:22,kb:7,w:'ドゴッ'},
   s:{name:'瞬間移動',note:'相手の背後へ。相手の必殺の直前は使えない',seal:1,dur:25,cd:90,far:120,run(f,o,A){if(A.t===2){sfx.warp();burst(f.x,f.y-70,12,['#c8f09a','#fff'],5)}
@@ -451,7 +451,7 @@ const CH=[
   pose(A,p){const t=A.t;if(A.k==='s'){p.hf=[14,-104];p.hb=[-10,-104]}
    else if(t<16){p.hf=[14,-64];p.hb=[-18,-62];p.d=12;p.l=6;p.ff=[24,0];p.fb=[-24,0]}else{p.hf=[34,-148];p.hb=[-34,-146];p.l=-5;p.ff=[24,0];p.fb=[-24,0]}},
   draw:(f,P)=>sotou(f,P),under:f=>{if(f.act&&f.act.k==='x')peaks(f)},over:f=>{if(f.act&&f.act.k==='x')gale(f)}},
- {id:'kuro',name:'黒マスク',col:'#5a5f78',dark:'#1d1f2b',speed:3.25,tall:188,bust:[4,-140,1.7],cut:334,hat:[3,-153,1],
+ {id:'kuro',name:'黒マスク',bgm:{src:'bgm-kuro.mp3',gain:0.933,credit:'黒マスクのBGM: Nightmare - Alumina (Instrumental)'},col:'#5a5f78',dark:'#1d1f2b',speed:3.25,tall:188,bust:[4,-140,1.7],cut:334,hat:[3,-153,1],
   p:{dur:18,on:5,off:8,reach:66,dmg:5.5,stun:16,kb:4,w:'シュバッ'},
   k:{dur:29,on:9,off:13,reach:80,dmg:8,stun:21,kb:6,w:'バシィッ'},
   s:{name:'マスク反射',note:'構えの間、攻撃と飛び道具をはね返す',dur:36,cd:80,far:999,run(f,o,A){if(A.t===3)sfx.warp()}},
@@ -460,7 +460,7 @@ const CH=[
   buff:{atk:1.3,spd:1.2,def:.85,col:'#eef6ff'},mirror:A=>A&&A.k==='s'&&A.t>=3&&A.t<=26,
   pose(A,p){const t=A.t;if(A.k==='s'){if(t<28){p.hf=[22,-128];p.hb=[14,-120];p.l=-3;p.d=4}}else if(t<30){p.hf=[16,-162];p.hb=[-18,-158];p.l=-4}else{p.hf=[34,-120];p.hb=[-32,-118];p.l=2}},
   draw:(f,P)=>kuro(f,P),over:f=>{if(CH[f.ch].mirror(f.act)){const t=f.act.t;c.strokeStyle='#dfe6ff';c.lineWidth=5;c.globalAlpha=.55+.35*Math.sin(t);c.beginPath();c.ellipse(f.x+f.face*24,f.y-86,20,78,0,0,7);c.stroke();c.fillStyle='#9fb0ff40';c.fill();c.globalAlpha=1}}},
- {id:'taka',name:'鷹斬り',col:'#a86a2c',dark:'#4d2b10',speed:2.8,tall:160,bust:[4,-111,1.6],cut:268,hat:[4,-122,1.06],
+ {id:'taka',name:'鷹斬り',bgm:{src:'bgm-taka.mp3',gain:1.084,credit:'鷹斬りのBGM: BRR BRR PATAPIM FUNK（SXYGX & Scythermane／Instrumental Edit）'},col:'#a86a2c',dark:'#4d2b10',speed:2.8,tall:160,bust:[4,-111,1.6],cut:268,hat:[4,-122,1.06],
   p:{dur:28,on:9,off:13,reach:90,dmg:7,stun:18,kb:5,w:'ズバッ'},
   k:{dur:30,on:10,off:14,reach:87,dmg:7.5,stun:20,kb:6,w:'ザシュッ'},
   s:{name:'大喝',note:'大声で相手を押し返す',dur:34,cd:85,far:60,max:170,run(f,o,A){if(A.t!==11)return;sfx.roar();if(!calm)G.shake=Math.max(G.shake,6);word(f.x+f.face*50,f.y-150,'うるさーい！','#ffd84a',30);
@@ -469,7 +469,7 @@ const CH=[
   atk(A,p){const t=A.t;if(A.k==='p'){if(t<9){p.hf=[2,-150];p.hb=[-6,-140];p.l=-8}else{p.hf=[50,-74];p.hb=[36,-72];p.l=14}}else{p.d=16;p.ff=[30,0];p.fb=[-28,0];if(t<10){p.hf=[-18,-40];p.l=-2}else{p.hf=[50,-34];p.l=12}p.hb=[p.hf[0]-12,p.hf[1]-3]}},
   pose(A,p){const t=A.t;if(A.k==='s'){if(t<11){p.l=-12;p.hf=[16,-60]}else{p.l=14;p.hf=[24,-52];p.hb=[-26,-60];p.ff=[24,0]}}else{p.hf=[12,-168];p.hb=[-24,-62];p.l=-3}},
   draw:(f,P)=>taka(f,P),over:f=>{if(f.hawk>0){const a=G.frame*.05;hawk(f.x+Math.cos(a)*90,f.y-205+Math.sin(a*2)*12,.8,Math.cos(a+1.57)>0?1:-1)}}},
- {id:'yaju',name:'野獣',col:'#c4702e',dark:'#4a240c',speed:4.05,tall:166,bust:[4,-116,1.7],cut:290,hat:[3,-129,1],
+ {id:'yaju',name:'野獣',bgm:{src:'bgm-yaju.mp3',gain:4.8,credit:'野獣のBGM: INMU KING'},col:'#c4702e',dark:'#4a240c',speed:4.05,tall:166,bust:[4,-116,1.7],cut:290,hat:[3,-129,1],
   p:{dur:20,on:5,off:8,reach:60,dmg:5.5,stun:14,kb:4,w:'ドスッ'},
   k:{dur:30,on:10,off:13,reach:64,dmg:7.5,stun:20,kb:6.5,w:'ドゴッ'},
   s:{name:'強烈なパンチ',note:'出は遅いが重い一撃。ジャンプ中も打てる',air:1,dur:36,cd:80,far:70,max:130,run(f,o,A){const t=A.t;if(t>=9&&t<=14)f.vx=f.face*(f.y<0&&(aim(o)-f.x)*f.face<58?1:8);else if(t>14&&f.y<0)f.vx*=.92;if(!A.hit&&t>=13&&t<=(f.y<0?33:17)&&near(f,o,72)&&!overHead(o,f.y-86,11)){A.hit=1;hurt(f,o,{dmg:10.5,stun:26,kb:10,w:'ドゴォン'},mid(f,o),o.y-84)}}},
@@ -480,7 +480,7 @@ const CH=[
   pose(A,p){const t=A.t;if(A.k==='s'){if(t<12){p.hf=[-26,-92];p.l=-14;p.d=6}else if(t<31){p.hf=[66,-90];p.l=18;p.ff=[30,0];p.fb=[-30,0]}}
    else if(t<14){p.hf=[-30,-88];p.l=-16;p.d=12;p.ff=[26,0];p.fb=[-24,0]}else if(t<64){p.hf=[64,-90];p.hb=[-26,-74];p.l=20;p.d=6;p.ff=[34,-4];p.fb=[-36,-10]}},
   draw:(f,P)=>yaju(f,P)},
- {id:'naru',name:'ナルマイ',col:'#8a3fb0',dark:'#2c0f3f',speed:3.7,tall:172,bust:[4,-121,1.6],cut:300,hat:[3,-139,1],
+ {id:'naru',name:'ナルマイ',bgm:{src:'bgm-naru.mp3',gain:1.012,credit:'ナルマイのBGM: R.I.P.'},col:'#8a3fb0',dark:'#2c0f3f',speed:3.7,tall:172,bust:[4,-121,1.6],cut:300,hat:[3,-139,1],
   p:{dur:18,on:4,off:8,reach:70,dmg:7,stun:17,kb:4.5,w:'パァンッ'},
   k:{dur:28,on:8,off:13,reach:78,dmg:9.5,stun:22,kb:7,w:'ドガッ'},
   s:{name:'背後の狙撃手',note:'後ろからスナイパーが撃つ',dur:34,cd:85,far:80,run(f,o,A){if(A.t===16){G.shots.push({k:'snp',o:f,x:f.x-f.face*300,y:f.y-86,vx:f.face*27,vy:0,r:0});sfx.shot();sfx.snipe()}}},
@@ -488,7 +488,7 @@ const CH=[
   buff:{atk:1.5,spd:1.35,def:.6,col:'#ff2a3c'},dark2:true,
   pose(A,p){const t=A.t;if(A.k==='s'){p.hf=t<16?[26,-150]:[56,-104];p.hb=[-22,-70];p.l=t<16?-4:5}else if(t<34){p.hf=[14,-116];p.hb=[-2,-112];p.l=4;p.d=10}else{p.hf=[34,-60];p.hb=[-34,-60];p.l=-6}},
   draw:(f,P)=>naru(f,P),over:f=>{const A=f.act;if(A&&A.k==='s'&&A.t<18){c.strokeStyle='#ff2a3c';c.lineWidth=2;c.globalAlpha=.4+.4*(A.t%4>1);c.beginPath();c.moveTo(f.x-f.face*420,f.y-86);c.lineTo(f.x+f.face*700,f.y-86);c.stroke();c.globalAlpha=1}}},
- {id:'yatsu',name:'八つ橋',col:'#c98a4a',dark:'#5a2f14',speed:3.85,tall:116,sc:.7,bust:[2,-80,1.75],cut:215,hat:[3,-140,1.16],
+ {id:'yatsu',name:'八つ橋',bgm:{src:'bgm-yatsu.mp3',gain:3.35,credit:'八つ橋のBGM: グッバイ宣言（Chinozo／オーケストラロックアレンジ）'},col:'#c98a4a',dark:'#5a2f14',speed:3.85,tall:116,sc:.7,bust:[2,-80,1.75],cut:215,hat:[3,-140,1.16],
   p:{dur:17,on:4,off:7,reach:52,dmg:4.3,stun:14,kb:3.4,w:'ニャッ'},
   k:{dur:26,on:8,off:12,reach:54,dmg:6.4,stun:19,kb:5.5,w:'ゲシッ'},
   s:{name:'猫パンチ',note:'飛びこんで3連打',dur:33,cd:74,far:70,max:150,run(f,o,A){const t=A.t;if(t===2)sfx.meow();if(t>=4&&t<=9)f.vx=f.face*9;
@@ -497,7 +497,7 @@ const CH=[
   atk(A,p){const t=A.t;if(A.k==='k'){if(t<8){p.ff=[16,-30];p.l=-4}else if(t<18){p.ff=[62,-46];p.l=-14}}},
   pose(A,p){const t=A.t;if(A.k==='s'){const n=t<4?0:Math.floor((t-4)/6)%2;p.l=t<4?-8:14;p.ff=[28,0];p.fb=[-28,0];p.hf=t<4?[-6,-96]:n?[16,-110]:[62,-88];p.hb=t<4?[-14,-90]:n?[56,-84]:[6,-104]}else{p.hf=[30,-150];p.hb=[-30,-148];p.l=-4}},
   draw:(f,P)=>neko(f,P),over:f=>{if(f.stand>0&&!f.down)spirit(f)}},
- {id:'ojou',name:'お嬢',col:'#8a4fb8',dark:'#371650',speed:3,tall:168,bust:[3,-120,1.55],cut:292,hat:[3,-133,1.06],
+ {id:'ojou',name:'お嬢',bgm:{src:'bgm-ojou.mp3',gain:1.365,credit:'お嬢のBGM: タイフーンパレード_Losstime Life カラオケ（龍崎一）'},col:'#8a4fb8',dark:'#371650',speed:3,tall:168,bust:[3,-120,1.55],cut:292,hat:[3,-133,1.06],
   p:{dur:23,on:7,off:11,reach:86,dmg:7,stun:17,kb:5,w:'ビシッ'},
   k:{dur:29,on:10,off:14,reach:82,dmg:8.4,stun:21,kb:6.5,w:'バシィッ'},
   s:{name:'しびれ杖',note:'当たると一瞬しびれて動けない',dur:34,cd:125,far:60,max:100,run(f,o,A){const t=A.t;if(!A.hit&&t>=13&&t<=17&&near(f,o,86)&&o.y>-70){A.hit=1;if(hurt(f,o,{dmg:4,stun:54,kb:1,w:'ビリッ'},mid(f,o),o.y-80)==='hit'&&o.hp>0){sfx.zap();word(o.x,o.y-140,'麻痺！','#e0a8ff',34)}}}},
@@ -1227,7 +1227,7 @@ function halt(t){if(t.out){clearTimeout(t.out.z);t.out=null}if(!t.a)return;if(t.
 function rewind(t){halt(t);t.pos=0;if(t.a&&!t.buf&&t.a.currentTime)t.a.currentTime=0}
 /* 曲の移り変わり：前の曲を小さくしながら、次の曲をだんだん大きくする。t.g がその曲だけの音量、t.out は小さくしている途中（reset なら止めたあと頭に戻す） */
 const FIN=1,FOUT=.7;
-function ramp(t,v,n){const g=t.g.gain,x=g.value,a=ac.currentTime;g.cancelScheduledValues(a);g.setValueAtTime(x,a);g.linearRampToValueAtTime(v,a+n)}
+function ramp(t,v,n){const g=t.g.gain,x=g.value,a=ac.currentTime;g.cancelScheduledValues(a);g.setValueAtTime(x,a);g.linearRampToValueAtTime(v*(t.gain??1),a+n)}
 function fadeOut(t,reset){
  if(t.out){t.out.reset=t.out.reset||reset;return}if(!on4(t)||!t.g||!ac||ac.state!=='running')return reset?rewind(t):halt(t);
  const o=t.out={reset};ramp(t,0,FOUT);o.z=setTimeout(()=>{if(t.out!==o)return;o.reset?rewind(t):halt(t);music()},FOUT*1000+40)}
@@ -1854,6 +1854,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['1.51','12/27 17:04','全10キャラに専用BGM',['野獣、カステラ、黒マスク、総統、ナルマイ、八つ橋、鷹斬り、お嬢に専用BGMを追加しました']],
  ['1.50','12/27 01:38','オンラインのカクつき',['動きの遅い端末や遠い回線の相手と対戦したとき、画面がカクカクしにくくしました','対戦が決まったとき、動きの軽いほうの端末が試合を計算するようになりました','届いた画面と画面の間の動きを、なめらかにつなぐようにしました']],
  ['1.49','12/27 00:45','鷹斬りの調整',['パンチとキックの威力と届く距離を、少し下げました','必殺「鷹召喚」の時間を10秒から8秒に短くしました（鷹の攻撃は8回から6回になります）','技「大喝」はそのままです']],
  ['1.48','12/27 00:11','オンラインの観戦',['オンライン対戦のキャラ選択の右下に「観戦」を付けました。いま対戦中の試合を選んで見られます','見ている人がいると、対戦している2人の画面に目のマークと人数が出ます','ルーム対戦は、観戦の一覧に出ません']],
