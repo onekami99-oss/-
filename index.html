@@ -1628,13 +1628,13 @@ for(const [id,ac,name,q,p,event] of [
 ])ITEMS.push({id,ac,name,q,p,event,use:slot(ac)[0]+'・見た目のみ'});
 ITEMS.push({id:'tochigi',q:'SSR',p:1.5,ch:chOf('tochigi'),name:'栃木',use:'気温調節と異常気象警報'},{id:'haruchi',q:'SSR',p:1.5,ch:chOf('haruchi'),name:'ハルチ',use:'一文字突きと暴走蒸気機関車'});
 /* イベントガチャ。抽選も表示も、この表だけを使う */
-ITEMS.push({id:'gojo',q:'SSR',p:1,event:1,name:'ゴジョー',ch:chOf('gojo'),use:'洞察・時の支配'},
- {id:'rodo',q:'SSR',p:1,event:1,name:'ロードー',ch:chOf('rodo'),use:'返事待ち・四人ぶんの灯'},
- {id:'mac',q:'SSR',p:1,event:1,name:'マクド',ch:chOf('mac'),use:'二階直し・帰還ルート'},
- {id:'yokan',q:'SSR',p:1,event:1,name:'ヨーカン',ch:chOf('yokan'),use:'滑走爆弾・影分身'},
- {id:'one',q:'SSR',p:1,event:1,name:'おねかみ',ch:chOf('one'),use:'切り抜き・未公開カット'},
- {id:'peak',q:'SSR',p:1,event:1,name:'スネーキーピーク',ch:chOf('peak'),use:'誘導チョーク・爆撃機'},
- {id:'hanabi',q:'SSR',p:1,event:1,name:'花火',ch:chOf('hanabi'),use:'乱れ咲き・花火飛行'},
+ITEMS.push({id:'gojo',q:'SSR',p:0.5,event:1,name:'ゴジョー',ch:chOf('gojo'),use:'洞察・時の支配'},
+ {id:'rodo',q:'SSR',p:0.5,event:1,name:'ロードー',ch:chOf('rodo'),use:'返事待ち・四人ぶんの灯'},
+ {id:'mac',q:'SSR',p:0.5,event:1,name:'マクド',ch:chOf('mac'),use:'二階直し・帰還ルート'},
+ {id:'yokan',q:'SSR',p:0.5,event:1,name:'ヨーカン',ch:chOf('yokan'),use:'滑走爆弾・影分身'},
+ {id:'one',q:'SSR',p:0.5,event:1,name:'おねかみ',ch:chOf('one'),use:'切り抜き・未公開カット'},
+ {id:'peak',q:'SSR',p:0.5,event:1,name:'スネーキーピーク',ch:chOf('peak'),use:'誘導チョーク・爆撃機'},
+ {id:'hanabi',q:'SSR',p:0.5,event:1,name:'花火',ch:chOf('hanabi'),use:'乱れ咲き・花火飛行'},
  {id:'m7',q:'SR',p:6,event:1,name:'断線ホーム',map:7,use:'対戦マップ'},
  {id:'m8',q:'SR',p:6,event:1,name:'新建国・城門',map:8,use:'対戦マップ'},
  {id:'m9',q:'SR',p:6,event:1,name:'夕映えの水路',map:9,use:'対戦マップ'},
@@ -1643,17 +1643,17 @@ ITEMS.push({id:'gojo',q:'SSR',p:1,event:1,name:'ゴジョー',ch:chOf('gojo'),us
  {id:'plane',q:'SR',p:5,event:1,name:'湖上の模型',ac:4096,use:slot(4096)[0]+'・見た目のみ'},
  {id:'table',q:'SR',p:5,event:1,name:'小さな魔法机',ac:65536,use:slot(65536)[0]+'・見た目のみ'},
  {id:'taco',q:'SR',p:5,event:1,name:'ダイヤのタコス',ac:131072,use:slot(131072)[0]+'・見た目のみ'},
- {id:'helm',q:'R',p:5,event:1,name:'牢抜けの兜',ac:8192,use:slot(8192)[0]+'・見た目のみ'},
- {id:'sign',q:'R',p:5,event:1,name:'ふたりの看板',ac:16384,use:slot(16384)[0]+'・見た目のみ'},
- {id:'bell',q:'R',p:5,event:1,name:'緊急呼び鈴',ac:262144,use:slot(262144)[0]+'・見た目のみ'},
- {id:'lamp',q:'N',p:5,event:1,name:'壁の明かり',ac:32768,use:slot(32768)[0]+'・見た目のみ'},
- {id:'charge',q:'N',p:5,event:1,name:'滑る赤い箱',ac:524288,use:slot(524288)[0]+'・見た目のみ'},
+ {id:'helm',q:'R',p:5.3,event:1,name:'牢抜けの兜',ac:8192,use:slot(8192)[0]+'・見た目のみ'},
+ {id:'sign',q:'R',p:5.3,event:1,name:'ふたりの看板',ac:16384,use:slot(16384)[0]+'・見た目のみ'},
+ {id:'bell',q:'R',p:5.3,event:1,name:'緊急呼び鈴',ac:262144,use:slot(262144)[0]+'・見た目のみ'},
+ {id:'lamp',q:'N',p:5.5,event:1,name:'壁の明かり',ac:32768,use:slot(32768)[0]+'・見た目のみ'},
+ {id:'charge',q:'N',p:5.5,event:1,name:'滑る赤い箱',ac:524288,use:slot(524288)[0]+'・見た目のみ'},
  {id:'emerald',q:'SR',p:4,event:1,name:'お小遣い64',ac:1048576,use:slot(1048576)[0]+'・見た目のみ'},
  {id:'book',q:'SR',p:4,event:1,name:'アモ憲法',ac:2097152,use:slot(2097152)[0]+'・見た目のみ'},
- {id:'flower',q:'R',p:4,event:1,name:'お花の箱',ac:4194304,use:slot(4194304)[0]+'・見た目のみ'},
- {id:'repair',q:'R',p:4,event:1,name:'二階の梁',ac:8388608,use:slot(8388608)[0]+'・見た目のみ'},
- {id:'mic',q:'N',p:4,event:1,name:'音の入ったマイク',ac:16777216,use:slot(16777216)[0]+'・見た目のみ'},
- {id:'ticket',q:'N',p:4,event:1,name:'撤去保留の半券',ac:33554432,use:slot(33554432)[0]+'・見た目のみ'});
+ {id:'flower',q:'R',p:4.3,event:1,name:'お花の箱',ac:4194304,use:slot(4194304)[0]+'・見た目のみ'},
+ {id:'repair',q:'R',p:4.3,event:1,name:'二階の梁',ac:8388608,use:slot(8388608)[0]+'・見た目のみ'},
+ {id:'mic',q:'N',p:4.5,event:1,name:'音の入ったマイク',ac:16777216,use:slot(16777216)[0]+'・見た目のみ'},
+ {id:'ticket',q:'N',p:4.5,event:1,name:'撤去保留の半券',ac:33554432,use:slot(33554432)[0]+'・見た目のみ'});
 /* ガチャには出ないもの：鈴木で仲間にするキャラと、イベントのミッションのごほうび */
 for(const id of['mingo','pq','nekosuki','eiha'])ITEMS.push({id,q:'SR',p:0,reward:1,ch:chOf(id),name:CH[chOf(id)].name,use:'イベントで仲間になる'});
 ITEMS.push({id:'sfan',ac:1<<26,name:'星の扇',q:'SR',p:0,reward:1,use:'手・見た目のみ'},{id:'ccap',ac:1<<27,name:'制帽のチャーム',q:'SR',p:0,reward:1,use:'頭・見た目のみ'},{id:'eki',ac:EKI,name:'駅長鈴木',q:'SSR',p:0,reward:1,use:'アモーレ鈴木だけの衣装'},{id:'kinf',ac:KINF,name:'金の改札フレーム',q:'SSR',p:0,reward:1,use:'対戦中の顔の枠が金になる'},{id:'m11',map:11,name:'静かな城門',q:'SR',p:0,reward:1,use:'対戦マップ'});
@@ -1667,9 +1667,9 @@ function rwNow(){const w=weekNo();if(bag.rw.w!==w){const first=!bag.rw.w;bag.rw=
 function peaks2(){const l=[],q=rwNow();for(let m=START+STEP;m<=4000&&l.length<5;m+=STEP)if(!q.g.includes(m))l.push(m);return l}
 function peaks0(){const l=[];let next=0;for(let m=START+STEP;m<=4000;m+=STEP){if(bag.got['r'+m])continue;if(m<=bag.peak||next++<3||m%500===0&&!l.some(x=>x>bag.peak&&x%500===0))l.push(m);if(next>=3&&l.some(x=>x>bag.peak&&x%500===0))break}return l}
 const newDay=()=>Math.floor((Date.now()+4*36e5)/864e5); /* 日本時間の朝5時に切りかわる */
-function cleanBag(v){const n=(x,m=1e6)=>Number.isInteger(x)&&x>=0?Math.min(x,m):0,o=v&&typeof v==='object'?v:{},a4=x=>[0,1,2,3].map(i=>n(Array.isArray(x)?x[i]:0,999)),y=o.day||{},g={},w=o.cw||{},cw=x=>{const q={};for(const C of CH){const v=n(x&&x[C.id],9999);if(v)q[C.id]=v}return q};for(const k in o.got||{})if(!/^evt[0-4a]$/.test(k)&&/^[a-z0-9:]{1,12}$/.test(k)&&Object.keys(g).length<200)g[k]=1;const RS=!o.dev&&!g['e2:rs'],EVI=i=>i.event||i.reward;if(RS){for(const k in g)if(/^(e2|evt)/.test(k)||k==='g:ev2'||k.startsWith('x:')&&ITEMS.some(i=>EVI(i)&&k==='x:'+i.id))delete g[k];g['e2:rs']=1}if(!o.dev&&!g['e2:p1']){for(const k in g)if(/^e2:[sh]([1-8]|ex)$/.test(k)||/^e2:m\d+$/.test(k)&&!g['e2:r'+k.slice(4)])delete g[k];g['e2:p1']=1}const RC=!o.dev&&!g['e2:p2'];if(RC)g['e2:p2']=1;for(const C of CH)if(g['cs:'+C.id]||g['co:'+C.id])g['cc:'+C.id]=1; /* 前の形で受け取った分 */
- const dev=+!!o.dev,own=ITEMS.filter(i=>dev||Array.isArray(o.own)&&o.own.includes(i.id)&&!(RS&&EVI(i))&&!(RC&&i.ch!==undefined&&EVI(i))).map(i=>i.id),mask=ITEMS.reduce((m,i)=>i.ac&&own.includes(i.id)?m|i.ac:m,0),q=o.cn||{};
- return{dev,rev:n(o.rev),tk:n(o.tk,9999),fr:n(o.fr,4),own,lt:RS?0:n(o.lt,9999),rw:(w=>({w:n(w.w),p:n(w.p,4000),g:Array.isArray(w.g)?[...new Set(w.g.filter(m=>Number.isInteger(m)&&m>1000&&m<=4000&&m%100===0))].slice(0,30):[]}))(o.rw&&typeof o.rw==='object'?o.rw:{}),song:own.includes(o.song)&&['jack','march'].includes(o.song)?o.song:'',ac:ITEMS.reduce((v,i)=>i.ac&mask&n(o.ac,ACM)?onAc(v,i.ac):v,0),got:g,peak:n(o.peak,4000),cn:{s1:n(q.s1),s2:n(q.s2),s3:n(q.s3),ny:n(q.ny),pull:n(q.pull),pf:n(q.pf),lg:n(q.lg),ek:n(q.ek)},lg:n(o.lg),mw:n(o.mw,4095),cw:{s:cw(w.s),o:cw(w.o)},day:{d:n(y.d),s:a4(y.s),o:a4(y.o),cs:+!!y.cs,co:+!!y.co}}}
+function cleanBag(v){const n=(x,m=1e6)=>Number.isInteger(x)&&x>=0?Math.min(x,m):0,o=v&&typeof v==='object'?v:{},a4=x=>[0,1,2,3].map(i=>n(Array.isArray(x)?x[i]:0,999)),y=o.day||{},g={},w=o.cw||{},cw=x=>{const q={};for(const C of CH){const v=n(x&&x[C.id],9999);if(v)q[C.id]=v}return q};for(const k in o.got||{})if(!/^evt[0-4a]$/.test(k)&&/^[a-z0-9:]{1,12}$/.test(k)&&Object.keys(g).length<200)g[k]=1;const RS=!o.dev&&!g['e2:rs'],EVI=i=>i.event||i.reward;if(RS){for(const k in g)if(/^(e2|evt)/.test(k)||k==='g:ev2'||k.startsWith('x:')&&ITEMS.some(i=>EVI(i)&&k==='x:'+i.id))delete g[k];g['e2:rs']=1}if(!o.dev&&!g['e2:p1']){for(const k in g)if(/^e2:[sh]([1-8]|ex)$/.test(k)||/^e2:m\d+$/.test(k)&&!g['e2:r'+k.slice(4)])delete g[k];g['e2:p1']=1}const RC=!o.dev&&!g['e2:p2'];if(RC)g['e2:p2']=1;const RP=!o.dev&&!g['e2:p3'];if(RP){for(const k in g)if(/^e2:([shqb]([1-8]|ex)|[mrc]\d+)$/.test(k)||k==='g:ev2'||k.startsWith('x:')&&ITEMS.some(i=>EVI(i)&&k==='x:'+i.id))delete g[k];g['e2:p3']=1}for(const C of CH)if(g['cs:'+C.id]||g['co:'+C.id])g['cc:'+C.id]=1; /* 前の形で受け取った分 */
+ const dev=+!!o.dev,own=ITEMS.filter(i=>dev||Array.isArray(o.own)&&o.own.includes(i.id)&&!(RS&&EVI(i))&&!((RP||RC&&i.ch!==undefined)&&EVI(i))).map(i=>i.id),mask=ITEMS.reduce((m,i)=>i.ac&&own.includes(i.id)?m|i.ac:m,0),q=o.cn||{};
+ return{dev,rev:n(o.rev),tk:n(o.tk,9999),fr:n(o.fr,4),own,lt:RS?0:n(o.lt,9999),rw:(w=>({w:n(w.w),p:n(w.p,4000),g:Array.isArray(w.g)?[...new Set(w.g.filter(m=>Number.isInteger(m)&&m>1000&&m<=4000&&m%100===0))].slice(0,30):[]}))(o.rw&&typeof o.rw==='object'?o.rw:{}),song:own.includes(o.song)&&['jack','march'].includes(o.song)?o.song:'',ac:ITEMS.reduce((v,i)=>i.ac&mask&n(o.ac,ACM)?onAc(v,i.ac):v,0),got:g,peak:n(o.peak,4000),cn:{s1:n(q.s1),s2:n(q.s2),s3:n(q.s3),ny:n(q.ny),pull:n(q.pull),pf:n(q.pf),lg:n(q.lg),ek:RP?0:n(q.ek)},lg:n(o.lg),mw:n(o.mw,4095),cw:{s:cw(w.s),o:cw(w.o)},day:{d:n(y.d),s:a4(y.s),o:a4(y.o),cs:+!!y.cs,co:+!!y.co}}}
 try{bag=cleanBag(JSON.parse(localStorage[BAGK]||'{}'))}catch(e){try{if(!localStorage[BAGK+'err'])localStorage[BAGK+'err']=localStorage[BAGK]||''}catch(_){}console.error('bag',e);bag=cleanBag({})}
 const keepBag=()=>{bag.rev++;try{localStorage[BAGK]=JSON.stringify(bag)}catch(e){}badges();later()};
 /* 変わったら少し待ってサーバーにも保存する（中身は save のところ） */
@@ -1757,7 +1757,7 @@ function gacha(){
  $('gtk').innerHTML=`<span>通常 <b>${bag.tk}</b></span><span>限定 <b>${bag.lt}</b></span><span>カケラ <b>${bag.fr}</b>/5</span>`;
  $('gpull').disabled=!stock();label('gpull',event?'限定1枚で引く':'通常1枚で引く');
  $('gpull').hidden=$('gcv').hidden=wardrobe||ex;
- $('shopInfo').innerHTML=event||ex?(activeEvent()?''+EVENT.t+' ・ 限定券はイベントのミッションでもらえます。キャラはどれも1%です。 '+(ex?`<button id="swap" ${bag.tk<2||bag.lt>=9999?'disabled':''}>通常2枚 → 限定1枚に交換</button>`:'<button id="toQuest">イベントへ</button>'):evState()?'イベントは終了しました。':'限定ガチャは、12/28の20時に始まります。'):'';
+ $('shopInfo').innerHTML=event||ex?(activeEvent()?''+EVENT.t+' ・ 限定券はイベントのミッションでもらえます。キャラはどれも0.5%です。 '+(ex?`<button id="swap" ${bag.tk<2||bag.lt>=9999?'disabled':''}>通常2枚 → 限定1枚に交換</button>`:'<button id="toQuest">イベントへ</button>'):evState()?'イベントは終了しました。':'限定ガチャは、12/28の20時に始まります。'):'';
  if(ex&&activeEvent())$('swap').onclick=()=>{if(G.scr!=='gacha'||GA.tab!==3||!activeEvent()||bag.tk<2||bag.lt>=9999)return;bag.tk-=2;bag.lt++;keepBag();sfx.ok();gacha();$('gmsg').textContent='限定券を1枚受け取りました'};
  if(event&&activeEvent())$('toQuest').onclick=()=>quest('s');
  $('glist').nextElementSibling.hidden=wardrobe||ex;
@@ -2509,6 +2509,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['2.11','12/28 20:38','イベントの調整',['イベントのミッション、面の進み具合、イベントで手に入れたキャラと品をリセットしました','イベント記念の限定チケットを、もう一度「プレゼント」から受け取れます。前に受け取った人も受け取れます','イベントガチャのキャラが出る確率を、1人0.5%にしました']],
  ['2.10','12/28 20:30','イベントの難易度を修正',['イベントの難易度を修正しました']],
  ['2.1','12/28 20:06','ガチャの枚数表示',['タイトルの「ガチャ」の数字に、限定チケットの枚数も入るようにしました（イベント中だけ）']],
  ['2.0','12/28 19:57','大型アップデート',['新イベント「いつか、俺が直す。」：12月28日20時から、1月3日23時59分まで。全8面とEX。何人もの敵と、味方といっしょに戦います。タイトルの「イベント」から遊べます','新しいキャラが14人。アモーレ鈴木で面をクリアすると仲間になるキャラもいます','イベント記念に、限定チケットを1人1枚プレゼント。期間中に「プレゼント」から受け取れます','これまでのイベントで手に入れた品と限定チケットは、中身が大きく変わったためリセットしました。通常ガチャの品と通常チケットはそのままです','イベントガチャ（26種）と、イベントのミッション10個を追加。限定券は、通常券2枚とも交換できます','通常ガチャに、セイ卵、栃木、ハルチ、ロビーBGM、アクセサリーを追加','ハルチを選ぶと、専用のBGMが流れます','「着せ替え」をタイトルに追加。頭、胴体、手などの部位ごとに枠があり、押すとその部位の持ち物だけが並びます。「あそびかた」は設定の中に移りました','黒マスクのマスク反射が、押した瞬間から効くようになりました','レート報酬が週ごとになり、毎週もらえるようになりました']],
@@ -2575,7 +2576,7 @@ $('nlist').onclick=e=>{const b=e.target.closest('[data-promo]'),P=b&&PROMOS.find
 $('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('wback').onclick=()=>{sfx.cur();title()};
 /* 古い版のまま遊び続けないように、サイトに置いた ver.json と見くらべる（ビルドのときに NEWS の先頭の番号で作られる） */
 let newer='';const num2=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
-async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.10')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
+async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.11')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
 $('upd').onclick=()=>location.replace(location.pathname+'?v='+newer);
 checkVer();setInterval(()=>{if(!document.hidden&&['title','room','over'].includes(G.scr))checkVer()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('guide').onclick=()=>show('how');$('hback').onclick=()=>show('set');$('m4').onclick=()=>openShop(2);
