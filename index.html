@@ -1667,9 +1667,9 @@ function rwNow(){const w=weekNo();if(bag.rw.w!==w){const first=!bag.rw.w;bag.rw=
 function peaks2(){const l=[],q=rwNow();for(let m=START+STEP;m<=4000&&l.length<5;m+=STEP)if(!q.g.includes(m))l.push(m);return l}
 function peaks0(){const l=[];let next=0;for(let m=START+STEP;m<=4000;m+=STEP){if(bag.got['r'+m])continue;if(m<=bag.peak||next++<3||m%500===0&&!l.some(x=>x>bag.peak&&x%500===0))l.push(m);if(next>=3&&l.some(x=>x>bag.peak&&x%500===0))break}return l}
 const newDay=()=>Math.floor((Date.now()+4*36e5)/864e5); /* 日本時間の朝5時に切りかわる */
-function cleanBag(v){const n=(x,m=1e6)=>Number.isInteger(x)&&x>=0?Math.min(x,m):0,o=v&&typeof v==='object'?v:{},a4=x=>[0,1,2,3].map(i=>n(Array.isArray(x)?x[i]:0,999)),y=o.day||{},g={},w=o.cw||{},cw=x=>{const q={};for(const C of CH){const v=n(x&&x[C.id],9999);if(v)q[C.id]=v}return q};for(const k in o.got||{})if(!/^evt[0-4a]$/.test(k)&&/^[a-z0-9:]{1,12}$/.test(k)&&Object.keys(g).length<200)g[k]=1;const RS=!o.dev&&!g['e2:rs'],EVI=i=>i.event||i.reward;if(RS){for(const k in g)if(/^(e2|evt)/.test(k)||k==='g:ev2'||k.startsWith('x:')&&ITEMS.some(i=>EVI(i)&&k==='x:'+i.id))delete g[k];g['e2:rs']=1}if(!o.dev&&!g['e2:p1']){for(const k in g)if(/^e2:[sh]([1-8]|ex)$/.test(k)||/^e2:m\d+$/.test(k)&&!g['e2:r'+k.slice(4)])delete g[k];g['e2:p1']=1}for(const C of CH)if(g['cs:'+C.id]||g['co:'+C.id])g['cc:'+C.id]=1; /* 前の形で受け取った分 */
- const dev=+!!o.dev,own=ITEMS.filter(i=>dev||Array.isArray(o.own)&&o.own.includes(i.id)&&!(RS&&EVI(i))).map(i=>i.id),mask=ITEMS.reduce((m,i)=>i.ac&&own.includes(i.id)?m|i.ac:m,0),q=o.cn||{};
- return{dev,rev:n(o.rev),tk:n(o.tk,9999),fr:n(o.fr,4),own,lt:RS?0:n(o.lt,9999),rw:(w=>({w:n(w.w),p:n(w.p,4000),g:Array.isArray(w.g)?[...new Set(w.g.filter(m=>Number.isInteger(m)&&m>1000&&m<=4000&&m%100===0))].slice(0,30):[]}))(o.rw&&typeof o.rw==='object'?o.rw:{}),song:own.includes(o.song)&&['jack','march'].includes(o.song)?o.song:'',ac:ITEMS.reduce((v,i)=>i.ac&mask&n(o.ac,ACM)?onAc(v,i.ac):v,0),got:g,peak:n(o.peak,4000),cn:{s1:n(q.s1),s2:n(q.s2),s3:n(q.s3),ny:n(q.ny),pull:n(q.pull),pf:n(q.pf),lg:n(q.lg)},lg:n(o.lg),mw:n(o.mw,4095),cw:{s:cw(w.s),o:cw(w.o)},day:{d:n(y.d),s:a4(y.s),o:a4(y.o),cs:+!!y.cs,co:+!!y.co}}}
+function cleanBag(v){const n=(x,m=1e6)=>Number.isInteger(x)&&x>=0?Math.min(x,m):0,o=v&&typeof v==='object'?v:{},a4=x=>[0,1,2,3].map(i=>n(Array.isArray(x)?x[i]:0,999)),y=o.day||{},g={},w=o.cw||{},cw=x=>{const q={};for(const C of CH){const v=n(x&&x[C.id],9999);if(v)q[C.id]=v}return q};for(const k in o.got||{})if(!/^evt[0-4a]$/.test(k)&&/^[a-z0-9:]{1,12}$/.test(k)&&Object.keys(g).length<200)g[k]=1;const RS=!o.dev&&!g['e2:rs'],EVI=i=>i.event||i.reward;if(RS){for(const k in g)if(/^(e2|evt)/.test(k)||k==='g:ev2'||k.startsWith('x:')&&ITEMS.some(i=>EVI(i)&&k==='x:'+i.id))delete g[k];g['e2:rs']=1}if(!o.dev&&!g['e2:p1']){for(const k in g)if(/^e2:[sh]([1-8]|ex)$/.test(k)||/^e2:m\d+$/.test(k)&&!g['e2:r'+k.slice(4)])delete g[k];g['e2:p1']=1}const RC=!o.dev&&!g['e2:p2'];if(RC)g['e2:p2']=1;for(const C of CH)if(g['cs:'+C.id]||g['co:'+C.id])g['cc:'+C.id]=1; /* 前の形で受け取った分 */
+ const dev=+!!o.dev,own=ITEMS.filter(i=>dev||Array.isArray(o.own)&&o.own.includes(i.id)&&!(RS&&EVI(i))&&!(RC&&i.ch!==undefined&&EVI(i))).map(i=>i.id),mask=ITEMS.reduce((m,i)=>i.ac&&own.includes(i.id)?m|i.ac:m,0),q=o.cn||{};
+ return{dev,rev:n(o.rev),tk:n(o.tk,9999),fr:n(o.fr,4),own,lt:RS?0:n(o.lt,9999),rw:(w=>({w:n(w.w),p:n(w.p,4000),g:Array.isArray(w.g)?[...new Set(w.g.filter(m=>Number.isInteger(m)&&m>1000&&m<=4000&&m%100===0))].slice(0,30):[]}))(o.rw&&typeof o.rw==='object'?o.rw:{}),song:own.includes(o.song)&&['jack','march'].includes(o.song)?o.song:'',ac:ITEMS.reduce((v,i)=>i.ac&mask&n(o.ac,ACM)?onAc(v,i.ac):v,0),got:g,peak:n(o.peak,4000),cn:{s1:n(q.s1),s2:n(q.s2),s3:n(q.s3),ny:n(q.ny),pull:n(q.pull),pf:n(q.pf),lg:n(q.lg),ek:n(q.ek)},lg:n(o.lg),mw:n(o.mw,4095),cw:{s:cw(w.s),o:cw(w.o)},day:{d:n(y.d),s:a4(y.s),o:a4(y.o),cs:+!!y.cs,co:+!!y.co}}}
 try{bag=cleanBag(JSON.parse(localStorage[BAGK]||'{}'))}catch(e){try{if(!localStorage[BAGK+'err'])localStorage[BAGK+'err']=localStorage[BAGK]||''}catch(_){}console.error('bag',e);bag=cleanBag({})}
 const keepBag=()=>{bag.rev++;try{localStorage[BAGK]=JSON.stringify(bag)}catch(e){}badges();later()};
 /* 変わったら少し待ってサーバーにも保存する（中身は save のところ） */
@@ -2173,9 +2173,9 @@ const MOB={
  chip:{n:'欠けブロック',hp:16,sp:2.1,d:4,pre:24,h:52},gate:{n:'鍵番',hp:24,sp:1.6,d:5,pre:30,h:86},box:{n:'迷子の資材',hp:18,sp:1.8,d:5,pre:30,h:50},
  tag:{n:'書き換え札',hp:14,sp:2.3,d:3,pre:26,h:70},spark:{n:'赤い落とし物',hp:12,sp:2.3,d:6,pre:54,h:40},film:{n:'切り残し',hp:20,sp:2.6,d:4,pre:28,h:76},
  roller:{n:'空の保線車',hp:58,sp:0,d:6,pre:46,h:104,hard:1,big:1},lock:{n:'二重錠',hp:82,sp:1.5,d:7,pre:38,h:120,hard:1,big:1}};
-const BOSS={mingo:[102,.65,.84],pq:[84,.75,.7],mac:[150,1.25,.95],rodo:[152,1.5,.95],yokan:[150,1.7,.95],hanabi:[162,1.9,.95],peak:[170,2.15,.95],one:[158,1.85,.58]}; /* 体力、賢さ、攻撃の倍率 */
+const BOSS={mingo:[112,.75,.84],pq:[92,.9,.72],mac:[170,1.35,.9],rodo:[190,1.6,.9],yokan:[230,1.9,.86],hanabi:[320,2.25,.78],peak:[380,2.5,.74],one:[400,2.3,.47]}; /* 体力、賢さ、攻撃の倍率 */
 /* 面が進むほど敵を強く。hp 体力、am 攻撃、sp 動く速さ、pre 予告の長さ、gap 次の攻撃までの間 */
-const PW=n=>{const i=n===8?3.6:Math.min(n,5.7);return{hp:1.04+.1*i,am:.88+.07*i,sp:1+.035*i,pre:1-.035*i,gap:1-.075*i}};
+const PWT=[[1.05,.9,0],[1.2,.95,1],[1.35,1.02,2],[1.5,1.08,3],[1.75,1.1,4],[2.3,1.12,5],[2.7,1.1,5.4],[2.8,.95,5.4],[2.7,1.02,4.8]],PW=n=>{const[hp,am,i]=PWT[n];return{hp,am,sp:1+.035*i,pre:1-.035*i,gap:1-.075*i}};
 const STG=[
  {n:'声、入ってる？',bg:'metro_broken',w:['Rchip Rchip','Ltag Rchip','Rroller','Rmingo'],cameo:1},
  {n:'鍵は中にある',bg:'jail',al:['gojo',2],w:['Rgate Lchip','Ltag Rgate Rpq','Rgate* Lchip','Rlock']},
@@ -2192,7 +2192,7 @@ const E={foes:[],al:null,q:[],say:null,ph:'',t:0,ox:0,
  all(){return[...(E.al?[E.al]:[]),...E.foes,G.f[0]]},
  shield(s,o){const a=E.al;if(!a||!(a.sh>0)||o!==G.f[0]||SHOT[s.k].sup||Math.abs(a.x-o.x)>200)return false;burst(s.x,s.y,10,['#8fd0ff','#fff'],6);word(s.x,s.y-18,'通行止め','#a8dcff',19);sfx.guard();return true}};
 function evStart(i){
- const d=STG[i],ch=G.pick[0],r=d.ex?-1:1;E.i=i;E.d=d;E.dir=r;E.wi=-1;E.foes=[];E.al=null;E.q=[];E.say=null;E.t=0;E.ph='card';E.ox=d.ex?2200:0;E.mid=false;E.broke=0;E.quaked=false;E.bg=d.bg;E.ban=null;E.sign=null;E.signs=0;E.kc=0;E.train=0;$('toast').hidden=true;
+ const d=STG[i],ch=G.pick[0],r=d.ex?-1:1;E.i=i;E.d=d;E.dir=r;E.wi=-1;E.foes=[];E.al=null;E.q=[];E.say=null;E.t=0;E.ph='card';E.ox=d.ex?2200:0;E.mid=false;E.broke=0;E.quaked=false;E.bg=d.bg;E.ban=null;E.sign=null;E.signs=0;E.kc=0;E.clock=0;E.usedX=0;E.train=0;$('toast').hidden=true;
  G.mode='ev';G.map=0;G.round=1;G.paused=false;setup(ch,0);G.ph='fight';G.time=60;const p=G.f[0];p.x=d.ex?W-190:190;p.face=r;p.ac=bag.ac;p.win=0;p.sd=0;p.ga=0;E.dm=G.f[1];E.dm.ghost=1;E.dm.ac=0;E.cx=p.x;G.cam=d.ex?W-G.VW:0;
  if(d.al&&d.al[1]===0)evAlly(d.al[0],p.x-74);bgOf(d.bg);if(d.after)bgOf(d.after);show('fight')}
 function evAlly(id,x){const ch=chOf(id),a=fighter(ch,x,1);a.sd=0;a.hp=a.mx=a.show=id==='gojo'?64:70;a.am=.38;a.dm=1;a.ally=1;a.alt=G.pick[0]===ch;a.sp=360;a.ac=0;E.al=a}
@@ -2249,6 +2249,7 @@ function evStep(){
  if(E.ban&&++E.ban.t>110)E.ban=null;
  if(E.ph==='card'){if(E.t===16)sfx.bell();if(E.t>96){E.ph='talk0';evTalk(T9('a'),()=>evWave(0))}return}
  for(const f of[p,E.al])if(f&&f.iv>0)f.iv--;
+ E.clock++;if(p.act&&p.act.k==='x')E.usedX=1;
  /* 進む */
  if(E.ph==='scroll'){const s=E.dir*733/64;if(E.t<=64){E.ox+=s;for(const f of[p,...(E.al?[E.al]:[])]){f.x-=s*.86;f.face=E.dir;f.vx=E.dir*4;f.walk+=.3;f.act=null}p.x=clamp(p.x,60,W-60);E.cx-=s;G.cam-=s}else{p.vx=0;if(E.al)E.al.x=clamp(E.al.x,60,W-60);evWave(E.wi+1)}return}
  /* 出現 */
@@ -2291,16 +2292,24 @@ const EM=[
  {id:4,g:1,t:'眼鏡はふたつ',c:'第5面で、分身を1体もこわさずにヨーカンを倒す',s:4,r:'称号「見る目あり」'},{id:5,g:1,t:'迷子はこちら',c:'第6面を、味方のミンゴが倒れずにクリアする',s:5,r:'アクセサリー「星の扇」',it:'sfan'},{id:6,t:'始発、通します',c:'第8面をクリアする',s:7,tk:1},
  {id:7,g:2,t:'揺れる倉庫',c:'アモーレ鈴木の「人工地震」をマクドに当てて、第3面をクリアする',s:2,r:'アクセサリー「制帽のチャーム」',it:'ccap'},{id:8,g:2,t:'いつかの約束',c:'アモーレ鈴木で、本編の全8面をクリアする',s:7,r:'衣装「駅長鈴木」と後日談',it:'eki',n:8,v:()=>[0,1,2,3,4,5,6,7].filter(heroDone).length},
  {id:9,g:1,t:'逆の窓から',c:'ミンゴ、ネコスキ、ロードーのだれかで、第4面をクリアする',s:3,r:'マップ「静かな城門」',it:'m11'},{id:10,g:1,t:'無人回送',c:'EXをクリアする',s:8,r:'「金の改札フレーム」',it:'kinf'}];
-const EG=['初めてのクリア','特別な挑戦','アモーレ鈴木で挑戦'],emDone=m=>!!bag.got['e2:m'+m.id],emGot=m=>!!bag.got['e2:r'+m.id],emReady=()=>EM.filter(m=>emDone(m)&&!emGot(m));
-const PAL=[['mingo',[0],'第1面をクリア'],['pq',[1],'第2面をクリア'],['nekosuki',[5],'第6面をクリア'],['eiha',[0,1,2,3,4,5,6,7],'本編の全8面をクリア']];
+EM.push({id:11,g:1,t:'早足の保線',c:'第3面を75秒以内にクリアする（会話の時間は入りません）',s:2,tk:1},{id:12,g:1,t:'札に頼らない',c:'第2面を、必殺技を使わずにクリアする',s:1,tk:1},
+ {id:16,g:1,t:'湖まで見送り',c:'第7面を、味方のゴジョーが倒れずにクリアする',s:6,tk:2},{id:17,g:1,t:'十秒の余裕',c:'第8面を、体力を半分以上残してクリアする',s:7,tk:3},{id:18,g:2,t:'ひとり保線',c:'アモーレ鈴木で、EXをクリアする',s:8,tk:3},
+ {id:13,g:3,t:'余裕の見まわり',c:'体力を4分の3以上残して、4つの面をクリアする',s:0,tk:2,n:4,v:()=>Math.min(4,bestN())},{id:14,g:3,t:'百体の撤去',c:'イベントで、敵を合計100体倒す（負けても数えます）',s:0,tk:2,n:100,v:()=>Math.min(100,bag.cn.ek)},{id:15,g:3,t:'いろんな保線員',c:'5人のちがうキャラで、どれかの面をクリアする',s:0,tk:2,n:5,v:()=>Math.min(5,Object.keys(bag.got).filter(k=>/^e2:c\d+$/.test(k)).length)});
+/* 体力の線：4分の3以上でクリアした印。q は鈴木、b はどのキャラでも */
+const LINE=75,lineDone=i=>!!bag.got['e2:q'+EK(i)],bestN=()=>[0,1,2,3,4,5,6,7].filter(i=>bag.got['e2:b'+EK(i)]).length,lineN=()=>[0,1,2,3,4,5,6,7].filter(lineDone).length;
+const EG=['初めてのクリア','特別な挑戦','アモーレ鈴木で挑戦','こつこつ'],emDone=m=>!!bag.got['e2:m'+m.id],emGot=m=>!!bag.got['e2:r'+m.id],emReady=()=>EM.filter(m=>emDone(m)&&!emGot(m));
+const PAL=[['mingo',[0],'第1面を、体力を4分の3以上残してクリア'],['pq',[1],'第2面を、体力を4分の3以上残してクリア'],['nekosuki',[5],'第6面を、体力を4分の3以上残してクリア'],['eiha',[0,1,2,3,4,5,6,7],'本編の全8面をクリア。そのうち4つは、体力を4分の3以上残す']],palOK=([,l])=>l.length>1?l.every(heroDone)&&lineN()>=4:lineDone(l[0]);
+/* 次に行くとよい面と、その面で線が要るか */
+const palNext=([,l])=>l.length>1?l.find(k=>!heroDone(k))??l.find(k=>!lineDone(k))??0:l[0],palHere=i=>G.f[0].ch===0&&PAL.find(P=>!bag.own.includes(P[0])&&P[1].includes(i)&&!lineDone(i)&&(P[1].length===1||lineN()<4));
 function evWin(){
- const i=E.i,hero=G.f[0].ch===0,g=bag.got,id=CH[G.f[0].ch].id,al=E.al&&!E.al.down,out=[];if(!g['e2:s'+EK(i)])out.push('はじめてのクリア！');g['e2:s'+EK(i)]=1;if(hero)g['e2:h'+EK(i)]=1;
- const hit={1:i===0,2:i===2&&al,3:i===3,4:i===4&&!E.broke,5:i===5&&al,6:i===7,7:i===2&&hero&&E.quaked,8:EM[7].v()>=8,9:i===3&&['mingo','nekosuki','rodo'].includes(id),10:i===8};
- for(const m of EM)if(hit[m.id]&&!emDone(m)){g['e2:m'+m.id]=1;out.push(`ミッション達成「${m.t}」`)}
- for(const[p,l]of PAL)if(l.every(heroDone)&&!bag.own.includes(p)){bag.own.push(p);delete g['x:'+p];out.push(`${CH[chOf(p)].name}が仲間になった！`)}
+ const i=E.i,hero=G.f[0].ch===0,g=bag.got,id=CH[G.f[0].ch].id,al=E.al&&!E.al.down,out=[];if(!g['e2:s'+EK(i)])out.push('はじめてのクリア！');g['e2:s'+EK(i)]=1;if(hero)g['e2:h'+EK(i)]=1;const hp=G.f[0].hp,pl=palHere(i);if(i<8&&hp>=LINE){g['e2:b'+EK(i)]=1;if(hero)g['e2:q'+EK(i)]=1}g['e2:c'+G.f[0].ch]=1;
+ const hit={1:i===0,2:i===2&&al,3:i===3,4:i===4&&!E.broke,5:i===5&&al,6:i===7,7:i===2&&hero&&E.quaked,8:EM[7].v()>=8,9:i===3&&['mingo','nekosuki','rodo'].includes(id),10:i===8,11:i===2&&E.clock<=75*60,12:i===1&&!E.usedX,16:i===6&&al,17:i===7&&hp>=50,18:i===8&&hero};
+ for(const m of EM)if((hit[m.id]||m.g===3&&m.v()>=m.n)&&!emDone(m)){g['e2:m'+m.id]=1;out.push(`ミッション達成「${m.t}」`)}
+ for(const P of PAL){const p=P[0];if(palOK(P)&&!bag.own.includes(p)){bag.own.push(p);delete g['x:'+p];out.push(`${CH[chOf(p)].name}が仲間になった！`)}}
+ if(pl&&hp<LINE&&pl[1].length===1)out.push(`${CH[chOf(pl[0])].name}は、体力を4分の3以上残してクリアすると仲間になる（今回は${Math.floor(hp)}%）`);
  keepBag();return out}
 function evOver(win){
- G.ph='end';E.ban=null;const out=win?evWin():[];$('res').textContent=win?'CLEAR！':'失敗…';$('tip').textContent=win?(out.length?out.join('\n')+(emReady().length?'\nごほうびは、イベントの「ミッション」で受け取れます':''):SF(E.i)+'「'+E.d.n+'」をクリアしました'):'この面のはじめから、もう一度挑戦できます';
+ G.ph='end';E.ban=null;bag.cn.ek=Math.min(1e6,(bag.cn.ek||0)+E.kc);const out=win?evWin():[];if(!win){const m=EM.find(m=>m.id===14);if(!emDone(m)&&m.v()>=m.n)bag.got['e2:m14']=1;keepBag()}$('res').textContent=win?'CLEAR！':'失敗…';$('tip').textContent=win?(out.length?out.slice(0,4).join('\n')+(emReady().length?'\nごほうびは、イベントの「ミッション」で受け取れます':''):SF(E.i)+'「'+E.d.n+'」をクリアしました'):'この面のはじめから、もう一度挑戦できます';
  if(win)sfx.fan();$('again').hidden=$('resel').hidden=false;const nx=win&&E.i<8&&openS(E.i+1);E.nx=nx;label('again',nx?'次の面へ':'もう一度');label('resel','キャラ変更');label('back','イベントへ');show('over')}
 /* ---------- 描く ---------- */
 function evScene(gy){
@@ -2329,6 +2338,8 @@ const miniBar=(x,y,k,col,w=60)=>{box(x-w/2,y,w,7,'#3a1611',2);c.fillStyle=col;c.
 function evHud(){
  const{VW,VH}=G,p=G.f[0],R=VW-14-G.sr,x0=VW/2+34,w=R-x0,b=E.foes.find(m=>!m.down&&(m.boss||m.M?.big));
  c.save();if(coarse)c.translate(0,G.safe);hud(p,false);
+ if(!E.d.ex){const bw=VW/2-88-G.sl,X=58+G.sl+bw*(1-LINE/100),ok=p.hp>=LINE,P=palHere(E.i);c.lineCap='butt';c.strokeStyle=INK;c.lineWidth=7;c.beginPath();c.moveTo(X,10);c.lineTo(X,42);c.stroke();c.strokeStyle=ok?'#5dff8a':'#d0b8b0';c.lineWidth=3.5;c.beginPath();c.moveTo(X,12);c.lineTo(X,40);c.stroke();
+  if(P){c.font=`400 15px ${F}`;const nx=Math.max(X+8,70+G.sl+Math.min(bw-46,c.measureText(pshow(0)).width));txt(P[1].length>1?ok?'線より多く残してクリアしよう':'線より少なくなった':ok?`線より多く残すと、${CH[chOf(P[0])].name}が仲間に`:'このままだと仲間にならない',nx,52,12.5,ok?'#8dffac':'#e0c8c0','left',4)}}
  if(b){txt(b.name,R,46,16,'#fffaf0','right',5);plate(x0-6,12,w,18,'#5b1a12');const q=k=>w*clamp(k,0,1);c.fillStyle='#fff';c.fillRect(x0+w-q(b.show/b.mx)-6,14,q(b.show/b.mx),13);c.fillStyle=grad(12,30,'#ff8a5a','#d92e1c');c.fillRect(x0+w-q(b.hp/b.mx)-6,14,q(b.hp/b.mx),13)}
  else txt(`のこり ${E.foes.filter(m=>!m.down&&!m.flee).length+E.q.length}`,R,30,17,'#fffaf0','right',5);
  if(E.wi>=0){const n=SN(E.i);txt(n,VW/2,22,19,'#ffd24a','center',6);for(let i=0;i<4;i++)path(i<E.wi?'#6fdc7c':i===E.wi?G.frame%30<18?'#ffd24a':'#fff6c8':'#3a1611',2.5,()=>c.arc(VW/2-24+i*16,38,5.5,0,7))}
@@ -2348,8 +2359,8 @@ function qDraw(){
  icons();const on=activeEvent(),n=emReady().length;$('qtk').innerHTML=`限定券 <b>${bag.lt}</b>枚`;$('qtabs').innerHTML=[['s','ステージ'],['m','ミッション'],['p','仲間']].map(([k,t])=>`<button data-q="${k}" class="${k===qtab?'on':''}">${t}${k==='m'&&n?`<i>${n}</i>`:''}</button>`).join('');
  let h=TRIAL?'<button id="qtry">試遊用：全キャラ・全アイテムとチケットをもらう</button>':'';h+=`<p class="qn"><b>開催期間　${EVENT.t}</b>　${['まもなく始まります。始まるまでお待ちください。','','イベントは終了しました。達成したミッションのごほうびは、受け取れます。'][evState()]}</p>`;
  if(qtab==='s'){h+=`<p class="qn">1面は4ウェーブ。HPと必殺ゲージは次のウェーブへ持ちこします。どのキャラでも遊べます${EM.some(m=>m.g===2&&!emDone(m))?'が、アモーレ鈴木だけのごほうびもあります':''}。</p>`+STG.map((d,i)=>{const o=on&&openS(i),bs=d.w[3].slice(1).replace('*','');return`<article class="${o?'':'lk'}" style="--pic:url(art/${d.bg}.webp)"><em>${i===8?'EX':'第'+(i+1)+'面'}</em><strong>${d.n}</strong><p>${d.ex?'選んだ1人だけで挑戦。回復も味方もなし':`ボス：${BOSS[bs]?CH[chOf(bs)].name:MOB[bs].n}${d.al?`　味方：${CH[chOf(d.al[0])].name}`:''}`}</p><div>${done(i)?'<b class="ok">クリア済み</b>':''}${heroDone(i)&&i<8?'<b class="hr">鈴木</b>':''}<button data-s="${i}" ${o?'':'disabled'}>${o?'挑戦する':i===8?'全8面クリアで解放':'前の面をクリア'}</button></div></article>`}).join('')}
- if(qtab==='m')h+=(n>1?`<button id="qall">まとめて受け取る（${n}）</button>`:'')+[0,1,2].map(g=>`<h3>${EG[g]}</h3>`+EM.filter(m=>(m.g|0)===g).map(m=>{const d=emDone(m),r=emGot(m),v=m.v?m.v():+d,N=m.n||1;return`<section class="${r?'got':d?'rd':''}"><div><strong>${m.t}</strong><p>${m.c}</p><p class="rw">ごほうび：${m.tk?`限定券 ${m.tk}枚`:m.r}</p>${N>1&&!d?`<p class="pg">${v} / ${N}</p>`:''}</div>${r?'<b class="ok">受取済み</b>':d?`<button data-m="${m.id}">受け取る</button>`:`<button class="sub" data-s="${m.s}" ${on&&openS(m.s)?'':'disabled'}>${SF(m.s)}へ</button>`}</section>`}).join('')).join('')+(emGot(EM[7])?'<button id="qep">後日談「忘れ物」を読む</button>':'');
- if(qtab==='p')h+='<p class="qn">アモーレ鈴木で条件を満たすと、仲間になって自分で操作できるようになります。物語は、ほかのキャラでも進められます。</p>'+PAL.map(([id,l,t])=>{const i=chOf(id),o=bag.own.includes(id),v=l.filter(heroDone).length;return`<section class="${o?'got':''}"><img alt="" src="${faceURL[i]}"><div><strong>${CH[i].name}</strong><p>鈴木で${t}</p><p class="rw">${CH[i].s.name}／${CH[i].x.name}</p>${l.length>1&&!o?`<p class="pg">${v} / ${l.length}</p>`:''}</div>${o?'<b class="ok">仲間</b>':`<button class="sub" data-s="${l.find(k=>!heroDone(k))??0}" ${on&&openS(l.find(k=>!heroDone(k))??0)?'':'disabled'}>${SF(l.find(k=>!heroDone(k))??0)}へ</button>`}</section>`}).join('');
+ if(qtab==='m')h+=(n>1?`<button id="qall">まとめて受け取る（${n}）</button>`:'')+[0,1,2,3].map(g=>`<h3>${EG[g]}</h3>`+EM.filter(m=>(m.g|0)===g).map(m=>{const d=emDone(m),r=emGot(m),v=m.v?m.v():+d,N=m.n||1;return`<section class="${r?'got':d?'rd':''}"><div><strong>${m.t}</strong><p>${m.c}</p><p class="rw">ごほうび：${m.tk?`限定券 ${m.tk}枚`:m.r}</p>${N>1&&!d?`<p class="pg">${v} / ${N}</p>`:''}</div>${r?'<b class="ok">受取済み</b>':d?`<button data-m="${m.id}">受け取る</button>`:`<button class="sub" data-s="${m.s}" ${on&&openS(m.s)?'':'disabled'}>${SF(m.s)}へ</button>`}</section>`}).join('')).join('')+(emGot(EM[7])?'<button id="qep">後日談「忘れ物」を読む</button>':'');
+ if(qtab==='p')h+='<p class="qn">アモーレ鈴木で条件を満たすと、仲間になって自分で操作できるようになります。体力ゲージの線が、4分の3の目印です。</p>'+PAL.map(P=>{const[id,l,t]=P,i=chOf(id),o=bag.own.includes(id),k=palNext(P);return`<section class="${o?'got':''}"><img alt="" src="${faceURL[i]}"><div><strong>${CH[i].name}</strong><p>鈴木で、${t}</p><p class="rw">${CH[i].s.name}／${CH[i].x.name}</p>${l.length>1&&!o?`<p class="pg">クリア ${l.filter(heroDone).length} / 8　4分の3以上 ${Math.min(4,lineN())} / 4</p>`:''}</div>${o?'<b class="ok">仲間</b>':`<button class="sub" data-s="${k}" ${on&&openS(k)?'':'disabled'}>${SF(k)}へ</button>`}</section>`}).join('');
  $('chapters').innerHTML=h}
 function emTake(l){let tk=0,nm=[];for(const m of l){if(!emDone(m)||emGot(m))continue;bag.got['e2:r'+m.id]=1;if(m.tk)tk+=m.tk;if(m.it&&!bag.own.includes(m.it)){bag.own.push(m.it);delete bag.got['x:'+m.it]}if(m.r)nm.push(m.r)}bag.lt=Math.min(9999,bag.lt+tk);keepBag();sfx.sup();toast([tk?`限定券 +${tk}枚`:'',...nm].filter(Boolean).join('、')+' を受け取りました！'+(nm.length?'（着せ替えやマップ選びで使えます）':''),4500);qDraw()}
 $('qtabs').onclick=e=>{const b=e.target.closest('[data-q]');if(b){sfx.cur();qtab=b.dataset.q;qDraw();$('quest').scrollTop=0}};
@@ -2498,6 +2509,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['2.10','12/28 20:30','イベントの難易度を修正',['イベントの難易度を修正しました']],
  ['2.1','12/28 20:06','ガチャの枚数表示',['タイトルの「ガチャ」の数字に、限定チケットの枚数も入るようにしました（イベント中だけ）']],
  ['2.0','12/28 19:57','大型アップデート',['新イベント「いつか、俺が直す。」：12月28日20時から、1月3日23時59分まで。全8面とEX。何人もの敵と、味方といっしょに戦います。タイトルの「イベント」から遊べます','新しいキャラが14人。アモーレ鈴木で面をクリアすると仲間になるキャラもいます','イベント記念に、限定チケットを1人1枚プレゼント。期間中に「プレゼント」から受け取れます','これまでのイベントで手に入れた品と限定チケットは、中身が大きく変わったためリセットしました。通常ガチャの品と通常チケットはそのままです','イベントガチャ（26種）と、イベントのミッション10個を追加。限定券は、通常券2枚とも交換できます','通常ガチャに、セイ卵、栃木、ハルチ、ロビーBGM、アクセサリーを追加','ハルチを選ぶと、専用のBGMが流れます','「着せ替え」をタイトルに追加。頭、胴体、手などの部位ごとに枠があり、押すとその部位の持ち物だけが並びます。「あそびかた」は設定の中に移りました','黒マスクのマスク反射が、押した瞬間から効くようになりました','レート報酬が週ごとになり、毎週もらえるようになりました']],
  ['1.56','12/27 18:06','黒マスクを強化',['パンチの威力を上げ、パンチとキックが少し遠くまで届くようになりました','マスク反射を早く再使用できるようにし、お清めのHP回復量を8から12に増やしました']],
@@ -2563,7 +2575,7 @@ $('nlist').onclick=e=>{const b=e.target.closest('[data-promo]'),P=b&&PROMOS.find
 $('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('wback').onclick=()=>{sfx.cur();title()};
 /* 古い版のまま遊び続けないように、サイトに置いた ver.json と見くらべる（ビルドのときに NEWS の先頭の番号で作られる） */
 let newer='';const num2=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
-async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.3')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
+async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.10')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
 $('upd').onclick=()=>location.replace(location.pathname+'?v='+newer);
 checkVer();setInterval(()=>{if(!document.hidden&&['title','room','over'].includes(G.scr))checkVer()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('guide').onclick=()=>show('how');$('hback').onclick=()=>show('set');$('m4').onclick=()=>openShop(2);
