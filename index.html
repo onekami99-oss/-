@@ -2368,22 +2368,22 @@ function evPower(m){
  const K=PWK(m),p=G.f[0],PN=E.d.ex?PWNX:PWN[E.i];if(!K||!(m.boss||m.mob==='lock')||m.down||m.enter||E.ph!=='wave'||p.down)return;
  if(!m.rage&&m.hp<m.mx*.5){m.rage=1;if(m.lv)m.lv=Math.min(3,m.lv+.25);m.am*=1.06;m.pw=70;word(m.x,m.y-190,'本気！','#ff5a4a',40);sfx.roar();burst(m.x,m.y-80,26,['#ff5a4a','#ffd24a','#fff'],9);if(!calm)G.shake=10}
  m.pw=(m.pw??K.gap*.55)-(m.rage?1.45:1);if(m.pw>0||m.stun>0||m.ice>0||m.act&&m.act.k==='x')return;m.pw=K.gap*rnd(.85,1.15);
- const k=K.l[(m.pn=(m.pn??-1)+1)%K.l.length],q=Math.max(36,58-E.i*2.6)*(m.rage?.88:1)|0;
+ const k=K.l[(m.pn=(m.pn??-1)+1)%K.l.length],ex=E.d.ex,q=(ex?50:Math.max(36,58-E.i*2.6))*(m.rage?ex?.92:.88:1)|0;
  if(k==='smn'&&((m.sm||0)>=3||E.foes.filter(o=>!o.down).length>=3)){m.pw=60;return}
  if(k==='heal'&&((m.hn||0)>=2||m.hp>m.mx*.75)){m.pw=30;return}if(k==='heal')m.hn=(m.hn||0)+1;
  word(m.x,m.y-175,PN[k],PWC[E.i],25);sfx.sure?.();m.cast=36;if(m.rage&&E.i>3&&!m.cmb){m.cmb=1;m.pw=52}else m.cmb=0;
  if(k==='pil1'){pil(m,p.x,q)}
  else if(k==='pil3'){const s=dice(2)?1:-1;pil(m,p.x,q);pil(m,p.x+s*125,q+16);pil(m,p.x-s*125,q+32)}
- else if(k==='bomb'){for(let i=0;i<4;i++)E.hz.push({k:'pil',m,x:p.x,t:-i*24,pre:q,w:50,aim:1})}
- else if(k==='fan'){const s=p.x<W/2?1:-1,x=clamp(p.x-s*230,60,W-60);for(let i=0;i<6;i++)E.hz.push({k:'pil',m,x:clamp(x+s*i*92,50,W-50),t:-i*11,pre:q,w:44})}
+ else if(k==='bomb'){for(let i=0;i<(ex?3:4);i++)E.hz.push({k:'pil',m,x:p.x,t:-i*(ex?32:24),pre:q,w:ex?42:50,aim:1})}
+ else if(k==='fan'){const s=p.x<W/2?1:-1,x=clamp(p.x-s*230,60,W-60);for(let i=0;i<(ex?5:6);i++)E.hz.push({k:'pil',m,x:clamp(x+s*i*(ex?104:92),50,W-50),t:-i*(ex?14:11),pre:q,w:ex?38:44})}
  else if(k==='wave'){const s=Math.sign(p.x-m.x)||1;E.hz.push({k:'wav',m,x:m.x+s*30,v:s*6.4,t:-24})}
  else if(k==='wave2'){for(const s of[-1,1]){E.hz.push({k:'wav',m,x:m.x+s*30,v:s*6.8,t:-24});if(m.rage)E.hz.push({k:'wav',m,x:m.x+s*30,v:s*6.8,t:-70})}}
- else if(k==='rain'){for(let i=0;i<9;i++)E.hz.push({k:'pil',m,x:i%3===0?p.x:rnd(60,W-60),t:-i*17,pre:q,w:38,aim:i%3===0?1:0})}
+ else if(k==='rain'){for(let i=0;i<(ex?6:9);i++)E.hz.push({k:'pil',m,x:i%3===0?p.x:rnd(60,W-60),t:-i*(ex?23:17),pre:q,w:ex?33:38,aim:i%3===0?1:0})}
  else if(k==='warp')m.wp=38;
  else if(k==='dark')E.dkt=330;
  else if(k==='pull')m.pull=105;
  else if(k==='slowf'){timeField(p,150)}
- else if(k==='frz'){pil(m,p.x,q+8,70);E.hz.at(-1).frz=1}
+ else if(k==='frz'){pil(m,p.x,q+8,58);E.hz.at(-1).frz=1}
  else if(k==='heal'){m.heal=130;m.hl0=m.hp}
  else if(k==='shd'){m.shd=m.shm=26+E.i*3;m.sht=600}
  else if(k==='smn'){m.sm=(m.sm||0)+1;evSpawn({side:m.x>p.x?'L':'R',id:['tag','spark','film'][Math.max(0,E.i-5)]||'tag'});const n=E.foes[E.foes.length-1];n.smn=1;n.hp=n.mx=n.show=n.mx*.6}}
@@ -2393,7 +2393,7 @@ function evHz(){
   if(m.wp>0){if(m.stun>0)m.wp=0;else if(--m.wp===0){burst(m.x,m.y-70,16,['#2a1c3a',PWC[E.i]],7);m.x=wpX(p);m.y=0;m.vy=0;m.face=Math.sign(p.x-m.x)||1;m.act=null;m.dash=0;burst(m.x,-70,16,['#2a1c3a',PWC[E.i]],7);sfx.dash();start(m,'p')}}
   if(m.heal>0){if(m.hl0-m.hp>9){m.heal=0;m.stun=34;m.act=null;word(m.x,m.y-150,'回復を止めた！','#fff36b',30);sfx.brk()}else if(--m.heal===0){m.hp=Math.min(m.mx,m.hp+m.mx*.12);word(m.x,m.y-150,'体力が戻った','#8fffb0',30);sfx.sup()}}}
  for(const z of E.hz){if(z.m.down||E.ph!=='wave'){z.dead=1;continue}z.t++;if(z.t<0){continue}
-  if(z.k==='pil'){if(z.aim){z.x=clamp(p.x,50,W-50);z.aim=0}if(z.t===1)sfx.cur();if(z.t===z.pre){sfx.quake();burst(z.x,-8,14,[PWC[E.i],'#fff'],7);if(!calm)G.shake=Math.max(G.shake,5)}if(z.t>=z.pre&&z.t<z.pre+9&&!z.hit&&Math.abs(p.x-z.x)<z.w+8&&p.y>-190){z.hit=1;if(hurt(z.m,p,{dmg:6,stun:20,kb:5,w:'ドガッ',spl:1},p.x,p.y-60)==='hit'&&z.frz&&p.hp>0){p.ice=55;p.err=1;p.stun=0}}if(z.t>z.pre+22)z.dead=1}
+  if(z.k==='pil'){if(z.aim){z.x=clamp(p.x,50,W-50);z.aim=0}if(z.t===1)sfx.cur();if(z.t===z.pre){sfx.quake();burst(z.x,-8,14,[PWC[E.i],'#fff'],7);if(!calm)G.shake=Math.max(G.shake,5)}if(z.t>=z.pre&&z.t<z.pre+9&&!z.hit&&Math.abs(p.x-z.x)<z.w+8&&p.y>-190){z.hit=1;if(hurt(z.m,p,{dmg:E.d.ex?4.2:6,stun:E.d.ex?14:20,kb:5,w:'ドガッ',spl:1},p.x,p.y-60)==='hit'&&z.frz&&p.hp>0){p.ice=42;p.err=1;p.stun=0}}if(z.t>z.pre+22)z.dead=1}
   else{if(z.t===1)sfx.dash();z.x+=z.v;if(!z.hit&&Math.abs(p.x-z.x)<24&&p.y>-30){z.hit=1;hurt(z.m,p,{dmg:5,stun:18,kb:6,w:'ザザッ',spl:1},p.x,p.y-30)}if(z.x<-40||z.x>W+40)z.dead=1}}
  E.hz=E.hz.filter(z=>!z.dead)}
 function hzDraw(gy){const col=PWC[E.i];c.save();c.translate(-G.cam,gy);c.lineCap='round';
@@ -2643,6 +2643,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['2.19','12/28 22:53','EXの柱を弱体化',['イベントのEXで、上から落ちてくる柱を弱くしました。威力を下げ、予告を長くし、本数を減らしています']],
  ['2.18','12/28 22:35','EXに回復を追加',['イベントのEXで、ウェーブに勝つたびに体力が50回復するようになりました']],
  ['2.17','12/28 22:24','10連ガチャとEXの大幅変更',['どのガチャも、チケット10枚で一気に10連できるようになりました','イベントのEXを、まったく新しい内容にしました。EXクリアの記録と、EXのミッションはリセットしました','EXをクリアすると、限定チケット5枚と「選択チケット」1枚がもらえます。選択チケットは、イベントガチャの品をどれでも1つ選べます。限定チケット10枚にもかえられます']],
  ['2.13','12/28 21:04','イベント関連を修正',['イベント関連を修正しました']],
@@ -2714,7 +2715,7 @@ $('nlist').onclick=e=>{const b=e.target.closest('[data-promo]'),P=b&&PROMOS.find
 $('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('wback').onclick=()=>{sfx.cur();title()};
 /* 古い版のまま遊び続けないように、サイトに置いた ver.json と見くらべる（ビルドのときに NEWS の先頭の番号で作られる） */
 let newer='';const num2=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
-async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.18')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
+async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.19')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
 $('upd').onclick=()=>location.replace(location.pathname+'?v='+newer);
 checkVer();setInterval(()=>{if(!document.hidden&&['title','room','over'].includes(G.scr))checkVer()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('guide').onclick=()=>show('how');$('hback').onclick=()=>show('set');$('m4').onclick=()=>openShop(2);
