@@ -1667,7 +1667,7 @@ function rwNow(){const w=weekNo();if(bag.rw.w!==w){const first=!bag.rw.w;bag.rw=
 function peaks2(){const l=[],q=rwNow();for(let m=START+STEP;m<=4000&&l.length<5;m+=STEP)if(!q.g.includes(m))l.push(m);return l}
 function peaks0(){const l=[];let next=0;for(let m=START+STEP;m<=4000;m+=STEP){if(bag.got['r'+m])continue;if(m<=bag.peak||next++<3||m%500===0&&!l.some(x=>x>bag.peak&&x%500===0))l.push(m);if(next>=3&&l.some(x=>x>bag.peak&&x%500===0))break}return l}
 const newDay=()=>Math.floor((Date.now()+4*36e5)/864e5); /* 日本時間の朝5時に切りかわる */
-function cleanBag(v){const n=(x,m=1e6)=>Number.isInteger(x)&&x>=0?Math.min(x,m):0,o=v&&typeof v==='object'?v:{},a4=x=>[0,1,2,3].map(i=>n(Array.isArray(x)?x[i]:0,999)),y=o.day||{},g={},w=o.cw||{},cw=x=>{const q={};for(const C of CH){const v=n(x&&x[C.id],9999);if(v)q[C.id]=v}return q};for(const k in o.got||{})if(!/^evt[0-4a]$/.test(k)&&/^[a-z0-9:]{1,12}$/.test(k)&&Object.keys(g).length<200)g[k]=1;const RS=!o.dev&&!g['e2:rs'],EVI=i=>i.event||i.reward;if(RS){for(const k in g)if(/^(e2|evt)/.test(k)||k==='g:ev2'||k.startsWith('x:')&&ITEMS.some(i=>EVI(i)&&k==='x:'+i.id))delete g[k];g['e2:rs']=1}for(const C of CH)if(g['cs:'+C.id]||g['co:'+C.id])g['cc:'+C.id]=1; /* 前の形で受け取った分 */
+function cleanBag(v){const n=(x,m=1e6)=>Number.isInteger(x)&&x>=0?Math.min(x,m):0,o=v&&typeof v==='object'?v:{},a4=x=>[0,1,2,3].map(i=>n(Array.isArray(x)?x[i]:0,999)),y=o.day||{},g={},w=o.cw||{},cw=x=>{const q={};for(const C of CH){const v=n(x&&x[C.id],9999);if(v)q[C.id]=v}return q};for(const k in o.got||{})if(!/^evt[0-4a]$/.test(k)&&/^[a-z0-9:]{1,12}$/.test(k)&&Object.keys(g).length<200)g[k]=1;const RS=!o.dev&&!g['e2:rs'],EVI=i=>i.event||i.reward;if(RS){for(const k in g)if(/^(e2|evt)/.test(k)||k==='g:ev2'||k.startsWith('x:')&&ITEMS.some(i=>EVI(i)&&k==='x:'+i.id))delete g[k];g['e2:rs']=1}if(!o.dev&&!g['e2:p1']){for(const k in g)if(/^e2:[sh]([1-8]|ex)$/.test(k)||/^e2:m\d+$/.test(k)&&!g['e2:r'+k.slice(4)])delete g[k];g['e2:p1']=1}for(const C of CH)if(g['cs:'+C.id]||g['co:'+C.id])g['cc:'+C.id]=1; /* 前の形で受け取った分 */
  const dev=+!!o.dev,own=ITEMS.filter(i=>dev||Array.isArray(o.own)&&o.own.includes(i.id)&&!(RS&&EVI(i))).map(i=>i.id),mask=ITEMS.reduce((m,i)=>i.ac&&own.includes(i.id)?m|i.ac:m,0),q=o.cn||{};
  return{dev,rev:n(o.rev),tk:n(o.tk,9999),fr:n(o.fr,4),own,lt:RS?0:n(o.lt,9999),rw:(w=>({w:n(w.w),p:n(w.p,4000),g:Array.isArray(w.g)?[...new Set(w.g.filter(m=>Number.isInteger(m)&&m>1000&&m<=4000&&m%100===0))].slice(0,30):[]}))(o.rw&&typeof o.rw==='object'?o.rw:{}),song:own.includes(o.song)&&['jack','march'].includes(o.song)?o.song:'',ac:ITEMS.reduce((v,i)=>i.ac&mask&n(o.ac,ACM)?onAc(v,i.ac):v,0),got:g,peak:n(o.peak,4000),cn:{s1:n(q.s1),s2:n(q.s2),s3:n(q.s3),ny:n(q.ny),pull:n(q.pull),pf:n(q.pf),lg:n(q.lg)},lg:n(o.lg),mw:n(o.mw,4095),cw:{s:cw(w.s),o:cw(w.o)},day:{d:n(y.d),s:a4(y.s),o:a4(y.o),cs:+!!y.cs,co:+!!y.co}}}
 try{bag=cleanBag(JSON.parse(localStorage[BAGK]||'{}'))}catch(e){try{if(!localStorage[BAGK+'err'])localStorage[BAGK+'err']=localStorage[BAGK]||''}catch(_){}console.error('bag',e);bag=cleanBag({})}
@@ -2173,7 +2173,9 @@ const MOB={
  chip:{n:'欠けブロック',hp:16,sp:2.1,d:4,pre:24,h:52},gate:{n:'鍵番',hp:24,sp:1.6,d:5,pre:30,h:86},box:{n:'迷子の資材',hp:18,sp:1.8,d:5,pre:30,h:50},
  tag:{n:'書き換え札',hp:14,sp:2.3,d:3,pre:26,h:70},spark:{n:'赤い落とし物',hp:12,sp:2.3,d:6,pre:54,h:40},film:{n:'切り残し',hp:20,sp:2.6,d:4,pre:28,h:76},
  roller:{n:'空の保線車',hp:58,sp:0,d:6,pre:46,h:104,hard:1,big:1},lock:{n:'二重錠',hp:82,sp:1.5,d:7,pre:38,h:120,hard:1,big:1}};
-const BOSS={mingo:[96,.4,.8],pq:[80,.5,.72],mac:[140,.8,.95],rodo:[140,.95,.95],yokan:[135,1.05,.92],hanabi:[145,1.15,.88],peak:[150,1.3,.87],one:[155,1.4,.8]}; /* 体力、強さ、攻撃の倍率 */
+const BOSS={mingo:[102,.65,.84],pq:[84,.75,.7],mac:[150,1.25,.95],rodo:[152,1.5,.95],yokan:[150,1.7,.95],hanabi:[162,1.9,.95],peak:[170,2.15,.95],one:[158,1.85,.58]}; /* 体力、賢さ、攻撃の倍率 */
+/* 面が進むほど敵を強く。hp 体力、am 攻撃、sp 動く速さ、pre 予告の長さ、gap 次の攻撃までの間 */
+const PW=n=>{const i=n===8?3.6:Math.min(n,5.7);return{hp:1.04+.1*i,am:.88+.07*i,sp:1+.035*i,pre:1-.035*i,gap:1-.075*i}};
 const STG=[
  {n:'声、入ってる？',bg:'metro_broken',w:['Rchip Rchip','Ltag Rchip','Rroller','Rmingo'],cameo:1},
  {n:'鍵は中にある',bg:'jail',al:['gojo',2],w:['Rgate Lchip','Ltag Rgate Rpq','Rgate* Lchip','Rlock']},
@@ -2206,23 +2208,23 @@ function evWave(n){
 function evSpawn(q){
  const B=BOSS[q.id],x=q.side==='L'?clamp(G.cam-60,-34,W*.5):clamp(G.cam+G.VW+60,W*.5,W+34),m=B?fighter(chOf(q.id),x,q.side==='L'?1:-1):fighter(0,x,q.side==='L'?1:-1),ex=E.d.ex;m.sd=1;m.ac=0;m.enter=1;
  if(B){m.boss=q.id==='pq'&&E.i===1?0:1;m.hp=m.mx=m.show=B[0];m.lv=B[1];m.am=B[2];m.ga=35;m.name=CH[m.ch].name;if(!q.late||m.boss)E.ban={t:0,n:m.name,ch:m.ch};sfx.roar();if(q.flee){m.flee=1;m.ghost=1;m.boss=0;E.ban={t:0,n:m.name,ch:m.ch}}}
- else{const M=MOB[q.id];m.mob=q.id;m.M=M;m.hp=m.mx=m.show=M.hp*(q.el?1.6:1)*(ex?1.25:1+E.i*.07);m.am=(q.el?1.25:1)*(ex?.96:.84+E.i*.022);m.el=q.el;m.hard=!!M.hard;m.st='walk';m.at=0;m.w=30+dice(40);m.name=M.n;if(M.big)E.ban={t:0,n:M.n}}
+ else{const M=MOB[q.id];m.mob=q.id;m.M=M;m.hp=m.mx=m.show=M.hp*(q.el?1.6:1)*PW(E.i).hp;m.am=(q.el?1.25:1)*PW(E.i).am;m.el=q.el;m.hard=!!M.hard;m.st='walk';m.at=0;m.w=30+dice(40);m.name=M.n;if(M.big)E.ban={t:0,n:M.n}}
  E.foes.push(m)}
 /* 敵の動き。st：walk 近づく → pre 予告 → act 攻撃 → rest すき */
 const mhit=(m,x0,x1,dmg,H={},top=70)=>{const S=m.hs||(m.hs=new Set());for(const o of rivals(m))if(!S.has(o)&&o.x>Math.min(x0,x1)&&o.x<Math.max(x0,x1)&&o.y>-top){S.add(o);hurt(m,o,{dmg,stun:18,kb:6,w:'ドンッ',...H},o.x,o.y-60)}};
 function mobTick(m){
- const M=m.M,o=nearTo(rivals(m),m.x);if(m.hitT>0)m.hitT--;m.show=lerp(m.show,m.hp,.1);if(m.slow>0)m.slow--;if(m.poison>0){m.poison--;m.hp=Math.max(1,m.hp-.045)}if(m.pq>0)m.pq--;
+ const M=m.M,Q=PW(E.i),PR=Math.round(M.pre*Q.pre),o=nearTo(rivals(m),m.x);if(m.hitT>0)m.hitT--;m.show=lerp(m.show,m.hp,.1);if(m.slow>0)m.slow--;if(m.poison>0){m.poison--;m.hp=Math.max(1,m.hp-.045)}if(m.pq>0)m.pq--;
  if(m.ice>0){m.ice--;return}m.y+=m.vy;if(m.y<0)m.vy+=FALL;else{m.y=0;m.vy=0}
  if(m.down){m.x+=m.vx;m.vx*=.9;m.dt=(m.dt||0)+1;return}
  if(m.stun>0&&!m.hard){m.stun--;m.x+=m.vx;m.vx*=.86;if(m.st==='pre'||m.st==='act'){m.st='rest';m.at=8}return}
- if(!o)return;const d=o.x-m.x,D=Math.abs(d),to=d>=0?1:-1,sp=M.sp*(m.slow>0?.5:1);m.walk+=.12;
+ if(!o)return;const d=o.x-m.x,D=Math.abs(d),to=d>=0?1:-1,sp=M.sp*Q.sp*(m.slow>0?.5:1);m.walk+=.12;
  const go=(st,at)=>{m.st=st;m.at=at;m.hs=new Set()};if(m.enter){if(m.x>50&&m.x<W-50)m.enter=0;else{m.x+=(m.x<W/2?1:-1)*Math.max(2.4,sp);m.face=m.x<W/2?1:-1;return}}
- const walk=(stop,then)=>{if(m.mob!=='gate'||m.walk%6<.13)m.face=to;if(m.w>0)m.w--;if(D>stop)m.x+=to*sp;else if(D<stop*.55&&stop>150)m.x-=to*sp*.8;if(D<stop+26&&!m.w&&o.hp>0){go('pre',M.pre);then?.()}};
+ const walk=(stop,then)=>{if(m.mob!=='gate'||m.walk%6<.13)m.face=to;if(m.w>0)m.w--;if(D>stop)m.x+=to*sp;else if(D<stop*.55&&stop>150)m.x-=to*sp*.8;if(D<stop+26&&!m.w&&o.hp>0){go('pre',PR);then?.()}};
  if(m.st==='walk'){
   if(m.mob==='chip')walk(190);else if(m.mob==='gate')walk(62);else if(m.mob==='box')walk(170,()=>{m.tx=o.x});else if(m.mob==='tag')walk(270);else if(m.mob==='spark')walk(64);else if(m.mob==='film')walk(260);else if(m.mob==='lock')walk(74);
-  else{m.face=to;if(m.w>0)m.w--;else go('pre',M.pre)}return}
+  else{m.face=to;if(m.w>0)m.w--;else go('pre',PR)}return}
  m.at--;
- if(m.st==='pre'){if(m.at===M.pre-1)sfx.cur();if(m.at<=0){go('act',{chip:26,gate:16,box:42,tag:10,spark:4,film:30,roller:150,lock:44}[m.mob]);if(m.mob==='box'){m.vy=-13.4;m.bx=clamp((o.x-m.x)/32,-7,7);sfx.jump()}if(m.mob==='tag')m.thr=1;if(m.mob==='film'||m.mob==='chip'||m.mob==='roller')sfx.dash()}return}
+ if(m.st==='pre'){if(m.at===PR-1)sfx.cur();if(m.at<=0){go('act',{chip:26,gate:16,box:42,tag:10,spark:4,film:30,roller:150,lock:44}[m.mob]);if(m.mob==='box'){m.vy=-13.4;m.bx=clamp((o.x-m.x)/32,-7,7);sfx.jump()}if(m.mob==='tag')m.thr=1;if(m.mob==='film'||m.mob==='chip'||m.mob==='roller')sfx.dash()}return}
  if(m.st==='act'){
   if(m.mob==='chip'){m.x+=m.face*8.6;mhit(m,m.x-24,m.x+m.face*34,4,{w:'ゴツッ'},46)}
   else if(m.mob==='gate'){if(m.at===10){sfx.swing();mhit(m,m.x-m.face*8,m.x+m.face*92,5,{w:'ガシャンッ',stun:22})}}
@@ -2232,8 +2234,8 @@ function mobTick(m){
   else if(m.mob==='film'){m.x+=m.face*12.5;mhit(m,m.x-20,m.x+m.face*34,4,{w:'ジョキッ'},70)}
   else if(m.mob==='roller'){m.x+=m.face*8.4;mhit(m,m.x-60,m.x+m.face*78,M.d,{w:'ガタンッ',kb:9,stun:26},92);if(m.x<96||m.x>W-96){m.x=clamp(m.x,96,W-96);sfx.quake();if(!calm)G.shake=8;go('rest',84);return}}
   else if(m.mob==='lock'){if(m.at===40||m.at===20){m.hs=new Set();sfx.swing()}if(m.at===36||m.at===16)mhit(m,m.x-m.face*30,m.x+m.face*112,7,{w:'ガキンッ',stun:22,kb:7},100)}
-  m.x=clamp(m.x,24,W-24);if(m.at<=0)go('rest',{chip:34,gate:42,tag:70,film:36,lock:74}[m.mob]||30);return}
- if(m.at<=0){m.st='walk';m.w=14+dice(26);m.face=to}}
+  m.x=clamp(m.x,24,W-24);if(m.at<=0)go('rest',({chip:34,gate:42,tag:70,film:36,lock:74}[m.mob]||30)*Q.gap|0);return}
+ if(m.at<=0){m.st='walk';m.w=(14+dice(26))*Q.gap|0;m.face=to}}
 /* 敵が受けるダメージの倍率。0 ならはね返す */
 function mobGuard(a,m,o){const front=(a.x-m.x)*m.face>0;if(m.mob==='gate'&&front&&m.st!=='act'&&m.st!=='rest'&&!o.sup)return .2;if(m.mob==='roller')return m.st==='rest'?1.35:.45;if(m.mob==='lock')return m.st==='rest'?front?1.1:1.7:.55;return 1}
 function evSplash(a,d,o){const A=a.act;if(!A||E.side(a)||a.ch>10&&A.k!=='p'&&A.k!=='k')return;const w=A.k==='x',s=G.stop;for(const q of E.hostile(a))if(q!==d&&(w?Math.sign(q.x-a.x)===Math.sign(d.x-a.x)&&Math.abs(q.x-a.x)<540:Math.abs(q.x-d.x)<60&&Math.abs(q.y-d.y)<70))hurt(a,q,{...o,spl:1},q.x,q.y-60);G.stop=Math.max(s,G.stop)}
@@ -2496,7 +2498,6 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
- ['2.02','12/27 23:49','イベントキャラの視線と姿勢',['限定ガチャにゴジョー（SSR）登場！ 技は洞察、必殺技は時の支配。第1〜4章の最終戦でも援護します。','9人の顔と胴体の位置を調整。相手のジャンプや回り込みを顔で追い、帽子も一緒に動きます。']],
  ['2.1','12/28 20:06','ガチャの枚数表示',['タイトルの「ガチャ」の数字に、限定チケットの枚数も入るようにしました（イベント中だけ）']],
  ['2.0','12/28 19:57','大型アップデート',['新イベント「いつか、俺が直す。」：12月28日20時から、1月3日23時59分まで。全8面とEX。何人もの敵と、味方といっしょに戦います。タイトルの「イベント」から遊べます','新しいキャラが14人。アモーレ鈴木で面をクリアすると仲間になるキャラもいます','イベント記念に、限定チケットを1人1枚プレゼント。期間中に「プレゼント」から受け取れます','これまでのイベントで手に入れた品と限定チケットは、中身が大きく変わったためリセットしました。通常ガチャの品と通常チケットはそのままです','イベントガチャ（26種）と、イベントのミッション10個を追加。限定券は、通常券2枚とも交換できます','通常ガチャに、セイ卵、栃木、ハルチ、ロビーBGM、アクセサリーを追加','ハルチを選ぶと、専用のBGMが流れます','「着せ替え」をタイトルに追加。頭、胴体、手などの部位ごとに枠があり、押すとその部位の持ち物だけが並びます。「あそびかた」は設定の中に移りました','黒マスクのマスク反射が、押した瞬間から効くようになりました','レート報酬が週ごとになり、毎週もらえるようになりました']],
  ['1.56','12/27 18:06','黒マスクを強化',['パンチの威力を上げ、パンチとキックが少し遠くまで届くようになりました','マスク反射を早く再使用できるようにし、お清めのHP回復量を8から12に増やしました']],
@@ -2562,7 +2563,7 @@ $('nlist').onclick=e=>{const b=e.target.closest('[data-promo]'),P=b&&PROMOS.find
 $('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('wback').onclick=()=>{sfx.cur();title()};
 /* 古い版のまま遊び続けないように、サイトに置いた ver.json と見くらべる（ビルドのときに NEWS の先頭の番号で作られる） */
 let newer='';const num2=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
-async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2(NEWS[0][0])){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
+async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.3')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
 $('upd').onclick=()=>location.replace(location.pathname+'?v='+newer);
 checkVer();setInterval(()=>{if(!document.hidden&&['title','room','over'].includes(G.scr))checkVer()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('guide').onclick=()=>show('how');$('hback').onclick=()=>show('set');$('m4').onclick=()=>openShop(2);
