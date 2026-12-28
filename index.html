@@ -1764,7 +1764,11 @@ try{bag=cleanBag(JSON.parse(localStorage[BAGK]||'{}'))}catch(e){try{if(!localSto
 const keepBag=()=>{bag.rev++;try{localStorage[BAGK]=JSON.stringify(bag)}catch(e){}badges();later()};
 /* 変わったら少し待ってサーバーにも保存する（中身は save のところ） */
 let syT=0;function later(ms=4000){clearTimeout(syT);syT=setTimeout(()=>{if(Date.now()-svNo>6e5)upload()},ms)}
-const hasCh=i=>i<DAY0||!!CH[i]&&bag.own.includes(CH[i].id),hasMap=i=>i<MAP0||bag.own.includes('m'+i),hard=()=>!!bag.dev||bag.cn.s2>=10; /* bag.dev は調整用データ：全部解放のかわりに、オンライン対戦とランキングへの登録ができない */
+const LOAN={ch:'haruchi',end:1798475400000,t:'1:30',ids:['n0sdhnem1cor','0vzu0nihhjcv','gzi9p4uxiyri','5roe2aug153b','n9hkao3woi39']},lentTo=()=>!bag.dev&&LOAN.ids.includes(RK.me[0])&&!bag.own.includes(LOAN.ch),lent=i=>!!CH[i]&&CH[i].id===LOAN.ch&&Date.now()<LOAN.end&&lentTo();
+let loanOn=0;function loanTick(){const n=lentTo()&&Date.now()<LOAN.end;if(n&&!loanOn&&G.scr==='title'&&touched){loanOn=1;const e=$('toast');toast(`${e.hidden?'':e.textContent+'　'}${CH[chOf(LOAN.ch)].name}を、${LOAN.t}まで使えます！`,7000)}
+ if(!n&&!net&&G.scr!=='fight'){let c=0;for(const j of[0,1])if(Number.isInteger(G.pick[j])&&CH[G.pick[j]]?.id===LOAN.ch&&!hasCh(G.pick[j])){G.pick[j]=j?null:0;c=1}if(c){save();if(G.scr==='title')title()}if(loanOn){loanOn=0;toast(`${CH[chOf(LOAN.ch)].name}の貸し出しが終わりました`,5000)}}}
+setInterval(loanTick,2000);
+const hasCh=i=>i<DAY0||!!CH[i]&&bag.own.includes(CH[i].id)||lent(i),hasMap=i=>i<MAP0||bag.own.includes('m'+i),hard=()=>!!bag.dev||bag.cn.s2>=10; /* bag.dev は調整用データ：全部解放のかわりに、オンライン対戦とランキングへの登録ができない */
 const myMaps=()=>MAPS.reduce((m,_,i)=>hasMap(i)?m|1<<i:m,0);
 /* 画面に出すマップ。ネット対戦では2人のどちらかが持っていれば出るが、投票できるのは自分が持っているものだけ */
 /* 相手が決まっていない画面で仮に立たせるキャラ（持っている中で次の番号） */
@@ -2778,7 +2782,7 @@ $('nlist').onclick=e=>{const b=e.target.closest('[data-promo]'),P=b&&PROMOS.find
 $('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('wback').onclick=()=>{sfx.cur();title()};
 /* 古い版のまま遊び続けないように、サイトに置いた ver.json と見くらべる（ビルドのときに NEWS の先頭の番号で作られる） */
 let newer='';const num2=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
-async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.24')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
+async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.25')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
 $('upd').onclick=()=>location.replace(location.pathname+'?v='+newer);
 checkVer();setInterval(()=>{if(!document.hidden&&['title','room','over'].includes(G.scr))checkVer()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('guide').onclick=()=>show('how');$('hback').onclick=()=>show('set');$('m4').onclick=()=>openShop(2);
