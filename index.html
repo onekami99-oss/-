@@ -2823,7 +2823,7 @@ $('nlist').onclick=e=>{const b=e.target.closest('[data-promo]'),P=b&&PROMOS.find
 $('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('wback').onclick=()=>{sfx.cur();title()};
 /* 古い版のまま遊び続けないように、サイトに置いた ver.json と見くらべる（ビルドのときに NEWS の先頭の番号で作られる） */
 let newer='';const num2=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
-async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.34')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
+async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.35')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
 $('upd').onclick=()=>location.replace(location.pathname+'?v='+newer);
 checkVer();setInterval(()=>{if(!document.hidden&&['title','room','over'].includes(G.scr))checkVer()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('guide').onclick=()=>show('how');$('hback').onclick=()=>show('set');$('m4').onclick=()=>openShop(2);
@@ -2977,7 +2977,7 @@ function yumeMid(){const m=E.foes[0];if(E.wh>0)E.wh=Math.max(0,E.wh-.03);if(!m||
 const FINS=[['metro_broken',['mingo','pq']],['jail',['gojo']],['store',['mac']],['water',['rodo','nekosuki']],['city',['yokan']],['festival',['hanabi','eiha']],['city_night',['peak']],['metro',['one']],['metro_ruins',['yamig','yamis']],['campus',['yume']]],FL=435; /* 1つの場所の長さ。10か所で、曲の「歩く場面」（約74秒）に合う */
 function credits(){
  const n=l=>l.map(i=>(CH[chOf(i)]||CH[i]).name),B=[CH[0],...CH.slice(1)].map(C=>C.bgm&&C.bgm.credit).concat(BGM.title.credit,BGM.epi.credit).filter(Boolean).map(s=>String(s).replace(/の?BGM[:：]\s*/,'　'));const h=Math.ceil(B.length/2);
- return[['激突たまご拳','イベント「いつか、俺が直す。」'],['出演',...n(['mingo','pq','gojo'])],['出演',...n(['mac','rodo','nekosuki'])],['出演',...n(['yokan','hanabi','eiha'])],['出演',...n(['peak','one'])],['現場のみなさん',Object.values(MOB).map(m=>m.n).slice(0,4).join('　'),Object.values(MOB).map(m=>m.n).slice(4).join('　')],['音楽',...B.slice(0,h)],['音楽',...B.slice(h)],['出演',...n(['yamig','yamis','yume']),'真実の鈴木'],['背景モデル','大阪電気通信大学　四條畷キャンパス','','遊んでくれた人',myName||CH[G.f[0].ch].name]]}
+ return[['激突たまご拳','イベント「いつか、俺が直す。」'],['出演',...n(['mingo','pq','gojo'])],['出演',...n(['mac','rodo','nekosuki'])],['出演',...n(['yokan','hanabi','eiha'])],['出演',...n(['peak','one'])],['現場のみなさん',Object.values(MOB).map(m=>m.n).slice(0,4).join('　'),Object.values(MOB).map(m=>m.n).slice(4).join('　')],['音楽',...B.slice(0,h)],['音楽',...B.slice(h)],['出演',...n(['yamig','yamis','yume']),'真実の鈴木'],['背景モデル','某大学　某キャンパス','','遊んでくれた人',myName||CH[G.f[0].ch].name]]}
 function finStart(){
  const p=G.f[0],m=E.foes[0];E.fin={st:0,t:0};E.ph='fin';E.hz=[];G.shots=[];G.cut=null;p.act=null;p.stun=p.ice=0;p.err=0;p.held={};p.safe=9999;E.ban=null;E.hpw=p.hp;if(!E.replay){bag.got['e2:fin']=1;E.done=evWin()}
  if(m){m.act=null;m.stun=0;m.down=false;m.vy=0;m.y=0;m.vx=0;m.fin=1}
