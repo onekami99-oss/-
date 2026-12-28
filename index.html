@@ -2110,7 +2110,7 @@ function mix(b,l,s){
  const twice=l.lg===s.lg&&s.lg!==b.lg||Object.keys(l.got).some(k=>s.got[k]&&!b.got[k]&&!/^(x|mend|fix|e2):/.test(k))||['cs','co'].some(k=>L[k]&&S[k]&&!B[k]); /* 同じ報酬を両方で受け取っていたら、二重に足さない */
  r.song=l.song===b.song?s.song:l.song;
  /* 前の版の端末が保存すると、新しい欄（限定券・週間レート）が抜ける。そのときは、この端末の値を使う */
- r.lt=s.lt<0?l.lt:num(b.lt,l.lt,s.lt);r.sl=s.sl<0?l.sl:num(b.sl,l.sl,s.sl);r.rw=rwMix(l.rw,s.rw);
+ r.lt=s.lt<0?l.lt:num(b.lt,l.lt,s.lt);if(s.lt>=0)for(const m of EM)if(m.tk&&l.got['e2:r'+m.id]&&s.got['e2:r'+m.id]&&!b.got['e2:r'+m.id])r.lt=Math.max(0,r.lt-m.tk); /* 2台で同じごほうびを受け取った分 */r.sl=s.sl<0?l.sl:num(b.sl,l.sl,s.sl);r.rw=rwMix(l.rw,s.rw);
  r.tk=twice?Math.max(l.tk,s.tk):num(b.tk,l.tk,s.tk);r.fr=num(b.fr,l.fr,s.fr);r.ac=l.ac===b.ac?s.ac:l.ac;r.peak=l.peak===b.peak?s.peak:s.peak===b.peak?l.peak:Math.max(l.peak,s.peak);r.cn=each('cn');r.cw={s:{},o:{}};for(const k of['s','o'])for(const C of CH)r.cw[k][C.id]=num(b.cw[k][C.id],l.cw[k][C.id],s.cw[k][C.id]);
  r.lg=Math.max(l.lg,s.lg);r.mw=s.mw|l.mw&~b.mw;r.day={d:D,s:[0,1,2,3].map(i=>num(B.s[i],L.s[i],S.s[i])),o:[0,1,2,3].map(i=>num(B.o[i],L.o[i],S.o[i])),cs:L.cs|S.cs,co:L.co|S.co};r.rev=Math.max(l.rev,s.rev)+1;return cleanBag(r)}
 /* 初めてそろえるとき（前の版の2台が別々に進んでいた、古いコードを入れたなど）：新しいほうを土台にし、持ち物は両方を合わせる */
@@ -2291,7 +2291,7 @@ const E={foes:[],hz:[],al:null,q:[],say:null,ph:'',t:0,ox:0,
  all(){return[...(E.al?[E.al]:[]),...E.foes,G.f[0]]},
  shield(s,o){const a=E.al;if(!a||!(a.sh>0)||o!==G.f[0]||SHOT[s.k].sup||Math.abs(a.x-o.x)>200)return false;burst(s.x,s.y,10,['#8fd0ff','#fff'],6);word(s.x,s.y-18,'通行止め','#a8dcff',19);sfx.guard();return true}};
 function evStart(i){
- const d=STG[i],ch=G.pick[0],r=d.ex?-1:1;E.i=i;E.d=d;E.dir=r;E.wi=-1;E.foes=[];E.al=null;E.q=[];E.say=null;E.t=0;E.ph='card';E.ox=d.ex?2200:0;E.mid=false;E.broke=0;E.quaked=false;E.bg=d.bg;E.ban=null;E.sign=null;E.signs=0;E.hz=[];E.main=null;E.cine=null;E.dk=0;E.dkt=0;E.kc=0;E.clock=0;E.usedX=0;E.train=0;$('toast').hidden=true;
+ const d=STG[i],ch=G.pick[0],r=d.ex?-1:1;E.i=i;E.d=d;E.dir=r;E.wi=-1;E.foes=[];E.al=null;E.q=[];E.say=null;E.t=0;E.ph='card';E.ox=d.ex?2200:0;E.mid=false;E.broke=0;E.quaked=false;E.bg=d.bg;E.ban=null;E.sign=null;E.signs=0;E.hz=[];E.main=null;E.cine=null;E.dk=0;E.dkt=0;E.kc=0;E.clock=0;E.usedX=E.usedS=E.usedD=E.mh=0;E.train=0;$('toast').hidden=true;
  G.mode='ev';G.map=0;G.round=1;G.paused=false;setup(ch,0);G.ph='fight';G.time=60;const p=G.f[0];p.x=d.ex?W-190:190;p.face=r;p.ac=bag.ac;p.win=0;p.sd=0;p.ga=0;E.dm=G.f[1];E.dm.ghost=1;E.dm.ac=0;E.cx=p.x;G.cam=d.ex?W-G.VW:0;
  if(d.al&&d.al[1]===0)evAlly(d.al[0],p.x-74);bgOf(d.bg);if(d.after)bgOf(d.after);show('fight')}
 function evAlly(id,x){const ch=chOf(id),a=fighter(ch,x,1);a.sd=0;a.hp=a.mx=a.show=id==='gojo'?64:70;a.am=[.38,.36,.28,.24,.18,.13,.1,.06][E.i]??.38;a.dm=[1,.85,.55,.48,.46,.4,.4,.4][E.i]??1;a.ally=1;a.alt=G.pick[0]===ch;a.sp=360;a.ac=0;E.al=a}
@@ -2348,7 +2348,7 @@ function evStep(){
  if(E.ban&&++E.ban.t>110)E.ban=null;
  if(E.ph==='card'){if(E.t===16)sfx.bell();if(E.t>96){E.ph='talk0';evTalk(T9('a'),()=>evWave(0))}return}
  for(const f of[p,E.al])if(f&&f.iv>0)f.iv--;
- E.clock++;if(p.act&&p.act.k==='x')E.usedX=1;
+ E.clock++;if(p.act){if(p.act.k==='x')E.usedX=1;if(p.act.k==='s')E.usedS=1}if(p.dash>0)E.usedD=1;if(p.hitT>0&&p.hits>E.mh)E.mh=p.hits;
  /* 進む */
  if(E.ph==='scroll'){const s=E.dir*733/64;if(E.t<=64){E.ox+=s;for(const f of[p,...(E.al?[E.al]:[])]){f.x-=s*.86;f.face=E.dir;f.vx=E.dir*4;f.walk+=.3;f.act=null}p.x=clamp(p.x,60,W-60);E.cx-=s;G.cam-=s}else{p.vx=0;if(E.al)E.al.x=clamp(E.al.x,60,W-60);evWave(E.wi+1)}return}
  /* 出現 */
@@ -2458,9 +2458,16 @@ const EM=[
 EM.push({id:11,g:1,t:'早足の保線',c:'第3面を75秒以内にクリアする（会話の時間は入りません）',s:2,tk:1},{id:12,g:1,t:'札に頼らない',c:'第2面を、必殺技を使わずにクリアする',s:1,tk:1},
  {id:16,g:1,t:'ひとりで湖へ',c:'第7面を、体力を半分以上残してクリアする',s:6,tk:2},{id:17,g:1,t:'十秒の余裕',c:'第8面を、体力を半分以上残してクリアする',s:7,tk:3},{id:18,g:2,t:'ひとり保線',c:'アモーレ鈴木で、EXをクリアする',s:8,tk:3},
  {id:13,g:3,t:'余裕の見まわり',c:'体力を4分の3以上残して、4つの面をクリアする',s:0,tk:2,n:4,v:()=>Math.min(4,bestN())},{id:14,g:3,t:'百体の撤去',c:'イベントで、敵を合計100体倒す（負けても数えます）',s:0,tk:2,n:100,v:()=>Math.min(100,bag.cn.ek)},{id:15,g:3,t:'いろんな保線員',c:'5人のちがうキャラで、どれかの面をクリアする',s:0,tk:2,n:5,v:()=>Math.min(5,Object.keys(bag.got).filter(k=>/^e2:c\d+$/.test(k)).length)});
+/* a:1 は、進み具合の記録だけで決まるもの。もう満たしている人には、開いたときにそのまま渡す */
+const evDid=i=>()=>+!!bag.got['e2:s'+EK(i)];
+EM.push({id:19,a:1,t:'牢屋からの帰り',c:'第2面をクリアする',s:1,tk:1,n:1,v:evDid(1)},{id:20,a:1,t:'足もと注意',c:'第5面をクリアする',s:4,tk:1,n:1,v:evDid(4)},{id:21,a:1,t:'点呼、よし',c:'第6面をクリアする',s:5,tk:1,n:1,v:evDid(5)},{id:22,a:1,t:'湖まで直通',c:'第7面をクリアする',s:6,tk:1,n:1,v:evDid(6)},
+ {id:23,g:1,t:'連結、よし',c:'5ヒット以上のコンボを出して、どれかの面をクリアする',s:0,tk:1},{id:24,g:1,t:'八両編成',c:'8ヒット以上のコンボを出して、どれかの面をクリアする',s:0,tk:2},
+ {id:25,g:1,t:'かけこみ禁止',c:'第4面を、ダッシュを使わずにクリアする',s:3,tk:1},{id:26,g:1,t:'素手の点検',c:'第3面を、技も必殺技も使わずにクリアする',s:2,tk:2},{id:27,g:1,t:'代わりの運転士',c:'アモーレ鈴木ではないキャラで、EXをクリアする',s:8,tk:3},
+ {id:28,g:3,t:'三百体の撤去',c:'イベントで、敵を合計300体倒す（負けても数えます）',s:0,tk:2,n:300,v:()=>Math.min(300,bag.cn.ek)},{id:29,g:3,t:'交代で保線',c:'10人のちがうキャラで、どれかの面をクリアする',s:0,tk:3,n:10,v:()=>Math.min(10,evUsed())},{id:30,g:3,t:'おかえり、みんな',c:'イベントの仲間を5人集める',s:0,tk:3,n:5,v:()=>Math.min(5,PAL.filter(P=>has(P.id)).length)});
+const evUsed=()=>Object.keys(bag.got).filter(k=>/^e2:c\d+$/.test(k)).length,emAuto=()=>{for(const m of EM)if((m.a||m.g===3)&&!emDone(m)&&m.v()>=m.n)bag.got['e2:m'+m.id]=1};
 /* 体力の線：4分の3以上でクリアした印。q は鈴木、b はどのキャラでも */
 const LINE=75,alPct=()=>!E.al?null:E.al.down?0:100*E.al.hp/E.al.mx,alOK=(v=LINE)=>!E.al||E.d.ex||alPct()>=v,heroN=n=>[0,1,2,3,4,5,6,7].slice(0,n).filter(heroDone).length,lineDone=i=>!!bag.got['e2:q'+EK(i)],bestN=()=>[0,1,2,3,4,5,6,7].filter(i=>bag.got['e2:b'+EK(i)]).length,lineN=()=>[0,1,2,3,4,5,6,7].filter(lineDone).length;
-const EG=['初めてのクリア','特別な挑戦','アモーレ鈴木で挑戦','こつこつ'],emDone=m=>!!bag.got['e2:m'+m.id],emGot=m=>!!bag.got['e2:r'+m.id],emReady=()=>EM.filter(m=>emDone(m)&&!emGot(m));
+const EG=['初めてのクリア','特別な挑戦','アモーレ鈴木で挑戦','こつこつ'],emDone=m=>!!bag.got['e2:m'+m.id],emGot=m=>!!bag.got['e2:r'+m.id],emReady=()=>(emAuto(),EM.filter(m=>emDone(m)&&!emGot(m)));
 const QPIC='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><rect width="60" height="60" fill="#22090a"/><text x="30" y="43" font-size="36" font-weight="900" font-family="sans-serif" text-anchor="middle" fill="#ffc62b">?</text></svg>');
 /* 仲間の条件。やさしい順。s その場で決まる面と need 要る体力、l いくつもの面にまたがるもの（[クリアする面の数, 4分の3で通す面の数]） */
 const PAL=[
@@ -2479,13 +2486,14 @@ const palNext=P=>P.after&&!has(P.after)?palNext(PAL.find(q=>q.id===P.after)):P.l
  palHere=i=>PAL.filter(P=>!has(P.id)&&P.s===i&&palWho(P)&&(!P.after||has(P.after))).sort((a,b)=>b.need-a.need)[0]||(G.f[0].ch===0&&i<8&&!lineDone(i)?PAL.find(P=>P.l&&!has(P.id)&&lineN()<P.l[1])||null:null),needAt=i=>palHere(i)?.need??(i===8?0:LINE),needAl=i=>{const P=palHere(i);return i===8?0:P?P.al??P.need??LINE:i===8?0:LINE};
 function evWin(){
  const i=E.i,hero=G.f[0].ch===0,g=bag.got,id=CH[G.f[0].ch].id,al=E.al&&!E.al.down,out=[];if(!g['e2:s'+EK(i)])out.push('はじめてのクリア！');g['e2:s'+EK(i)]=1;if(hero)g['e2:h'+EK(i)]=1;const hp=G.f[0].hp,pl=palHere(i);if(i<8&&hp>=LINE){g['e2:b'+EK(i)]=1;if(hero&&alOK())g['e2:q'+EK(i)]=1}for(const P of PAL)if(palWho(P)&&P.s===i&&(!P.after||has(P.after))&&hp>=P.need&&alOK(P.al??P.need))g['e2:'+P.f]=1;g['e2:c'+G.f[0].ch]=1;if(i===8){bag.lt=Math.min(9999,bag.lt+5);bag.sl=Math.min(99,bag.sl+1);out.push('EXクリア！ 限定チケット +5枚、選択チケット +1枚（ガチャの「交換」で使えます）')}
- const hit={1:i===0,2:i===2&&al,3:i===3,4:i===4&&!E.broke,5:i===5&&al,6:i===7,7:i===2&&hero&&E.quaked,8:EM[7].v()>=8,9:i===3&&['mingo','nekosuki','rodo'].includes(id),10:i===8,11:i===2&&E.clock<=75*60,12:i===1&&!E.usedX,16:i===6&&hp>=50,17:i===7&&hp>=50,18:i===8&&hero};
- for(const m of EM)if((hit[m.id]||m.g===3&&m.v()>=m.n)&&!emDone(m)){g['e2:m'+m.id]=1;out.push(`ミッション達成「${m.t}」`)}
+ const hit={1:i===0,2:i===2&&al,3:i===3,4:i===4&&!E.broke,5:i===5&&al,6:i===7,7:i===2&&hero&&E.quaked,8:EM[7].v()>=8,9:i===3&&['mingo','nekosuki','rodo'].includes(id),10:i===8,11:i===2&&E.clock<=75*60,12:i===1&&!E.usedX,16:i===6&&hp>=50,17:i===7&&hp>=50,18:i===8&&hero,23:E.mh>=5,24:E.mh>=8,25:i===3&&!E.usedD,26:i===2&&!E.usedX&&!E.usedS,27:i===8&&!hero};
+ for(const m of EM)if((hit[m.id]||(m.a||m.g===3)&&m.v()>=m.n)&&!emDone(m)){g['e2:m'+m.id]=1;out.push(`ミッション達成「${m.t}」`)}
  for(const P of PAL){const p=P.id;if(palOK(P)&&!bag.own.includes(p)){bag.own.push(p);delete g['x:'+p];out.push(`${CH[chOf(p)].name}が仲間になった！`)}}
+ for(const m of EM)if(m.id===30&&!emDone(m)&&m.v()>=m.n){g['e2:m30']=1;out.push(`ミッション達成「${m.t}」`)}
  if(pl&&pl.s===i&&!has(pl.id))out.push(`${palKnown(pl)?CH[chOf(pl.id)].name:'？？？'}は、${hide(pl.t,3)}すると仲間になる（今回は${E.al?`自分${Math.floor(hp)}%、味方${Math.floor(alPct())}%`:Math.floor(hp)+'%'}）`);
  keepBag();return out}
 function evOver(win){
- G.ph='end';E.ban=null;bag.cn.ek=Math.min(1e6,(bag.cn.ek||0)+E.kc);const out=win?evWin():[];let gv='';if(!win){const m=EM.find(m=>m.id===14);if(!emDone(m)&&m.v()>=m.n)bag.got['e2:m14']=1;keepBag()}gv=emGive(emReady());$('res').textContent=win?'CLEAR！':'失敗…';$('tip').textContent=win?(out.length?out.slice(0,4).join('\n')+(gv?'\nごほうび：'+gv:''):SF(E.i)+'「'+E.d.n+'」をクリアしました'):'この面のはじめから、もう一度挑戦できます'+(gv?'\nミッション達成！ ごほうび：'+gv:'');
+ G.ph='end';E.ban=null;bag.cn.ek=Math.min(1e6,(bag.cn.ek||0)+E.kc);const out=win?evWin():[];let gv='';if(!win){emAuto();keepBag()}gv=emGive(emReady());$('res').textContent=win?'CLEAR！':'失敗…';$('tip').textContent=win?(out.length?out.slice(0,4).join('\n')+(gv?'\nごほうび：'+gv:''):SF(E.i)+'「'+E.d.n+'」をクリアしました'):'この面のはじめから、もう一度挑戦できます'+(gv?'\nミッション達成！ ごほうび：'+gv:'');
  if(win)sfx.fan();$('again').hidden=$('resel').hidden=false;const nx=win&&E.i<8&&openS(E.i+1);E.nx=nx;label('again',nx?'次の面へ':'もう一度');label('resel','キャラ変更');label('back','イベントへ');show('over')}
 /* ---------- 描く ---------- */
 function evScene(gy){
@@ -2686,6 +2694,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['2.23','12/29 00:25','イベントのミッションを追加',['イベントのミッションが12個増えて、全部で30個になりました。コンボを使うものもあります','面のクリア、倒した敵の数、使ったキャラの数、集めた仲間の数で決まるものは、もう満たしていれば、開いたときに限定チケットがもらえます']],
  ['2.22','12/29 00:12','コンボを追加',['攻撃が当たったあと、すぐ次のボタンを押すと、技がつながるようになりました。パンチ、パンチ、キック、技、必殺の順です','つなげるほど1発の威力は下がり、長く続くと相手が受け身を取って終わります','「あそびかた」に、コンボの説明を足しました']],
  ['2.21','12/28 23:37','闇落ちアモーレの必殺技を調整',['闇落ちアモーレが必殺技をためている間に攻撃を当てると、ほかのキャラと同じように止められるようにしました']],
  ['2.20','12/28 23:03','EXに新しい場面を追加',['イベントのEXの、最後の戦いに新しい場面を追加しました']],
@@ -2761,7 +2770,7 @@ $('nlist').onclick=e=>{const b=e.target.closest('[data-promo]'),P=b&&PROMOS.find
 $('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('wback').onclick=()=>{sfx.cur();title()};
 /* 古い版のまま遊び続けないように、サイトに置いた ver.json と見くらべる（ビルドのときに NEWS の先頭の番号で作られる） */
 let newer='';const num2=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
-async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.22')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
+async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.23')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
 $('upd').onclick=()=>location.replace(location.pathname+'?v='+newer);
 checkVer();setInterval(()=>{if(!document.hidden&&['title','room','over'].includes(G.scr))checkVer()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('guide').onclick=()=>show('how');$('hback').onclick=()=>show('set');$('m4').onclick=()=>openShop(2);
