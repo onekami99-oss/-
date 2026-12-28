@@ -1700,7 +1700,7 @@ const dayRows=k=>[`${k==='s'?'「ふつう」に5勝':'1回対戦'}する`,`${k=
 const dayOk=k=>dayRows(k).every(x=>x.v>=x.n)&&!today()['c'+k];
 const can=m=>m.v>=m.n&&!bag.got[m.id],readyIn=t=>LISTS().reduce((a,x)=>a+(t&&x.tab!==t?0:x.day?+dayOk(x.day):x.l.filter(can).length),0),ready=()=>readyIn();
 const gifts=()=>GIFTS.filter(g=>!bag.got['g:'+g.id]&&(g.lt&&TRIAL||!(g.end<=Date.now()||g.start>Date.now())));
-function badges(){const f=(id,n)=>{const e=$(id).querySelector('i');e.hidden=!n;e.textContent=n>99?'99+':n};f('m12',bag.tk);f('m13',ready());f('rmis',ready());f('m14',gifts().length);$('m6').disabled=!!bag.dev;m6Text()}
+function badges(){const f=(id,n)=>{const e=$(id).querySelector('i');e.hidden=!n;e.textContent=n>99?'99+':n};f('m12',bag.tk+(TRIAL||Date.now()>=EVENT.start&&Date.now()<EVENT.end?bag.lt:0));f('m13',ready());f('rmis',ready());f('m14',gifts().length);$('m6').disabled=!!bag.dev;m6Text()}
 function progress(fn){const a=ready();fn(today());keepBag();const b=ready();if(b>a)toast('ミッション達成！ タイトルの「ミッション」でチケットを受け取れます。')}
 /* ログインボーナス：1日1枚（朝5時に切りかわる）。タイトルに来たとき自動で入る */
 function loginBonus(){const d=newDay();if(!touched||bag.lg>=d)return;bag.lg=d;bag.cn.lg++;bag.tk++;keepBag();sfx.ok();const e=$('toast');toast(`${e.hidden?'':e.textContent+'　'}ログインボーナス！ チケットを1枚もらいました（いま${bag.tk}枚）`,6000)}
@@ -2497,6 +2497,7 @@ function filmScene(){
 }
 const NEWS=[
  ['2.02','12/27 23:49','イベントキャラの視線と姿勢',['限定ガチャにゴジョー（SSR）登場！ 技は洞察、必殺技は時の支配。第1〜4章の最終戦でも援護します。','9人の顔と胴体の位置を調整。相手のジャンプや回り込みを顔で追い、帽子も一緒に動きます。']],
+ ['2.1','12/28 20:06','ガチャの枚数表示',['タイトルの「ガチャ」の数字に、限定チケットの枚数も入るようにしました（イベント中だけ）']],
  ['2.0','12/28 19:57','大型アップデート',['新イベント「いつか、俺が直す。」：12月28日20時から、1月3日23時59分まで。全8面とEX。何人もの敵と、味方といっしょに戦います。タイトルの「イベント」から遊べます','新しいキャラが14人。アモーレ鈴木で面をクリアすると仲間になるキャラもいます','イベント記念に、限定チケットを1人1枚プレゼント。期間中に「プレゼント」から受け取れます','これまでのイベントで手に入れた品と限定チケットは、中身が大きく変わったためリセットしました。通常ガチャの品と通常チケットはそのままです','イベントガチャ（26種）と、イベントのミッション10個を追加。限定券は、通常券2枚とも交換できます','通常ガチャに、セイ卵、栃木、ハルチ、ロビーBGM、アクセサリーを追加','ハルチを選ぶと、専用のBGMが流れます','「着せ替え」をタイトルに追加。頭、胴体、手などの部位ごとに枠があり、押すとその部位の持ち物だけが並びます。「あそびかた」は設定の中に移りました','黒マスクのマスク反射が、押した瞬間から効くようになりました','レート報酬が週ごとになり、毎週もらえるようになりました']],
  ['1.56','12/27 18:06','黒マスクを強化',['パンチの威力を上げ、パンチとキックが少し遠くまで届くようになりました','マスク反射を早く再使用できるようにし、お清めのHP回復量を8から12に増やしました']],
  ['1.55','12/27 18:04','効果音の音量調整',['BGMに合わせて効果音を大きくしました。初期値は5のままです。無音と最大音量は変わりません']],
