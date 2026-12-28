@@ -198,14 +198,14 @@ html.short #map{padding-top:calc(8px + var(--t));padding-bottom:calc(10px + var(
 #t2s button.cpu{opacity:.72}#t2s button.me{box-shadow:0 0 0 3px var(--yolk)}#t2s img{width:min(74px,calc(17*var(--vh)));aspect-ratio:1;border:3px solid var(--ink)}
 #t2s strong{font:400 15px/1.25 var(--big);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#t2s small{font-size:12px;opacity:.9;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#t2s i{position:absolute;top:-11px;background:var(--yolk);color:var(--ink);font:800 12px/18px sans-serif;padding:0 8px}
 #t2s .vs{align-self:center;font:400 24px/1 var(--big);color:var(--yolk)}
-#t2b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(100%,820px);margin:0 auto}#t2b .btn{min-height:46px;padding:0 6px;font-size:15px}#t2go{grid-column:1/-1}
-html.short #t2b{grid-template-columns:1fr 1fr 1fr 1.5fr}html.short #t2go{grid-column:auto}
+#t2b{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(100%,820px);margin:0 auto}#t2b .btn{min-height:46px;padding:0 6px;font-size:15px}#t2go{grid-column:1/-1}
+#t2b .btn[hidden]{display:none}html.short #t2b{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.25fr);gap:8px}html.short #t2b .btn{font-size:min(14px,calc(1.75*var(--vw)));padding:0 2px}html.port #t2b{grid-template-columns:1fr 1fr}html.short #t2go{grid-column:auto}
 html.port #t2s{grid-template-columns:1fr 1fr}html.port #t2s .vs{grid-column:1/-1;justify-self:center}
 </style>
 <section id="team" class="scr" hidden>
   <div id="t2head"><button type="button" class="btn back" id="t2out"><span>部屋を出る</span></button><p id="t2code"></p><h2>2vs2</h2></div>
   <p id="t2msg" role="status"></p><div id="t2s"></div>
-  <div id="t2b"><button type="button" class="btn" id="t2ch"><span>キャラ変更</span></button><button type="button" class="btn" id="t2mv"><span>チーム変更</span></button><button type="button" class="btn" id="t2lv"><span>CPU</span></button><button type="button" class="btn hot" id="t2go"><span>対戦開始</span></button></div>
+  <div id="t2b"><button type="button" class="btn" id="t2ch"><span>キャラ変更</span></button><button type="button" class="btn" id="t2mv"><span>チーム変更</span></button><button type="button" class="btn" id="t2rd"><span>チームランダム</span></button><button type="button" class="btn" id="t2lv"><span>CPU</span></button><button type="button" class="btn hot" id="t2go"><span>対戦開始</span></button></div>
 </section>
 <style>
 #over{display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;background:linear-gradient(#22090a99,#22090a00 35%,#22090a00 60%,#22090acc)}
@@ -233,7 +233,7 @@ html.short #over{flex-direction:row;align-items:center;gap:20px;background:linea
   <div><h3>スマホ</h3><p>横に持って遊びます。左の丸いスティックで動きます。上でジャンプ、下でガード、ななめ上でとびこみ。攻撃の途中でもジャンプできます（必殺を除く）。右のボタンで攻撃とダッシュ。ダッシュは左右を入れているほうへ、入れていなければ相手のほうへ進みます。</p></div>
   <div><h3>キーボード</h3><p>1P：A D 移動、W ジャンプ、S ガード、F パンチ、G キック、H 技、T 必殺、R ダッシュ<br>左右の2度押しでもダッシュできます</p></div>
   <div><h3>ネット対戦</h3><p>「オンライン対戦」は、いま同じ画面で待っている人と自動でつながります。オンラインにAIが混ざることがあります。待っている間はCPUと対戦できます。友達と遊ぶなら「ルーム対戦」で番号を合わせてください。ランキングに数えるのは「オンライン対戦」だけです。オンライン対戦のキャラ選択にある「観戦」では、いま対戦中の試合を見られます。観戦中は、下の「カメラ」で、全体を映すか、戦っているところを大きく追いかけるかを選べます。見ている人がいると、対戦中の画面に目のマークと人数が出ます。マップは2人の投票で決まり、票が割れたらランダムです。投票できるのは、自分が持っているマップだけです。電波が切れたりページを開き直したりしても、45秒以内なら自動で続きに戻ります。</p></div>
-  <div><h3>2vs2</h3><p>「ルーム対戦」の上で「2vs2」を選ぶと、最大4人で2人ずつのチームに分かれて戦えます。足りない分はCPUが入るので、1人からでも遊べます。90秒の2本先取で、相手を2人とも倒すと1本です。味方の攻撃は当たりません。空中でも地上でも、左右を入れるとその向きの相手をねらいます。途中で切れた人は、もどるまでCPUが代わりに戦います。レート、ランキング、ミッションには入りません。</p></div><div><h3>勝ち方</h3><p>60秒の2本先取。攻撃したり受けたりするとゲージがたまり、満タンで必殺技が使えます。必殺技はガードを貫通しますが、ガード中はまれにミスになります。</p></div>
+  <div><h3>2vs2</h3><p>「ルーム対戦」の上で「2vs2」を選ぶと、最大4人で2人ずつのチームに分かれて戦えます。足りない分はCPUが入るので、1人からでも遊べます。90秒の2本先取で、相手を2人とも倒すと1本です。味方の攻撃は当たりません。空中でも地上でも、左右を入れるとその向きの相手をねらいます。CPUのキャラは、部屋を作った人が持っているものから選ばれます。「チームランダム」で組み分けをまぜられます。途中で切れた人は、もどるまでCPUが代わりに戦います。レート、ランキング、ミッションには入りません。</p></div><div><h3>勝ち方</h3><p>60秒の2本先取。攻撃したり受けたりするとゲージがたまり、満タンで必殺技が使えます。必殺技はガードを貫通しますが、ガード中はまれにミスになります。</p></div>
   <div><h3>ガードとダッシュ</h3><p>ガードゲージ（青）は、ガードで受けるたびに減り、構えているだけでも少しずつ減ります。攻撃を受けて空になると「ガードブレイク」で約1秒動けません。ガードをやめるとたまります。ダッシュゲージ（緑）は、1回で約3分の1使い、時間でたまります。ダッシュの途中で攻撃やジャンプもできます。</p></div>
   <div><h3>イベント「いつか、俺が直す。」</h3><p>1面は4ウェーブ。敵が何人も出てきます。左右を入れると、その向きの敵をねらいます。ウェーブに勝つと、GOの矢印のほうへ進みます。HPと必殺ゲージは持ちこし、勝つたびにHPが8回復します。タイトルの「イベント」に、ステージ、ミッション、仲間の一覧があります。開催は12月28日20時から1月3日の終わりまでです。限定券はミッションでもらえ、ガチャの「交換」では通常券2枚で1枚にかえられます。</p></div><div><h3>ガチャとミッション</h3><p>ミッションのほか、1日1枚のログインボーナスと、ノーダメージで1ラウンド取る「完封」（オンラインか、おまかせの「つよい」以上）でチケットがもらえ、1枚でガチャを1回引けます。ひとりで対戦のミッションは、相手を「おまかせ」にしたときだけ進みます。新しいキャラ、マップ、ロビーBGM、アクセサリーが当たります。アクセサリーは見た目だけで、強さは変わりません。持ち物はこの端末の中に保存されるので、機種を変えるときは設定の「引き継ぎ」を使ってください。</p></div>
   <div id="hchars"></div>
@@ -2739,6 +2739,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['2.31','12/29 01:38','2vs2の調整',['部屋を作った人が、組み分けをまぜられる「チームランダム」を付けました','2vs2のCPUのキャラは、部屋を作った人が持っているキャラだけになりました']],
  ['2.30','12/29 01:33','観戦カメラ・ヨーカン・ガチャ',['観戦中に、カメラを「全体」と「拡大」で切りかえられるようになりました。拡大では、戦っているところを追いかけて大きく映します','ヨーカンの分身が、本体と同じ濃さになり、相手の向こう側に出るようになりました','イベントガチャのキャラが出る確率を、1人1%に戻しました']],
  ['2.29','12/29 01:20','ルーム対戦に2vs2を追加',['ルーム対戦で「1vs1」と「2vs2」を選べるようになりました。2vs2は、番号を伝えて最大4人で遊べます。足りない分はCPUが入ります','味方と2人で協力して、相手を2人とも倒すと1本です。90秒の2本先取。レートやミッションには入りません']],
  ['2.28','12/29 01:07','コンボを廃止',['攻撃をつなげるコンボをなくし、前の戦い方に戻しました']],
@@ -2820,7 +2821,7 @@ $('nlist').onclick=e=>{const b=e.target.closest('[data-promo]'),P=b&&PROMOS.find
 $('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('wback').onclick=()=>{sfx.cur();title()};
 /* 古い版のまま遊び続けないように、サイトに置いた ver.json と見くらべる（ビルドのときに NEWS の先頭の番号で作られる） */
 let newer='';const num2=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
-async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.30')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
+async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.31')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
 $('upd').onclick=()=>location.replace(location.pathname+'?v='+newer);
 checkVer();setInterval(()=>{if(!document.hidden&&['title','room','over'].includes(G.scr))checkVer()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('guide').onclick=()=>show('how');$('hback').onclick=()=>show('set');$('m4').onclick=()=>openShop(2);
@@ -3236,7 +3237,9 @@ function t2Ghost(){
 let T2=null,rmode=1;
 const T2N=c=>`tamagoken-2v2a-${CH.length}-${c}`,T2X=[-105,-215,105,215],T2C=['#ff6a4a','#4fb0ff'],T2T=['赤チーム','青チーム'],T2L=['弱い','ふつう','つよい','めちゃつよ'];
 const t2=()=>!!T2&&G.mode==='t2',t2Foes=f=>G.f.filter(o=>o.sd!==f.sd&&!o.down),t2Name=i=>{const s=T2.sl[i];return s?s.k==='cpu'?`CPU ${CH[s.ch].name}`:s.name||CH[s.ch].name:''};
-const t2Cpu=()=>({k:'cpu',ch:dice(CH.length-2),name:'',ac:0}),t2Id=()=>{let v='';try{v=sessionStorage.eggt2||''}catch(e){}if(!/^[a-z0-9]{12}$/.test(v)){v=rid(12);try{sessionStorage.eggt2=v}catch(e){}}return v};
+const /* CPUのキャラ：部屋を作った人が持っているものから。ほかの席となるべくかぶらせない */
+ t2Rnd=()=>{const l=[...CH.keys()].filter(hasCh),u=T2?.sl?T2.sl.map(s=>s.ch):[G.pick[0]],m=l.filter(i=>!u.includes(i));return(m.length?m:l)[dice((m.length?m:l).length)]},
+ t2Cpu=()=>({k:'cpu',ch:t2Rnd(),name:'',ac:0}),t2Id=()=>{let v='';try{v=sessionStorage.eggt2||''}catch(e){}if(!/^[a-z0-9]{12}$/.test(v)){v=rid(12);try{sessionStorage.eggt2=v}catch(e){}}return v};
 const t2Me=()=>({k:'me',ch:G.pick[0],name:myName,ac:bag.ac}),t2Alone=()=>!T2.sl.some(s=>s.k==='net'&&!s.off);
 /* 味方以外でいちばん近い相手。技の途中では変えない。左右を入れている向きを優先する */
 function t2Aim(f){
@@ -3293,7 +3296,7 @@ async function t2Make(n=0){
  audio();$('rmake').disabled=$('rjoin').disabled=true;say('部屋を作っています…');const code=mkcode(),me=t2Me();let s=null;
  if(room&&room.serve)try{s=await room.serve(T2N(code),k=>t2In(k))}catch(e){if(e&&e.code==='taken'&&n<4)return t2Make(n+1);if(G.scr==='room')lobby('つながりませんでした。Wi-Fiなど別の回線で試してください。');return}
  if(G.scr!=='room'){s&&s.close();return}
- T2={host:true,code:s?code:'',srv:s,sl:[me,t2Cpu(),t2Cpu(),t2Cpu()],me:0,lv:1,w:[0,0],run:0,log:[],seq:0,n:0,cons:new Set()};T2.tick=setInterval(t2Beat,700);sfx.ok();t2Lobby()}
+ T2={host:true,code:s?code:'',srv:s,sl:[me],me:0,lv:1,w:[0,0],run:0,log:[],seq:0,n:0,cons:new Set()};while(T2.sl.length<4)T2.sl.push(t2Cpu());T2.tick=setInterval(t2Beat,700);sfx.ok();t2Lobby()}
 function t2In(k){
  const T=T2;if(!T||!T.host||T.cons.size>=8){k.close();return}T.cons.add(k);k.at=Date.now();const off=()=>{if(!T.cons.delete(k)||T2!==T)return;const s=T.sl.find(s=>s.con===k);if(s)t2Off(s)};k.on('close',off);k.on('error',off);
  k.on('data',d=>{if(T2!==T||typeof d!=='string'||d.length>700)return;let v;try{v=JSON.parse(d)}catch(e){return}if(!v||typeof v!=='object')return;k.at=Date.now();
@@ -3311,7 +3314,9 @@ function t2Seat(k,v){
 function t2Off(s,left){const T=T2,n=s.name||CH[s.ch].name;s.con=null;s.off=1;s.id=left?'':s.id;const f=G.f[T.sl.indexOf(s)];if(T.run&&f)f.held={};if(T.run)toast(`${n}が${left?'抜けました':'切れました'}。CPUが代わりに戦います`,3500);else{Object.assign(s,t2Cpu(),{id:'',off:0});t2Lobby()}t2Tell()}
 /* 反対のチームへ移る。CPUの席と入れかわる（CPUがいなければ移れない） */
 function t2Move(i){const T=T2,j=(i<2?[2,3]:[0,1]).find(j=>T.sl[j].k==='cpu');if(j===undefined)return false;[T.sl[i],T.sl[j]]=[T.sl[j],T.sl[i]];T.me=T.sl.findIndex(s=>s.k==='me');t2Lobby();t2Tell();return true}
-const t2List=()=>({s:T2.sl.map(s=>[s.k==='cpu'?0:1,s.ch,s.name,s.ac|0,s.off?1:0]),lv:T2.lv,r:T2.run?1:0,w:T2.w,c:T2.code});
+/* 4つの席をまぜる。今とまったく同じ並びにはしない */
+function t2Mix(){const T=T2,o=[...T.sl];let l;do{l=[...o];for(let i=3;i>0;i--){const j=dice(i+1);[l[i],l[j]]=[l[j],l[i]]}}while(l.every((s,i)=>s===o[i]));T.sl=l;T.me=l.findIndex(s=>s.k==='me');T.mix=(T.mix||0)+1;t2Lobby();t2Tell()}
+const t2List=()=>({s:T2.sl.map(s=>[s.k==='cpu'?0:1,s.ch,s.name,s.ac|0,s.off?1:0]),lv:T2.lv,r:T2.run?1:0,w:T2.w,c:T2.code,x:T2.mix||0});
 function t2Tell(){if(!T2||!T2.host)return;const l=t2List();T2.sl.forEach((s,i)=>{if(s.con)try{s.con.send(JSON.stringify({l,y:i}))}catch(e){}})}
 function t2Beat(){const T=T2;if(!T)return;if(T.host){for(const k of[...T.cons])if(Date.now()-k.at>(k.rel?14000:8000))k.close();t2Tell()}else t2Watch()}
 function t2Snap(){const S=t2Pack();S.w=T2.w;return S}
@@ -3331,7 +3336,7 @@ function t2Watch(){
 function t2Data(v,k){
  const T=T2;if(!v){T.miss++;return}if(v.full){t2Leave(v.full===2?'その部屋は対戦中です。終わってから、もう一度入ってください。':'その部屋は満員です。');return}if(v.q){t2Leave('部屋を作った人が、部屋を閉じました。');return}
  T.got=Date.now();const l=v.l;
- if(l&&Array.isArray(l.s)&&l.s.length===4){T.sl=l.s.map((a,i)=>({k:a&&a[0]?i===v.y?'me':'net':'cpu',ch:okCh((a||[])[1]),name:clean((a||[])[2]),ac:(+(a||[])[3]||0)&ACM,off:!!(a||[])[4]}));T.me=clamp(v.y|0,0,3);T.lv=clamp(l.lv|0,0,3);const was=T.run;T.run=l.r?1:0;if(!T.ok){T.ok=true;sfx.ok();t2Lobby()}else if(!T.run&&(was||G.scr==='team'))G.scr==='select'?0:t2Lobby()}
+ if(l&&Array.isArray(l.s)&&l.s.length===4){T.sl=l.s.map((a,i)=>({k:a&&a[0]?i===v.y?'me':'net':'cpu',ch:okCh((a||[])[1]),name:clean((a||[])[2]),ac:(+(a||[])[3]||0)&ACM,off:!!(a||[])[4]}));T.me=clamp(v.y|0,0,3);T.lv=clamp(l.lv|0,0,3);if((l.x|0)>(T.mix??(l.x|0))&&G.scr==='team'){sfx.warp();toast(`チームをまぜました。あなたは${T2T[T.me<2?0:1]}です`,2500)}T.mix=l.x|0;const was=T.run;T.run=l.r?1:0;if(!T.ok){T.ok=true;sfx.ok();t2Lobby()}else if(!T.run&&(was||G.scr==='team'))G.scr==='select'?0:t2Lobby()}
  const s=v.s;if(s&&typeof s==='object'&&T.ok)t2Apply(s)}
 /* 送られてきた試合の様子を映す */
 function t2Apply(s){
@@ -3359,11 +3364,12 @@ function t2Lobby(){
 function t2Draw(){
  const T=T2,box=$('t2s'),on=T.sl.filter(s=>s.k==='net'&&!s.off).length,el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};box.textContent='';
  T.sl.forEach((s,i)=>{if(i===2)box.append(el('b','vs','VS'));const b=el('button',`${i<2?'a':'b'}${s.k==='me'?' me':''}${s.k==='cpu'?' cpu':''}`),m=el('img');b.type='button';m.alt='';m.src=faceURL[s.ch];b.dataset.i=i;b.append(m,el('strong','',s.k==='cpu'?'CPU':s.name||'名前なし'),el('small','',CH[s.ch].name));if(s.k==='me')b.append(el('i','','あなた'));b.setAttribute('aria-label',`${T2T[i<2?0:1]} ${t2Name(i)}`);box.append(b)});
- $('t2code').textContent=T.code||'練習';$('t2go').hidden=!T.host;$('t2lv').hidden=!T.host;label('t2lv','CPU：'+T2L[T.lv]);
+ $('t2code').textContent=T.code||'練習';$('t2go').hidden=!T.host;$('t2lv').hidden=$('t2rd').hidden=!T.host;label('t2lv','CPU：'+T2L[T.lv]);
  $('t2msg').textContent=T.host?T.code?on===3?'4人そろいました！':on?`友達が${on}人います。空いた席はCPUが入ります`:'この番号を友達に伝えてください。1人でも始められます':'空いた席はCPUが入ります':'部屋を作った人が始めるのを待っています'}
 $('t2s').onclick=e=>{const b=e.target.closest('[data-i]'),T=T2;if(!b||!T)return;const s=T.sl[+b.dataset.i];audio();if(s.k==='me')return $('t2ch').onclick();if(T.host&&s.k==='cpu'){sfx.cur();Object.assign(s,t2Cpu());t2Draw();t2Tell()}};
 $('t2ch').onclick=()=>{if(!T2)return;audio();sfx.cur();select('net')};
 $('t2mv').onclick=()=>{const T=T2;if(!T)return;audio();const full=(T.me<2?[2,3]:[0,1]).every(j=>T.sl[j].k!=='cpu');if(full)return toast('相手のチームがいっぱいなので、移れません',3000);sfx.cur();if(T.host)t2Move(T.me);else{T.mv++;t2Up()}};
+$('t2rd').onclick=()=>{if(!T2?.host)return;audio();sfx.warp();t2Mix();toast(`チームをまぜました。あなたは${T2T[T2.me<2?0:1]}です`,2500)};
 $('t2lv').onclick=()=>{if(!T2?.host)return;audio();sfx.cur();T2.lv=(T2.lv+1)%4;t2Draw();t2Tell()};
 $('t2go').onclick=()=>{if(T2?.host){sfx.ok();t2Start()}};
 $('t2out').onclick=()=>{sfx.cur();t2Quit();lobby()};
