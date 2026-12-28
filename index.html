@@ -216,7 +216,7 @@ html.short #over{flex-direction:row;align-items:center;gap:20px;background:linea
   <div><h3>キーボード</h3><p>1P：A D 移動、W ジャンプ、S ガード、F パンチ、G キック、H 技、T 必殺、R ダッシュ<br>左右の2度押しでもダッシュできます</p></div>
   <div><h3>ネット対戦</h3><p>「オンライン対戦」は、いま同じ画面で待っている人と自動でつながります。オンラインにAIが混ざることがあります。待っている間はCPUと対戦できます。友達と遊ぶなら「ルーム対戦」で番号を合わせてください。ランキングに数えるのは「オンライン対戦」だけです。オンライン対戦のキャラ選択にある「観戦」では、いま対戦中の試合を見られます。見ている人がいると、対戦中の画面に目のマークと人数が出ます。マップは2人の投票で決まり、票が割れたらランダムです。投票できるのは、自分が持っているマップだけです。電波が切れたりページを開き直したりしても、45秒以内なら自動で続きに戻ります。</p></div>
   <div><h3>勝ち方</h3><p>60秒の2本先取。攻撃したり受けたりするとゲージがたまり、満タンで必殺技が使えます。必殺技はガードを貫通しますが、ガード中はまれにミスになります。</p></div>
-  <div><h3>コンボ</h3><p>攻撃が当たったら、すぐ次のボタンを押すとつながります。順番は、パンチ、パンチ、キック、技、必殺。途中を飛ばしてもつながります。空振りしたときと、ガードされたときはつながりません。つなげるほど1発の威力は下がり、長く続くと相手が受け身を取って終わります。技が当たるかどうかは、キャラと距離で変わります。</p></div><div><h3>ガードとダッシュ</h3><p>ガードゲージ（青）は、ガードで受けるたびに減り、構えているだけでも少しずつ減ります。攻撃を受けて空になると「ガードブレイク」で約1秒動けません。ガードをやめるとたまります。ダッシュゲージ（緑）は、1回で約3分の1使い、時間でたまります。ダッシュの途中で攻撃やジャンプもできます。</p></div>
+  <div><h3>ガードとダッシュ</h3><p>ガードゲージ（青）は、ガードで受けるたびに減り、構えているだけでも少しずつ減ります。攻撃を受けて空になると「ガードブレイク」で約1秒動けません。ガードをやめるとたまります。ダッシュゲージ（緑）は、1回で約3分の1使い、時間でたまります。ダッシュの途中で攻撃やジャンプもできます。</p></div>
   <div><h3>イベント「いつか、俺が直す。」</h3><p>1面は4ウェーブ。敵が何人も出てきます。左右を入れると、その向きの敵をねらいます。ウェーブに勝つと、GOの矢印のほうへ進みます。HPと必殺ゲージは持ちこし、勝つたびにHPが8回復します。タイトルの「イベント」に、ステージ、ミッション、仲間の一覧があります。開催は12月28日20時から1月3日の終わりまでです。限定券はミッションでもらえ、ガチャの「交換」では通常券2枚で1枚にかえられます。</p></div><div><h3>ガチャとミッション</h3><p>ミッションのほか、1日1枚のログインボーナスと、ノーダメージで1ラウンド取る「完封」（オンラインか、おまかせの「つよい」以上）でチケットがもらえ、1枚でガチャを1回引けます。ひとりで対戦のミッションは、相手を「おまかせ」にしたときだけ進みます。新しいキャラ、マップ、ロビーBGM、アクセサリーが当たります。アクセサリーは見た目だけで、強さは変わりません。持ち物はこの端末の中に保存されるので、機種を変えるときは設定の「引き継ぎ」を使ってください。</p></div>
   <div id="hchars"></div>
   <p id="bcr"></p></div>
@@ -860,7 +860,10 @@ function hurt(a,d,o,x,y){
 /* 当たった1発の処理が終わってから、近くの敵にも当てる（イベントだけ） */
 let late0=[];const setTimeout0=f=>late0.push(f),flush0=()=>{for(let n=0;late0.length&&n<40;n++)late0.shift()()};
 function ko(a,d){if(G.mode==='ev')return evKo(a,d);d.down=true;d.vy=-7;d.stun=999;a.win++;G.ph='ko';G.t=0;G.cut=null;G.quake=null;sfx.ko();G.msg='K.O.'}
+const COMBO=false;
 /* ---------- コンボ ----------
+   2.28 で止めた。戻すときは build2.py の COMBO_ON を True にする。
+   止めている間も、動けない相手への4手目からの対策（画面端のキック連打）だけは対戦で効かせる。
    攻撃が当たったら（空振り・ガードはだめ）、終わりを待たずに次の技へつなげる。パンチ→パンチ→キック→技→必殺。
    つないだときだけ on になり、威力が下がっていく・合計に上限がある・長く続くと吹き飛んで終わる。つながない攻撃の威力は前と同じ。
    d.cb：受けている側に付く記録 {by 攻撃した人, n 何手目, sum 合計, on つないだ, key いまの手, f 最後に当たったとき} */
@@ -869,12 +872,12 @@ const CSC=[1,.7,.5,.4,.3,.25],CST=[1,1,1,.9,.75,.6],COMAX=28,CON=6,CSAFE=42;
 /* 受けている側が動けるようになったら、update の中で d.cb を消す（mob と必殺中は時間で切る） */
 const cbLive=(C,a,d)=>!!C&&C.by===a&&(d.stun>0||d.ice>0||!d.mob&&!inSup(d)||G.frame-C.f<24);
 function comboHit(a,d,o){let C=d.cb;if(!cbLive(C,a,d))C=d.cb={by:a,n:0,sum:0,on:0,ah:0,key:null,f:0};
- const key=o.sup?'x':o.nog?C.key||'n':a.act||'b';if(C.key!==key){C.n++;C.key=key;if(!o.sup&&!o.nog&&(d.y<-2||a.y<-2)&&++C.ah>=2)C.on=1}C.f=G.frame;C.h=(C.h||0)+1;
- if((C.n>=3||C.h>=3)&&!o.sup&&!o.nog||C.n>=2&&o.sup)C.on=1; /* ボタンをつながなくても、動けないまま3手目・3発目に入ったらコンボと同じ計算にする（画面端のキック連打の対策） */
+ const key=o.sup?'x':o.nog?C.key||'n':a.act||'b';if(C.key!==key){C.n++;C.key=key;if(COMBO&&!o.sup&&!o.nog&&(d.y<-2||a.y<-2)&&++C.ah>=2)C.on=1}C.f=G.frame;C.h=(C.h||0)+1;
+ if(COMBO?(C.n>=3||C.h>=3)&&!o.sup&&!o.nog||C.n>=2&&o.sup:G.mode!=='ev'&&C.n>=4&&!o.sup&&!o.nog)C.on=1; /* ボタンをつながなくても、動けないまま3手目・3発目に入ったらコンボと同じ計算にする（画面端のキック連打の対策） */
  if(C.on){const i=Math.min(C.n,CON)-1,B=!!d.boss,M=B?14:COMAX,k=a.act&&!o.sup&&!o.nog?a.act.k:'';
   const dmg=Math.min(o.dmg*Math.max(o.sup?.4:0,CSC[i]),d.mob||B&&o.sup?999:Math.max(.2,M-C.sum));o={...o,dmg,stun:o.stun*CST[i]};
   if(k==='p')o.kb*=.6;else if(k==='k'){o.kb*=.5;o.up=Math.max(o.up||0,6.5);o.stun+=8}
-  if(!o.sup&&!d.mob&&(C.n>=(B?4:CON)||C.ah>=2||C.sum+dmg>=M-.3)){o.stun=26;o.kb=13;o.up=9;C.end=1}}
+  if(!o.sup&&!d.mob&&(!COMBO||C.n>=(B?4:CON)||C.ah>=2||C.sum+dmg>=M-.3)){o.stun=26;o.kb=13;o.up=9;C.end=1}}
  C.sum+=o.dmg;return o}
 /* キャラごとのつなぎ。sw/xw その技・必殺が当たるまで相手がひるんでいる長さ、sk 技が当たったあと出せるもの、us/ux 相手に当てない技・必殺（構え、移動、強化）の、次へつなげられるコマ */
 const CMB={castella:{sk:'k'},soto:{us:13},kuro:{us:6,ux:31},taka:{ux:21},naru:{sw:46,ux:35},yatsu:{sk:'k',ux:23},ojou:{xw:48},sei:{sk:'p'},mac:{sk:'k'},yokan:{us:15,ux:24},one:{sk:'k',xw:54},peak:{sk:'k'},hanabi:{sk:'k',xw:50},mingo:{sk:'k'},rodo:{us:15,xw:50},nekosuki:{sk:'p'},gojo:{us:5,ux:23},pq:{sk:'k'},eiha:{sk:'k'},tochigi:{sk:'k',xw:48},haruchi:{sk:'k'},yamis:{sk:'p'},yamig:{sk:'k'}};
@@ -884,7 +887,7 @@ function comboAfter(a,d,o){const C=d.cb;if(!C)return;if(a.act&&!o.nog){a.act.cbO
 /* CPUは強さに合わせて2〜3発まで。イベントの敵と味方は使わない */
 function comboCpu(f,A){if(A.cbD)return;A.cbD=1;const v=f.ai.lv??0,q=A.cbN||0;if(v<1||q>=(v>=2?2:1)||Math.random()>.16+v*.1)return;A.cbG=A.k==='p'?'k':'s';f.buf[A.cbG]=9}
 const COR={p:['x','s','k','p'],k:['x','s'],s:['x'],x:[]};
-function combo(f){const A=f.act,T=CMB[CH[f.ch].id]||{},u=A.cbU&&A.t>=(A.k==='s'?T.us:A.k==='x'?T.ux:999)&&!(A.k==='x'&&f.y<0);if(!A.cbOk&&!u||!COR[A.k]||f.stand>0&&!u||f.down||G.mode==='ev'&&f!==G.f[0])return false;
+function combo(f){if(!COMBO)return false;const A=f.act,T=CMB[CH[f.ch].id]||{},u=A.cbU&&A.t>=(A.k==='s'?T.us:A.k==='x'?T.ux:999)&&!(A.k==='x'&&f.y<0);if(!A.cbOk&&!u||!COR[A.k]||f.stand>0&&!u||f.down||G.mode==='ev'&&f!==G.f[0])return false;
  /* 空中で出した攻撃からは、1回だけつなげられる */
  if(f.y<0&&(A.cbN||0)>=1&&!u)return false;
  const v=A.cbOk?A.cbV:A.cbU;if(!v||v.down||v.hp<=0||!cbLive(v.cb,f,v))return false;
@@ -1498,7 +1501,7 @@ function hud(f,flip){
   bar(77,f.gg,f.brk?'#9a8f86':f.gg<35?(G.frame%16<8?'#ff5a3c':'#ffb09a'):'#5cc4f0');bar(90,f.dg,f.dg<DASHC?'#5d8f6a':'#6fdc7c');c.fillStyle=INK;for(let i=1;i*DASHC<100;i++)c.fillRect(14+gw*i*DASHC/100-1,90,2.5,6);
   c.restore();for(const[t,y]of[['ガード',84],['ダッシュ',97]])txt(t,X(gw+26),y,10,'#fffaf0',al,3)}
  let ty=116;if(f.ga>=100){txt('必殺OK',X(12),ty,16,'#fff36b',al);ty+=22}for(const[k,n,z]of[['poison','毒','#e3b8ff'],['slow','鈍足','#ffd0a0'],['seal','スピード封印','#d3c4ff'],['blind','目くらまし','#fff'],['pow','強化中','#fff36b'],['hawk','鷹','#ffd84a'],['stand','スタンド','#8ff0e6'],['timeWarp','時の支配','#9fe4ff'],['ice','フリーズ','#a8f0ff'],['mk','もう一度「技」で戻る','#e0c8ff'],['tm','爆撃の印あり','#fff']])if(f[k]>0||f[k]?.t>0){txt(n,X(12),ty,16,z,al);ty+=20}
- if(f.hitT>0&&f.hits>1)txt(f.hits+' HIT',X(16),Math.max(G.VH*.3+20,ty+(ty>116?14:20)),30+Math.max(0,f.hitT-62)*2,'#fff36b',al,8),f.cbd>0&&txt(Math.round(f.cbd)+' ダメージ',X(16),Math.max(G.VH*.3+20,ty+(ty>116?14:20))+25,15,'#fff',al,4);
+ if(f.hitT>0&&f.hits>1)txt(f.hits+' HIT',X(16),Math.max(G.VH*.3+20,ty+(ty>116?14:20)),30+Math.max(0,f.hitT-62)*2,'#fff36b',al,8),COMBO&&f.cbd>0&&txt(Math.round(f.cbd)+' ダメージ',X(16),Math.max(G.VH*.3+20,ty+(ty>116?14:20))+25,15,'#fff',al,4);
 }
 let dots=null;
 function halves(slide){
@@ -2473,7 +2476,7 @@ EM.push({id:11,g:1,t:'早足の保線',c:'第3面を75秒以内にクリアす�
 /* a:1 は、進み具合の記録だけで決まるもの。もう満たしている人には、開いたときにそのまま渡す */
 const evDid=i=>()=>+!!bag.got['e2:s'+EK(i)];
 EM.push({id:19,a:1,t:'牢屋からの帰り',c:'第2面をクリアする',s:1,tk:1,n:1,v:evDid(1)},{id:20,a:1,t:'足もと注意',c:'第5面をクリアする',s:4,tk:1,n:1,v:evDid(4)},{id:21,a:1,t:'点呼、よし',c:'第6面をクリアする',s:5,tk:1,n:1,v:evDid(5)},{id:22,a:1,t:'湖まで直通',c:'第7面をクリアする',s:6,tk:1,n:1,v:evDid(6)},
- {id:23,g:1,t:'連結、よし',c:'5ヒット以上のコンボを出して、どれかの面をクリアする',s:0,tk:1},{id:24,g:1,t:'八両編成',c:'8ヒット以上のコンボを出して、どれかの面をクリアする',s:0,tk:2},
+ {id:23,g:1,t:'連結、よし',c:'5ヒット以上を続けて当てて、どれかの面をクリアする',s:0,tk:1},{id:24,g:1,t:'八両編成',c:'8ヒット以上を続けて当てて、どれかの面をクリアする',s:0,tk:2},
  {id:25,g:1,t:'かけこみ禁止',c:'第4面を、ダッシュを使わずにクリアする',s:3,tk:1},{id:26,g:1,t:'素手の点検',c:'第3面を、技も必殺技も使わずにクリアする',s:2,tk:2},{id:27,g:1,t:'代わりの運転士',c:'アモーレ鈴木ではないキャラで、EXをクリアする',s:8,tk:3},
  {id:28,g:3,t:'三百体の撤去',c:'イベントで、敵を合計300体倒す（負けても数えます）',s:0,tk:2,n:300,v:()=>Math.min(300,bag.cn.ek)},{id:29,g:3,t:'交代で保線',c:'10人のちがうキャラで、どれかの面をクリアする',s:0,tk:3,n:10,v:()=>Math.min(10,evUsed())},{id:30,g:3,t:'おかえり、みんな',c:'イベントの仲間を5人集める',s:0,tk:3,n:5,v:()=>Math.min(5,PAL.filter(P=>has(P.id)).length)});
 const evUsed=()=>Object.keys(bag.got).filter(k=>/^e2:c\d+$/.test(k)).length,emAuto=()=>{for(const m of EM)if((m.a||m.g===3)&&!emDone(m)&&m.v()>=m.n)bag.got['e2:m'+m.id]=1};
@@ -2706,6 +2709,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['2.28','12/29 01:07','コンボを廃止',['攻撃をつなげるコンボをなくし、前の戦い方に戻しました']],
  ['2.27','12/29 00:59','イベントキャラの強化とミッション',['イベントで登場したキャラを全員強くしました。ヨーカン、ゴジョー、マクドは特に大きく強化しています','オンラインの勝利数のミッションを200勝まで増やしました。50勝、100勝、150勝、200勝で、通常チケットが5枚ずつもらえます。50勝を受け取り済みの人は、残りの4枚を受け取れます']],
  ['2.24','12/29 00:30','コンボの威力を弱体化',['コンボが強すぎたので、つなげたときの威力と、続けられる長さを減らしました。1発ずつ当てたときの威力は変わりません','空中でのコンボを制限しました。空中で2回当てると、そこで終わります']],
  ['2.23','12/29 00:25','イベントのミッションを追加',['イベントのミッションが12個増えて、全部で30個になりました。コンボを使うものもあります','面のクリア、倒した敵の数、使ったキャラの数、集めた仲間の数で決まるものは、もう満たしていれば、開いたときに限定チケットがもらえます']],
@@ -2784,7 +2788,7 @@ $('nlist').onclick=e=>{const b=e.target.closest('[data-promo]'),P=b&&PROMOS.find
 $('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('wback').onclick=()=>{sfx.cur();title()};
 /* 古い版のまま遊び続けないように、サイトに置いた ver.json と見くらべる（ビルドのときに NEWS の先頭の番号で作られる） */
 let newer='';const num2=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
-async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.27')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
+async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.28')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
 $('upd').onclick=()=>location.replace(location.pathname+'?v='+newer);
 checkVer();setInterval(()=>{if(!document.hidden&&['title','room','over'].includes(G.scr))checkVer()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('guide').onclick=()=>show('how');$('hback').onclick=()=>show('set');$('m4').onclick=()=>openShop(2);
