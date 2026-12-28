@@ -863,29 +863,36 @@ function ko(a,d){if(G.mode==='ev')return evKo(a,d);d.down=true;d.vy=-7;d.stun=99
    攻撃が当たったら（空振り・ガードはだめ）、終わりを待たずに次の技へつなげる。パンチ→パンチ→キック→技→必殺。
    つないだときだけ on になり、威力が下がっていく・合計に上限がある・長く続くと吹き飛んで終わる。つながない攻撃の威力は前と同じ。
    d.cb：受けている側に付く記録 {by 攻撃した人, n 何手目, sum 合計, on つないだ, key いまの手, f 最後に当たったとき} */
-/* ボスには3発ほどで受け身を取られる（イベントが楽になりすぎないように） */
-const CSC=[1,.9,.8,.7,.6,.5,.42,.35],CST=[1,1,1,.95,.85,.7,.55,.45],COMAX=42,CON=8,CSAFE=42;
+/* 空中の相手（または空中から）に2手当てると、そこで終わる。ah がその数。ボスには3発ほどで受け身を取られる（イベントが楽になりすぎないように） */
+const CSC=[1,.7,.5,.4,.3,.25],CST=[1,1,1,.9,.75,.6],COMAX=28,CON=6,CSAFE=42;
 /* 受けている側が動けるようになったら、update の中で d.cb を消す（mob と必殺中は時間で切る） */
 const cbLive=(C,a,d)=>!!C&&C.by===a&&(d.stun>0||d.ice>0||!d.mob&&!inSup(d)||G.frame-C.f<24);
-function comboHit(a,d,o){let C=d.cb;if(!cbLive(C,a,d))C=d.cb={by:a,n:0,sum:0,on:0,key:null,f:0};
- const key=o.sup?'x':o.nog?C.key||'n':a.act||'b';if(C.key!==key){C.n++;C.key=key}C.f=G.frame;C.h=(C.h||0)+1;
- if(C.n>=4&&!o.sup&&!o.nog)C.on=1; /* ボタンをつながなくても、動けないまま4手目に入ったらコンボと同じ計算にする（画面端のキック連打の対策） */
+function comboHit(a,d,o){let C=d.cb;if(!cbLive(C,a,d))C=d.cb={by:a,n:0,sum:0,on:0,ah:0,key:null,f:0};
+ const key=o.sup?'x':o.nog?C.key||'n':a.act||'b';if(C.key!==key){C.n++;C.key=key;if(!o.sup&&!o.nog&&(d.y<-2||a.y<-2)&&++C.ah>=2)C.on=1}C.f=G.frame;C.h=(C.h||0)+1;
+ if((C.n>=3||C.h>=3)&&!o.sup&&!o.nog||C.n>=2&&o.sup)C.on=1; /* ボタンをつながなくても、動けないまま3手目・3発目に入ったらコンボと同じ計算にする（画面端のキック連打の対策） */
  if(C.on){const i=Math.min(C.n,CON)-1,B=!!d.boss,M=B?14:COMAX,k=a.act&&!o.sup&&!o.nog?a.act.k:'';
-  const dmg=Math.min(o.dmg*Math.max(o.sup?.5:0,CSC[i]),d.mob||B&&o.sup?999:Math.max(.2,M-C.sum));o={...o,dmg,stun:o.stun*CST[i]};
+  const dmg=Math.min(o.dmg*Math.max(o.sup?.4:0,CSC[i]),d.mob||B&&o.sup?999:Math.max(.2,M-C.sum));o={...o,dmg,stun:o.stun*CST[i]};
   if(k==='p')o.kb*=.6;else if(k==='k'){o.kb*=.5;o.up=Math.max(o.up||0,6.5);o.stun+=8}
-  if(!o.sup&&!d.mob&&(C.n>=(B?4:CON)||C.sum+dmg>=M-.3)){o.stun=26;o.kb=13;o.up=9;C.end=1}}
+  if(!o.sup&&!d.mob&&(C.n>=(B?4:CON)||C.ah>=2||C.sum+dmg>=M-.3)){o.stun=26;o.kb=13;o.up=9;C.end=1}}
  C.sum+=o.dmg;return o}
+/* キャラごとのつなぎ。sw/xw その技・必殺が当たるまで相手がひるんでいる長さ、sk 技が当たったあと出せるもの、us/ux 相手に当てない技・必殺（構え、移動、強化）の、次へつなげられるコマ */
+const CMB={castella:{sk:'k'},soto:{us:13},kuro:{us:6,ux:31},taka:{ux:21},naru:{sw:46,ux:35},yatsu:{sk:'k',ux:23},ojou:{xw:48},sei:{sk:'p'},mac:{sk:'k'},yokan:{us:15,ux:24},one:{sk:'k',xw:54},peak:{sk:'k'},hanabi:{sk:'k',xw:50},mingo:{sk:'k'},rodo:{us:15,xw:50},nekosuki:{sk:'p'},gojo:{us:5,ux:23},pq:{sk:'k'},eiha:{sk:'k'},tochigi:{sk:'k',xw:48},haruchi:{sk:'k'},yamis:{sk:'p'},yamig:{sk:'k'}};
 /* 当たったあと。r は当てた技に付ける印（ここから次の技へつなげられる） */
-function comboAfter(a,d,o){const C=d.cb;if(!C)return;if(a.act&&!o.nog){a.act.ok=1;a.act.v=d}a.cbd=C.sum;
+function comboAfter(a,d,o){const C=d.cb;if(!C)return;if(a.act&&!o.nog){a.act.cbOk=1;a.act.cbV=d}a.cbd=C.sum;
  if(C.end){d.cb=null;if(d.hp>0){d.safe=d.boss?75:CSAFE;word(d.x,d.y-150,'受け身！','#bfe8f0',24)}}}
 /* CPUは強さに合わせて2〜3発まで。イベントの敵と味方は使わない */
-function comboCpu(f,A){if(A.dc)return;A.dc=1;const v=f.ai.lv??0,q=A.sq||0;if(v<1||q>=(v>=2?2:1)||Math.random()>.16+v*.1)return;A.go=A.k==='p'?'k':'s';f.buf[A.go]=9}
-const COR={p:['x','s','k','p'],k:['x','s'],s:['x']};
-function combo(f){const A=f.act;if(!A.ok||!COR[A.k]||f.stand>0||f.down||G.mode==='ev'&&f!==G.f[0])return false;const v=A.v;if(!v||v.down||v.hp<=0||!cbLive(v.cb,f,v))return false;
- if(f.ai.cpu)comboCpu(f,A);
- for(const k of COR[A.k]){if(!f.buf[k]||k==='p'&&A.c||f.ai.cpu&&k!==A.go)continue;f.act=null;if(!start(f,k)){f.act=A;continue}
-  delete f.buf[k];f.dash=0;f.act.c=k==='p'?1:0;f.act.sq=(A.sq||0)+1;v.cb.on=1;f.face=v.x>=f.x?1:-1;
-  if(k==='x')v.stun=Math.max(v.stun,v.boss?26:v.stun>0?38:0);else{if(k!=='s')f.vx=f.face*clamp((Math.abs(v.x-f.x)-54)*.32,0,12);burst(f.x+f.face*20,f.y-70,5,['#fff36b','#fff'],4)}
+function comboCpu(f,A){if(A.cbD)return;A.cbD=1;const v=f.ai.lv??0,q=A.cbN||0;if(v<1||q>=(v>=2?2:1)||Math.random()>.16+v*.1)return;A.cbG=A.k==='p'?'k':'s';f.buf[A.cbG]=9}
+const COR={p:['x','s','k','p'],k:['x','s'],s:['x'],x:[]};
+function combo(f){const A=f.act,T=CMB[CH[f.ch].id]||{},u=A.cbU&&A.t>=(A.k==='s'?T.us:A.k==='x'?T.ux:999)&&!(A.k==='x'&&f.y<0);if(!A.cbOk&&!u||!COR[A.k]||f.stand>0&&!u||f.down||G.mode==='ev'&&f!==G.f[0])return false;
+ /* 空中で出した攻撃からは、1回だけつなげられる */
+ if(f.y<0&&(A.cbN||0)>=1&&!u)return false;
+ const v=A.cbOk?A.cbV:A.cbU;if(!v||v.down||v.hp<=0||!cbLive(v.cb,f,v))return false;
+ if(f.ai.cpu&&(A.k==='p'||A.k==='k'))comboCpu(f,A);
+ for(const k of u?['x','k','p']:A.k==='s'&&T.sk?['x',T.sk]:COR[A.k]){if(!f.buf[k]||k===A.k&&k!=='p'||k==='p'&&A.cbP||f.ai.cpu&&k!==A.cbG)continue;f.act=null;if(!start(f,k)){f.act=A;continue}
+  delete f.buf[k];f.dash=0;const N=f.act;N.cbP=k==='p'?1:0;N.cbN=(A.cbN||0)+1;v.cb.on=1;f.face=v.x>=f.x?1:-1;
+  const ut=k==='s'?T.us:k==='x'?T.ux:0,w=ut?(ut+9)*1.25:k==='x'?T.xw||38:k==='s'?T.sw||0:0;if(ut)N.cbU=v;
+  if(w&&v.stun>0)v.stun=Math.max(v.stun,v.boss&&!ut?26:w);
+  if(k==='p'||k==='k'){f.vx=f.face*clamp((Math.abs(v.x-f.x)-54)*.32,0,A.k==='s'||u?22:12);burst(f.x+f.face*20,f.y-70,5,['#fff36b','#fff'],4)}
   return true}
  return false}
 function start(f,k){
@@ -912,7 +919,7 @@ function update(f,o){
  if(f.ice>0&&!f.down&&free){if(--f.ice<=0)f.err=0;f.vx=f.vy=0;f.show=lerp(f.show,f.hp,.07);return}
  if(f.cb&&!(f.stun>0)&&!inSup(f))f.cb=null;
  if(f.stun>0){f.stun=Math.max(0,f.stun-(fast?2:1));f.vx*=.88}
- else if(f.act&&free&&f.act.ok&&combo(f)){act(f,o)}
+ else if(f.act&&free&&(f.act.cbOk||f.act.cbU)&&combo(f)){act(f,o)}
  else if(f.act){
   /* 必殺のほかは、攻撃の途中でもジャンプできる。左右を入れていればその向きに跳ぶ */
   if(free&&f.y===0&&f.buf.u&&f.act.k!=='x'){delete f.buf.u;f.vy=-JUMP*(CH[f.ch].jump||1);f.vx=((h.r?1:0)-(h.l?1:0))*CH[f.ch].speed*WALK*drag(f);sfx.jump()}
@@ -2694,6 +2701,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['2.24','12/29 00:30','コンボの威力を弱体化',['コンボが強すぎたので、つなげたときの威力と、続けられる長さを減らしました。1発ずつ当てたときの威力は変わりません','空中でのコンボを制限しました。空中で2回当てると、そこで終わります']],
  ['2.23','12/29 00:25','イベントのミッションを追加',['イベントのミッションが12個増えて、全部で30個になりました。コンボを使うものもあります','面のクリア、倒した敵の数、使ったキャラの数、集めた仲間の数で決まるものは、もう満たしていれば、開いたときに限定チケットがもらえます']],
  ['2.22','12/29 00:12','コンボを追加',['攻撃が当たったあと、すぐ次のボタンを押すと、技がつながるようになりました。パンチ、パンチ、キック、技、必殺の順です','つなげるほど1発の威力は下がり、長く続くと相手が受け身を取って終わります','「あそびかた」に、コンボの説明を足しました']],
  ['2.21','12/28 23:37','闇落ちアモーレの必殺技を調整',['闇落ちアモーレが必殺技をためている間に攻撃を当てると、ほかのキャラと同じように止められるようにしました']],
@@ -2770,7 +2778,7 @@ $('nlist').onclick=e=>{const b=e.target.closest('[data-promo]'),P=b&&PROMOS.find
 $('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('wback').onclick=()=>{sfx.cur();title()};
 /* 古い版のまま遊び続けないように、サイトに置いた ver.json と見くらべる（ビルドのときに NEWS の先頭の番号で作られる） */
 let newer='';const num2=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
-async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.23')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
+async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.24')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
 $('upd').onclick=()=>location.replace(location.pathname+'?v='+newer);
 checkVer();setInterval(()=>{if(!document.hidden&&['title','room','over'].includes(G.scr))checkVer()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('guide').onclick=()=>show('how');$('hback').onclick=()=>show('set');$('m4').onclick=()=>openShop(2);
