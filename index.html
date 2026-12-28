@@ -1393,7 +1393,7 @@ const faces=CH.map((C,i)=>{const e=document.createElement('canvas');e.width=e.he
 function plate(x,y,w,h,col,sk=8){path(col,3,()=>{c.moveTo(x+sk,y);c.lineTo(x+w+sk,y);c.lineTo(x+w-sk,y+h);c.lineTo(x-sk,y+h);c.closePath()})}
 function hud(f,flip){
  const{VW}=G,C=CH[f.ch],off=flip?G.sr:G.sl,bw=VW/2-88-off;c.save();if(flip){c.translate(VW,0);c.scale(-1,1)}c.translate(off,0);
- const x=58,y=17,gauge=(v,col,y,h,w)=>{const q=w*v/100;if(q<=.5)return;const s=h/2.4;c.beginPath();c.moveTo(x+w-q+s,y);c.lineTo(x+w+s,y);c.lineTo(x+w-s,y+h);c.lineTo(x+w-q-s,y+h);c.closePath();c.fillStyle=col;c.fill()};
+ const x=58,y=17,gauge=(v,col,y,h,w)=>{const q=w*v/100;if(q<=.5)return;const s=h/2.4,e=G.mode==='ev'?x+q:x+w;c.beginPath();c.moveTo(e-q+s,y);c.lineTo(e+s,y);c.lineTo(e-s,y+h);c.lineTo(e-q-s,y+h);c.closePath();c.fillStyle=col;c.fill()};
  plate(x,y,bw,19,'#5b1a12');gauge(f.show,'#fff',y+2,15,bw);const hc=f.poison>0?['#c07ae8','#8c4fb3']:f.hp<25?['#ff8a5a','#e8321c']:['#fff07a','#ffb01c'];const g=c.createLinearGradient(0,y,0,y+19);g.addColorStop(0,hc[0]);g.addColorStop(1,hc[1]);gauge(f.hp,g,y+2,15,bw);
  if(G.mode!=='ev')for(let i=0;i<2;i++){path(i<f.win?'#ffc62b':'#5b1a12',2.5,()=>c.ellipse(x+bw-10-i*17,y+31,5.5,7,0,0,7))}
  path(C.col,4,()=>{c.moveTo(8,8);c.lineTo(58,8);c.lineTo(50,56);c.lineTo(8,56);c.closePath()});c.save();c.clip();c.drawImage(faces[f.ch],6,7,50,50);c.restore();c.lineWidth=f.ac&KINF?7:4;c.strokeStyle=INK;c.stroke();if(f.ac&KINF){c.lineWidth=4;c.strokeStyle=G.frame%90<8?'#fff':'#ffcf3a';c.stroke()}
@@ -2338,8 +2338,8 @@ const miniBar=(x,y,k,col,w=60)=>{box(x-w/2,y,w,7,'#3a1611',2);c.fillStyle=col;c.
 function evHud(){
  const{VW,VH}=G,p=G.f[0],R=VW-14-G.sr,x0=VW/2+34,w=R-x0,b=E.foes.find(m=>!m.down&&(m.boss||m.M?.big));
  c.save();if(coarse)c.translate(0,G.safe);hud(p,false);
- if(!E.d.ex){const bw=VW/2-88-G.sl,X=58+G.sl+bw*(1-LINE/100),ok=p.hp>=LINE,P=palHere(E.i);c.lineCap='butt';c.strokeStyle=INK;c.lineWidth=7;c.beginPath();c.moveTo(X,10);c.lineTo(X,42);c.stroke();c.strokeStyle=ok?'#5dff8a':'#d0b8b0';c.lineWidth=3.5;c.beginPath();c.moveTo(X,12);c.lineTo(X,40);c.stroke();
-  if(P){c.font=`400 15px ${F}`;const nx=Math.max(X+8,70+G.sl+Math.min(bw-46,c.measureText(pshow(0)).width));txt(P[1].length>1?ok?'線より多く残してクリアしよう':'線より少なくなった':ok?`線より多く残すと、${CH[chOf(P[0])].name}が仲間に`:'このままだと仲間にならない',nx,52,12.5,ok?'#8dffac':'#e0c8c0','left',4)}}
+ if(!E.d.ex){const bw=VW/2-88-G.sl,X=58+G.sl+bw*LINE/100,ok=p.hp>=LINE,P=palHere(E.i);c.lineCap='butt';c.strokeStyle=INK;c.lineWidth=7;c.beginPath();c.moveTo(X+3,10);c.lineTo(X-3,40);c.stroke();c.strokeStyle=ok?'#5dff8a':'#d0b8b0';c.lineWidth=3.5;c.beginPath();c.moveTo(X+2.6,12);c.lineTo(X-2.6,38);c.stroke();
+  if(P){c.font=`400 15px ${F}`;const nx=(70+G.sl+Math.min(bw-46,c.measureText(pshow(0)).width));txt(P[1].length>1?ok?'線より多く残してクリアしよう':'線より少なくなった':ok?`線より多く残すと、${CH[chOf(P[0])].name}が仲間に`:'このままだと仲間にならない',nx,52,12.5,ok?'#8dffac':'#e0c8c0','left',4)}}
  if(b){txt(b.name,R,46,16,'#fffaf0','right',5);plate(x0-6,12,w,18,'#5b1a12');const q=k=>w*clamp(k,0,1);c.fillStyle='#fff';c.fillRect(x0+w-q(b.show/b.mx)-6,14,q(b.show/b.mx),13);c.fillStyle=grad(12,30,'#ff8a5a','#d92e1c');c.fillRect(x0+w-q(b.hp/b.mx)-6,14,q(b.hp/b.mx),13)}
  else txt(`のこり ${E.foes.filter(m=>!m.down&&!m.flee).length+E.q.length}`,R,30,17,'#fffaf0','right',5);
  if(E.wi>=0){const n=SN(E.i);txt(n,VW/2,22,19,'#ffd24a','center',6);for(let i=0;i<4;i++)path(i<E.wi?'#6fdc7c':i===E.wi?G.frame%30<18?'#ffd24a':'#fff6c8':'#3a1611',2.5,()=>c.arc(VW/2-24+i*16,38,5.5,0,7))}
@@ -2509,6 +2509,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['2.12','12/28 20:44','イベントの体力ゲージ',['イベントの体力ゲージを、右から減るようにしました。線は4分の3の目印です']],
  ['2.11','12/28 20:38','イベントの調整',['イベントのミッション、面の進み具合、イベントで手に入れたキャラと品をリセットしました','イベント記念の限定チケットを、もう一度「プレゼント」から受け取れます。前に受け取った人も受け取れます','イベントガチャのキャラが出る確率を、1人0.5%にしました']],
  ['2.10','12/28 20:30','イベントの難易度を修正',['イベントの難易度を修正しました']],
  ['2.1','12/28 20:06','ガチャの枚数表示',['タイトルの「ガチャ」の数字に、限定チケットの枚数も入るようにしました（イベント中だけ）']],
@@ -2576,7 +2577,7 @@ $('nlist').onclick=e=>{const b=e.target.closest('[data-promo]'),P=b&&PROMOS.find
 $('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('wback').onclick=()=>{sfx.cur();title()};
 /* 古い版のまま遊び続けないように、サイトに置いた ver.json と見くらべる（ビルドのときに NEWS の先頭の番号で作られる） */
 let newer='';const num2=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
-async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.11')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
+async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.12')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
 $('upd').onclick=()=>location.replace(location.pathname+'?v='+newer);
 checkVer();setInterval(()=>{if(!document.hidden&&['title','room','over'].includes(G.scr))checkVer()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('guide').onclick=()=>show('how');$('hback').onclick=()=>show('set');$('m4').onclick=()=>openShop(2);
