@@ -2337,7 +2337,7 @@ function evStep(){
  const b=E.foes.find(m=>m.boss&&!m.down);if(b&&!E.mid&&b.hp<b.mx/2&&E.i!==1){E.mid=true;evTalk(E.d.ex?null:T9('b'))}
  if(E.ph==='wave'&&!E.q.length&&!E.foes.some(m=>!m.down)){
   G.shots=G.shots.filter(s=>!E.side(s.o));G.quake=null;E.t=0;if(E.wi===3){E.ph='win';if(E.d.ex)evTalk([T9('b')[2]])}
-  else{if(!E.d.ex){p.hp=Math.min(100,p.hp+8);if(E.al&&!E.al.down)E.al.hp=Math.min(E.al.mx,E.al.hp+E.al.mx*.08);word(p.x,p.y-150,'回復 +8','#8fe89a',24)}sfx.sup();
+  else{{const hv=E.d.ex?50:8;p.hp=Math.min(100,p.hp+hv);if(E.d.ex)p.poison=0;if(E.al&&!E.al.down)E.al.hp=Math.min(E.al.mx,E.al.hp+E.al.mx*.08);word(p.x,p.y-150,'回復 +'+hv,'#8fe89a',E.d.ex?32:24)}sfx.sup();
    if(E.d.ex){E.ph='sign';E.sign={x:clamp(p.x-160,90,W-120),f:0};evTalk([T9('b')[E.wi]])}else E.ph='go'}}
  if(E.ph==='sign'){const s=E.sign,A=p.act;if(!s.f&&A&&(A.k==='p'||A.k==='k')&&A.t===10&&Math.abs(s.x-p.x)<110&&(s.x-p.x)*p.face>-20){s.f=1;E.signs++;sfx.get();burst(s.x,-60,14,['#fff','#ffe08a'],6);word(s.x,-120,`空札 ${E.signs} / 3`,'#fff36b',26)}if(s.f&&++s.f>50){E.ph='go';E.sign=null}}
  if(E.ph==='go'&&(E.dir>0?p.x>W*.66:p.x<W*.34)&&!p.act&&p.y===0){E.ph='scroll';E.t=0;p.held={...p.held}}
@@ -2491,7 +2491,7 @@ function quest(t){
 function qDraw(){
  icons();const on=activeEvent(),n=emReady().length;$('qtk').innerHTML=`限定券 <b>${bag.lt}</b>枚`;$('qtabs').innerHTML=[['s','ステージ'],['m','ミッション'],['p','仲間']].map(([k,t])=>`<button data-q="${k}" class="${k===qtab?'on':''}">${t}${k==='m'&&n?`<i>${n}</i>`:''}</button>`).join('');
  let h=TRIAL?'<button id="qtry">試遊用：全キャラ・全アイテムとチケットをもらう</button>':'';h+=`<p class="qn"><b>開催期間　${EVENT.t}</b>　${['まもなく始まります。始まるまでお待ちください。','','イベントは終了しました。達成したミッションのごほうびは、受け取れます。'][evState()]}</p>`;
- if(qtab==='s'){h+=`<p class="qn">1面は4ウェーブ。HPと必殺ゲージは次のウェーブへ持ちこします。どのキャラでも遊べます${EM.some(m=>m.g===2&&!emDone(m))?'が、アモーレ鈴木だけのごほうびもあります':''}。</p>`+STG.map((d,i)=>{const o=on&&openS(i),bs=d.w[3].slice(1).replace('*','');return`<article class="${o?'':'lk'}" style="--pic:url(art/${d.bg}.webp)"><em>${i===8?'EX':'第'+(i+1)+'面'}</em><strong>${d.n}</strong><p>${d.ex?'選んだ1人だけで挑戦。回復も味方もなし　ボス：'+(done(8)?'ゴジョー、エイハ、ミンゴ、闇落ちアモーレ':'？？？'):done(i)?`ボス：${BOSS[bs]?CH[chOf(bs)].name:MOB[bs].n}${d.al?`　味方：${CH[chOf(d.al[0])].name}`:''}`:`ボス：？？？${d.al?'　味方：？？？':''}`}</p><div>${done(i)?'<b class="ok">クリア済み</b>':''}${heroDone(i)&&i<8?'<b class="hr">鈴木</b>':''}<button data-s="${i}" ${o?'':'disabled'}>${o?'挑戦する':i===8?'全8面クリアで解放':'前の面をクリア'}</button></div></article>`}).join('')}
+ if(qtab==='s'){h+=`<p class="qn">1面は4ウェーブ。HPと必殺ゲージは次のウェーブへ持ちこします。どのキャラでも遊べます${EM.some(m=>m.g===2&&!emDone(m))?'が、アモーレ鈴木だけのごほうびもあります':''}。</p>`+STG.map((d,i)=>{const o=on&&openS(i),bs=d.w[3].slice(1).replace('*','');return`<article class="${o?'':'lk'}" style="--pic:url(art/${d.bg}.webp)"><em>${i===8?'EX':'第'+(i+1)+'面'}</em><strong>${d.n}</strong><p>${d.ex?'選んだ1人だけで挑戦。味方なし。ウェーブに勝つと体力が50回復　ボス：'+(done(8)?'ゴジョー、エイハ、ミンゴ、闇落ちアモーレ':'？？？'):done(i)?`ボス：${BOSS[bs]?CH[chOf(bs)].name:MOB[bs].n}${d.al?`　味方：${CH[chOf(d.al[0])].name}`:''}`:`ボス：？？？${d.al?'　味方：？？？':''}`}</p><div>${done(i)?'<b class="ok">クリア済み</b>':''}${heroDone(i)&&i<8?'<b class="hr">鈴木</b>':''}<button data-s="${i}" ${o?'':'disabled'}>${o?'挑戦する':i===8?'全8面クリアで解放':'前の面をクリア'}</button></div></article>`}).join('')}
  if(qtab==='m')h+=(n>1?`<button id="qall">まとめて受け取る（${n}）</button>`:'')+[0,1,2,3].map(g=>`<h3>${EG[g]}</h3>`+EM.filter(m=>(m.g|0)===g).map(m=>{const d=emDone(m),r=emGot(m),v=m.v?m.v():+d,N=m.n||1;return`<section class="${r?'got':d?'rd':''}"><div><strong>${m.t}</strong><p>${m.id===9?m.c:hide(m.c,m.s)}</p><p class="rw">ごほうび：${m.tk?`限定券 ${m.tk}枚`:m.r}</p>${N>1&&!d?`<p class="pg">${v} / ${N}</p>`:''}</div>${r?'<b class="ok">受取済み</b>':d?`<button data-m="${m.id}">受け取る</button>`:`<button class="sub" data-s="${m.s}" ${on&&openS(m.s)?'':'disabled'}>${SF(m.s)}へ</button>`}</section>`}).join('')).join('')+(emGot(EM[7])?'<button id="qep">後日談「忘れ物」を読む</button>':'');
  if(qtab==='p')h+='<p class="qn">アモーレ鈴木で条件を満たすと、仲間になって自分で操作できるようになります。体力ゲージの線が、必要な体力の目印です。下へ行くほど難しくなります。</p>'+PAL.map(P=>{const i=chOf(P.id),o=has(P.id),k=palNext(P),kn=palKnown(P);return`<section class="${o?'got':''}"><img alt="" src="${kn?faceURL[i]:QPIC}"><div><strong>${kn?CH[i].name:'？？？'}</strong><p>${P.any||P.who?'':'鈴木で、'}${hide(P.t,3)}</p><p class="rw">${kn?CH[i].s.name+'／'+CH[i].x.name:'技は、まだひみつ'}</p>${P.l&&!o?`<p class="pg">クリア ${heroN(P.l[0])}/${P.l[0]}　4分の3以上 ${Math.min(P.l[1],lineN())}/${P.l[1]}</p>`:''}</div>${o?'<b class="ok">仲間</b>':`<button class="sub" data-s="${k}" ${on&&openS(k)?'':'disabled'}>${SF(k)}へ</button>`}</section>`}).join('');
  $('chapters').innerHTML=h}
@@ -2643,6 +2643,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['2.18','12/28 22:35','EXに回復を追加',['イベントのEXで、ウェーブに勝つたびに体力が50回復するようになりました']],
  ['2.17','12/28 22:24','10連ガチャとEXの大幅変更',['どのガチャも、チケット10枚で一気に10連できるようになりました','イベントのEXを、まったく新しい内容にしました。EXクリアの記録と、EXのミッションはリセットしました','EXをクリアすると、限定チケット5枚と「選択チケット」1枚がもらえます。選択チケットは、イベントガチャの品をどれでも1つ選べます。限定チケット10枚にもかえられます']],
  ['2.13','12/28 21:04','イベント関連を修正',['イベント関連を修正しました']],
  ['2.12','12/28 20:44','イベントの体力ゲージ',['イベントの体力ゲージを、右から減るようにしました。線は4分の3の目印です']],
@@ -2713,7 +2714,7 @@ $('nlist').onclick=e=>{const b=e.target.closest('[data-promo]'),P=b&&PROMOS.find
 $('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('wback').onclick=()=>{sfx.cur();title()};
 /* 古い版のまま遊び続けないように、サイトに置いた ver.json と見くらべる（ビルドのときに NEWS の先頭の番号で作られる） */
 let newer='';const num2=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
-async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.17')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
+async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.18')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
 $('upd').onclick=()=>location.replace(location.pathname+'?v='+newer);
 checkVer();setInterval(()=>{if(!document.hidden&&['title','room','over'].includes(G.scr))checkVer()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('guide').onclick=()=>show('how');$('hback').onclick=()=>show('set');$('m4').onclick=()=>openShop(2);
