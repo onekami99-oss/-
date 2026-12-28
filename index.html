@@ -222,7 +222,7 @@ html.short #over{flex-direction:row;align-items:center;gap:20px;background:linea
 #hhead{display:flex;justify-content:space-between;align-items:center}
 #hchars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}#hchars div{border:3px solid #7a3323;padding:10px 12px;font-size:15px}
 #pause{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:48px;height:44px;background:#22090acc;border:2px solid #fff;display:grid;place-items:center}
-#pause svg{width:20px;height:20px}
+#wz{position:absolute;left:calc(50% + 36px);bottom:10px;height:44px;padding:0 14px;background:#22090acc;border:2px solid #fff;color:#fff;font:800 14px/1 "M PLUS Rounded 1c",sans-serif;white-space:nowrap}#wz[hidden]{display:none}#pause svg{width:20px;height:20px}
 </style>
 <section id="over" class="scr" hidden aria-live="polite">
   <p id="res"></p>
@@ -232,7 +232,7 @@ html.short #over{flex-direction:row;align-items:center;gap:20px;background:linea
   <div class="in"><div id="hhead"><button type="button" class="btn back" id="hback"><span>もどる</span></button><h2>あそびかた</h2></div>
   <div><h3>スマホ</h3><p>横に持って遊びます。左の丸いスティックで動きます。上でジャンプ、下でガード、ななめ上でとびこみ。攻撃の途中でもジャンプできます（必殺を除く）。右のボタンで攻撃とダッシュ。ダッシュは左右を入れているほうへ、入れていなければ相手のほうへ進みます。</p></div>
   <div><h3>キーボード</h3><p>1P：A D 移動、W ジャンプ、S ガード、F パンチ、G キック、H 技、T 必殺、R ダッシュ<br>左右の2度押しでもダッシュできます</p></div>
-  <div><h3>ネット対戦</h3><p>「オンライン対戦」は、いま同じ画面で待っている人と自動でつながります。オンラインにAIが混ざることがあります。待っている間はCPUと対戦できます。友達と遊ぶなら「ルーム対戦」で番号を合わせてください。ランキングに数えるのは「オンライン対戦」だけです。オンライン対戦のキャラ選択にある「観戦」では、いま対戦中の試合を見られます。見ている人がいると、対戦中の画面に目のマークと人数が出ます。マップは2人の投票で決まり、票が割れたらランダムです。投票できるのは、自分が持っているマップだけです。電波が切れたりページを開き直したりしても、45秒以内なら自動で続きに戻ります。</p></div>
+  <div><h3>ネット対戦</h3><p>「オンライン対戦」は、いま同じ画面で待っている人と自動でつながります。オンラインにAIが混ざることがあります。待っている間はCPUと対戦できます。友達と遊ぶなら「ルーム対戦」で番号を合わせてください。ランキングに数えるのは「オンライン対戦」だけです。オンライン対戦のキャラ選択にある「観戦」では、いま対戦中の試合を見られます。観戦中は、下の「カメラ」で、全体を映すか、戦っているところを大きく追いかけるかを選べます。見ている人がいると、対戦中の画面に目のマークと人数が出ます。マップは2人の投票で決まり、票が割れたらランダムです。投票できるのは、自分が持っているマップだけです。電波が切れたりページを開き直したりしても、45秒以内なら自動で続きに戻ります。</p></div>
   <div><h3>2vs2</h3><p>「ルーム対戦」の上で「2vs2」を選ぶと、最大4人で2人ずつのチームに分かれて戦えます。足りない分はCPUが入るので、1人からでも遊べます。90秒の2本先取で、相手を2人とも倒すと1本です。味方の攻撃は当たりません。空中でも地上でも、左右を入れるとその向きの相手をねらいます。途中で切れた人は、もどるまでCPUが代わりに戦います。レート、ランキング、ミッションには入りません。</p></div><div><h3>勝ち方</h3><p>60秒の2本先取。攻撃したり受けたりするとゲージがたまり、満タンで必殺技が使えます。必殺技はガードを貫通しますが、ガード中はまれにミスになります。</p></div>
   <div><h3>ガードとダッシュ</h3><p>ガードゲージ（青）は、ガードで受けるたびに減り、構えているだけでも少しずつ減ります。攻撃を受けて空になると「ガードブレイク」で約1秒動けません。ガードをやめるとたまります。ダッシュゲージ（緑）は、1回で約3分の1使い、時間でたまります。ダッシュの途中で攻撃やジャンプもできます。</p></div>
   <div><h3>イベント「いつか、俺が直す。」</h3><p>1面は4ウェーブ。敵が何人も出てきます。左右を入れると、その向きの敵をねらいます。ウェーブに勝つと、GOの矢印のほうへ進みます。HPと必殺ゲージは持ちこし、勝つたびにHPが8回復します。タイトルの「イベント」に、ステージ、ミッション、仲間の一覧があります。開催は12月28日20時から1月3日の終わりまでです。限定券はミッションでもらえ、ガチャの「交換」では通常券2枚で1枚にかえられます。</p></div><div><h3>ガチャとミッション</h3><p>ミッションのほか、1日1枚のログインボーナスと、ノーダメージで1ラウンド取る「完封」（オンラインか、おまかせの「つよい」以上）でチケットがもらえ、1枚でガチャを1回引けます。ひとりで対戦のミッションは、相手を「おまかせ」にしたときだけ進みます。新しいキャラ、マップ、ロビーBGM、アクセサリーが当たります。アクセサリーは見た目だけで、強さは変わりません。持ち物はこの端末の中に保存されるので、機種を変えるときは設定の「引き継ぎ」を使ってください。</p></div>
@@ -384,7 +384,7 @@ html.port #npad{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:46p
   <p id="nnote">対戦中に表示されます。オンライン対戦やランキングで知らない人にも見えるので、本名は入れないでください。</p>
   <div id="ntab"></div><div id="npad"></div>
 </section>
-<button type="button" id="pause" aria-label="メニュー" hidden><svg viewBox="0 0 20 20"><path d="M4 2h4v16H4zM12 2h4v16h-4z" fill="#fff"/></svg></button>
+<button type="button" id="wz" hidden>カメラ：全体</button><button type="button" id="pause" aria-label="メニュー" hidden><svg viewBox="0 0 20 20"><path d="M4 2h4v16H4zM12 2h4v16h-4z" fill="#fff"/></svg></button>
 </main>
 
 <style>
@@ -590,7 +590,7 @@ const cast2={
   over(f){const A=f.act;if(!A||A.k!=='x'||A.x0===undefined)return;const x=A.x0;c.save();c.strokeStyle='#ffd45a';c.lineWidth=4;c.setLineDash([12,9]);c.lineDashOffset=-A.t*3;c.beginPath();c.moveTo(x,-6);c.lineTo(f.x,-6);c.stroke();c.setLineDash([]);path('#ffd45a',3,()=>{c.moveTo(x,-34);c.lineTo(x+13,-20);c.lineTo(x+9,-20);c.lineTo(x+9,-7);c.lineTo(x-9,-7);c.lineTo(x-9,-20);c.lineTo(x-13,-20);c.closePath()});c.restore()}},
  yokan:{name:'ヨーカン',col:'#bd5535',sp:3.3,p:[6.4,65],k:[9,75],tall:144,sc:.92,hatY:0,
   s:{name:'滑走爆弾',note:'地面をすべって止まり、点滅のあと爆発する箱',dur:31,cd:104,far:80,run(f,o,A){if(A.t===14){shoot(f,'crate',32,-40,7,-2);sfx.shot()}}},
-  x:{name:'影分身',note:'7秒間、本物の分身がいっしょに戦う。こわされると消える',dur:46,dodge:'n',ok:()=>true,run(f,o,A){if(A.t===22){f.cl={x:clamp(f.x-f.face*64,42,W-42),y:0,vx:0,face:f.face,hp:18,t:420,cd:20,k:'',a:0,walk:0,held:{}};f.fake=300;sfx.warp();burst(f.cl.x,-70,20,['#fff','#ffc08a','#5a4a50'],6)}}}},
+  x:{name:'影分身',note:'7秒間、相手の向こう側に分身が出て、いっしょに戦う。こわされると消える',dur:46,dodge:'n',ok:()=>true,run(f,o,A){if(A.t===22){const q=nearTo(rivals(f),f.x)||o,s=Math.sign(q.x-f.x)||f.face;f.cl={x:clamp(q.x+s*72,42,W-42),y:0,vx:0,face:-s,hp:18,t:420,cd:20,k:'',a:0,walk:0,held:{}};f.fake=300;sfx.warp();burst(f.cl.x,-70,20,['#fff','#ffc08a','#5a4a50'],6)}}}},
  one:{name:'おねかみ',col:'#713f99',sp:3.35,p:[5,61],k:[8,74],hatY:0,
   s:{name:'切り抜き',note:'前を斬る。1秒以内にもう一度押すと、元の位置へ戻る',dur:30,cd:102,far:60,max:125,run(f,o,A){if(A.t===1)f.mk={x:f.x,t:66};if(A.t>5&&A.t<13)f.vx=f.face*7.5;if(!A.hit&&A.t>=10&&A.t<=14)for(const q of rivals(f))if(near(f,q,80)){A.hit=1;hurt(f,q,{dmg:9,stun:20,kb:5,w:'チョキンッ'},mid(f,q),q.y-80)}}},
   x:{name:'未公開カット',note:'直前のパンチかキックの動きを、2回くり返す',dur:104,dodge:'g',ok:()=>true,run(f,o,A){const t=A.t;if(t===1){A.last=f.last||'p';A.sum=new Map()}if([26,62].includes(t))sfx.cur();const u=t<62?t-26:t-62;if(t>=26&&u<10)f.vx=f.face*Math.min(9,Math.max(0,Math.abs(aim(nearTo(rivals(f),f.x)||o)-f.x)-52)/6);
@@ -782,7 +782,7 @@ function cloneTick(f){
  for(const s of G.shots)if(!s.dead&&foe(s.o,f)&&!SHOT[s.k].env&&SHOT[s.k].r>0&&Math.abs(s.x-q.x)<24&&s.y>-150){if(!SHOT[s.k].sup)s.dead=1;cloneHurt(f,6)}
 }
 function cloneHurt(f,n){const q=f.cl;if(!q)return;q.hp-=n;q.a=0;q.cd=Math.max(q.cd,16);burst(q.x,-80,8,['#fff','#ffb07a'],5);sfx.hit();if(q.hp<=0){word(q.x,-140,'ボフッ','#ffd0a0',26);burst(q.x,-70,18,['#fff','#5a4a50','#ffb07a'],7);sfx.pop?.();f.cl=null;f.fake=0;if(G.mode==='ev')E.broke=(E.broke||0)+1}}
-function cloneDraw(f){const q=f.cl;if(!q)return;const g=f.cf||(f.cf=fighter(f.ch,q.x,q.face));g.x=q.x;g.y=0;g.vx=q.vx;g.face=q.face;g.walk=q.walk;g.act=q.a>0?{k:q.k,t:q.a}:null;g.alt=f.alt;g.aim0=f.aim0;c.save();c.globalAlpha=q.t<60&&G.frame%8<4?.4:.78;draw(g);c.restore()}
+function cloneDraw(f){const q=f.cl;if(!q)return;const g=f.cf||(f.cf=fighter(f.ch,q.x,q.face));g.x=q.x;g.y=0;g.vx=q.vx;g.face=q.face;g.walk=q.walk;g.act=q.a>0?{k:q.k,t:q.a}:null;g.alt=f.alt;g.aim0=f.aim0;c.save();draw(g);c.restore()}
 
 const STAND=300,SPUNCH={p:{dur:12,on:4,off:7,reach:108,dmg:.9,stun:9,kb:2.6,nog:1,gd:2,w:'ドッ'},k:{dur:19,on:7,off:11,reach:112,dmg:1.3,stun:14,kb:6,nog:1,gd:3,w:'ドカァッ'}},standX=f=>f.x+f.face*64;
 /* ゲーム全体の速さ。WALK 歩き、JUMP/FALL ジャンプ（高さは同じまま滞空だけ短い）、QUICK は「何コマに1回、技・のけぞり・待ち時間を2コマぶん進めるか」 */
@@ -1553,9 +1553,16 @@ function pointer(gy){if(G.mode==='duo'||G.cut)return;for(const o of watching()?G
 function point1(o,gy){const x=o.x-G.cam,l=G.edge?G.VW*.2:0;if(x>-18&&x<G.VW+18)return;const d=x<0?-1:1,X=d<0?34+G.sl+l*0:G.VW-34-G.sr,Y=gy*.42+Math.sin(G.frame*.15)*2;
  path('#ffc62b',4,()=>{c.moveTo(X+d*31,Y);c.lineTo(X+d*14,Y-17);c.lineTo(X+d*14,Y+17);c.closePath()});path(CH[o.ch].col,4,()=>c.arc(X,Y,21,0,7));c.save();c.beginPath();c.arc(X,Y,19,0,7);c.clip();c.drawImage(faces[o.ch],X-21,Y-21,42,42);c.restore()}
 function mapScene(){const{VW,VH}=G,gy=VH-(VH>420?66:44);stage(gy);if(!L.port)return;c.save();c.translate(-G.cam,gy);for(const f of G.f)path('#35120d40',0,()=>c.ellipse(f.x,1,36,7,0,0,7));draw(G.f[0]);if(!net&&G.pick[1]===null)txt('？',G.f[1].x,-44,96,'#fffaf0','center',11);else draw(G.f[1]);c.restore()}
+let wz=0;try{wz=localStorage.eggwz==='1'?1:0}catch(e){}
+const wzOn=()=>wz&&watching()&&G.scr==='fight',ZC={x:0,w:0};
+function wzCam(){const[a,b]=G.f,r=cv.height/cv.width,B=G.bw||1000;if(!wzOn()){if(ZC.w){ZC.w=0;size()}return false}const T=G.ph==='fight'||G.ph==='ko'?clamp(Math.max(Math.abs(a.x-b.x)+330,(Math.max(...G.f.map(f=>CH[f.ch].tall-Math.max(f.y,-260)))+92)/r),Math.min(B,590),B):B,X=(a.x+b.x)/2;if(!ZC.w){ZC.w=B;ZC.x=G.cam+B/2}if(!G.cut){ZC.w=lerp(ZC.w,T,ez(T>ZC.w?.09:.045));ZC.x=lerp(ZC.x,X,ez(.12))}G.VW=ZC.w;G.VH=ZC.w*r;G.cam=camOK(ZC.x-G.VW/2);return true}
+/* 拡大していても、文字や体力の大きさはそのまま描く */
+function wzHud(fn){if(!ZC.w||!wzOn())return fn(G.VW,G.VH);const s=ZC.w/G.bw,v=G.VW,u=G.VH;c.save();c.scale(s,s);G.VW=v/s;G.VH=u/s;fn(G.VW,G.VH);G.VW=v;G.VH=u;c.restore()}
+$('wz').onclick=()=>{wz=1-wz;try{localStorage.eggwz=wz}catch(e){}audio();sfx.cur();wzLab()};const wzLab=()=>{$('wz').textContent=wz?'カメラ：拡大':'カメラ：全体'};wzLab();
 function render(){
+ const zm=wzCam();
  const{VW}=G,k=cv.width/VW,H=cv.height,[a,b]=G.f;G.still=false;
- if(G.mode==='t2'){if(!G.cut)G.cam=lerp(G.cam,t2Cam(VW),ez(.14))}else if(!G.cut)G.cam=lerp(G.cam,G.ph==='end'&&VW>G.VH?clamp((b.win>a.win?b:a).x-VW*.3,-280,W):camOK(focus(a,b)-VW*(G.edge?.485:.5)),ez(.14));
+ if(zm);else if(G.mode==='t2'){if(!G.cut)G.cam=lerp(G.cam,t2Cam(VW),ez(.14))}else if(!G.cut)G.cam=lerp(G.cam,G.ph==='end'&&VW>G.VH?clamp((b.win>a.win?b:a).x-VW*.3,-280,W):camOK(focus(a,b)-VW*(G.edge?.485:.5)),ez(.14));
  const go=G.scr==='spin'?spinScene:G.scr==='promo'&&film?filmScene:G.scr==='map'?mapScene:G.ph==='sel'?selScene:G.ph==='vs'?vsScene:scene;
  if(!G.split){c.setTransform(k,0,0,k,0,0);go();return}
  for(const i of[0,1]){G.view=i;c.save();i?c.setTransform(-k,0,0,-k,cv.width,H/2):c.setTransform(k,0,0,k,0,H/2);c.beginPath();c.rect(0,0,VW,G.VH);c.clip();go();c.restore();G.still=true}
@@ -1567,7 +1574,7 @@ let gloom=0;
 let RDT=1,TICK=true;const ez=q=>1-(1-q)**RDT;
 const FS=()=>G.mode==='ev'?E.all():G.f;
 function scene(){
- const{VW,VH}=G,ttl=G.ph==='title',[a,b]=G.f;let gy=(ttl||G.ph==='end')&&VH>VW?VH*(ttl?.56:.55):VH-(VH>420?66:G.split?26:G.edge?62:44);
+ const{VW,VH}=G,ttl=G.ph==='title',[a,b]=G.f;let gy=(ttl||G.ph==='end')&&VH>VW?VH*(ttl?.56:.55):VH-(wzOn()?44+22*clamp((VH-270)/190,0,1):VH>420?66:G.split?26:G.edge?62:44);
  /* 高く跳んだら、頭が切れないぶんだけ景色ごと下げる */
  if(!ttl&&G.ph!=='end')gy+=clamp(Math.max(...G.f.map(f=>CH[f.ch].tall-f.y))+6-gy,0,Math.max(0,VH-gy-16));
  const q=calm?0:G.shake;c.save();if(q>.4)c.translate(rnd(-q,q),rnd(-q,q)*.7);
@@ -1595,13 +1602,15 @@ function scene(){
  if(G.scr==='promo'){if(G.cut)cutin(G.cut,gy);return}
  if(G.mode==='ev'){evHud();if(G.cut)cutin(G.cut,gy);return}
  if(G.mode==='t2'){t2Hud(gy);if(G.cut)cutin(G.cut,gy);return}
+ wzHud((VW,VH)=>{
  c.save();if(!G.split&&coarse)c.translate(0,G.safe);hud(a,false);hud(b,true);
  path('#d92e1c',4,()=>{c.moveTo(VW/2,2);c.lineTo(VW/2+25,14);c.lineTo(VW/2+25,42);c.lineTo(VW/2,54);c.lineTo(VW/2-25,42);c.lineTo(VW/2-25,14);c.closePath()});txt(String(Math.ceil(G.time)),VW/2,38,27,G.time<10?'#ffc62b':'#fff');c.restore();
  if(G.warm&&G.ph!=='vs')txt(mmOn?`相手をさがしています ${$('mmt').textContent}`:'CPUと練習中',VW/2,74,14,'#fff36b','center',5);
- eyeMark();if(G.ph!=='vs')pointer(gy);
- const cy=gy*.52;
+ eyeMark();if(G.ph!=='vs')wzOn()||pointer(gy);
+ const cy=(ZC.w&&wzOn()?VH*.86:gy)*.52;
  if(G.ph==='intro')G.t<34?txt(`第${G.round}回戦`,VW/2,cy,48,'#fffaf0','center',11):txt('はじめ！',VW/2,cy,60,'#fff36b','center',13);
  if(G.ph==='ko')txt(G.msg,VW/2,cy,G.msg==='K.O.'?84:54,'#fff36b','center',15);
+ });
  if(G.cut)cutin(G.cut,gy);
 }
 /* 見ている人の数。0人なら出さない */
@@ -1631,7 +1640,7 @@ addEventListener('resize',()=>{drop();layout();size();if(coarse&&/solo/.test(doc
 const camOK=x=>clamp(x,-G.edge,Math.max(-G.edge,W-G.VW+G.edge));
 const FINE=[1,.75,.55];let fine=0,qual=0;try{const v=+localStorage.eggqual;if(v===1||v===2)qual=v}catch(e){}
 function size(){const r={width:cv.clientWidth,height:cv.clientHeight};if(!r.width||!r.height)return;const d=Math.min(devicePixelRatio||1,2)*(qual===2?1:qual?FINE[2]:FINE[fine]);cv.width=r.width*d;cv.height=r.height*d;G.split=G.scr==='fight'&&G.mode==='duo'&&coarse&&L.port;const h=G.split?r.height/2:r.height;
- G.VW=Math.min(W,Math.max(G.scr!=='fight'?460:coarse&&!L.port&&G.mode!=='duo'?700:440,(G.split?270:G.scr==='fight'?360:320)*r.width/h,watching()&&G.scr==='fight'?1000:G.mode==='t2'&&G.scr==='fight'&&!L.port?880:0));G.VH=G.VW*h/r.width;const f=G.scr==='fight',q=getComputedStyle(probe),u=G.VW/r.width;
+ G.VW=Math.min(W,Math.max(G.scr!=='fight'?460:coarse&&!L.port&&G.mode!=='duo'?700:440,(G.split?270:G.scr==='fight'?360:320)*r.width/h,watching()&&G.scr==='fight'?1000:G.mode==='t2'&&G.scr==='fight'&&!L.port?880:0));G.bw=G.VW;ZC.w=0;G.VH=G.VW*h/r.width;const f=G.scr==='fight',q=getComputedStyle(probe),u=G.VW/r.width;
  G.edge=f&&coarse&&!L.port&&G.mode!=='duo'&&!watching()?G.VW*.24:0;G.cam=camOK(G.cam);G.safe=parseFloat(q.paddingTop||0)*u;const own=f&&coarse&&G.mode==='duo'&&!L.port;G.sl=own?0:parseFloat(q.paddingLeft||0)*u;G.sr=own?0:parseFloat(q.paddingRight||0)*u}
 const ro=new ResizeObserver(size);ro.observe(cv);
 const SCR=['team','quest','promo','title','select','room','over','how','set','name','rank','move','map','news','gacha','mis','gift','pads','spin','live'];
@@ -1639,7 +1648,7 @@ const SCR=['team','quest','promo','title','select','room','over','how','set','na
 let misOn=false;
 /* オンラインで相手が決まったら、もどるボタンを隠す（相手との接続が切れている間だけ出す） */
 const locked=()=>!!(G.mm&&net&&net.op&&!net.lost),backs=()=>{const v=locked()?'hidden':'';$('rout').style.visibility=$('aback').style.visibility=v};
-function show(v){G.scr=v;backs();if(v!=='room')misOn=false;const pd=!watching()&&coarse;for(const s of SCR)$(s).hidden=s!==v&&!(misOn&&s==='mis');const f=v==='fight',ed=v==='pads',duo=f&&G.mode==='duo';document.body.className=(f||ed)&&pd?duo?'duo':ed?'solo edit':'solo':'';$('pad0').hidden=!((f||ed)&&pd);$('pad1').hidden=!(f&&coarse&&duo);$('pause').hidden=!f;layout();size();if((f||ed)&&pd&&!duo)padSet();if(f)drop();music();setTimeout(toastPut)}
+function show(v){G.scr=v;backs();if(v!=='room')misOn=false;const pd=!watching()&&coarse;for(const s of SCR)$(s).hidden=s!==v&&!(misOn&&s==='mis');const f=v==='fight',ed=v==='pads',duo=f&&G.mode==='duo';document.body.className=(f||ed)&&pd?duo?'duo':ed?'solo edit':'solo':'';$('pad0').hidden=!((f||ed)&&pd);$('pad1').hidden=!(f&&coarse&&duo);$('pause').hidden=!f;$('wz').hidden=!(f&&watching());layout();size();if((f||ed)&&pd&&!duo)padSet();if(f)drop();music();setTimeout(toastPut)}
 const label=(id,t)=>{$(id).firstElementChild.textContent=t};
 function save(){try{localStorage.eggfight=JSON.stringify({me:G.pick[0],op:G.pick[1],lv:G.lv})}catch(e){}}
 function title(){tour=null;E.say=null;talkShow();G.warm=false;backT++;forget();if(!mmKeep)stopMM();net&&quit();t2Quit();G.ph='title';G.paused=false;G.round=1;setup(G.pick[0],G.pick[1]!==null&&hasCh(G.pick[1])?G.pick[1]:nextCh(G.pick[0]));show('title');badges();loginBonus();emTake(emReady())}
@@ -1745,11 +1754,11 @@ for(const [id,ac,name,q,p,event] of [
 ])ITEMS.push({id,ac,name,q,p,event,use:slot(ac)[0]+'・見た目のみ'});
 ITEMS.push({id:'tochigi',q:'SSR',p:1.5,ch:chOf('tochigi'),name:'栃木',use:'気温調節と異常気象警報'},{id:'haruchi',q:'SSR',p:1.5,ch:chOf('haruchi'),name:'ハルチ',use:'一文字突きと暴走蒸気機関車'});
 /* イベントガチャ。抽選も表示も、この表だけを使う */
-ITEMS.push( {id:'mac',q:'SSR',p:0.5,event:1,name:'マクド',ch:chOf('mac'),use:'二階直し・帰還ルート'},
- {id:'yokan',q:'SSR',p:0.5,event:1,name:'ヨーカン',ch:chOf('yokan'),use:'滑走爆弾・影分身'},
- {id:'one',q:'SSR',p:0.5,event:1,name:'おねかみ',ch:chOf('one'),use:'切り抜き・未公開カット'},
- {id:'peak',q:'SSR',p:0.5,event:1,name:'スネーキーピーク',ch:chOf('peak'),use:'誘導チョーク・爆撃機'},
- {id:'hanabi',q:'SSR',p:0.5,event:1,name:'花火',ch:chOf('hanabi'),use:'乱れ咲き・花火飛行'},
+ITEMS.push( {id:'mac',q:'SSR',p:1,event:1,name:'マクド',ch:chOf('mac'),use:'二階直し・帰還ルート'},
+ {id:'yokan',q:'SSR',p:1,event:1,name:'ヨーカン',ch:chOf('yokan'),use:'滑走爆弾・影分身'},
+ {id:'one',q:'SSR',p:1,event:1,name:'おねかみ',ch:chOf('one'),use:'切り抜き・未公開カット'},
+ {id:'peak',q:'SSR',p:1,event:1,name:'スネーキーピーク',ch:chOf('peak'),use:'誘導チョーク・爆撃機'},
+ {id:'hanabi',q:'SSR',p:1,event:1,name:'花火',ch:chOf('hanabi'),use:'乱れ咲き・花火飛行'},
  {id:'m7',q:'SR',p:6,event:1,name:'断線ホーム',map:7,use:'対戦マップ'},
  {id:'m8',q:'SR',p:6,event:1,name:'新建国・城門',map:8,use:'対戦マップ'},
  {id:'m9',q:'SR',p:6,event:1,name:'夕映えの水路',map:9,use:'対戦マップ'},
@@ -1758,17 +1767,17 @@ ITEMS.push( {id:'mac',q:'SSR',p:0.5,event:1,name:'マクド',ch:chOf('mac'),use:
  {id:'plane',q:'SR',p:5,event:1,name:'湖上の模型',ac:4096,use:slot(4096)[0]+'・見た目のみ'},
  {id:'table',q:'SR',p:5,event:1,name:'小さな魔法机',ac:65536,use:slot(65536)[0]+'・見た目のみ'},
  {id:'taco',q:'SR',p:5,event:1,name:'ダイヤのタコス',ac:131072,use:slot(131072)[0]+'・見た目のみ'},
- {id:'helm',q:'R',p:5.3,event:1,name:'牢抜けの兜',ac:8192,use:slot(8192)[0]+'・見た目のみ'},
- {id:'sign',q:'R',p:5.3,event:1,name:'ふたりの看板',ac:16384,use:slot(16384)[0]+'・見た目のみ'},
- {id:'bell',q:'R',p:5.3,event:1,name:'緊急呼び鈴',ac:262144,use:slot(262144)[0]+'・見た目のみ'},
- {id:'lamp',q:'N',p:6,event:1,name:'壁の明かり',ac:32768,use:slot(32768)[0]+'・見た目のみ'},
- {id:'charge',q:'N',p:6,event:1,name:'滑る赤い箱',ac:524288,use:slot(524288)[0]+'・見た目のみ'},
+ {id:'helm',q:'R',p:5,event:1,name:'牢抜けの兜',ac:8192,use:slot(8192)[0]+'・見た目のみ'},
+ {id:'sign',q:'R',p:5,event:1,name:'ふたりの看板',ac:16384,use:slot(16384)[0]+'・見た目のみ'},
+ {id:'bell',q:'R',p:5,event:1,name:'緊急呼び鈴',ac:262144,use:slot(262144)[0]+'・見た目のみ'},
+ {id:'lamp',q:'N',p:5.6,event:1,name:'壁の明かり',ac:32768,use:slot(32768)[0]+'・見た目のみ'},
+ {id:'charge',q:'N',p:5.6,event:1,name:'滑る赤い箱',ac:524288,use:slot(524288)[0]+'・見た目のみ'},
  {id:'emerald',q:'SR',p:4,event:1,name:'お小遣い64',ac:1048576,use:slot(1048576)[0]+'・見た目のみ'},
  {id:'book',q:'SR',p:4,event:1,name:'アモ憲法',ac:2097152,use:slot(2097152)[0]+'・見た目のみ'},
- {id:'flower',q:'R',p:4.3,event:1,name:'お花の箱',ac:4194304,use:slot(4194304)[0]+'・見た目のみ'},
- {id:'repair',q:'R',p:4.3,event:1,name:'二階の梁',ac:8388608,use:slot(8388608)[0]+'・見た目のみ'},
- {id:'mic',q:'N',p:4.5,event:1,name:'音の入ったマイク',ac:16777216,use:slot(16777216)[0]+'・見た目のみ'},
- {id:'ticket',q:'N',p:4.5,event:1,name:'撤去保留の半券',ac:33554432,use:slot(33554432)[0]+'・見た目のみ'});
+ {id:'flower',q:'R',p:4.1,event:1,name:'お花の箱',ac:4194304,use:slot(4194304)[0]+'・見た目のみ'},
+ {id:'repair',q:'R',p:4.1,event:1,name:'二階の梁',ac:8388608,use:slot(8388608)[0]+'・見た目のみ'},
+ {id:'mic',q:'N',p:4.3,event:1,name:'音の入ったマイク',ac:16777216,use:slot(16777216)[0]+'・見た目のみ'},
+ {id:'ticket',q:'N',p:4.3,event:1,name:'撤去保留の半券',ac:33554432,use:slot(33554432)[0]+'・見た目のみ'});
 /* ガチャには出ないもの：鈴木で仲間にするキャラと、イベントのミッションのごほうび */
 for(const id of['mingo','pq','nekosuki','eiha','rodo','gojo','yamig','yamis'])ITEMS.push({id,q:/rodo|gojo|yami/.test(id)?'SSR':'SR',p:0,reward:1,ch:chOf(id),name:CH[chOf(id)].name,use:'イベントで仲間になる'});
 ITEMS.push({id:'sfan',ac:1<<26,name:'星の扇',q:'SR',p:0,reward:1,use:'手・見た目のみ'},{id:'ccap',ac:1<<27,name:'制帽のチャーム',q:'SR',p:0,reward:1,use:'頭・見た目のみ'},{id:'eki',ac:EKI,name:'駅長鈴木',q:'SSR',p:0,reward:1,use:'アモーレ鈴木だけの衣装'},{id:'kinf',ac:KINF,name:'金の改札フレーム',q:'SSR',p:0,reward:1,use:'対戦中の顔の枠が金になる'},{id:'m11',map:11,name:'静かな城門',q:'SR',p:0,reward:1,use:'対戦マップ'});
@@ -1876,7 +1885,7 @@ function gacha(){
  $('gtk').innerHTML=`<span>通常 <b>${bag.tk}</b></span><span>限定 <b>${bag.lt}</b></span><span>カケラ <b>${bag.fr}</b>/5</span>`+(bag.sl?`<span>選択 <b>${bag.sl}</b></span>`:'');
  $('gpull').disabled=!stock();label('gpull',`1回（${event?'限定':'通常'}1枚）`);label('gpull10',`10連（${event?'限定':'通常'}10枚）`);$('gpull10').disabled=stock()<10;$('gpull10').hidden=wardrobe||ex;
  $('gpull').hidden=$('gcv').hidden=wardrobe||ex;
- $('shopInfo').innerHTML=event||ex?(activeEvent()?''+EVENT.t+' ・ 限定券はイベントのミッションでもらえます。キャラはどれも0.5%です。 '+(ex?`<button id="swap" ${bag.tk<2||bag.lt>=9999?'disabled':''}>通常2枚 → 限定1枚に交換</button>`:'<button id="toQuest">イベントへ</button>'):evState()?'イベントは終了しました。':'限定ガチャは、12/28の20時に始まります。'):'';
+ $('shopInfo').innerHTML=event||ex?(activeEvent()?''+EVENT.t+' ・ 限定券はイベントのミッションでもらえます。キャラはどれも1%です。 '+(ex?`<button id="swap" ${bag.tk<2||bag.lt>=9999?'disabled':''}>通常2枚 → 限定1枚に交換</button>`:'<button id="toQuest">イベントへ</button>'):evState()?'イベントは終了しました。':'限定ガチャは、12/28の20時に始まります。'):'';
  if(ex&&activeEvent())$('swap').onclick=()=>{if(G.scr!=='gacha'||GA.tab!==3||!activeEvent()||bag.tk<2||bag.lt>=9999)return;bag.tk-=2;bag.lt++;keepBag();sfx.ok();gacha();$('gmsg').textContent='限定券を1枚受け取りました'};
  if(event&&activeEvent())$('toQuest').onclick=()=>quest('s');
  $('glist').nextElementSibling.hidden=wardrobe||ex;
@@ -2730,6 +2739,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['2.30','12/29 01:33','観戦カメラ・ヨーカン・ガチャ',['観戦中に、カメラを「全体」と「拡大」で切りかえられるようになりました。拡大では、戦っているところを追いかけて大きく映します','ヨーカンの分身が、本体と同じ濃さになり、相手の向こう側に出るようになりました','イベントガチャのキャラが出る確率を、1人1%に戻しました']],
  ['2.29','12/29 01:20','ルーム対戦に2vs2を追加',['ルーム対戦で「1vs1」と「2vs2」を選べるようになりました。2vs2は、番号を伝えて最大4人で遊べます。足りない分はCPUが入ります','味方と2人で協力して、相手を2人とも倒すと1本です。90秒の2本先取。レートやミッションには入りません']],
  ['2.28','12/29 01:07','コンボを廃止',['攻撃をつなげるコンボをなくし、前の戦い方に戻しました']],
  ['2.27','12/29 00:59','イベントキャラの強化とミッション',['イベントで登場したキャラを全員強くしました。ヨーカン、ゴジョー、マクドは特に大きく強化しています','オンラインの勝利数のミッションを200勝まで増やしました。50勝、100勝、150勝、200勝で、通常チケットが5枚ずつもらえます。50勝を受け取り済みの人は、残りの4枚を受け取れます']],
@@ -2810,7 +2820,7 @@ $('nlist').onclick=e=>{const b=e.target.closest('[data-promo]'),P=b&&PROMOS.find
 $('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('wback').onclick=()=>{sfx.cur();title()};
 /* 古い版のまま遊び続けないように、サイトに置いた ver.json と見くらべる（ビルドのときに NEWS の先頭の番号で作られる） */
 let newer='';const num2=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
-async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.29')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
+async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.30')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
 $('upd').onclick=()=>location.replace(location.pathname+'?v='+newer);
 checkVer();setInterval(()=>{if(!document.hidden&&['title','room','over'].includes(G.scr))checkVer()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('guide').onclick=()=>show('how');$('hback').onclick=()=>show('set');$('m4').onclick=()=>openShop(2);
