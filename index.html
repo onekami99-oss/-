@@ -215,7 +215,7 @@ html.port #t2s{grid-template-columns:1fr 1fr}html.port #t2s .vs{grid-column:1/-1
 html.short #res{margin:0;font-size:44px}
 html.short #obox{gap:8px}
 html.short #obox .btn{min-height:46px}
-html.short #over{flex-direction:row;align-items:center;gap:20px;background:linear-gradient(90deg,#22090a00 45%,#22090ad9)}html.short #res{flex:1;align-self:flex-start}html.short #obox{width:290px}
+html.short #over{flex-direction:row;align-items:center;gap:20px;background:linear-gradient(90deg,#22090a00 45%,#22090ad9)}html.short #res{flex:1;align-self:flex-start}html.short #obox{width:310px;max-height:100%;display:flex;flex-direction:column}html.short #obox .btn{flex:none}html.short #over #res{font-size:min(44px,calc(5*var(--vw)))}html.short #tip{flex:0 1 auto;font-size:13px;line-height:1.4;min-height:0;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch}
 #how{overflow-y:auto;background:#22090af2}
 #how .in{max-width:640px;margin:0 auto;display:grid;gap:14px}#how h3{margin:0;font:400 18px/1.3 var(--big);color:var(--yolk)}#how p{margin:4px 0 0}
 #how #bcr{font-size:13px;white-space:pre-line;opacity:.85}
@@ -2823,7 +2823,7 @@ $('nlist').onclick=e=>{const b=e.target.closest('[data-promo]'),P=b&&PROMOS.find
 $('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('wback').onclick=()=>{sfx.cur();title()};
 /* 古い版のまま遊び続けないように、サイトに置いた ver.json と見くらべる（ビルドのときに NEWS の先頭の番号で作られる） */
 let newer='';const num2=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
-async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.33')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
+async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.34')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
 $('upd').onclick=()=>location.replace(location.pathname+'?v='+newer);
 checkVer();setInterval(()=>{if(!document.hidden&&['title','room','over'].includes(G.scr))checkVer()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('guide').onclick=()=>show('how');$('hback').onclick=()=>show('set');$('m4').onclick=()=>openShop(2);
