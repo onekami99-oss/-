@@ -559,7 +559,7 @@ const CH=[
 ];
 CH.push({...CH[1],id:'sei',name:'セイ卵',speed:3.5,hat:[4,-112,.86],col:'#339ccf',dark:'#274172',
  bgm:{src:'bgm-sei.mp3',gain:.83,credit:'セイ卵のBGM：風の憧憬（UK Hardcore Remix）'},
- over:undefined,draw(f,P){c.save();c.scale(.78,1.06);egg(f,P);c.restore()},
+ up:13,tall:159,th:146,bust:[5,-98,1.12],cut:237,over:undefined,draw(f,P){P=raise(f,P);c.save();c.scale(.78,1.06);egg(f,P);c.restore()},
  s:{name:'雪華手裏剣',note:'回転する雪の結晶を飛ばす',dur:27,cd:65,far:80,run(f,o,A){if(A.t===11){shoot(f,'snow',36,-78,9,0);sfx.shot()}}},
  x:{name:'氷結の刻',note:'相手を1.2秒凍らせる',dur:43,dodge:'g',ok:()=>true,run(f,o,A){if(A.t===20&&hurt(f,o,{dmg:10,stun:0,kb:0,sup:1,w:'氷結！'},o.x,o.y-86)==='hit'&&o.hp>0&&!inSup(o)){o.ice=72;o.vx=o.vy=0;sfx.flash();burst(o.x,o.y-85,27,['#a5faff','#fff','#74cafa'],7)}}}
 });
@@ -994,7 +994,7 @@ SHOT.crate={r:-1,R:14,move(s){s.r++;s.vy+=.43;if(s.y>=-13){s.y=-13;s.vy=0;s.vx*=
 function shots(){
  const ev=G.mode==='ev';
  for(const s of G.shots){if(s.dead)continue;const S=SHOT[s.k];if(!S.env&&s.o.timeWarp>0&&G.t%2)continue;s.x+=s.vx;s.y+=s.vy;S.move(s);if(s.y<-460)s.dead=1;
-  const v=S.vr||0;for(const o of ev?rivals(s.o):G.mode==='t2'?S.env?G.f.filter(f=>!f.down):rivals(s.o):[G.f[0]===s.o?G.f[1]:G.f[0]]){if(s.dead)break;const C=CH[o.ch],T=o.mob?o.M.h:C.tall;
+  const v=S.vr||0;for(const o of ev?rivals(s.o):G.mode==='t2'?S.env?G.f.filter(f=>!f.down):rivals(s.o):[G.f[0]===s.o?G.f[1]:G.f[0]]){if(s.dead)break;const C=CH[o.ch],T=o.mob?o.M.h:C.th||C.tall;
    if(Math.abs(s.x-(S.env?o.x:aim(o)))<S.r&&s.y+v>o.y-(o.mob?T+14:Math.max(130,T)-38)&&!overHead(o,s.y,S.R)&&!(C.head&&s.y<o.y-72&&Math.abs(s.x-o.x)>16+S.R)&&s.y-v<o.y-9&&!(S.env&&o.stand>0)&&G.ph==='fight'&&!C.inv?.(o.act)){
     if(ev&&E.shield(s,o)){s.dead=1;break}
     if(!S.env&&!S.sup&&C.mirror?.(o.act)){s.o=o;s.vx*=-1.2;if(s.k==='bul')s.r=0;if(s.vy)s.vy=-Math.abs(s.vy)*.8;word(o.x,o.y-150,'反射！','#dfe6ff',30);sfx.brk();break}s.dead=1;S.hit(s,o)}}
@@ -1130,10 +1130,11 @@ function boss(f,P){
  const H=limb(L+12,sy+5,P.hf[0],P.hf[1],26,1,14,red);ball(H[0],H[1],9.5,sk);
  if(!Y&&f.act&&f.act.k==='s'&&f.act.t<CH[0].s.at)rotten(H[0]-2,H[1]-14,0);
 }
+const raise=(f,P)=>{const u=f.ac&32&&!f.down?0:CH[f.ch].up;return u?{...P,d:P.d-u,hf:[P.hf[0],P.hf[1]-u],hb:[P.hb[0],P.hb[1]-u]}:P};
 function egg(f,P){
  const sh=f.poison>0?'#d9c8e6':'#fff6e2',cy=-76+P.d,L=P.l*.6,teal=f.ch===10?(f.alt?'#657bdd':'#4dbde4'):f.alt?'#8c4fb3':'#2f8f9d';
  limb(L-24,cy+4,P.hb[0]-8,P.hb[1],22,1,10,'#f0dcb8');ball(P.hb[0]-8,P.hb[1],7.5,teal);
- for(const[a,b,x]of[[P.fb,'#e6cfa6',-10],[P.ff,'#f0dcb8',10]]){limb(x,cy+36,a[0],a[1]-5,23,-1,11,b);path(teal,2.5,()=>c.roundRect(a[0]-8,a[1]-11,25,11,5))}
+ for(const[a,b,x]of[[P.fb,'#e6cfa6',-10],[P.ff,'#f0dcb8',10]]){limb(x,cy+36,a[0],a[1]-5,f.ch===10?29:23,-1,11,b);path(teal,2.5,()=>c.roundRect(a[0]-8,a[1]-11,25,11,5))}
  c.save();c.translate(L,cy);c.rotate(P.l*.012);
  const shell=()=>{c.moveTo(0,-52);c.bezierCurveTo(25,-52,37,-8,36,12);c.bezierCurveTo(35,36,18,44,0,44);c.bezierCurveTo(-18,44,-35,36,-36,12);c.bezierCurveTo(-37,-8,-25,-52,0,-52)};
  path(sh,3.5,shell);c.save();c.beginPath();shell();c.clip();
@@ -1480,7 +1481,7 @@ put(512,0,-5,1.25);
  put(2048,...(P.hb2||P.hb));put(4096,-59,-T*.77+6*Math.sin(G.frame*.06));put(16384,-31,-T*.52,.8);put(32768,-23,-T*.32,.74)
 }
 
-function wear(f,P){const C=CH[f.ch],H=C.hat||HAT[C.id];c.save();if(C.sc)c.scale(C.sc,C.sc);if((f.ac&2)&&!C.pic)cap(H[0]+P.l*(C.id==='castella'?.86:1),H[1]+P.d,H[2],0);const HB=P.hb2||P.hb,x=HB[0]+(C.id==='egg'?-6:-2),y=HB[1];if(f.ac&8)coffee(x+3,y-9,1);else if(f.ac&1)plush(x,y+6,.95);c.restore()}
+function wear(f,P){P=raise(f,P);const C=CH[f.ch],H=C.hat||HAT[C.id];c.save();if(C.sc)c.scale(C.sc,C.sc);if((f.ac&2)&&!C.pic)cap(H[0]+P.l*(C.id==='castella'?.86:1),H[1]+P.d,H[2],0);const HB=P.hb2||P.hb,x=HB[0]+(C.id==='egg'?-6:-2),y=HB[1];if(f.ac&8)coffee(x+3,y-9,1);else if(f.ac&1)plush(x,y+6,.95);c.restore()}
 /* ハンバーガー屋さん風の紙カップ（ロゴなし） */
 function coffee(x,y,k){c.save();c.translate(x,y);c.scale(k,k);path('#fffaf0',2.5,()=>{c.moveTo(-10,-11);c.lineTo(10,-11);c.lineTo(7.5,17);c.lineTo(-7.5,17);c.closePath()});path('#c9281c',2,()=>{c.moveTo(-9.4,-4);c.lineTo(9.4,-4);c.lineTo(8.2,9);c.lineTo(-8.2,9);c.closePath()});path('#7a4a28',1.5,()=>c.ellipse(0,2.6,3.2,4.6,.5,0,7));path('#3a2418',2.5,()=>c.roundRect(-12,-16,24,6,2));path('#3a2418',2,()=>c.roundRect(-9,-20,18,5,2));c.strokeStyle='#ffffffb0';c.lineWidth=2.4;c.beginPath();for(const a of[-4,4]){const q=Math.sin(G.frame*.08+a)*3;c.moveTo(a,-24);c.quadraticCurveTo(a+q+3,-30,a+q,-37)}c.stroke();c.restore()}
 /* 黒玉：ユーザーの絵をなぞったもの。R は半径。円の外は何も描かない */
@@ -2823,7 +2824,7 @@ $('nlist').onclick=e=>{const b=e.target.closest('[data-promo]'),P=b&&PROMOS.find
 $('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('wback').onclick=()=>{sfx.cur();title()};
 /* 古い版のまま遊び続けないように、サイトに置いた ver.json と見くらべる（ビルドのときに NEWS の先頭の番号で作られる） */
 let newer='';const num2=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
-async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.35')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
+async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.36')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
 $('upd').onclick=()=>location.replace(location.pathname+'?v='+newer);
 checkVer();setInterval(()=>{if(!document.hidden&&['title','room','over'].includes(G.scr))checkVer()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('guide').onclick=()=>show('how');$('hback').onclick=()=>show('set');$('m4').onclick=()=>openShop(2);
