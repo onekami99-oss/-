@@ -121,7 +121,7 @@ html.short #grid s{font-size:10px;padding:2px 4px}html.short #grid button[data-i
 html.low #sbox{gap:5px}html.low #select{padding-bottom:calc(5px + var(--b))}html.low #grid{gap:4px 6px;padding:2px 4px}html.low #grid button{height:33px}html.low #lv .btn{min-height:36px}html.low #sbox .btn.hot{min-height:42px}html.low .card{padding:3px 9px 4px;font-size:12px;line-height:1.3}html.low .card b{font-size:15px}html.low .card p{margin:0}html.low #swarn{padding:2px 8px}
 </style>
 <section id="select" class="scr" hidden>
-  <div id="shead"><button type="button" class="btn back" id="sback"><span>もどる</span></button><p id="swarn" role="status" hidden></p><h2 id="sttl"></h2></div>
+  <div id="shead"><button type="button" class="btn back" id="sback"><span>もどる</span></button><div id="spre" role="group" aria-label="プリセット" hidden></div><p id="swarn" role="status" hidden></p><h2 id="sttl"></h2></div>
   <div id="sbox">
     <div id="info"></div>
     <div id="grid" role="group" aria-label="キャラクター"></div>
@@ -581,6 +581,8 @@ html.low #ward .w9 .ws i{display:none}html.low #ward .w9 .ws em{padding-right:0}
 html.short #ten li{padding-top:15px}html.low #ten li{padding:14px 4px 7px}html.low #ten img{width:42px;height:42px}html.low #ten :is(u,s){font-size:9.5px;padding:1px 4px}html.low #ten i{font-size:11px}html.low #ten{gap:5px}
 /* 相手が待っているとき：影が文字に重なって読みにくいので、影をやめて金色のボタンにする */
 #title #m6.call{background:var(--gold);color:#3a0d0d;text-shadow:none}#title nav #modes #m6.call small{color:#a3170b;opacity:1;text-shadow:none;font-weight:800}
+/* キャラ選択の上に並ぶプリセット */
+#shead h2{flex:none}#spre{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:9px;overflow-x:auto;padding:5px 6px}#spre[hidden]{display:none}#spre button{position:relative;flex:none;width:62px;height:42px;padding:0;border:2px solid #2a080c;border-radius:8px;overflow:hidden;background:#3a0d12;box-shadow:0 0 0 1.5px var(--gl);cursor:pointer}#spre span{flex:none;white-space:nowrap;margin-left:auto;font:800 11.5px/1.2 "M PLUS Rounded 1c",sans-serif;color:#ffe9cb;text-shadow:0 1px 2px #000}html.tiny #spre span{display:none}html.tiny #spre button:first-of-type{margin-left:auto}#spre button:last-child{margin-right:auto}#spre img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.6);transform-origin:50% 56%}#spre b{position:absolute;left:0;top:0;min-width:15px;padding:1px 3px 2px;border-radius:0 0 7px 0;background:#2a080ce0;color:#ffe27a;font:800 11px/1.1 sans-serif;text-align:center}#spre .on{box-shadow:0 0 0 3px #ff6a4e,0 0 12px 3px #ff8a5a}
 /* ---------- ロビー（タイトル）の配置 ---------- 左にキャラ、右に対戦、下にその他。前の並びは nav0.css（NAV=0） */
 #m11,#tchips{z-index:2}#lobby{position:absolute;z-index:0;display:flex;flex-direction:column;align-items:center}#title.wait #lobby{display:none}#title:not(.wait) h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 #lobgo{flex:1;width:100%;min-height:0;border:0;padding:0;background:none;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}#lobgo:focus-visible{outline:3px dashed #ffe9a0;outline-offset:-6px;border-radius:14px}
@@ -830,9 +832,9 @@ const cast2={
   pose(A,p){p.hf=A.k==='s'?(A.t<12?[10,-96]:[48,-92]):[26,-140];p.hb=[-22,-72];p.l=A.k==='s'?6:-3}},
  haruchi:{name:'ハルチ',col:'#33406e',sp:3.2,p:[7,88],k:[8,76],vec:'haruchi',
   s:{name:'一文字突き',note:'刀をまっすぐかまえて、一気に踏みこむ',dur:44,cd:110,far:70,max:210,run(f,o,A){const t=A.t;if(t>=12&&t<21)f.vx=f.face*13;if(t===12){sfx.dash();sfx.swing()}if(!A.hit&&t>=13&&t<=21)for(const q of rivals(f))if(near(f,q,84)){A.hit=1;hurt(f,q,{dmg:10,stun:24,kb:9,w:'ズンッ'},mid(f,q),q.y-84)}}},
-  x:{name:'暴走蒸気機関車',note:'画面の外へ走り去り、機関車に乗って突っこんでくる',dur:196,dodge:'u',ok:()=>true,run(f,o,A){const t=A.t;if(t===1){A.d=f.face;A.x0=f.x}if(t>=10&&t<34){f.x-=A.d*22}if(t===40||t===56||t===72)sfx.bell();if(t===84){noise(.9,1500,.5);tone(620,560,.8,'sawtooth',.14)}
-   if(t>=34){const a=A.d>0?-200:W+200;A.tx=a+A.d*Math.max(0,t-96)*21}if(t>=34&&t<168)f.x=clamp(A.tx??f.x,-300,W+300);
-   if(t>=96&&t<166){if(t%7===0)noise(.07,420,.3);for(const q of rivals(f)){if(Math.abs(aim(q)-A.tx)<120&&q.y>-108)capHit(A,f,q,26,{dmg:26,stun:36,kb:13,up:12,sup:1,gk:.23,w:'ドゴォォン'},q.x,q.y-70)}if(!calm)G.shake=Math.max(G.shake,4)}
+  x:{name:'暴走蒸気機関車',note:'画面の外へ走り去り、機関車に乗って突っこんでくる。ガードでは防げないので、ジャンプでかわす',dur:196,dodge:'u',ok:()=>true,run(f,o,A){const t=A.t;if(t===1){A.d=f.face;A.x0=f.x}if(t>=10&&t<34){f.x-=A.d*22}if(t===40||t===56||t===72)sfx.bell();if(t===84){noise(.9,1500,.5);tone(620,560,.8,'sawtooth',.14)}
+   if(t>=34){const a=A.d>0?-200:W+200;A.tx=a+A.d*Math.max(0,t-96)*24}if(t>=34&&t<168)f.x=clamp(A.tx??f.x,-300,W+300);
+   if(t>=96&&t<166){if(t%7===0)noise(.07,420,.3);for(const q of rivals(f)){if(Math.abs(aim(q)-A.tx)<112&&q.y>-82)capHit(A,f,q,32,{dmg:32,stun:38,kb:13,up:12,sup:1,gk:1,ng:1,w:'ドゴォォン'},q.x,q.y-70)}if(!calm)G.shake=Math.max(G.shake,4)}
    if(t===168){f.x=clamp(A.x0,60,W-60);f.y=-150;f.vy=0;f.face=A.d}if(t>=168&&t<184)f.y=Math.min(0,-150+(t-167)*10);if(t===184){f.y=0;sfx.hit()}}},
   inv:A=>!!A&&A.k==='x'&&A.t>=16&&A.t<176,vis:f=>f.act&&f.act.k==='x'&&f.act.t>=34&&f.act.t<168?0:1,
   over(f){const A=f.act;if(!A||A.k!=='x'||A.t<34)return;const t=A.t,x0=G.cam-40,w=G.VW+80;c.save();const k=Math.min(1,(t-34)/12,(196-t)/12);c.globalAlpha=k;c.fillStyle='#6b4a34';for(let i=0;i<w/30;i++)c.fillRect(x0+i*30-(x0%30),-3,18,9);c.fillStyle='#aeb7c4';c.fillRect(x0,-5,w,3);c.fillRect(x0,3,w,3);
@@ -1044,7 +1046,7 @@ function hurt(a,d,o,x,y){
  if(!o.sup&&!o.env&&!o.ref&&foresight(d)){readAttack(d,a);return'guard'}
  /* スタンド中：本体は無敵。攻撃はスタンドが受け、ダメージだけが本体に返る（ひるまない）。マップの仕掛けは効かない */
  if(d.stand>0){if(o.env)return'none';d.hp=Math.max(0,d.hp-o.dmg);if(!o.sup&&!o.nog)a.ga=clamp(a.ga+o.dmg,0,100);G.stop=3;sfx.guard();burst(standX(d),y,6,['#8ff0e6','#fff'],4);word(standX(d),y-24,'反映','#8ff0e6',22);if(d.hp<=0)ko(a,d);return'guard'}
- const dir=Math.sign(d.x-a.x)||a.face,blocked=d.guard&&(d.face!==dir||o.env);
+ const dir=Math.sign(d.x-a.x)||a.face,blocked=d.guard&&!o.ng&&(d.face!==dir||o.env);if(o.ng&&d.guard){d.guard=false;word(d.x,d.y-165,'ガード不能！','#ff9a7a',26)}
  if(o.sup&&o.gk===undefined){if(a.miss)return'miss';if(blocked&&a.miss===null){a.miss=Math.random()<MISS;word(d.x,d.y-135,a.miss?'ミス！':'ガード貫通！',a.miss?'#bfe8f0':'#ff9a7a',26);if(a.miss){sfx.guard();return'miss'}}}
  else if(blocked){d.hp=Math.max(1,d.hp-o.dmg*(o.gk??.15));d.vx=dir*o.kb*.8;d.ga=clamp(d.ga+o.dmg*.33,0,100);G.stop=3;sfx.guard();burst(x,y,5,['#fff','#bfe8f0'],4);d.gw=45;d.gg-=(o.gd??9)+o.dmg*1.5;
   if(d.gg<=0){d.gg=0;d.brk=true;d.gw=70;d.guard=false;d.dash=0;d.stun=BREAK;d.act=null;G.stop=9;if(!calm)G.shake=Math.max(G.shake,8);burst(d.x,d.y-80,16,['#bfe8f0','#fff','#4aa8d8'],7);word(d.x,d.y-140,'ガードブレイク！','#8fe0ff',32);sfx.brk()}
@@ -2098,6 +2100,9 @@ const uiFig=(ch,ac,w,h,z,bg,song)=>{const e=document.createElement('canvas'),o=c
 function gridFit(){const g=$('grid'),n=g.children.length,W=g.clientWidth-10;if(!n||W<1||!document.documentElement.classList.contains('short')){g.style.removeProperty('--gs');return}
  const b=padBox(g),q=padBox($('sbox')),t=padBox($('shead')),H=Math.max(40,q.y+q.h-t.y-t.h-8-(q.h-b.h)-8);let best=0,bc=n,sc=0;for(let k=n;k>0;k--){const r=Math.ceil(n/k),s=Math.min((W-7*(k-1))/k,(H-7*(r-1))/r,84);const v=s*(1-.5*(k*r-n)/(k*r));if(v>sc+.5){sc=v;best=s;bc=k}}
  g.style.setProperty('--gc',bc);g.style.setProperty('--gs',Math.floor(best)+'px')}
+/* キャラ選択の上に、保存したプリセットを並べる。押すと、キャラと着せ替えがそろって変わる */
+function selPs(){const e=$('spre'),l=G.turn?[]:psList();e.hidden=!l.length;e.innerHTML='<span>プリセット</span>'+l.map(i=>{const p=bag.ps[i],on=psOn(i);return`<button type="button" data-sp="${i}" class="${on?'on':''}" aria-pressed="${on}" aria-label="プリセット${i+1} ${CH[chOf(p.c)].name}"><img alt="" src="${psImg(p)}"><b>${i+1}</b></button>`}).join('')}
+$('spre').onclick=e=>{const b=e.target.closest('[data-sp]');if(!b||G.turn)return;audio();sfx.cur();pickAt=performance.now();psUse(+b.dataset.sp);sync2()};
 /* ---------- 触ると動くキャラ ---------- ロビーとガチャの真ん中のキャラ。試合と同じ計算を、試合とは別の入れもの（S.g）の中だけで動かすので、対戦や通信には影響しない */
 const DK=['f','shots','fx','words','cut','quake','mode','ph','t','time','shake','stop','cam','VW','VH','gy','map','split','edge','msg','gn','round'],HOME=420;
 const doll=(ch,ac=0)=>{const a=fighter(ch,HOME,1),b=fighter(ch?0:1,HOME+190,-1);a.ac=ac;b.ghost=1;return{ch,ac,rest:99,z:1,cx:HOME,cy:0,g:{f:[a,b],shots:[],fx:[],words:[],cut:null,quake:null,mode:'cpu',ph:'fight',t:0,time:60,shake:0,stop:0,cam:0,VW:600,VH:300,gy:250,map:0,split:false,edge:0,msg:'',gn:1e9,round:1}}};
@@ -2134,7 +2139,7 @@ function lobCam(){
  if(!G.lb){const b=padBox($('lobgo')),w=cv.clientWidth,h=cv.clientHeight;if(!w||!b.h)return false;G.lb={x:b.x+b.w/2,f:b.y+b.h-13,t:b.y,w,h}}
  const S=LC.S,B=G.lb;dollCam(S);const u=Math.max(186,CH[S.ch].tall+24)/(B.f-B.t)*S.z;LC.on=1;G.VW=B.w*u;G.VH=B.h*u;G.cam=clamp(S.cx-B.x*u,-150,Math.max(-150,W-G.VW+150));LC.gy=B.f*u+S.cy;G.shake=S.g.shake;return true}
 function lobDraw(gy){const S=LC.S,g=S.g;g.VW=G.VW;g.VH=G.VH;g.cam=G.cam;g.gy=gy;inDoll(S,()=>{timeStop();c.save();c.translate(-G.cam,gy);dollWorld();c.restore();if(G.cut)cutin(G.cut,gy,G.lb.x/G.lb.w*G.VW)})}
-const psList=()=>bag.ps.map((p,i)=>i).filter(i=>bag.ps[i]&&hasCh(chOf(bag.ps[i].c))),psOn=i=>{const p=bag.ps[i];return!!p&&G.pick[0]===chOf(p.c)&&bag.ac===psOwn(p.a)&&bag.song===p.s};
+const psList=()=>bag.ps.map((p,i)=>i).filter(i=>bag.ps[i]&&chOf(bag.ps[i].c)>=0&&hasCh(chOf(bag.ps[i].c))),psOn=i=>{const p=bag.ps[i];return!!p&&G.pick[0]===chOf(p.c)&&bag.ac===psOwn(p.a)&&bag.song===p.s};
 function psUse(i){const p=bag.ps[i];bag.ac=psOwn(p.a);bag.song=p.s&&bag.own.includes(p.s)?p.s:'';G.pick[0]=GA.preview=chOf(p.c);save();keepBag();music()}
 function lobPlate(){const l=psList(),n=l.find(psOn);$('lname').innerHTML=`<b>${CH[G.pick[0]].name}</b><small>${n>=0?`プリセット${n+1}`:l.length?'プリセット未保存':'タップで着せ替え'}</small>`;$('lprev').hidden=$('lnext').hidden=!l.some(i=>i!==n);G.lb=null;const e=$('lname'),b=e.firstElementChild;b.style.fontSize='';for(let i=0;i<9&&b.scrollWidth>b.clientWidth;i++)b.style.fontSize=parseFloat(getComputedStyle(b).fontSize)-1.2+'px'}
 function lobPs(d){const l=psList();if(!l.length)return;const n=l.findIndex(psOn),i=l[n<0?d>0?0:l.length-1:((n+d)%l.length+l.length)%l.length];audio();if(psOn(i))return;psUse(i);sfx.cur();lobPlate();const S=LC.S=doll(G.pick[0],bag.ac);LC.k=G.pick[0]+':'+bag.ac;inDoll(S,()=>burst(HOME,-70,14,['#fff','#ffd24a','#ffe9a0'],6))}
@@ -2221,7 +2226,7 @@ $('gexb').onclick=()=>openShop(3);
 $('gacha').querySelector('[data-home]').addEventListener('click',e=>{if(GA.tab===3){e.stopImmediatePropagation();return openShop(GA.back||0)}if(GA.tab!==2&&GA.from==='quest'){e.stopImmediatePropagation();GA.from='';sfx.cur();quest()}},true);
 /* ---------- 着せ替え：プリセットと、キャラだけ見る ---------- プリセットは bag.ps に {c キャラ, a アクセサリー, s ロビーBGM} で6つまで */
 const PSN=6,psOwn=a=>ITEMS.reduce((v,I)=>I.ac&&a&I.ac&&bag.own.includes(I.id)?onAc(v,I.ac):v,0),psNow=()=>({c:CH[GA.preview].id,a:bag.ac,s:bag.song}),psPic={};
-const psImg=p=>{const k=p.c+p.a;return psPic[k]||(psPic[k]=uiFig(chOf(p.c),p.a,150,100,78/Math.max(125,CH[chOf(p.c)].tall),['#173054','#663577']).toDataURL('image/jpeg',.86))};
+const psImg=p=>{const k=p.c+p.a,P=CH[chOf(p.c)].pic;if(P&&!P.naturalWidth)return faceURL[chOf(p.c)];return psPic[k]||(psPic[k]=uiFig(chOf(p.c),p.a,150,100,78/Math.max(125,CH[chOf(p.c)].tall),['#173054','#663577']).toDataURL('image/jpeg',.86))};
 function psDraw(){return`<div class="ps">${Array.from({length:PSN},(_,i)=>{const p=bag.ps[i],k=p&&chOf(p.c)>=0&&p;if(!k)return`<div>${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'}<b>プリセット${i+1}</b><button type="button" class="btn" data-ps="s${i}"><span>いまの姿を保存</span></button></div>`;
   const on=G.pick[0]===chOf(p.c)&&bag.ac===psOwn(p.a)&&bag.song===p.s,has=hasCh(chOf(p.c));return`<div class="${on?'on':''}"><img alt="" src="${psImg(p)}"><b>${CH[chOf(p.c)].name}</b><button type="button" class="btn hot" data-ps="u${i}" ${on||!has?'disabled':''}><span>${on?'使用中':has?'使う':'キャラがない'}</span></button><div class="r2"><button type="button" data-ps="s${i}">${GA.sure==='s'+i?'本当に？':'上書き'}</button><button type="button" data-ps="d${i}">${GA.sure==='d'+i?'本当に？':'消す'}</button></div></div>`}).join('')}</div><p>左で見ているキャラと、アクセサリー、顔の枠、ロビーBGMをまとめて保存します。「使う」を押すと、対戦で使うキャラも変わります。</p>`}
 function psDo(k){const i=+k.slice(1),p=bag.ps[i],a=k[0];audio();
@@ -2600,7 +2605,7 @@ function sync2(){
  setup(p[0],p[1]??nextCh(p[0]));G.f.forEach(f=>f.win=0);
  $('sttl').textContent=G.turn?G.mode==='cpu'?'相手を選ぶ':'2P キャラ選択':solo?'キャラ選択':'1P キャラ選択';
  {const w=$('swarn'),ng=p[1]!==null;w.hidden=!(G.mode==='cpu'&&G.turn);w.className=ng?'no':'';w.textContent=ng?'⚠ この相手ではミッションは進みません（「おまかせ」なら進みます）':'相手は「おまかせ」：ミッションが進みます'}
- $('swat').hidden=!(solo&&G.mm&&!net&&room&&room.scan);$('lv').hidden=!(G.mode==='cpu'&&G.turn);if(G.lv>2&&!hard())G.lv=2;for(const i of[0,1,2,3])$('l'+i).setAttribute('aria-checked',i===G.lv);$('l3').disabled=!hard();
+ selPs();$('swat').hidden=!(solo&&G.mm&&!net&&room&&room.scan);$('lv').hidden=!(G.mode==='cpu'&&G.turn);if(G.lv>2&&!hard())G.lv=2;for(const i of[0,1,2,3])$('l'+i).setAttribute('aria-checked',i===G.lv);$('l3').disabled=!hard();
  const rnd1=G.mode==='cpu'&&G.turn,n=Math.ceil((CH.length+1)/6)*6,bar=(t,v)=>`<div class="st">${t}<u style="--v:${v*100|0}%"></u></div>`;
  $('info').innerHTML=[0,1].map(i=>{const id=i&&solo?undefined:i&&!G.turn?undefined:p[i],C=CH[id],now=i===G.turn?' now':'',tag=i?G.mode==='cpu'?'CPU':'2P':'1P';
   if(!C)return`<div class="card${now}"><b><i>${solo?'相手':tag}</i>${id===null?'おまかせ':'？'}</b>${id===null?'<p>だれが来るかはお楽しみ</p>':`<p>${solo?tour?SF(tour.i)+'「'+STG[tour.i].n+'」':'部屋で決まります':'次に選びます'}</p>`}</div>`;
@@ -2614,7 +2619,7 @@ CH.forEach((C,i)=>{if(!C.pic)return;
  if(C.pic.naturalWidth)redraw();else C.pic.onload=redraw
 });
 $('grid').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;audio();sfx.cur();G.pick[G.turn]=i<0?null:i;pickAt=performance.now();save();sync2();music()};
-$('sok').onclick=()=>{audio();sfx.ok();if(tour){save();fight();return}if(T2)return t2Pick();if(G.mode==='net'){if(net)net.r.presence({ch:G.pick[0]}).catch(()=>{});lobby();return}if(!G.turn){G.turn=1;if(G.pick[1]!==null&&!hasCh(G.pick[1]))G.pick[1]=0;if(G.mode==='duo'&&(G.pick[1]===null||!hasCh(G.pick[1])))G.pick[1]=0;sync2();return}mapPick()};
+$('sok').onclick=()=>{audio();sfx.ok();if(tour){save();fight();return}if(T2)return t2Pick();if(G.mode==='net'){if(net)net.r.presence({ch:G.pick[0],ac:bag.ac}).catch(()=>{});lobby();return}if(!G.turn){G.turn=1;if(G.pick[1]!==null&&!hasCh(G.pick[1]))G.pick[1]=0;if(G.mode==='duo'&&(G.pick[1]===null||!hasCh(G.pick[1])))G.pick[1]=0;sync2();return}mapPick()};
 $('sback').onclick=()=>{sfx.cur();if(tour)return quest('s');if(T2)return t2Pick();if(G.turn){G.turn=0;sync2()}else if(net)lobby();else title()};
 for(const i of[0,1,2,3])$('l'+i).onclick=()=>{G.lv=i;sfx.cur();save();sync2()};
 
@@ -3084,6 +3089,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['3.03','12/30 0:32','ハルチの強化など',['ハルチの必殺「暴走蒸気機関車」を強くし、ガードで防げないようにしました。ジャンプでかわせます','キャラ選択の画面で、保存したプリセットを選べるようにしました','EXの最後のボスを、少し強くしました']],
  ['3.00','12/30 0:14','画面を一新、闇落ちの2人の変更',['画面全体のデザインを新しくしました。ボタンも、対戦を大きく、ほかは下に1列でならべました','タイトルに、いま使っているキャラが立つようになりました。触るとジャンプや技などをします。スライドか矢印で、保存したプリセットに切りかわります','着せ替えに「プリセット」を足しました。キャラとアクセサリーの組み合わせを6つまで保存できます。着せ替えたキャラだけを見ることもできます','ガチャは、左で種類を選び、右で引く形になりました。真ん中のキャラは、触ると動き、スライドで次のキャラに変わります。チケット交換は、上の「交換」ボタンです','キャラ選択は、持っているキャラの数に合わせて大きさが変わります','電池と通信量をおさえました。設定の「省エネ」をオンにすると、さらに減ります。画面のなめらかさは、はじめは「60まで」です（設定で「最大」にできます）','闇落ちアモーレと闇落ちゴジョーが仲間になる条件を、「EXの最後のボスを倒したときの体力」に変えました','闇落ちゴジョーの技「直下」を弱くしました','EXのボス、闇落ちアモーレを強くしました']],
  ['2.45','12/29 23:22','EXのごほうび',['EXの限定チケット5枚と選択チケット1枚は、ミッション「無人回送」のごほうびになりました。もらえるのは1回だけで、イベントの「ミッション」で受け取ります','「金の改札フレーム」は、これからは手に入りません。持っている人は、そのまま使えます']],
  ['2.43','12/29 23:09','EXの修正',['EXの仕様を修正しました']],
@@ -3175,7 +3181,7 @@ $('nlist').onclick=e=>{if(e.target.closest('[data-more]')){nMax+=15;sfx.cur();re
 $('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('wback').onclick=()=>{sfx.cur();title()};
 /* 古い版のまま遊び続けないように、サイトに置いた ver.json と見くらべる（ビルドのときに NEWS の先頭の番号で作られる） */
 let newer='';const num2=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
-async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('3.02')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
+async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('3.03')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
 $('upd').onclick=()=>location.replace(location.pathname+'?v='+newer);
 checkVer();setInterval(()=>{if(!document.hidden&&['title','room','over'].includes(G.scr))checkVer()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('guide').onclick=()=>show('how');$('hback').onclick=()=>show('set');$('m4').onclick=()=>openShop(2);
@@ -3326,7 +3332,7 @@ function dreamTick(){
 function yumeIn(){
  const D=E.dream,p=G.f[0],m=fighter('yume',D.X,p.x>D.X?1:-1);Object.assign(m,{sd:1,ac:0,enter:0,hid:0,boss:1,lv:2.85,am:YAM,ga:40,name:'夢アモーレ',tk:1,pw:260,cd:60});m.hp=m.mx=m.show=YHP;m.ai.t=70;
  D.st='boss';E.foes=[m];E.q=[];E.wi=3;E.ph='wave';E.t=0;E.mid=true;PWC[8]='#ff9ccf';E.ban={t:0,n:'夢アモーレ',ch:'yume'};sfx.sup();burst(m.x,-110,46,DC,12);evTalk(D9('dr2'))}
-let YHP=300,YAM=.32;
+let YHP=330,YAM=.35;
 /* 半分でひとこと。evStep から毎回呼ぶ */
 function yumeMid(){const m=E.foes[0];if(E.wh>0)E.wh=Math.max(0,E.wh-.03);if(!m||m.down||m.md||m.hp>m.mx/2)return;m.md=1;m.ga=100;evTalk(D9('dr3'))}
 /* ---------- エンディング ---------- */
