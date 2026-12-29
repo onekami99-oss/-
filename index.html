@@ -231,7 +231,7 @@ html.short #over{flex-direction:row;align-items:center;gap:20px;background:linea
 <section id="how" class="scr" hidden>
   <div class="in"><div id="hhead"><button type="button" class="btn back" id="hback"><span>もどる</span></button><h2>あそびかた</h2></div>
   <div><h3>スマホ</h3><p>横に持って遊びます。左の丸いスティックで動きます。上でジャンプ、下でガード、ななめ上でとびこみ。攻撃の途中でもジャンプできます（必殺を除く）。右のボタンで攻撃とダッシュ。ダッシュは左右を入れているほうへ、入れていなければ相手のほうへ進みます。</p></div>
-  <div><h3>キーボード</h3><p>1P：A D 移動、W ジャンプ、S ガード、F パンチ、G キック、H 技、T 必殺、R ダッシュ<br>左右の2度押しでもダッシュできます</p></div>
+  <div><h3>キーボード</h3><p>1P：A D 移動、W ジャンプ、S ガード、F パンチ、G キック、H 技、T 必殺、R ダッシュ<br>左右の2度押しでもダッシュできます。技と必殺は、ジャンプ中も出せます</p></div>
   <div><h3>ネット対戦</h3><p>「オンライン対戦」は、いま同じ画面で待っている人と自動でつながります。オンラインにAIが混ざることがあります。待っている間はCPUと対戦できます。友達と遊ぶなら「ルーム対戦」で番号を合わせてください。ランキングに数えるのは「オンライン対戦」だけです。オンライン対戦のキャラ選択にある「観戦」では、いま対戦中の試合を見られます。観戦中は、下の「カメラ」で、全体を映すか、戦っているところを大きく追いかけるかを選べます。見ている人がいると、対戦中の画面に目のマークと人数が出ます。マップは2人の投票で決まり、票が割れたらランダムです。投票できるのは、自分が持っているマップだけです。電波が切れたりページを開き直したりしても、45秒以内なら自動で続きに戻ります。</p></div>
   <div><h3>2vs2</h3><p>「ルーム対戦」の上で「2vs2」を選ぶと、最大4人で2人ずつのチームに分かれて戦えます。足りない分はCPUが入るので、1人からでも遊べます。90秒の2本先取で、相手を2人とも倒すと1本です。味方の攻撃は当たりません。空中でも地上でも、左右を入れるとその向きの相手をねらいます。CPUのキャラは、部屋を作った人が持っているものから選ばれます。「チームランダム」で組み分けをまぜられます。途中で切れた人は、もどるまでCPUが代わりに戦います。レート、ランキング、ミッションには入りません。</p></div><div><h3>勝ち方</h3><p>60秒の2本先取。攻撃したり受けたりするとゲージがたまり、満タンで必殺技が使えます。必殺技はガードを貫通しますが、ガード中はまれにミスになります。</p></div>
   <div><h3>ガードとダッシュ</h3><p>ガードゲージ（青）は、ガードで受けるたびに減り、構えているだけでも少しずつ減ります。攻撃を受けて空になると「ガードブレイク」で約1秒動けません。ガードをやめるとたまります。ダッシュゲージ（緑）は、1回で約3分の1使い、時間でたまります。ダッシュの途中で攻撃やジャンプもできます。</p></div>
@@ -474,7 +474,7 @@ const CH=[
   k:{dur:29,on:9,off:13,reach:62,dmg:8,stun:21,kb:7,w:'ドカッ'},
   s:{name:'ヌンチャク銃',note:'3連射。遠いほど威力が落ちる',dur:40,cd:85,far:130,run(f,o,A){if([12,19,26].includes(A.t)){shoot(f,'bul',74,-88,11.5,0);burst(f.x+f.face*74,f.y-88,4,['#fff36b','#ff9d1c'],3);sfx.shot()}}},
   x:{name:'黄金ビーム',note:'ジャンプで減らせる',dur:104,dodge:'u',ok:()=>true,run(f,o,A){if(A.t>=26&&A.t<=80&&(A.t-26)%10===0){sfx.beam();
-   if((o.x-f.x)*f.face>0&&o.y>-62){const last=(A.n=(A.n||0)+1)>=6;hurt(f,o,{dmg:last?6:3.8,stun:18,kb:last?8:2,up:last?7:0,sup:1,w:last?'ドォン':'ジュッ'},o.x-f.face*14,o.y-80)}}}},
+   if((o.x-f.x)*f.face>0&&Math.abs(o.y-f.y)<62){const last=(A.n=(A.n||0)+1)>=6;hurt(f,o,{dmg:last?6:3.8,stun:18,kb:last?8:2,up:last?7:0,sup:1,w:last?'ドォン':'ジュッ'},o.x-f.face*14,o.y-80)}}}},
   pose(A,p){const t=A.t;
    if(A.k==='s'){p.hf=[36,-88];p.hb=[30,-80];p.l=3;p.ff=[22,0];p.fb=[-20,0]}
    else{p.d=5;p.ff=[24,0];p.fb=[-24,0];if(t<24){p.hf=[-2,-92];p.hb=[-22,-86];p.l=-7}else{p.hf=[50,-94];p.hb=[56,-80];p.l=5}}},
@@ -514,7 +514,7 @@ const CH=[
   p:{dur:28,on:9,off:13,reach:90,dmg:7,stun:18,kb:5,w:'ズバッ'},
   k:{dur:30,on:10,off:14,reach:87,dmg:7.5,stun:20,kb:6,w:'ザシュッ'},
   s:{name:'大喝',note:'大声で相手を押し返す',dur:34,cd:85,far:60,max:170,run(f,o,A){if(A.t!==11)return;sfx.roar();if(!calm)G.shake=Math.max(G.shake,6);word(f.x+f.face*50,f.y-150,'うるさーい！','#ffd84a',30);
-   const d=(o.x-f.x)*f.face;if(d>-12&&d<165&&o.y>-70)hurt(f,o,{dmg:4,stun:20,kb:15},o.x-f.face*18,o.y-80)}},
+   const d=(o.x-f.x)*f.face;if(d>-12&&d<165&&(f.y<0?Math.abs(o.y-f.y)<115:o.y>-70))hurt(f,o,{dmg:4,stun:20,kb:15},o.x-f.face*18,o.y-80)}},
   x:{name:'鷹召喚',note:'8秒間、鷹が空から襲う',dur:54,dodge:'g',ok:()=>true,run(f,o,A){if(A.t===20){f.hawk=480;sfx.hawk();word(f.x,f.y-170,'鷹召喚！','#ffd84a',32)}}},
   atk(A,p){const t=A.t;if(A.k==='p'){if(t<9){p.hf=[2,-150];p.hb=[-6,-140];p.l=-8}else{p.hf=[50,-74];p.hb=[36,-72];p.l=14}}else{p.d=16;p.ff=[30,0];p.fb=[-28,0];if(t<10){p.hf=[-18,-40];p.l=-2}else{p.hf=[50,-34];p.l=12}p.hb=[p.hf[0]-12,p.hf[1]-3]}},
   pose(A,p){const t=A.t;if(A.k==='s'){if(t<11){p.l=-12;p.hf=[16,-60]}else{p.l=14;p.hf=[24,-52];p.hb=[-26,-60];p.ff=[24,0]}}else{p.hf=[12,-168];p.hb=[-24,-62];p.l=-3}},
@@ -522,7 +522,7 @@ const CH=[
  {id:'yaju',name:'野獣',bgm:{src:'bgm-yaju.mp3',gain:4.8,credit:'野獣のBGM: INMU KING'},col:'#c4702e',dark:'#4a240c',speed:4.05,tall:166,bust:[4,-116,1.7],cut:290,hat:[3,-129,1],
   p:{dur:20,on:5,off:8,reach:60,dmg:5.5,stun:14,kb:4,w:'ドスッ'},
   k:{dur:30,on:10,off:13,reach:64,dmg:7.5,stun:20,kb:6.5,w:'ドゴッ'},
-  s:{name:'強烈なパンチ',note:'出は遅いが重い一撃。ジャンプ中も打てる',air:1,dur:36,cd:80,far:70,max:130,run(f,o,A){const t=A.t;if(t>=9&&t<=14)f.vx=f.face*(f.y<0&&(aim(o)-f.x)*f.face<58?1:8);else if(t>14&&f.y<0)f.vx*=.92;if(!A.hit&&t>=13&&t<=(f.y<0?33:17)&&near(f,o,72)&&!overHead(o,f.y-86,11)){A.hit=1;hurt(f,o,{dmg:10.5,stun:26,kb:10,w:'ドゴォン'},mid(f,o),o.y-84)}}},
+  s:{name:'強烈なパンチ',note:'出は遅いが重い一撃',air:1,dur:36,cd:80,far:70,max:130,run(f,o,A){const t=A.t;if(t>=9&&t<=14)f.vx=f.face*(f.y<0&&(aim(o)-f.x)*f.face<58?1:8);else if(t>14&&f.y<0)f.vx*=.92;if(!A.hit&&t>=13&&t<=(f.y<0?33:17)&&near(f,o,72)&&!overHead(o,f.y-86,11)){A.hit=1;hurt(f,o,{dmg:10.5,stun:26,kb:10,w:'ドゴォン'},mid(f,o),o.y-84)}}},
   x:{name:'渾身のパンチ',note:'相手を巻きこんで突き進む。出る前なら左右で向きを変えられる',dur:78,dodge:'u',ok:()=>true,run(f,o,A){const t=A.t;if(t<14){const h=f.held;if(f.ai.cpu)f.face=o.x>=f.x?1:-1;else if(!!h.l!==!!h.r)f.face=h.r?1:-1;return}if(t>58||A.no)return;f.vx=t<56?f.face*14.5:0;if(t%3===0)spray(f.x-f.face*20,f.y-rnd(10,110),2,['#fff','#ffb04a'],4);
    if(!A.hit){if(t<56&&near(f,o,82)){if(hurt(f,o,{dmg:5,stun:24,kb:0,sup:1,w:'ドガッ'},mid(f,o),o.y-84)==='hit')A.hit=1;else A.no=1}return}
    if(t<56){o.x=f.x+f.face*50;o.y=Math.min(o.y,-4);o.vy=0;if(!inSup(o))o.stun=Math.max(o.stun,10);if(t%8===0)hurt(f,o,{dmg:3,stun:20,kb:0,sup:1,w:'ドドッ'},o.x,o.y-84)}
@@ -533,7 +533,7 @@ const CH=[
  {id:'naru',name:'ナルマイ',bgm:{src:'bgm-naru.mp3',gain:1.012,credit:'ナルマイのBGM: R.I.P.'},col:'#8a3fb0',dark:'#2c0f3f',speed:3.7,tall:172,bust:[4,-121,1.6],cut:300,hat:[3,-139,1],
   p:{dur:18,on:4,off:8,reach:70,dmg:7,stun:17,kb:4.5,w:'パァンッ'},
   k:{dur:28,on:8,off:13,reach:78,dmg:9.5,stun:22,kb:7,w:'ドガッ'},
-  s:{name:'背後の狙撃手',note:'後ろからスナイパーが撃つ',dur:34,cd:85,far:80,run(f,o,A){if(A.t===16){G.shots.push({k:'snp',o:f,x:f.x-f.face*300,y:f.y-86,vx:f.face*27,vy:0,r:0});sfx.shot();sfx.snipe()}}},
+  s:{name:'背後の狙撃手',note:'後ろからスナイパーが撃つ',dur:34,cd:85,far:80,run(f,o,A){if(A.t===16){G.shots.push({k:'snp',o:f,x:f.x-f.face*300,y:f.y-86,vx:f.face*27,vy:0,r:0});airDive(f);sfx.shot();sfx.snipe()}}},
   x:{name:'殺し屋化',note:'闇の中で5秒間、大幅パワーアップ',dur:60,dodge:'n',ok:()=>true,run(f,o,A){if(A.t===34){f.pow=300;f.slow=f.blind=f.seal=0;sfx.roar();burst(f.x,f.y-90,20,['#ff2a3c','#8a3fb0','#1a0820'],8);word(f.x,f.y-165,'覚醒','#ff4a5c',40)}}},
   buff:{atk:1.5,spd:1.35,def:.6,col:'#ff2a3c'},dark2:true,
   pose(A,p){const t=A.t;if(A.k==='s'){p.hf=t<16?[26,-150]:[56,-104];p.hb=[-22,-70];p.l=t<16?-4:5}else if(t<34){p.hf=[14,-116];p.hb=[-2,-112];p.l=4;p.d=10}else{p.hf=[34,-60];p.hb=[-34,-60];p.l=-6}},
@@ -552,7 +552,7 @@ const CH=[
   k:{dur:29,on:10,off:14,reach:82,dmg:8.4,stun:21,kb:6.5,w:'バシィッ'},
   s:{name:'しびれ杖',note:'当たると一瞬しびれて動けない',dur:34,cd:125,far:60,max:100,run(f,o,A){const t=A.t;if(!A.hit&&t>=13&&t<=17&&near(f,o,86)&&o.y>-70){A.hit=1;if(hurt(f,o,{dmg:4,stun:54,kb:1,w:'ビリッ'},mid(f,o),o.y-80)==='hit'&&o.hp>0){sfx.zap();word(o.x,o.y-140,'麻痺！','#e0a8ff',34)}}}},
   x:{name:'紫電の波動',note:'大きな波動。ジャンプで越えられる',dur:80,dodge:'u',ok:()=>true,run(f,o,A){const t=A.t;if(t<30&&t%3===0)G.fx.push({x:f.x+rnd(-46,46),y:f.y-rnd(120,215),vx:rnd(-.5,.5),vy:-.6,r:rnd(2,5),col:'#c07aff',t:0,life:26,g:0});
-   if(t>=34&&t<=46&&(t-34)%4===0){const last=t===46;shoot(f,last?'wvb':'wav',56,-66,11,0);if(t===34){sfx.wave();if(!calm)G.shake=Math.max(G.shake,7)}}}},
+   if(t>=34&&t<=46&&(t-34)%4===0){const last=t===46;shoot(f,last?'wvb':'wav',56,-66-f.y,11,0);if(t===34){sfx.wave();if(!calm)G.shake=Math.max(G.shake,7)}}}},
   atk(A,p){const t=A.t;if(A.k==='p'){if(t<8){p.hf=[-4,-86];p.hb=[-10,-78];p.l=-8}else if(t<18){p.hf=[48,-88];p.hb=[-20,-70];p.l=12}}else{p.ff=[24,0];p.fb=[-24,0];if(t<11){p.hf=[-16,-60];p.l=-6}else if(t<22){p.hf=[46,-52];p.l=12}else p.hf=[34,-66]}},
   pose(A,p){const t=A.t;p.ff=[24,0];p.fb=[-24,0];if(A.k==='s'){if(t<12){p.hf=[2,-146];p.l=-9}else{p.hf=[46,-84];p.l=13}}else if(t<31){p.hf=[12,-166];p.hb=[-24,-74];p.l=-6}else{p.hf=[50,-92];p.hb=[-28,-70];p.l=14}},
   draw:(f,P)=>ojou(f,P)}
@@ -615,26 +615,26 @@ const cast2={
   x:{name:'四人ぶんの灯',note:'左右から順番に灯りが飛んできて、はさみうちにする',dur:62,dodge:'g',ok:()=>true,run(f,o,A){const i=[14,24,34,44].indexOf(A.t);if(i>=0){const q=nearTo(rivals(f),f.x)||o,d=i%2?-1:1;G.shots.push({k:'light',o:f,x:clamp(q.x-d*190,-20,W+20),y:-70,vx:d*8.5,vy:0,r:0});sfx.cur()}}}},
  nekosuki:{name:'ネコスキ',col:'#208892',sp:3.45,p:[5,59],k:[8,71],hatY:-2,
   s:{name:'家の裏の道',note:'相手をすり抜けて、うしろから攻撃する',dur:31,cd:108,far:50,max:170,run(f,o,A){if(A.t!==12)return;A.fx=f.x;burst(f.x,f.y-55,10,['#adffff','#fff'],5);sfx.warp();f.x=clamp(f.x+f.face*122,42,W-42);const q=nearTo(rivals(f),f.x)||o;f.face=Math.sign(q.x-f.x)||1;if(near(f,q,84))hurt(f,q,{dmg:8,stun:18,kb:4,w:'サッ'},q.x,q.y-60)}},
-  x:{name:'洞窟からの眺め',note:'相手の背後に回りこんで、けり飛ばす',dur:56,dodge:'n',ok:()=>true,run(f,o,A){if(A.t!==22)return;const q=nearTo(rivals(f),f.x)||o;sfx.flash();burst(f.x,-70,18,['#77faff','#fff'],6);f.x=clamp(q.x+(Math.sign(q.x-f.x)||1)*56,42,W-42);f.face=Math.sign(q.x-f.x)||1;if(q.y>-80)capHit(A,f,q,19,{sup:1,dmg:19,stun:27,kb:10,up:9,w:'ドカッ'},q.x,q.y-62)}},
+  x:{name:'洞窟からの眺め',note:'相手の背後に回りこんで、けり飛ばす',dur:56,dodge:'n',ok:()=>true,run(f,o,A){if(A.t!==22)return;const q=nearTo(rivals(f),f.x)||o;sfx.flash();burst(f.x,-70,18,['#77faff','#fff'],6);f.x=clamp(q.x+(Math.sign(q.x-f.x)||1)*56,42,W-42);f.face=Math.sign(q.x-f.x)||1;if(f.y<0){f.y=Math.min(0,q.y);f.vy=0}if(q.y>-80)capHit(A,f,q,19,{sup:1,dmg:19,stun:27,kb:10,up:9,w:'ドカッ'},q.x,q.y-62)}},
   over(f){const A=f.act;if(A&&A.k==='s'&&A.fx!==undefined&&A.t<26){c.save();c.globalAlpha=(26-A.t)/14;c.strokeStyle='#5fd0ff';c.lineWidth=4;c.setLineDash([10,7]);c.beginPath();c.moveTo(A.fx,-8);c.lineTo(f.x,-8);c.moveTo(A.fx,-90);c.lineTo(f.x,-90);c.stroke();c.restore()}if(A&&A.k==='x'&&A.t>8&&A.t<30){const r=Math.min(1,(A.t-8)/8)*92;c.save();c.globalAlpha=.75;path('#0d2a33',5,()=>c.ellipse(f.x,-76,r,r*.95,0,0,7));path('#7fe6ff',0,()=>c.ellipse(f.x+10,-86,r*.55,r*.5,0,0,7));c.restore()}}},
  gojo:{name:'ゴジョー',col:'#1952bc',sp:3.45,p:[6.8,66],k:[9,78],hatY:0,
   s:{name:'洞察',note:'構えの間、通常攻撃や技を一度かわして、相手にすきを作る',dur:40,cd:156,far:0,max:135,run(f,o,A){if(A.t===3){sfx.cur();word(f.x,f.y-154,'洞察','#9bfaff',21)}}},
   x:{name:'時の支配',note:'3秒間、相手の動き・攻撃・弾の速さを半分にする',dur:40,dodge:'n',ok:()=>true,run(f,o,A){if(A.t===18){const l=rivals(f);for(const q of l)timeField(q,180);if(l[0])word(l[0].x,l[0].y-155,'時の支配','#adfaff',26)}}},
   pose(A,p){if(A.k==='s'){p.hf=[39,-105];p.hb=[-23,-80];p.l=-4}else{p.hf=[39,-126];p.hb=[-30,-95];p.l=4}}},
  pq:{name:'ピーキュー',col:'#e2571a',sp:3.05,p:[5.6,64],k:[8.4,76],tall:160,hatY:-14,
-  s:{name:'火炎放射',note:'前に炎をはきつづける',dur:56,cd:136,far:0,max:150,run(f,o,A){const t=A.t;f.vx*=.7;if(t===10)sfx.roar();if(t>=16&&t<=43&&(t-16)%9===0)for(const q of rivals(f)){const d=(aim(q)-f.x)*f.face;if(d>10&&d<165&&q.y>-75)capHit(A,f,q,10,{dmg:2.5,stun:10,kb:2.2,w:'ボウッ'},aim(q)-f.face*14,q.y-70)}}},
+  s:{name:'火炎放射',note:'前に炎をはきつづける',dur:56,cd:136,far:0,max:150,run(f,o,A){const t=A.t;f.vx*=.7;if(t===10)sfx.roar();if(t>=16&&t<=43&&(t-16)%9===0)for(const q of rivals(f)){const d=(aim(q)-f.x)*f.face;if(d>10&&d<165&&Math.abs(q.y-f.y)<(f.y<0?95:75))capHit(A,f,q,10,{dmg:2.5,stun:10,kb:2.2,w:'ボウッ'},aim(q)-f.face*14,q.y-70)}}},
   x:{name:'灼熱降下',note:'空へ飛び上がり、影で示した場所へ急降下する',dur:104,dodge:'u',ok:()=>true,run(f,o,A){const t=A.t;if(t===14){sfx.dash();f.vy=0}if(t>=14&&t<34)f.y-=22;if(t===36){A.x=clamp(aim(nearTo(rivals(f),f.x)||o),50,W-50);f.x=A.x}if(t>=36&&t<70){f.y=-460;f.vy=0}if(t>=70&&t<82){f.y=Math.min(0,-460+(t-69)*40);f.vy=0}if(t===81){f.y=0;sfx.quake();sfx.splat();if(!calm)G.shake=12;burst(f.x,-10,24,['#ff7a2a','#ffd24a','#ff3a1a'],9);for(const q of rivals(f))if(Math.abs(aim(q)-f.x)<88&&q.y>-60)capHit(A,f,q,16,{dmg:16,stun:30,kb:10,up:10,sup:1,w:'ズドォン'});for(const d of[-70,70])G.shots.push({k:'ember',o:f,x:f.x+d,y:-2,vx:0,vy:0,r:0})}}},
   inv:A=>!!A&&A.k==='x'&&A.t>=20&&A.t<80,
   pose(A,p){if(A.k==='s'){p.l=A.t<14?-10:9;p.hf=[36,-74];p.hb=[-28,-88]}else{p.hf=[20,-128];p.hb=[-24,-124];if(A.t>=70){p.ff=[16,-14];p.fb=[-10,-20];p.l=10}}},
   over(f){const A=f.act;if(!A)return;if(A.k==='s'&&A.t>=14&&A.t<48){const k=Math.min(1,(A.t-14)/8,(48-A.t)/6);for(let i=0;i<14;i++){const q=(i/14+G.frame*.06)%1,x=f.x+f.face*(34+q*138*k),y=f.y-78+Math.sin(i*2.1+G.frame*.4)*q*26;path(['#ffe26a','#ff9a2a','#f2481a'][i%3],0,()=>c.arc(x,y,7+q*17,0,7))}}
    if(A.k==='x'&&A.x!==undefined&&A.t>=36&&A.t<82){const k=(A.t-36)/45;c.save();c.globalAlpha=.35+.4*k;path('#1c0a08',0,()=>c.ellipse(A.x,-1,30+58*k,6+6*k,0,0,7));c.strokeStyle='#ff5a2a';c.lineWidth=4;c.beginPath();c.ellipse(A.x,-1,88,12,0,0,7);c.stroke();c.restore()}}},
  eiha:{name:'エイハ',col:'#1f9d74',sp:3.5,p:[5.8,66],k:[8.8,77],hatY:-2,
-  s:{name:'デバッグ',note:'まわりの相手の弾を消して、小さな波で攻撃する',dur:32,cd:104,far:0,max:110,run(f,o,A){if(A.t!==12)return;sfx.zap();for(const s of G.shots)if(foe(s.o,f)&&!SHOT[s.k].env&&!SHOT[s.k].sup&&Math.abs(s.x-f.x)<190){s.dead=1;burst(s.x,s.y,8,['#5dffb4','#fff'],5);word(s.x,s.y-16,'消去','#8fffd0',17)}for(const q of rivals(f))if(Math.abs(aim(q)-f.x)<118&&q.y>-90)hurt(f,q,{dmg:8,stun:18,kb:7,w:'デバッグ'},q.x,q.y-80)}},
+  s:{name:'デバッグ',note:'まわりの相手の弾を消して、小さな波で攻撃する',dur:32,cd:104,far:0,max:110,run(f,o,A){if(A.t!==12)return;sfx.zap();for(const s of G.shots)if(foe(s.o,f)&&!SHOT[s.k].env&&!SHOT[s.k].sup&&Math.abs(s.x-f.x)<190){s.dead=1;burst(s.x,s.y,8,['#5dffb4','#fff'],5);word(s.x,s.y-16,'消去','#8fffd0',17)}for(const q of rivals(f))if(Math.abs(aim(q)-f.x)<118&&Math.abs(q.y-f.y)<(f.y<0?115:90))hurt(f,q,{dmg:8,stun:18,kb:7,w:'デバッグ'},q.x,q.y-80)}},
   x:{name:'システムエラー',note:'相手を2秒間フリーズさせる',dur:46,dodge:'g',ok:()=>true,run(f,o,A){if(A.t!==22)return;sfx.zap();sfx.flash();for(const q of rivals(f))if(capHit(A,f,q,8,{dmg:8,stun:0,kb:0,sup:1,w:'ERROR'})==='hit'&&q.hp>0&&!inSup(q)){q.ice=q.boss?80:120;q.err=1;q.vx=q.vy=0}}},
   over(f){const A=f.act;if(!A)return;if(A.k==='s'&&A.t>=12&&A.t<26){c.save();c.strokeStyle='#5dffb4';c.lineWidth=5;c.globalAlpha=(26-A.t)/14;c.strokeRect(f.x-(A.t-10)*9,f.y-80-(A.t-10)*6,(A.t-10)*18,(A.t-10)*12);c.restore()}
    if(A.k==='x'&&A.t>12&&!calm){for(let i=0;i<9;i++){c.fillStyle=['#5dffb466','#ff3a6a44','#ffffff44'][i%3];c.fillRect(G.cam+Math.random()*G.VW*.8,-G.VH+Math.random()*G.VH,60+Math.random()*160,3+Math.random()*7)}}}},
  tochigi:{name:'栃木',col:'#2b7fd6',sp:3.05,p:[6,62],k:[8,75],vec:'tochigi',
-  s:{name:'気温調節',note:'冷房（足を遅くする）と暖房（やけど）を、交互に使う',dur:36,cd:112,far:0,max:150,run(f,o,A){if(A.t===1){A.hot=!!f.hot;f.hot=!f.hot}if(A.t!==14)return;A.hot?sfx.roar():sfx.storm();word(f.x,f.y-152,A.hot?'暖房50℃':'冷房−30℃',A.hot?'#ffb08a':'#a8e8ff',21);for(const q of rivals(f)){const d=(aim(q)-f.x)*f.face;if(d>0&&d<158&&q.y>-90&&hurt(f,q,{dmg:A.hot?8:7,stun:18,kb:4,w:A.hot?'ジュワッ':'カチッ'},aim(q),q.y-80)==='hit'&&q.hp>0){if(A.hot)q.poison=Math.max(q.poison,66);else q.slow=120}}}},
+  s:{name:'気温調節',note:'冷房（足を遅くする）と暖房（やけど）を、交互に使う',dur:36,cd:112,far:0,max:150,run(f,o,A){if(A.t===1){A.hot=!!f.hot;f.hot=!f.hot}if(A.t!==14)return;A.hot?sfx.roar():sfx.storm();word(f.x,f.y-152,A.hot?'暖房50℃':'冷房−30℃',A.hot?'#ffb08a':'#a8e8ff',21);for(const q of rivals(f)){const d=(aim(q)-f.x)*f.face;if(d>0&&d<158&&Math.abs(q.y-f.y)<(f.y<0?115:90)&&hurt(f,q,{dmg:A.hot?8:7,stun:18,kb:4,w:A.hot?'ジュワッ':'カチッ'},aim(q),q.y-80)==='hit'&&q.hp>0){if(A.hot)q.poison=Math.max(q.poison,66);else q.slow=120}}}},
   x:{name:'異常気象警報',note:'暴風で引きよせ、ひょうと雷を落とす',dur:112,dodge:'g',ok:()=>true,run(f,o,A){const t=A.t,X=A.X??=clamp(f.x+f.face*150,80,W-80);if(t===10)sfx.storm();if(t>10&&t<60)for(const q of rivals(f))if(!q.hard)q.x=clamp(q.x+clamp(X-q.x,-2.6,2.6),42,W-42);
    if([34,46,58].includes(t)){sfx.crk?.();for(const q of rivals(f))if(Math.abs(aim(q)-X)<150)capHit(A,f,q,9,{dmg:3,stun:16,kb:0,sup:1,w:'ゴツッ'},q.x,q.y-110)}
    if(t===84){sfx.thun();if(!calm)G.shake=11;for(const q of rivals(f))if(Math.abs(aim(q)-X)<125)capHit(A,f,q,24,{dmg:15,stun:32,kb:9,up:9,sup:1,w:'バリバリッ'})}}},
@@ -846,7 +846,7 @@ for(const k in sfx){if(k==='cur'||k==='ok')continue;const o=sfx[k];sfx[k]=()=>{l
 function word(x,y,s,col='#fffaf0',size=26){log('w',x|0,y|0,s,col,size);G.words.push({x,y,s,col,size,t:0,r:rnd(-.18,.18)})}
 function burst(x,y,n,cols,sp=5){log('b',x|0,y|0,n,cols.join(),sp);spray(x,y,n,cols,sp)}
 function spray(x,y,n,cols,sp){for(let i=0;i<n;i++){const a=rnd(0,6.28),v=rnd(1,sp);G.fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,r:rnd(2,6),col:cols[i%cols.length],t:0,life:rnd(18,38),g:.25})}}
-const shoot=(f,k,dx,y,v,vy)=>G.shots.push({k,o:f,x:f.x+f.face*dx,y:f.y+y,vx:f.face*v,vy,r:0});
+const shoot=(f,k,dx,y,v,vy)=>{G.shots.push({k,o:f,x:f.x+f.face*dx,y:f.y+y,vx:f.face*v,vy,r:0});airDive(f)};
 const inSup=f=>!!f.act&&f.act.k==='x';
 const EVB={sei:[1.1,.92],mac:[1.16,.88],yokan:[1.22,.81],one:[1.14,.89],peak:[1.1,.92],hanabi:[1.13,.9],mingo:[1.07,.94],rodo:[1.14,.89],nekosuki:[1.03,.97],gojo:[1.18,.87],pq:[1.11,.91],eiha:[1.1,.92],tochigi:[1.12,.9],haruchi:[1.02,.98],yamis:[1.13,.89],yamig:[1.03,.97]},evb=(f,i)=>G.mode==='ev'&&f!==G.f[0]?1:EVB[CH[f.ch]?.id]?.[i]??1;
 function hurt(a,d,o,x,y){
@@ -916,10 +916,12 @@ function combo(f){if(!COMBO)return false;const A=f.act,T=CMB[CH[f.ch].id]||{},u=
   if(k==='p'||k==='k'){f.vx=f.face*clamp((Math.abs(v.x-f.x)-54)*.32,0,A.k==='s'||u?22:12);burst(f.x+f.face*20,f.y-70,5,['#fff36b','#fff'],4)}
   return true}
  return false}
+/* 空中の技と必殺：noAir 出せない人（コンピューター）、airTurn 空中では自動で向きが変わらないので相手のほうを向く、airDive まっすぐ飛ぶ弾を相手の高さへ向けて斜め下に飛ばす */
+const noAir=f=>!!f.ai.cpu||G.mode==='ev'&&f!==G.f[0],airTurn=f=>{if(!(f.y<0))return;const q=G.mode==='t2'?t2Aim(f):nearTo(rivals(f),f.x);if(q&&q.x!==f.x)f.face=q.x>f.x?1:-1},AIRSH=new Set(['bul','snow','beacon','snp','chalk']),airDive=f=>{const s=G.shots.at(-1);if(f.y>-12||!AIRSH.has(s.k))return;const q=G.mode==='t2'?t2Aim(f):nearTo(rivals(f),f.x),v=Math.abs(s.vx),dx=q?(q.x-s.x)*Math.sign(s.vx):0;if(dx<=0)return;const vy=clamp((Math.min(0,q.y)-f.y)*v/Math.max(90,dx),0,v*.9);if(vy>s.vy){s.vy=vy;s.dv=1}};
 function start(f,k){
  const m=f.stand>0&&SPUNCH[k]||CH[f.ch][k];
- if(k==='x'){if(f.ga<100||f.y<0)return false;f.ga=0;f.vx=0;f.miss=null;G.cut={f,t:0};sfx.sup()}
- else if(k==='s'){if(f.cd>0||f.y<0&&!m.air)return false;{const o=G.mode==='t2'?t2Aim(f):G.f[0]===f?G.f[1]:G.f[0];if(m.seal&&inSup(o)&&o.act.t<=30){delete f.buf.s;word(f.x,f.y-150,'封じられた！','#ffb09a',24);sfx.guard();return false}}f.cd=m.cd;sfx.swing()}else sfx.swing();
+ if(k==='x'){if(f.ga<100||f.y<0&&noAir(f))return false;airTurn(f);f.ga=0;f.vx=0;f.miss=null;G.cut={f,t:0};sfx.sup()}
+ else if(k==='s'){if(f.cd>0||f.y<0&&!m.air&&noAir(f))return false;{const o=G.mode==='t2'?t2Aim(f):G.f[0]===f?G.f[1]:G.f[0];if(m.seal&&inSup(o)&&o.act.t<=30){delete f.buf.s;word(f.x,f.y-150,'封じられた！','#ffb09a',24);sfx.guard();return false}}f.cd=m.cd;if(!m.air)airTurn(f);sfx.swing()}else sfx.swing();
  if(k==='p'||k==='k')f.last=k;f.act={k,t:0,dur:m.dur,hit:0};return true;
 }
 function act(f,o){
@@ -945,7 +947,7 @@ function update(f,o){
   /* 必殺のほかは、攻撃の途中でもジャンプできる。左右を入れていればその向きに跳ぶ */
   if(free&&f.y===0&&f.buf.u&&f.act.k!=='x'){delete f.buf.u;f.vy=-JUMP*(CH[f.ch].jump||1);f.vx=((h.r?1:0)-(h.l?1:0))*CH[f.ch].speed*WALK*drag(f);sfx.jump()}
   else if(f.stand>0&&f.act.k!=='x'){f.vx=((h.r?1:0)-(h.l?1:0))*CH[f.ch].speed*WALK;f.walk+=Math.abs(f.vx)*.09}
-  else if(f.y===0)f.vx*=.7;
+  else if(f.y===0)f.vx*=.7;else if(Math.abs(f.vx)>6&&!(f.act.k==='s'&&CH[f.ch].s.air))f.vx*=.9;
   act(f,o);if(fast&&f.act)act(f,o)}
  else if(free){
   if(f.y===0)f.face=o.x>=f.x?1:-1;
@@ -993,7 +995,7 @@ SHOT.crate={r:-1,R:14,move(s){s.r++;s.vy+=.43;if(s.y>=-13){s.y=-13;s.vy=0;s.vx*=
 
 function shots(){
  const ev=G.mode==='ev';
- for(const s of G.shots){if(s.dead)continue;const S=SHOT[s.k];if(!S.env&&s.o.timeWarp>0&&G.t%2)continue;s.x+=s.vx;s.y+=s.vy;S.move(s);if(s.y<-460)s.dead=1;
+ for(const s of G.shots){if(s.dead)continue;const S=SHOT[s.k];if(!S.env&&s.o.timeWarp>0&&G.t%2)continue;s.x+=s.vx;s.y+=s.vy;S.move(s);if(s.y<-460)s.dead=1;if(s.dv&&s.y>-5&&!s.dead){s.dead=1;burst(s.x,-5,5,['#fff','#ffe3b0'],3)}
   const v=S.vr||0;for(const o of ev?rivals(s.o):G.mode==='t2'?S.env?G.f.filter(f=>!f.down):rivals(s.o):[G.f[0]===s.o?G.f[1]:G.f[0]]){if(s.dead)break;const C=CH[o.ch],T=o.mob?o.M.h:C.th||C.tall;
    if(Math.abs(s.x-(S.env?o.x:aim(o)))<S.r&&s.y+v>o.y-(o.mob?T+14:Math.max(130,T)-38)&&!overHead(o,s.y,S.R)&&!(C.head&&s.y<o.y-72&&Math.abs(s.x-o.x)>16+S.R)&&s.y-v<o.y-9&&!(S.env&&o.stand>0)&&G.ph==='fight'&&!C.inv?.(o.act)){
     if(ev&&E.shield(s,o)){s.dead=1;break}
@@ -2741,6 +2743,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['2.40','12/29 22:15','空中の技と必殺',['全キャラの技と必殺を、ジャンプ中や空を飛んでいるときも出せるようにしました','空中で出すと、相手のほうを向きます。まっすぐ飛ぶ弾は、相手に向かって斜め下に飛びます']],
  ['2.39','12/29 18:30','ごほうびの変更',['イベントのミッション「ひとり保線」（アモーレ鈴木でEXをクリア）のごほうびを、限定チケット3枚から5枚にしました']],
  ['2.37','12/29 18:20','イベントのごほうび',['イベントのミッションのごほうびを、自分で受け取る形にしました。イベントの「ミッション」で受け取れます','まだ受け取っていない数が、タイトルの「イベント」に出ます']],
  ['2.33','12/29 02:25','イベントの変更',['イベントステージEXの一部内容を変更しました']],
@@ -2827,7 +2830,7 @@ $('nlist').onclick=e=>{const b=e.target.closest('[data-promo]'),P=b&&PROMOS.find
 $('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('wback').onclick=()=>{sfx.cur();title()};
 /* 古い版のまま遊び続けないように、サイトに置いた ver.json と見くらべる（ビルドのときに NEWS の先頭の番号で作られる） */
 let newer='';const num2=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
-async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.39')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
+async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.40')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
 $('upd').onclick=()=>location.replace(location.pathname+'?v='+newer);
 checkVer();setInterval(()=>{if(!document.hidden&&['title','room','over'].includes(G.scr))checkVer()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('guide').onclick=()=>show('how');$('hback').onclick=()=>show('set');$('m4').onclick=()=>openShop(2);
