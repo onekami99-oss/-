@@ -2030,9 +2030,10 @@ const okWk=v=>Array.isArray(v)&&v.length===4&&v.every(x=>Number.isInteger(x)&&x>
 const MEND={s107hwnusgfp:{week:2973,from:32,cut:17,r:1045,top:1221}};
 function mend(e,wk){const M=MEND[e[0]];if(!M||!wk||wk[0]!==M.week||e[4]<M.from)return wk;e[3]=clamp(e[3]-(M.top-M.r),0,4000);e[4]-=M.cut;return[wk[0],Math.max(0,wk[1]-M.cut),wk[2],wk[3]]}
 const RK={wk:null,me:null,all:new Map()},games=e=>e[4]+e[5]+e[6];
+const UNI={from:'0vzu0nihhjcv',to:'gzi9p4uxiyri',w:67,l:65,done:96};
 const okRec=a=>{if(!Array.isArray(a)||a.length!==8||typeof a[0]!=='string'||!/^[a-z0-9]{12}$/.test(a[0]))return null;const n=(v,b)=>Number.isInteger(v)&&v>=0&&v<=b;
- if(!n(a[2],CH.length-1)||!n(a[3],4000)||!n(a[4],99999)||!n(a[5],99999)||!n(a[6],99999)||!Number.isFinite(a[7])||a[7]<0)return null;return[a[0],clean(a[1]),a[2],a[3],a[4],a[5],a[6],Math.min(a[7],Date.now())]};
-try{const v=JSON.parse(localStorage[RKEY]||'{}');RK.me=okRec(v.me);RK.wk=okWk(v.wk);if(RK.me)RK.wk=mend(RK.me,RK.wk);for(const a of Array.isArray(v.all)?v.all:[]){const e=okRec(a);if(e)RK.all.set(e[0],e)}}catch(e){console.error('ranking load',e)}
+ if(!n(a[2],CH.length-1)||!n(a[3],4000)||!n(a[4],99999)||!n(a[5],99999)||!n(a[6],99999)||!Number.isFinite(a[7])||a[7]<0)return null;if(a[0]===UNI.to&&a[4]<UNI.done){a=[...a];a[4]+=UNI.w;a[5]+=UNI.l}return[a[0],clean(a[1]),a[2],a[3],a[4],a[5],a[6],Math.min(a[7],Date.now())]};
+try{const v=JSON.parse(localStorage[RKEY]||'{}');RK.me=okRec(v.me);RK.wk=okWk(v.wk);if(RK.me)RK.wk=mend(RK.me,RK.wk);for(const a of Array.isArray(v.all)?v.all:[]){const e=okRec(a);if(e&&e[0]!==UNI.from)RK.all.set(e[0],e)}}catch(e){console.error('ranking load',e)}
 if(!RK.me)RK.me=[[...crypto.getRandomValues(new Uint8Array(12))].map(b=>(b%36).toString(36)).join(''),myName,0,START,0,0,0,0];
 const latest=()=>[...RK.all.values()].sort((a,b)=>b[7]-a[7]);
 function keepRank(){if(RK.all.size>RMAX)RK.all=new Map(latest().slice(0,RMAX).map(e=>[e[0],e]));try{localStorage[RKEY]=JSON.stringify({me:RK.me,wk:RK.wk,all:[...RK.all.values()]})}catch(e){}}
@@ -2044,7 +2045,7 @@ const mineRec=()=>{RK.me[1]=myName;return RK.me};
 /* 週が変わっていたらレートを戻す。戻したら true */
 function roll(){const W=weekNo(),m=RK.me;if(RK.wk&&RK.wk[0]===W)return false;if(!RK.wk&&W===WEEK1){RK.wk=[W,m[4],m[5],m[6]];keepRank();return false}RK.wk=[W,0,0,0];m[3]=START;keepRank();return true}
 /* 届いた記録を取りこむ */
-function hear(list){const N=net;if(!N)return;let hit=false;for(const a of list.slice(0,RSEND)){const e=okRec(a);if(!e||e[0]===RK.me[0]||!games(e))continue;
+function hear(list){const N=net;if(!N)return;let hit=false;for(const a of list.slice(0,RSEND)){const e=okRec(a);if(!e||e[0]===RK.me[0]||e[0]===UNI.from||!games(e))continue;
   if(e[0]!==N.opId&&(N.heard=(N.heard||0)+1)>RSEND)continue; /* 1回の接続で受け取る数に上限をつける */
   const o=RK.all.get(e[0]);if(o&&(games(o)>games(e)||games(o)===games(e)&&o[7]>=e[7]))continue;RK.all.set(e[0],e);hit=true}
  if(hit){keepRank();if(G.scr==='rank')ranking()}}
@@ -2110,7 +2111,7 @@ function toRec(id,o){if(!o||typeof o!=='object')return null;const e=okRec([id,o.
 const stamp=()=>mineRec().slice(0,7).join('|')+'|'+(RK.wk||[]).join('.');
 let pushing=null,renamed=false;
 /* 自分の成績を送る。前と同じなら送らない。失敗したら次に開いたときや次の試合でまた送る */
-function push(){if(!CLOUD||bag.dev||!games(RK.me)||CK.sent===stamp())return Promise.resolve();return pushing=pushing||send().catch(()=>{}).finally(()=>{pushing=null})}
+function push(){if(!CLOUD||bag.dev||RK.me[0]===UNI.from||!games(RK.me)||CK.sent===stamp())return Promise.resolve();return pushing=pushing||send().catch(()=>{}).finally(()=>{pushing=null})}
 async function send(){
  roll();
  for(let n=0;n<4&&CK.sent!==stamp();n++){
@@ -2137,7 +2138,7 @@ function fix(){
  if(!hasCh(G.pick[0])){G.pick[0]=0;save()}if(G.pick[1]!==null&&!hasCh(G.pick[1]))G.pick[1]=null;keepBag();
  const a=bag.own.filter(i=>!was.includes(i)),d=was.filter(i=>!bag.own.includes(i));if(a.length||d.length)toast(`${F.t}。${d.length?'消えたもの：'+nm(d)+'。':''}${a.length?'戻ったもの：'+nm(a)+'。':''}`,15000)}
 /* 開いたとき：サーバーのほうが対戦数が多ければ（別の端末で続きを遊んだなど）、そちらに合わせる */
-async function syncMe(){roll();purge();fix();if(!CLOUD)return;if(games(RK.me))try{const id=RK.me[0],q=await cloud(`/rank/${id}.json`),e=q.ok&&toRec(id,q.v);if(e&&RK.me[0]===id&&games(e)>games(RK.me)&&!(net&&net.bet)){e[1]=myName;RK.wk=e.wk;RK.me=[...e];roll();keepRank()}else if(e&&e.wk&&RK.me[0]===id&&!(net&&net.bet)&&cheat(RK.me,RK.wk,e))undo2(e)}catch(e){}await push();return upload()}
+async function syncMe(){roll();purge();fix();if(RK.me[0]===UNI.from)toast('この端末の対戦記録は、もう1つの「辛味噌」のデータにまとめました。続きは、設定の「データ引き継ぎ」に、そちらのコードを入れて遊んでください。',15000);if(!CLOUD)return;if(games(RK.me))try{const id=RK.me[0],q=await cloud(`/rank/${id}.json`),e=q.ok&&toRec(id,q.v);if(e&&RK.me[0]===id&&games(e)>games(RK.me)&&!(net&&net.bet)){e[1]=myName;RK.wk=e.wk;RK.me=[...e];roll();keepRank()}else if(e&&e.wk&&RK.me[0]===id&&!(net&&net.bet)&&cheat(RK.me,RK.wk,e))undo2(e)}catch(e){}await push();return upload()}
 /* ---------- データの保存 ---------- 1つのアカウントに、データは1つ。サーバーの save/番号/合言葉 に置き、どの端末もそれを使う（読み書きできるのは合言葉を知る端末だけ）
    own 持ち物、tk チケット、n 名前、d そのほか、v 保存した回数。Firebase の画面で own や tk を書きかえると、次に開いたとき本人の端末にも反映される
    SY＝最後にサーバーとそろえた時の中身。それと比べて「この端末で変わった分」だけをサーバーのデータに足すので、2台で使っても片方が消えない */
@@ -2181,7 +2182,7 @@ async function sync1(){
 let seenT=Date.now();document.addEventListener('visibilitychange',()=>{if(bag.dev)return;if(document.hidden){if(dirty())upload()}else if(!net&&Date.now()-seenT>2e4){seenT=Date.now();syncMe()}});
 let board=null,boardT=0;
 async function load(){if(!CLOUD)return;const t=++boardT;if(!board)$('kmsg').textContent='読みこんでいます…';
- try{await push();const q=await cloud('/rank.json?orderBy=%22r%22&limitToLast=1000');if(!q.ok)throw 0;if(t!==boardT)return;board=Object.entries(q.v||{}).map(([id,o])=>toRec(id,o)).filter(e=>e&&games(e)&&e[0]!=='testtesttest'&&!odd(e));$('kmsg').textContent=''}
+ try{await push();const q=await cloud('/rank.json?orderBy=%22r%22&limitToLast=1000');if(!q.ok)throw 0;if(t!==boardT)return;board=Object.entries(q.v||{}).map(([id,o])=>toRec(id,o)).filter(e=>e&&games(e)&&e[0]!=='testtesttest'&&e[0]!==UNI.from&&!odd(e));$('kmsg').textContent=''}
  catch(e){if(t!==boardT)return;$('kmsg').textContent=board?'新しい順位を読みこめませんでした。':'つながらないので、この端末にある記録だけを表示しています。'}
  if(G.scr==='rank')ranking()}
 setInterval(()=>{if(G.scr==='rank'&&!document.hidden)load()},20000);
@@ -2189,7 +2190,7 @@ let ktab='w';
 function ranking(){
  roll();const W=weekNo(),wk=ktab==='w',m=RK.me;mineRec();m.wk=RK.wk;const wg=e=>e.wk&&e.wk[0]===W?e.wk[1]+e.wk[2]+e.wk[3]:0;
  for(const e of RK.all.values())if(!e.wk&&weekNo(e[7])===W&&W===WEEK1)e.wk=[W,e[4],e[5],e[6]];
- const val=e=>wk?e[3]:e[4],tie=e=>wk?e.wk[1]-e.wk[2]:e[4]/Math.max(1,games(e)),mine=wk?wg(m):games(m);
+ const val=e=>wk?e[3]:e[4],tie=e=>wk?e.wk[1]-e.wk[2]:e[4]/Math.max(1,games(e)),mine=m[0]===UNI.from?0:wk?wg(m):games(m);
  const l=[...(mine?[m]:[]),...[...(board||RK.all).values()].filter(e=>e[0]!==m[0]&&(wk?wg(e):games(e)))].sort((a,b)=>val(b)-val(a)||tie(b)-tie(a)||(a[0]<b[0]?-1:1)),at=e=>1+l.filter(x=>val(x)>val(e)).length,box=$('kme'),el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e},wl=(w,x,d)=>`${w}勝 ${x}敗${d?` ${d}分`:''}`;
  for(const[id,k]of[['kw','w'],['ka','a']])$(id).setAttribute('aria-selected',ktab===k);
  const big=el('b',val(m));if(!wk)big.append(el('small','勝'));
@@ -2825,7 +2826,7 @@ $('nlist').onclick=e=>{const b=e.target.closest('[data-promo]'),P=b&&PROMOS.find
 $('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('wback').onclick=()=>{sfx.cur();title()};
 /* 古い版のまま遊び続けないように、サイトに置いた ver.json と見くらべる（ビルドのときに NEWS の先頭の番号で作られる） */
 let newer='';const num2=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
-async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.37')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
+async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.38')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
 $('upd').onclick=()=>location.replace(location.pathname+'?v='+newer);
 checkVer();setInterval(()=>{if(!document.hidden&&['title','room','over'].includes(G.scr))checkVer()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('guide').onclick=()=>show('how');$('hback').onclick=()=>show('set');$('m4').onclick=()=>openShop(2);
