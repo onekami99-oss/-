@@ -1052,7 +1052,7 @@ function hurt(a,d,o,x,y){
   return'guard'}
  if(G.mode==='t2'&&!o.spl&&!o.env&&!o.ref){const o1=o;setTimeout0(()=>t2Splash(a,d,o1))}
  const cbo=!o.env&&!o.spl&&!o.ref;if(cbo)o=comboHit(a,d,o);if(!o.env){a.hits=cbo?d.cb.h:d.stun>0?a.hits+1:1;a.hitT=70}
- d.hp=Math.max(0,d.hp-o.dmg);if(G.mode==='ev'&&!E.side(d))d.iv=o.nog?6:20;if(!d.hard&&!((o.sup||o.nog||CH[d.ch].armor)&&inSup(d))){d.stun=d.boss?Math.min(o.stun,26):o.stun;d.act=null;d.dash=0;d.vx=dir*o.kb;if(o.up)d.vy=-o.up}
+ d.hp=Math.max(0,d.hp-o.dmg);if(G.mode==='ev'&&!E.side(d))d.iv=o.nog?6:20;if(!d.hard&&!((o.sup||o.nog||CH[d.ch].armor)&&inSup(d))){d.stun=d.boss?Math.min(o.stun,26):o.stun;if(d.boss)d.sk=(d.sk||0)+d.stun;d.act=null;d.dash=0;d.vx=dir*o.kb;if(o.up)d.vy=-o.up}
  if(!o.sup&&!o.env&&!o.nog)a.ga=clamp(a.ga+o.dmg*1,0,100);d.ga=clamp(d.ga+o.dmg*.72,0,100);
  G.stop=o.dmg>7?7:4;if(!calm)G.shake=Math.max(G.shake,o.dmg*.7);
  burst(x,y,10,['#fff','#ffc62b','#ff6a3a']);if(o.w)word(x,y-26,o.w,'#fff36b',o.dmg>7?32:25);sfx.hit();if(cbo)comboAfter(a,d,o);if(G.mode==='ev'&&d.cl&&a===G.f[0])E.tru++;
@@ -2763,7 +2763,13 @@ function evBoss(m){
  if(m.enter){if(m.x<0||m.x>W)m.face=m.x<W/2?1:-1;m.x+=m.face*3.4;m.vx=m.face*3.4;m.walk+=.3;if(m.x>120&&m.x<W-120)m.enter=0;return}
  if(m.flee){m.ft=(m.ft||0)+1;m.fw=m.fw||0;if(m.ft===1){m.x=E.dir>0?clamp(G.cam+G.VW+70,W*.4,W+70):clamp(G.cam-70,-70,W*.6);m.y=0} /* 画面のすぐ外から入ってくる */
   if(!m.fire){const d=o.x-m.x;m.face=Math.sign(d)||1;if(Math.abs(d)>190){m.x+=m.face*5.5;m.vx=m.face*5;m.walk+=.3}else m.vx=0;if(Math.abs(d)<=190&&m.ft>34||m.ft>170){m.fire=1;start(m,'s')}}if(m.act){m.vx=0;act(m,o)}if(m.fire&&!m.act&&++m.fw>24){if(m.fw===25){m.fd=m.x>W/2?1:-1;word(m.x,-170,'また来る！','#ffb14a',26);sfx.roar()}m.face=m.fd;m.x+=m.fd*6;m.y-=Math.min(9,(m.fw-24)*.35);m.walk+=.4;if(m.x<-90||m.x>W+90||m.y<-620)m.gone=1}m.nun+=.07;return}
+ if(ukemi(m,o))return;
  think(m,o,m.lv);update(m,o);m.x=clamp(m.x,42,W-42)}
+function ukemi(m,o){
+ if(m.uk>0){const k=1-m.uk/28;m.uk--;m.x=clamp(m.x+m.ud*6.8,42,W-42);m.vx=m.ud*5;m.y=m.uy*(1-k)-Math.sin(Math.min(1,k)*Math.PI)*96;m.walk+=.3;m.nun+=.07;m.show=lerp(m.show,m.hp,.07);if(m.uk<=0){m.y=m.vy=m.vx=0;m.face=Math.sign(o.x-m.x)||1;m.ai.t=6;m.safe=12}return true}
+ if(m.stun>0)m.fr=0;else if((m.fr=(m.fr||0)+1)>18)m.sk=0;
+ const wall=m.x<130||m.x>W-130;if(!(m.boss&&m.stun>0&&m.sk>=(wall?50:92))||m.ice>0||m.down||E.foes&&[G.f[0],E.al].some(q=>q&&!q.down&&q.act&&q.act.k==='x')||G.cut)return false;
+ m.sk=0;m.stun=0;m.act=null;m.dash=0;m.uk=28;m.uy=Math.min(0,m.y);m.vy=0;m.safe=12;m.ud=wall?(m.x<W/2?1:-1):Math.sign(m.x-o.x)||1;m.face=-m.ud;sfx.dash();burst(m.x,m.y-70,12,['#fff','#cfe2ff','#ffe9a0'],6);word(m.x,m.y-CH[m.ch].tall-6,'受け身！','#cfe2ff',24);return true}
 /* ---------- ボスだけの追加能力 ---------- どれも予告を見て避けられる。当たるのは自分だけ（味方には当たらない）
    柱 pil：足もとの輪が光ってから落ちる。横へよける　波 wav：床を走る。ジャンプでよける　盾 shd：受けるダメージが減る。たたくとこわれる　援軍 smn
    gap 次に使うまでの間、l 順番に使う技。体力が半分を切ると「本気」になり、間が短くなる */
@@ -3169,7 +3175,7 @@ $('nlist').onclick=e=>{if(e.target.closest('[data-more]')){nMax+=15;sfx.cur();re
 $('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('wback').onclick=()=>{sfx.cur();title()};
 /* 古い版のまま遊び続けないように、サイトに置いた ver.json と見くらべる（ビルドのときに NEWS の先頭の番号で作られる） */
 let newer='';const num2=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
-async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('3.01')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
+async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('3.02')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
 $('upd').onclick=()=>location.replace(location.pathname+'?v='+newer);
 checkVer();setInterval(()=>{if(!document.hidden&&['title','room','over'].includes(G.scr))checkVer()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('guide').onclick=()=>show('how');$('hback').onclick=()=>show('set');$('m4').onclick=()=>openShop(2);
