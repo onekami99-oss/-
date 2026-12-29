@@ -76,7 +76,7 @@ html #title.wait h1{flex:none;margin:0 0 calc(12*var(--vh));font-size:clamp(56px
 </style>
 <section id="title" class="scr wait">
   <h1><span data-t="激突">激突</span><span data-t="たまご拳">たまご拳</span></h1>
-  <div id="lobby"><button type="button" id="lobgo" aria-label="キャラを動かす"></button><div id="lplate"><button type="button" id="lprev" aria-label="前のプリセット" hidden></button><button type="button" id="lname"></button><button type="button" id="lnext" aria-label="次のプリセット" hidden></button></div></div>
+  <div id="lobby"><div id="lplate"><div><button type="button" id="lprev" aria-label="前のプリセット" hidden></button><button type="button" id="lname"></button><button type="button" id="lnext" aria-label="次のプリセット" hidden></button></div></div><button type="button" id="lobgo" aria-label="キャラを動かす"></button></div>
   <nav aria-label="モード選択">
     <div id="modes"><button type="button" class="btn hot" id="m1"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l13 13M20 4L7 17M4 14l6 6M20 14l-6 6M6 20l-2 1M18 20l2 1"/></svg><span>ひとりで対戦<small>コンピューターと</small></span></span></button>
     <button type="button" class="btn" id="m2"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200-5.600-3.100-5.600 3.100 1.200-6.200L3 9.500l6.300-.8z"/></svg><span>イベント<small id="m2s">物語に挑戦</small></span></span><i hidden></i></button>
@@ -581,11 +581,13 @@ html.tiny .bar h2{font-size:19px}html.tiny .bar .ghead{gap:10px}html.tiny .chip{
 #mis{padding-top:calc(14px + var(--t))!important}
 html.low #ward .w9 .ws i{display:none}html.low #ward .w9 .ws em{padding-right:0}
 html.short #ten li{padding-top:15px}html.low #ten li{padding:14px 4px 7px}html.low #ten img{width:42px;height:42px}html.low #ten :is(u,s){font-size:9.5px;padding:1px 4px}html.low #ten i{font-size:11px}html.low #ten{gap:5px}
+/* 相手が待っているとき：影が文字に重なって読みにくいので、影をやめて金色のボタンにする */
+#title #m6.call{background:var(--gold);color:#3a0d0d;text-shadow:none}#title nav #modes #m6.call small{color:#a3170b;opacity:1;text-shadow:none;font-weight:800}
 /* ---------- ロビー（タイトル）の配置 ---------- 左にキャラ、右に対戦、下にその他。前の並びは nav0.css（NAV=0） */
 #m11,#tchips{z-index:2}#lobby{position:absolute;z-index:0;display:flex;flex-direction:column;align-items:center}#title.wait #lobby{display:none}#title:not(.wait) h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 #lobgo{flex:1;width:100%;min-height:0;border:0;padding:0;background:none;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}#lobgo:focus-visible{outline:3px dashed #ffe9a0;outline-offset:-6px;border-radius:14px}
-#lplate{display:flex;align-items:center;gap:7px;max-width:100%}#lplate button{border:0;color:#fff;cursor:pointer}
-#lname{min-width:150px;min-height:40px;padding:4px 18px 5px;border-radius:9px;background:linear-gradient(#5a1716f2,#2a080cf2);box-shadow:0 0 0 1.5px var(--gl),0 0 0 3.5px #2a080c,0 5px 10px #0007;text-align:center}
+#lplate{flex:none;display:grid;grid-template-columns:minmax(90px,1fr) auto minmax(0,1fr);width:100%;pointer-events:none}#lplate>div{grid-column:2;display:flex;align-items:center;gap:7px;min-width:0;pointer-events:auto}html.tiny #lplate :is(#lprev,#lnext){display:none}#lplate button{border:0;color:#fff;cursor:pointer}
+#lname{overflow:hidden;min-width:0;flex:0 1 auto;min-height:40px;padding:4px 16px 5px;border-radius:9px;background:linear-gradient(#5a1716f2,#2a080cf2);box-shadow:0 0 0 1.5px var(--gl),0 0 0 3.5px #2a080c,0 5px 10px #0007;text-align:center}
 #lname b{display:block;font:400 clamp(15px,calc(2.3*var(--vw)),21px)/1.15 var(--big);white-space:nowrap}#lname small{display:block;font:800 11.5px/1.25 "M PLUS Rounded 1c",sans-serif;color:#ffd98a;white-space:nowrap}
 #lprev,#lnext{flex:none;width:40px;height:40px;border-radius:50%;background:linear-gradient(#7a2a20,#3a0d12);box-shadow:0 0 0 1.5px var(--gl),0 0 0 3.5px #2a080c;display:grid;place-items:center}#lprev[hidden],#lnext[hidden]{display:none}
 #lprev::before,#lnext::before{content:"";width:9px;height:9px;border:solid #ffe27a;border-width:3px 3px 0 0;transform:translateX(-2px) rotate(45deg)}#lprev::before{transform:translateX(2px) rotate(-135deg)}
@@ -611,12 +613,14 @@ html.short #title{--dh:clamp(52px,calc(15.5*var(--vh)),70px);--db:calc(7px + max
 html.short #dock{position:absolute;left:calc(var(--px) + var(--l));right:calc(var(--px) + var(--r));bottom:var(--db);height:var(--dh)}
 html.short #modes{position:absolute;right:calc(var(--px) + 4px + var(--r));top:calc(55px + var(--t));bottom:calc(var(--db) + var(--dh) + 15px);width:var(--mw);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.3fr 1fr .74fr}html.low #modes{top:calc(50px + var(--t))}html.low #title #modes{gap:9px 10px}
 html.short #modes.few{grid-template-rows:1.3fr 1fr .74fr}
-html.short #lobby{left:calc(6px + var(--l));right:calc(var(--px) + var(--r) + var(--mw) + 16px);top:calc(4px + var(--t));bottom:calc(var(--db) + var(--dh) + 21px)}
+html.short #lobby{left:calc(6px + var(--l));right:calc(var(--px) + var(--r) + var(--mw) + 16px);top:calc(7px + var(--t));bottom:calc(var(--db) + var(--dh) + 21px)}
 html.short #title nav .btn{min-height:0}html.short #title nav{margin:0}
-html.short #tchips{top:calc(6px + var(--t))}html.short #m11{top:calc(8px + var(--t))}
+html.short #tchips{top:calc(6px + var(--t))}html.short #m11{top:calc(10px + var(--t))}
 /* 大きい画面（パソコンなど）と、縦に長い画面 */
 html:not(.short) #title:not(.wait){display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:20px;background:linear-gradient(#22090a00 45%,#22090ad9)}html:not(.short) #lobby{position:relative;flex:1;width:min(100%,560px);min-height:0;margin-top:52px}
 html:not(.short) #modes{width:min(100%,560px);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:92px 76px 58px}html:not(.short) #dock{width:min(100%,720px);height:72px}html.port #dock{gap:7px;height:62px}html.port .dk{font-size:11px}
+/* 更新履歴は小さくして、名前の札に場所をゆずる */
+#title #m11{min-height:34px;padding:0 11px;font-size:12.5px;border-radius:17px}#title #m11 i{position:absolute;right:-9px;top:-7px;margin:0;padding:2px 5px;border-radius:7px;font-size:10px;line-height:1;box-shadow:0 0 0 1.5px #2a080c}
 </style>
 <section id="pad0" class="pad" data-p="0" hidden aria-label="1Pの操作"></section>
 <section id="pad1" class="pad" data-p="1" hidden aria-label="2Pの操作"></section>
@@ -2129,12 +2133,12 @@ const lobOn=()=>G.scr==='title'&&G.ph==='title'&&!$('title').classList.contains(
 function lobCam(){
  if(!lobOn()){if(LC.on){LC.on=0;G.lb=null;size()}return false}
  const k=G.pick[0]+':'+bag.ac;if(LC.k!==k||!LC.S){LC.k=k;LC.S=doll(G.pick[0],bag.ac)}
- if(!G.lb){const b=padBox($('lobgo')),w=cv.clientWidth,h=cv.clientHeight;if(!w||!b.h)return false;G.lb={x:b.x+b.w/2,f:b.y+b.h-13,w,h}}
- const S=LC.S,B=G.lb;dollCam(S);const u=Math.max(188,CH[S.ch].tall+32)/B.f*S.z;LC.on=1;G.VW=B.w*u;G.VH=B.h*u;G.cam=clamp(S.cx-B.x*u,-150,Math.max(-150,W-G.VW+150));LC.gy=B.f*u+S.cy;G.shake=S.g.shake;return true}
+ if(!G.lb){const b=padBox($('lobgo')),w=cv.clientWidth,h=cv.clientHeight;if(!w||!b.h)return false;G.lb={x:b.x+b.w/2,f:b.y+b.h-13,t:b.y,w,h}}
+ const S=LC.S,B=G.lb;dollCam(S);const u=Math.max(186,CH[S.ch].tall+24)/(B.f-B.t)*S.z;LC.on=1;G.VW=B.w*u;G.VH=B.h*u;G.cam=clamp(S.cx-B.x*u,-150,Math.max(-150,W-G.VW+150));LC.gy=B.f*u+S.cy;G.shake=S.g.shake;return true}
 function lobDraw(gy){const S=LC.S,g=S.g;g.VW=G.VW;g.VH=G.VH;g.cam=G.cam;g.gy=gy;inDoll(S,()=>{timeStop();c.save();c.translate(-G.cam,gy);dollWorld();c.restore();if(G.cut)cutin(G.cut,gy,G.lb.x/G.lb.w*G.VW)})}
 const psList=()=>bag.ps.map((p,i)=>i).filter(i=>bag.ps[i]&&hasCh(chOf(bag.ps[i].c))),psOn=i=>{const p=bag.ps[i];return!!p&&G.pick[0]===chOf(p.c)&&bag.ac===psOwn(p.a)&&bag.song===p.s};
 function psUse(i){const p=bag.ps[i];bag.ac=psOwn(p.a);bag.song=p.s&&bag.own.includes(p.s)?p.s:'';G.pick[0]=GA.preview=chOf(p.c);save();keepBag();music()}
-function lobPlate(){const l=psList(),n=l.find(psOn);$('lname').innerHTML=`<b>${CH[G.pick[0]].name}</b><small>${n>=0?`プリセット${n+1}`:l.length?'プリセット未保存':'タップで着せ替え'}</small>`;$('lprev').hidden=$('lnext').hidden=!l.some(i=>i!==n);G.lb=null}
+function lobPlate(){const l=psList(),n=l.find(psOn);$('lname').innerHTML=`<b>${CH[G.pick[0]].name}</b><small>${n>=0?`プリセット${n+1}`:l.length?'プリセット未保存':'タップで着せ替え'}</small>`;$('lprev').hidden=$('lnext').hidden=!l.some(i=>i!==n);G.lb=null;const e=$('lname'),b=e.firstElementChild;b.style.fontSize='';for(let i=0;i<9&&b.scrollWidth>b.clientWidth;i++)b.style.fontSize=parseFloat(getComputedStyle(b).fontSize)-1.2+'px'}
 function lobPs(d){const l=psList();if(!l.length)return;const n=l.findIndex(psOn),i=l[n<0?d>0?0:l.length-1:((n+d)%l.length+l.length)%l.length];audio();if(psOn(i))return;psUse(i);sfx.cur();lobPlate();const S=LC.S=doll(G.pick[0],bag.ac);LC.k=G.pick[0]+':'+bag.ac;inDoll(S,()=>burst(HOME,-70,14,['#fff','#ffd24a','#ffe9a0'],6))}
 swipeOn($('lobgo'),()=>{audio();if(LC.S)dollHit(LC.S)},lobPs);$('lprev').onclick=()=>lobPs(-1);$('lnext').onclick=()=>lobPs(1);$('lname').onclick=()=>{openShop(2);GA.wt=bag.ps.length?1:0;ward()};
 /* 下のボタンの吹き出し：大事なお知らせを1つだけ。上から見て、最初に当てはまるものを出す。足すときは、ここに1行足す（b ボタン、t 言葉（8文字くらいまで）、on 出す条件） */
@@ -3168,7 +3172,7 @@ $('nlist').onclick=e=>{if(e.target.closest('[data-more]')){nMax+=15;sfx.cur();re
 $('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('wback').onclick=()=>{sfx.cur();title()};
 /* 古い版のまま遊び続けないように、サイトに置いた ver.json と見くらべる（ビルドのときに NEWS の先頭の番号で作られる） */
 let newer='';const num2=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
-async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.46')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
+async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.47')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
 $('upd').onclick=()=>location.replace(location.pathname+'?v='+newer);
 checkVer();setInterval(()=>{if(!document.hidden&&['title','room','over'].includes(G.scr))checkVer()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('guide').onclick=()=>show('how');$('hback').onclick=()=>show('set');$('m4').onclick=()=>openShop(2);
