@@ -376,7 +376,7 @@ html.port #npad{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:46p
 <section id="gacha" class="scr" hidden><div class="gin"><div class="ghead"><button type="button" class="btn back" data-home><span>もどる</span></button><h2 id="shopTitle">たまごガチャ</h2></div>
  <div id="shopTabs"></div><div id="shopInfo"></div>
   <div id="gbox"><div id="gl"><canvas id="mirror" width="560" height="380" hidden></canvas><div id="wmodel" hidden><button type="button" class="btn" id="wprev" aria-label="前のキャラ"><span>◀</span></button><b id="wname"></b><button type="button" class="btn" id="wnext" aria-label="次のキャラ"><span>▶</span></button></div><canvas id="gcv" width="620" height="400" role="img" aria-label="にわとりが卵を産むガチャ"></canvas><p id="gtk"></p><div id="gbtn"><button type="button" class="btn hot" id="gpull"><span>1回（1枚）</span></button><button type="button" class="btn hot" id="gpull10"><span>10連（10枚）</span></button></div><p id="gmsg" role="status"></p></div>
-  <div id="ward" hidden></div><div><ol id="glist"></ol><p class="gnote" style="margin-top:9px">かぶると「ユカイナカケラ」が1個もらえ、5個でチケット1枚に自動で変わります。チケットはミッションとプレゼントでもらえます。お金はかかりません。</p></div></div></div></section>
+  <div id="ward" hidden></div><div><ol id="glist"></ol><p class="gnote" style="margin-top:9px">通常ガチャでかぶると「ユカイナカケラ」が1個もらえ、5個で通常チケット1枚に自動で変わります。イベントガチャでかぶると「限定カケラ」が1個もらえ、3個で限定チケット1枚に自動で変わります。チケットはミッションとプレゼントでもらえます。お金はかかりません。</p></div></div></div></section>
 <section id="mis" class="scr" hidden><div class="gin"><div id="mtop"><div class="ghead"><button type="button" class="btn back" data-home><span>もどる</span></button><h2>ミッション</h2><p id="mtk"></p><button type="button" class="btn" id="mall"><span></span></button></div><div id="mtabs" role="tablist"></div></div><div id="mlist"></div></div></section>
 <section id="gift" class="scr" hidden><div class="gin"><div class="ghead"><button type="button" class="btn back" data-home><span>もどる</span></button><h2>プレゼントボックス</h2></div><ul id="blist"></ul></div></section>
 <section id="name" class="scr" hidden>
@@ -1728,7 +1728,7 @@ try{myName=clean(localStorage.eggname)}catch(e){}
 const pname=i=>watching()?net.who[i][1]:net?i===mine()?myName:net.opName:i?'':myName,pshow=i=>pname(i)||CH[G.f[i].ch].name;
 /* ---------- 持ち物（ガチャ・ミッション・プレゼント） ----------
    すべてこの端末の中（localStorage の eggbag）にある。rev は保存のたびに増え、引き継ぎで新しいほうを選ぶのに使う
-   tk チケット、fr ユカイナカケラ、own 当たったもの、ac 付けているアクセサリー、got 受け取り済み、cn 通算、cw キャラ別の勝ち数（s ひとりで「つよい」以上、o オンライン）、day 今日の進み具合
+   tk チケット、fr ユカイナカケラ、ef 限定カケラ、own 当たったもの、ac 付けているアクセサリー、got 受け取り済み、cn 通算、cw キャラ別の勝ち数（s ひとりで「つよい」以上、o オンライン）、day 今日の進み具合
    lg 最後にログインボーナスを配った日、mw 勝ったことのあるマップ（2進数）。cn.pf 完封の回数、cn.lg ログインした日数 */
 const BAGK='eggbag',DAY0=4,MAP0=3; /* 最初から使えるキャラとマップの数 */
 const ITEMS=[ /* レア度の低い順。p は%で、合計100 */
@@ -1795,7 +1795,7 @@ function peaks0(){const l=[];let next=0;for(let m=START+STEP;m<=4000;m+=STEP){if
 const newDay=()=>Math.floor((Date.now()+4*36e5)/864e5); /* 日本時間の朝5時に切りかわる */
 function cleanBag(v){const n=(x,m=1e6)=>Number.isInteger(x)&&x>=0?Math.min(x,m):0,o=v&&typeof v==='object'?v:{},a4=x=>[0,1,2,3].map(i=>n(Array.isArray(x)?x[i]:0,999)),y=o.day||{},g={},w=o.cw||{},cw=x=>{const q={};for(const C of CH){const v=n(x&&x[C.id],9999);if(v)q[C.id]=v}return q};for(const k in o.got||{})if(!/^evt[0-4a]$/.test(k)&&/^[a-z0-9:]{1,12}$/.test(k)&&(Object.keys(g).length<420||/^e2:(rs|p\d)$/.test(k)))g[k]=1;const RS=!o.dev&&!g['e2:rs'],EVI=i=>i.event||i.reward;if(RS){for(const k in g)if(/^(e2|evt)/.test(k)||k==='g:ev2'||k.startsWith('x:')&&ITEMS.some(i=>EVI(i)&&k==='x:'+i.id))delete g[k];g['e2:rs']=1}if(!o.dev&&!g['e2:p1']){for(const k in g)if(/^e2:[sh]([1-8]|ex)$/.test(k)||/^e2:m\d+$/.test(k)&&!g['e2:r'+k.slice(4)])delete g[k];g['e2:p1']=1}const RC=!o.dev&&!g['e2:p2'];if(RC)g['e2:p2']=1;const RP=!o.dev&&!g['e2:p3'];if(RP){for(const k in g)if(/^e2:([shqb]([1-8]|ex)|[mrc]\d+)$/.test(k)||k==='g:ev2'||k.startsWith('x:')&&ITEMS.some(i=>EVI(i)&&k==='x:'+i.id))delete g[k];g['e2:p3']=1}let RT=0,RB=[];if(!o.dev&&!g['e2:p4']){if(['5','6','7','8','ex'].some(k=>g['e2:s'+k])){for(const k of['5','6','7','8','ex'])for(const t of'shqb')delete g['e2:'+t+k];const T={6:1,16:2,17:3,18:3,13:2};for(const m of[4,5,6,8,10,16,17,18,...(['1','2','3','4'].every(k=>g['e2:b'+k])?[]:[13])]){if(g['e2:r'+m])RT+=T[m]||0;delete g['e2:m'+m];delete g['e2:r'+m]}RB=['sfan','eki','kinf','nekosuki','eiha']}g['e2:p4']=1}if(!o.dev&&!g['e2:p5']){const K=Object.keys(o.got||{}),z=K.indexOf('e2:p4'),old=k=>z<0||K.indexOf(k)<z,ok=[];for(const k in g)if(/^e2:[qb][1-8]$/.test(k)){if(old(k))delete g[k];else if(k[3]==='q')ok.push(k[4])}if(g['e2:m13']&&old('e2:m13')){if(g['e2:r13'])RT+=2;delete g['e2:m13'];delete g['e2:r13']}RB=[...RB,...ok.includes('1')?[]:['mingo'],...ok.includes('2')?[]:['pq'],...ok.includes('6')?[]:['nekosuki'],...ok.length>3?[]:['eiha']];g['e2:p5']=1}if(!o.dev&&!g['e2:p6']){RB=[...RB,'gojo','rodo'];g['e2:p6']=1}if(!o.dev&&!g['e2:p7']){for(const k of['sex','hex','nx','m10','m18'])delete g['e2:'+k];if(g['e2:r18'])RT+=3;delete g['e2:r10'];delete g['e2:r18'];RB=[...RB,'kinf','gojo'];g['e2:p7']=1}for(const C of CH)if(g['cs:'+C.id]||g['co:'+C.id])g['cc:'+C.id]=1; /* 前の形で受け取った分 */
  const dev=+!!o.dev,own=ITEMS.filter(i=>dev||Array.isArray(o.own)&&o.own.includes(i.id)&&!(RS&&EVI(i))&&!((RP||RC&&i.ch!==undefined)&&EVI(i))&&!RB.includes(i.id)).map(i=>i.id),mask=ITEMS.reduce((m,i)=>i.ac&&own.includes(i.id)?m|i.ac:m,0),q=o.cn||{};
- return{dev,rev:n(o.rev),tk:n(o.tk,9999),fr:n(o.fr,4),own,sl:n(o.sl,99),lt:RS?0:Math.max(0,n(o.lt,9999)-RT),rw:(w=>({w:n(w.w),p:n(w.p,4000),g:Array.isArray(w.g)?[...new Set(w.g.filter(m=>Number.isInteger(m)&&m>1000&&m<=4000&&m%100===0))].slice(0,30):[]}))(o.rw&&typeof o.rw==='object'?o.rw:{}),song:own.includes(o.song)&&['jack','march'].includes(o.song)?o.song:'',ac:ITEMS.reduce((v,i)=>i.ac&mask&n(o.ac,ACM)?onAc(v,i.ac):v,0),got:g,peak:n(o.peak,4000),cn:{s1:n(q.s1),s2:n(q.s2),s3:n(q.s3),ny:n(q.ny),pull:n(q.pull),pf:n(q.pf),lg:n(q.lg),ek:RP?0:n(q.ek)},lg:n(o.lg),mw:n(o.mw,4095),cw:{s:cw(w.s),o:cw(w.o)},day:{d:n(y.d),s:a4(y.s),o:a4(y.o),cs:+!!y.cs,co:+!!y.co}}}
+ return{dev,rev:n(o.rev),tk:n(o.tk,9999),fr:n(o.fr,4),ef:n(o.ef,2),own,sl:n(o.sl,99),lt:RS?0:Math.max(0,n(o.lt,9999)-RT),rw:(w=>({w:n(w.w),p:n(w.p,4000),g:Array.isArray(w.g)?[...new Set(w.g.filter(m=>Number.isInteger(m)&&m>1000&&m<=4000&&m%100===0))].slice(0,30):[]}))(o.rw&&typeof o.rw==='object'?o.rw:{}),song:own.includes(o.song)&&['jack','march'].includes(o.song)?o.song:'',ac:ITEMS.reduce((v,i)=>i.ac&mask&n(o.ac,ACM)?onAc(v,i.ac):v,0),got:g,peak:n(o.peak,4000),cn:{s1:n(q.s1),s2:n(q.s2),s3:n(q.s3),ny:n(q.ny),pull:n(q.pull),pf:n(q.pf),lg:n(q.lg),ek:RP?0:n(q.ek)},lg:n(o.lg),mw:n(o.mw,4095),cw:{s:cw(w.s),o:cw(w.o)},day:{d:n(y.d),s:a4(y.s),o:a4(y.o),cs:+!!y.cs,co:+!!y.co}}}
 try{bag=cleanBag(JSON.parse(localStorage[BAGK]||'{}'))}catch(e){try{if(!localStorage[BAGK+'err'])localStorage[BAGK+'err']=localStorage[BAGK]||''}catch(_){}console.error('bag',e);bag=cleanBag({})}
 const keepBag=()=>{bag.rev++;try{localStorage[BAGK]=JSON.stringify(bag)}catch(e){}badges();later()};
 /* 変わったら少し待ってサーバーにも保存する（中身は save のところ） */
@@ -1884,7 +1884,7 @@ function gacha(){
  $('shopTitle').textContent=['たまごガチャ','イベントガチャ','着せ替え','チケット交換'][GA.tab];
  $('shopTabs').hidden=wardrobe;
  $('shopTabs').innerHTML=wardrobe?'':[[0,'通常'],[1,'イベント'],[3,'交換']].map(([i,n])=>`<button data-tab="${i}" class="${i===GA.tab?'active':''}">${n}</button>`).join('');
- $('gtk').innerHTML=`<span>通常 <b>${bag.tk}</b></span><span>限定 <b>${bag.lt}</b></span><span>カケラ <b>${bag.fr}</b>/5</span>`+(bag.sl?`<span>選択 <b>${bag.sl}</b></span>`:'');
+ $('gtk').innerHTML=`<span>通常 <b>${bag.tk}</b></span><span>限定 <b>${bag.lt}</b></span>${GA.tab===1?`<span>限定カケラ <b>${bag.ef}</b>/3</span>`:`<span>カケラ <b>${bag.fr}</b>/5</span>`}`+(bag.sl?`<span>選択 <b>${bag.sl}</b></span>`:'');
  $('gpull').disabled=!stock();label('gpull',`1回（${event?'限定':'通常'}1枚）`);label('gpull10',`10連（${event?'限定':'通常'}10枚）`);$('gpull10').disabled=stock()<10;$('gpull10').hidden=wardrobe||ex;
  $('gpull').hidden=$('gcv').hidden=wardrobe||ex;
  $('shopInfo').innerHTML=event||ex?(activeEvent()?''+EVENT.t+' ・ 限定券はイベントのミッションでもらえます。キャラはどれも1%です。 '+(ex?`<button id="swap" ${bag.tk<2||bag.lt>=9999?'disabled':''}>通常2枚 → 限定1枚に交換</button>`:'<button id="toQuest">イベントへ</button>'):evState()?'イベントは終了しました。':'限定ガチャは、12/28の20時に始まります。'):'';
@@ -1925,7 +1925,7 @@ $('gacha').querySelector('[data-home]').addEventListener('click',e=>{if(GA.tab==
 function draw1(){let x=Math.random()*100;for(let i=0;i<ITEMS.length;i++)if(eligible(ITEMS[i])&&(x-=ITEMS[i].p)<0)return i;throw Error('排出率')}
 $('gpull').onclick=()=>{if(!['spin','gacha'].includes(G.scr)||!stock()||G.scr==='spin'&&SP.t<SP.e)return;audio();
  const i=draw1(),I=ITEMS[i],dup=bag.own.includes(I.id);if(GA.tab===1)bag.lt--;else bag.tk--;bag.cn.pull++;
- let m;if(dup){bag.fr++;m='ユカイナカケラ +1';if(bag.fr>=5){bag.fr=0;bag.tk=Math.min(9999,bag.tk+1);m='カケラ5個で通常チケット +1'}}else{bag.own.push(I.id);delete bag.got['x:'+I.id];if(I.ac)bag.ac=onAc(bag.ac,I.ac);m=I.song?'着せ替えでロビーBGMに設定できます':I.ac?'装備しました。着せ替えで変更できます':I.map?'マップ選びで使えます':'キャラ選択で使えます！'}
+ let m;if(dup){const L=GA.tab===1;m=frag()?L?'限定カケラ3個で限定チケット +1':'カケラ5個で通常チケット +1':L?'限定カケラ +1（'+bag.ef+'/3）':'ユカイナカケラ +1'}else{bag.own.push(I.id);delete bag.got['x:'+I.id];if(I.ac)bag.ac=onAc(bag.ac,I.ac);m=I.song?'着せ替えでロビーBGMに設定できます':I.ac?'装備しました。着せ替えで変更できます':I.map?'マップ選びで使えます':'キャラ選択で使えます！'}
  keepBag();$('gmsg').textContent='';$('gacha').scrollTop=0;spin(i,dup,m)};
 function mirrorDraw(){const old=c;c=$('mirror').getContext('2d');c.setTransform(2,0,0,2,0,0);c.fillStyle=grad(0,200,'#173054','#663577');c.fillRect(0,0,280,190);c.fillStyle='#fac46e';c.fillRect(0,171,280,3);c.translate(0,170);c.scale(.84,.84);const f=fighter(GA.preview,167,1);f.ac=bag.ac;draw(f);if(bag.ac&KINF){c.setTransform(2,0,0,2,0,0);c.strokeStyle='#ffc62b';c.lineWidth=7;c.strokeRect(3.5,3.5,273,183)}c=old}
 
@@ -1953,11 +1953,14 @@ $('spback').onclick=()=>{sfx.cur();gacha();show('gacha')};$('spmore').onclick=()
 /* ---------- 10連と選択チケット ---------- */
 const QR=q=>['N','R','SR','SSR'].indexOf(q);
 /* 1枚ぶん引いて、持ち物に入れる（演出は別） */
+/* かぶり：イベントガチャは限定カケラ3個で限定チケット、ほかはユカイナカケラ5個で通常チケット。チケットになったら 1 を返す */
+function frag(){if(GA.tab===1){if(++bag.ef<3)return 0;bag.ef=0;bag.lt=Math.min(9999,bag.lt+1);return 1}if(++bag.fr<5)return 0;bag.fr=0;bag.tk=Math.min(9999,bag.tk+1);return 1}
+const FRN=()=>GA.tab===1?'限定カケラ':'カケラ';
 function pull1(){const i=draw1(),I=ITEMS[i],dup=bag.own.includes(I.id);if(GA.tab===1)bag.lt--;else bag.tk--;bag.cn.pull++;let up=0;
- if(dup){bag.fr++;if(bag.fr>=5){bag.fr=0;bag.tk=Math.min(9999,bag.tk+1);up=1}}else{bag.own.push(I.id);delete bag.got['x:'+I.id];if(I.ac)bag.ac=onAc(bag.ac,I.ac)}return{i,dup,up}}
+ if(dup)up=frag();else{bag.own.push(I.id);delete bag.got['x:'+I.id];if(I.ac)bag.ac=onAc(bag.ac,I.ac)}return{i,dup,up}}
 $('gpull10').onclick=()=>{if(!['spin','gacha'].includes(G.scr)||stock()<10||G.scr==='spin'&&SP.t<SP.e)return;audio();const L=Array.from({length:10},pull1);keepBag();$('gmsg').textContent='';$('gacha').scrollTop=0;
  const b=L.reduce((a,x)=>QR(ITEMS[x.i].q)>QR(ITEMS[a.i].q)||QR(ITEMS[x.i].q)===QR(ITEMS[a.i].q)&&a.dup&&!x.dup?x:a);spin(b.i,b.dup,'');SP.ten=L;SP.e+=34};
-function tenShow(){const L=SP.ten,up=L.reduce((s,x)=>s+x.up,0),nw=L.filter(x=>!x.dup).length;$('ten').innerHTML=`<h2>10連の結果</h2><ol>${L.map(({i,dup})=>{const I=ITEMS[i];return`<li class="${QC[I.q][0]}"><i>${I.q}</i><img alt="" src="${itemURL[i]}"><b>${I.name}</b>${dup?'<s>カケラ</s>':'<u>NEW</u>'}</li>`}).join('')}</ol><p>新しい品 ${nw}個　カケラ +${10-nw}${up?`　5個そろって、通常チケット +${up}`:''}</p>`;$('ten').hidden=false}
+function tenShow(){const L=SP.ten,up=L.reduce((s,x)=>s+x.up,0),nw=L.filter(x=>!x.dup).length;$('ten').innerHTML=`<h2>10連の結果</h2><ol>${L.map(({i,dup})=>{const I=ITEMS[i];return`<li class="${QC[I.q][0]}"><i>${I.q}</i><img alt="" src="${itemURL[i]}"><b>${I.name}</b>${dup?'<s>カケラ</s>':'<u>NEW</u>'}</li>`}).join('')}</ol><p>新しい品 ${nw}個　${FRN()} +${10-nw}${up?`　${GA.tab===1?'3個そろって、限定':'5個そろって、通常'}チケット +${up}`:''}</p>`;$('ten').hidden=false}
 /* 選択チケット：イベントガチャの品を1つ選べる。限定チケット10枚にもかえられる（逆はできない） */
 function selDraw(){const n=bag.sl;$('shopInfo').insertAdjacentHTML('beforeend',`<div id="selb"><p><b>選択チケット ${n}枚</b>　EXをクリアすると1枚もらえます。イベントガチャの品を、どれでも1つ選べます。</p>${n?`<button id="sel20">${GA.sure==='20'?'もう一度押すと交換':'選択1枚 → 限定10枚に交換'}</button>`:''}</div>`);
  $('glist').innerHTML=n?ITEMS.map((I,i)=>({I,i})).filter(({I})=>I.event).sort((a,b)=>QR(b.I.q)-QR(a.I.q)).map(({I,i})=>{const h=bag.own.includes(I.id);return`<li><img alt="" src="${itemURL[i]}"><div><b>${I.name}</b><small><em class="${QC[I.q][0]}">${I.q}</em> ${h?'所持':I.use}</small></div>${h?'':`<button class="btn${GA.sure===I.id?' hot':''}" data-sel="${I.id}"><span>${GA.sure===I.id?'これに決定':'選ぶ'}</span></button>`}</li>`}).join(''):'';
@@ -2010,7 +2013,7 @@ function spinScene(){
    else{const W2=(I.map!==undefined?92:60)*k,H2=(I.map!==undefined?56:60)*k;c.translate(X,Y-6*k+Math.sin(G.frame*.05)*3);c.scale(z,z);path(Q[1],6,()=>c.roundRect(-W2-7*k,-H2-7*k,(W2+7*k)*2,(H2+7*k)*2,11));c.save();c.beginPath();c.roundRect(-W2,-H2,W2*2,H2*2,6);c.clip();const M=itemImg[S.i];if(M&&M.complete&&M.naturalWidth){const q=Math.max(W2*2/M.naturalWidth,H2*2/M.naturalHeight);c.drawImage(M,-M.naturalWidth*q/2,-M.naturalHeight*q/2,M.naturalWidth*q,M.naturalHeight*q)}c.restore()}
    c.restore()}
   const r=clamp((u-D-12)/9,0,1);if(r>0){const zz=lerp(3,1,r*r);c.save();c.globalAlpha=r;c.translate(X-Math.min(190*k,VW*.33),VH*.27);c.rotate(-.1);c.scale(zz,zz);const w=(S.q.length>2?74:88)*k;txt(S.q,0,0,w,R?`hsl(${G.frame*3} 95% 66%)`:Q[1],'center',18*k);c.restore();c.globalAlpha=1}
-  const n=ease(u-D-16,12);if(n>0){c.globalAlpha=n;const y=Math.min(VH*.755,VH-(60+(parseFloat(getComputedStyle(probe).paddingBottom)||0))*VW/(L.rot?innerHeight:innerWidth)-33*k);plate(-40,y-31*k,VW+80,40*k,'#22090ae0',0);txt(I.name,X,y,fitZ(I.name,31*k,VW*.62),'#fffaf0','center',8*k);txt(S.dup?'ユカイナカケラ +1':'NEW！',X+Math.min(200*k,VW*.36),VH*.27,fitZ(S.dup?'ユカイナカケラ +1':'NEW！',(S.dup?20:34)*k,VW*.27),S.dup?'#ffe0b0':'#fff36b','center',8*k);const m=S.m.split('\n');txt(m[m.length-1],X,y+27*k,fitZ(m[m.length-1],15.5*k,VW*.86),'#fffaf0','center',6);c.globalAlpha=1}
+  const n=ease(u-D-16,12);if(n>0){c.globalAlpha=n;const y=Math.min(VH*.755,VH-(60+(parseFloat(getComputedStyle(probe).paddingBottom)||0))*VW/(L.rot?innerHeight:innerWidth)-33*k);plate(-40,y-31*k,VW+80,40*k,'#22090ae0',0);txt(I.name,X,y,fitZ(I.name,31*k,VW*.62),'#fffaf0','center',8*k);txt(S.dup?(GA.tab===1?'限定カケラ +1':'ユカイナカケラ +1'):'NEW！',X+Math.min(200*k,VW*.36),VH*.27,fitZ(S.dup?(GA.tab===1?'限定カケラ +1':'ユカイナカケラ +1'):'NEW！',(S.dup?20:34)*k,VW*.27),S.dup?'#ffe0b0':'#fff36b','center',8*k);const m=S.m.split('\n');txt(m[m.length-1],X,y+27*k,fitZ(m[m.length-1],15.5*k,VW*.86),'#fffaf0','center',6);c.globalAlpha=1}
   const f=R?Math.max(1-u/12,u>D-2&&u<D+10?.8*(1-(u-D+2)/12):0):1-u/12;if(f>0){c.fillStyle=`rgba(255,255,255,${f*(calm?.5:1)})`;c.fillRect(-30,-30,VW+60,VH+60)}
  }
  for(const p of S.ps){const a=clamp((p.life-p.t)/14,0,1);c.save();c.globalAlpha=a;c.translate(X+p.x*k,Y+p.y*k);c.rotate(p.r);if(p.k==='s')path(p.col,2,()=>{c.moveTo(-7*p.z,4*p.z);c.lineTo(-2*p.z,-7*p.z);c.lineTo(8*p.z,-2*p.z);c.lineTo(3*p.z,6*p.z);c.closePath()});else if(p.k==='c'){c.fillStyle=p.col;c.scale(1,Math.cos(p.t*.13));c.fillRect(-4*p.z,-2.5*p.z,8*p.z,5*p.z)}else{c.fillStyle=p.col;c.beginPath();for(let i=0;i<4;i++){c.rotate(Math.PI/2);c.moveTo(0,-7*p.z);c.lineTo(1.6*p.z,0);c.lineTo(-1.6*p.z,0)}c.fill()}c.restore()}
@@ -2159,7 +2162,7 @@ function mix(b,l,s){
  r.song=l.song===b.song?s.song:l.song;
  /* 前の版の端末が保存すると、新しい欄（限定券・週間レート）が抜ける。そのときは、この端末の値を使う */
  r.lt=s.lt<0?l.lt:num(b.lt,l.lt,s.lt);if(s.lt>=0)for(const m of EM)if(m.tk&&l.got['e2:r'+m.id]&&s.got['e2:r'+m.id]&&!b.got['e2:r'+m.id])r.lt=Math.max(0,r.lt-m.tk); /* 2台で同じごほうびを受け取った分 */r.sl=s.sl<0?l.sl:num(b.sl,l.sl,s.sl);r.rw=rwMix(l.rw,s.rw);
- r.tk=twice?Math.max(l.tk,s.tk):num(b.tk,l.tk,s.tk);r.fr=num(b.fr,l.fr,s.fr);r.ac=l.ac===b.ac?s.ac:l.ac;r.peak=l.peak===b.peak?s.peak:s.peak===b.peak?l.peak:Math.max(l.peak,s.peak);r.cn=each('cn');r.cw={s:{},o:{}};for(const k of['s','o'])for(const C of CH)r.cw[k][C.id]=num(b.cw[k][C.id],l.cw[k][C.id],s.cw[k][C.id]);
+ r.tk=twice?Math.max(l.tk,s.tk):num(b.tk,l.tk,s.tk);r.fr=num(b.fr,l.fr,s.fr);r.ef=num(b.ef,l.ef,s.ef);if(r.ef>2){r.ef-=3;r.lt++}r.ac=l.ac===b.ac?s.ac:l.ac;r.peak=l.peak===b.peak?s.peak:s.peak===b.peak?l.peak:Math.max(l.peak,s.peak);r.cn=each('cn');r.cw={s:{},o:{}};for(const k of['s','o'])for(const C of CH)r.cw[k][C.id]=num(b.cw[k][C.id],l.cw[k][C.id],s.cw[k][C.id]);
  r.lg=Math.max(l.lg,s.lg);r.mw=s.mw|l.mw&~b.mw;r.day={d:D,s:[0,1,2,3].map(i=>num(B.s[i],L.s[i],S.s[i])),o:[0,1,2,3].map(i=>num(B.o[i],L.o[i],S.o[i])),cs:L.cs|S.cs,co:L.co|S.co};r.rev=Math.max(l.rev,s.rev)+1;return cleanBag(r)}
 /* 初めてそろえるとき（前の版の2台が別々に進んでいた、古いコードを入れたなど）：新しいほうを土台にし、持ち物は両方を合わせる */
 function join(l,s,id){if(MEND[id])return cleanBag(s);const[h,o]=l.rev>s.rev?[l,s]:[s,l],r={...h,got:{...o.got,...h.got}},mx=f=>Object.fromEntries(Object.keys({...h[f],...o[f]}).map(k=>[k,Math.max(h[f][k]||0,o[f][k]||0)]));
@@ -2743,6 +2746,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['2.41','12/29 22:20','イベントガチャのカケラ',['イベントガチャでかぶったときは、「ユカイナカケラ」ではなく「限定カケラ」がもらえるようになりました。3個で限定チケット1枚に自動で変わります','これまでに集めた「ユカイナカケラ」は、そのまま残ります']],
  ['2.40','12/29 22:15','空中の技と必殺',['全キャラの技と必殺を、ジャンプ中や空を飛んでいるときも出せるようにしました','空中で出すと、相手のほうを向きます。まっすぐ飛ぶ弾は、相手に向かって斜め下に飛びます']],
  ['2.39','12/29 18:30','ごほうびの変更',['イベントのミッション「ひとり保線」（アモーレ鈴木でEXをクリア）のごほうびを、限定チケット3枚から5枚にしました']],
  ['2.37','12/29 18:20','イベントのごほうび',['イベントのミッションのごほうびを、自分で受け取る形にしました。イベントの「ミッション」で受け取れます','まだ受け取っていない数が、タイトルの「イベント」に出ます']],
@@ -2830,7 +2834,7 @@ $('nlist').onclick=e=>{const b=e.target.closest('[data-promo]'),P=b&&PROMOS.find
 $('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('wback').onclick=()=>{sfx.cur();title()};
 /* 古い版のまま遊び続けないように、サイトに置いた ver.json と見くらべる（ビルドのときに NEWS の先頭の番号で作られる） */
 let newer='';const num2=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
-async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.40')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
+async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.41')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
 $('upd').onclick=()=>location.replace(location.pathname+'?v='+newer);
 checkVer();setInterval(()=>{if(!document.hidden&&['title','room','over'].includes(G.scr))checkVer()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('guide').onclick=()=>show('how');$('hback').onclick=()=>show('set');$('m4').onclick=()=>openShop(2);
