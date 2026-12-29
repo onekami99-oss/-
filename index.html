@@ -37,10 +37,6 @@ button:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:2
 .scr{position:absolute;inset:0;padding:calc(14px + var(--t)) calc(18px + var(--r)) calc(18px + var(--b)) calc(18px + var(--l))}
 .scr h2{margin:0;font:400 24px/1.2 var(--big);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<style>
 #stage{position:relative;flex:1 1 0;min-height:160px;background:#ff9a62;overflow:hidden}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 #title{display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(#22090a00 55%,#22090ad9)}
@@ -59,11 +55,6 @@ html.short #title nav{width:clamp(262px,calc(46*var(--vw)),372px);margin:0;gap:1
 html.short #modes{gap:10px}html.short #m11{right:auto;left:calc(12px + var(--l))}html.low #title nav{gap:7px}html.low #modes{gap:7px 10px}
 html.short #title nav .btn{min-height:48px}
 html.short #title .row .btn{min-height:44px}
-</style>
-<main id="stage">
-<canvas id="cv" role="img" aria-label="海辺の闘技場で向かい合う2人の格闘家"></canvas>
-
-<style>
 #tap{position:absolute;inset:0;width:100%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(9*var(--vh) + var(--b))}
 #tap span{font:400 clamp(20px,calc(3.4*var(--vw)),30px)/1.2 var(--big);color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;animation:blink .8s infinite alternate ease-in}@keyframes blink{60%{opacity:1}to{opacity:.25}}
 #title:not(.wait) #tap,#title.wait nav,#title.wait #m11{display:none}
@@ -72,23 +63,6 @@ html.short #title .row .btn{min-height:44px}
 #m11{position:absolute;top:calc(8px + var(--t));right:calc(12px + var(--r));min-height:40px;padding:0 12px;background:#22090ab8;border:2px solid #fffaf080;color:#fff;font:800 13px/1 "M PLUS Rounded 1c",sans-serif}#m11 i{margin-left:7px;padding:2px 5px;background:var(--red);font-style:normal;font-size:11px}
 html #title.wait{flex-direction:column;justify-content:center;align-items:center;background:none}
 html #title.wait h1{flex:none;margin:0 0 calc(12*var(--vh));font-size:clamp(56px,calc(12*var(--vw)),130px)}
-</style>
-<section id="title" class="scr wait">
-  <h1><span data-t="激突">激突</span><span data-t="たまご拳">たまご拳</span></h1>
-  <div id="lobby"><div id="lplate"><div><button type="button" id="lprev" aria-label="前のプリセット" hidden></button><button type="button" id="lname"></button><button type="button" id="lnext" aria-label="次のプリセット" hidden></button></div></div><button type="button" id="lobgo" aria-label="キャラを動かす"></button></div>
-  <nav aria-label="モード選択">
-    <div id="modes"><button type="button" class="btn hot" id="m1"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l13 13M20 4L7 17M4 14l6 6M20 14l-6 6M6 20l-2 1M18 20l2 1"/></svg><span>ひとりで対戦<small>コンピューターと</small></span></span></button>
-    <button type="button" class="btn" id="m2"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200-5.600-3.100-5.600 3.100 1.200-6.200L3 9.500l6.300-.8z"/></svg><span>イベント<small id="m2s">物語に挑戦</small></span></span><i hidden></i></button>
-    <button type="button" class="btn red" id="m6"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.500 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/></svg><span>オンライン対戦<small>だれかとネットで</small></span></span></button>
-    <button type="button" class="btn" id="m3"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3.500"/><path d="M2 20c0-7 12-7 12 0"/><path d="M15 5a3.500 3.500 0 0 1 0 6.500M17 14.500c3 .8 5 2.500 5 5.500"/></svg><span>ルーム対戦<small>友達と1vs1・2vs2</small></span></span></button></div>
-    <div id="dock"><button type="button" class="dk" id="m12"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500c4 0 7 6.500 7 11.500a7 7.500 0 0 1-14 0c0-5 3-11.500 7-11.500zM5.500 12l3.500-2 3 3 3-3 3.500 2"/></svg>ガチャ</span><i hidden></i></button><button type="button" class="dk" id="m4"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3L2.500 7l2 4L7 10v11h10V10l2.500 1 2-4L16 3c-1.500 3-6.500 3-8 0z"/></svg>着せ替え</span></button><button type="button" class="dk" id="m13"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H5v17h14V4h-3M8 2.500h8v4H8zM8.500 13.500l2.500 2.500 4.500-5"/></svg>ミッション</span><i hidden></i></button><button type="button" class="dk" id="m14"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7c-7 0-6-6-2-4 1.500.8 2 4 2 4s.5-3.200 2-4c4-2 5 4-2 4"/></svg>プレゼント</span><i hidden></i></button><button type="button" class="dk" id="m9"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3c0 4 2 5 4 5M17 5h4c0 4-2 5-4 5M12 14v4M8 21h8M9.500 18h5"/></svg>ランキング</span></button><button type="button" class="dk" id="m7"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M19 6h1M4 12h2M12 12h8M4 18h9M19 18h1"/><circle cx="16" cy="6" r="2.500"/><circle cx="9" cy="12" r="2.500"/><circle cx="16" cy="18" r="2.500"/></svg>設定</span></button></div>
-  </nav>
-  <button type="button" id="upd" hidden></button><button type="button" id="tchips" aria-label="持っているチケット。ガチャを開く"></button>
-  <button type="button" id="m11">更新履歴<i id="m11n" hidden>NEW</i></button>
-  <button type="button" id="tap"><span>タップしてスタート</span></button>
-</section>
-
-<style>
 #select{display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}#select>*{pointer-events:auto}
 #shead{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .back{min-height:44px;padding:0 14px;font-size:14px}
@@ -118,26 +92,11 @@ html.short #select{justify-content:flex-end}
 html.short #grid s{font-size:10px;padding:2px 4px}html.short #grid button[data-i="-1"]{padding-top:12px}
 /* 高さが足りない画面では、上の案内とキャラ名が重ならないように全体を詰める */
 html.low #sbox{gap:5px}html.low #select{padding-bottom:calc(5px + var(--b))}html.low #grid{gap:4px 6px;padding:2px 4px}html.low #grid button{height:33px}html.low #lv .btn{min-height:36px}html.low #sbox .btn.hot{min-height:42px}html.low .card{padding:3px 9px 4px;font-size:12px;line-height:1.3}html.low .card b{font-size:15px}html.low .card p{margin:0}html.low #swarn{padding:2px 8px}
-</style>
-<section id="select" class="scr" hidden>
-  <div id="shead"><button type="button" class="btn back" id="sback"><span>もどる</span></button><div id="spre" role="group" aria-label="プリセット" hidden></div><p id="swarn" role="status" hidden></p><h2 id="sttl"></h2></div>
-  <div id="sbox">
-    <div id="info"></div>
-    <div id="grid" role="group" aria-label="キャラクター"></div>
-    <div id="lv" role="radiogroup" aria-label="相手の強さ"><button type="button" class="btn" role="radio" id="l0"><span>よわい</span></button><button type="button" class="btn" role="radio" id="l1"><span>ふつう</span></button><button type="button" class="btn" role="radio" id="l2"><span>つよい</span></button><button type="button" class="btn" role="radio" id="l3"><span>めちゃつよ</span></button></div>
-    <div id="sgo"><button type="button" class="btn hot" id="sok"><span>けってい</span></button><button type="button" class="btn" id="swat" hidden><span><svg viewBox="0 0 26 18" aria-hidden="true"><path d="M1 9Q13-6 25 9Q13 24 1 9Z" fill="#fffaf0" stroke="#35120d" stroke-width="2.4"/><circle cx="13" cy="9" r="4.4" fill="#35120d"/></svg>観戦</span></button></div>
-  </div>
-</section>
-
-<style>
 #sgo{display:flex;gap:13px}#sgo #sok{flex:1}#swat{flex:none;padding:0 18px;white-space:nowrap}#swat svg{width:26px;height:18px;vertical-align:-2px;margin-right:7px}html.low #sbox #swat{min-height:42px}
 #live{overflow-y:auto;background:#22090af2}#live,#live *{touch-action:pan-x pan-y}#live .in{max-width:660px;margin:0 auto;display:grid;gap:12px}#lhead{display:flex;justify-content:space-between;align-items:center}#lmsg{margin:0;font-weight:800;text-align:center}#llist{display:grid;gap:11px}
 #llist button{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;width:100%;padding:8px 10px;background:#5b2116;border:3px solid var(--ink);color:#fff;text-align:left;min-height:66px}#llist button:active,#llist .on{border-color:var(--yolk)}
 #llist .who{display:flex;align-items:center;gap:9px;min-width:0}#llist .who>span{min-width:0}#llist .r{flex-direction:row-reverse;text-align:right}#llist img{width:46px;height:46px;flex:none;border:2px solid var(--ink)}#llist b,#llist small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#llist b{font:400 17px/1.25 var(--big)}#llist small{font-size:12px;opacity:.85}
 #llist .mid{text-align:center}#llist .mid b{font-size:22px;color:var(--yolk)}#llist .eye{color:#9fe4ff;opacity:1}html.tiny #llist img{width:34px;height:34px}html.tiny #llist b{font-size:14px}html.tiny #llist .mid b{font-size:18px}
-</style>
-<section id="live" class="scr" hidden><div class="bar"><div class="hd1"><button type="button" class="btn back" id="lback"><span>もどる</span></button><h2>観戦</h2></div></div><div class="in"><p id="lmsg" role="status"></p><div id="llist"></div></div></section>
-<style>
 #room{display:flex;flex-direction:column;justify-content:space-between}
 #rbox{display:grid;gap:12px;width:min(100%,420px);margin:0 auto;text-align:center;background:#22090ae8;border:3px solid var(--ink);padding:16px}
 #rbox p{margin:0}#rmsg{font-weight:800}
@@ -156,8 +115,6 @@ html.short #rbox:has(#rin:not([hidden])){grid-template-columns:1fr 1fr}html.shor
 html.short #rin #rmake{grid-column:1;order:1}html.short #rbox:has(#rin:not([hidden]))>#rch{grid-column:2;order:1;font-size:min(16px,calc(2.1*var(--vw)));padding-inline:4px}html.short #rform{order:2}html.short #keys{order:3}html.short #keys button{min-height:38px}
 html.low #rbox{gap:5px;padding:6px 12px}html.low #rbox .btn,html.low #rnum{min-height:40px}html.low #keys button{min-height:33px}html.low #rmm,html.low #rlob{gap:5px}html.low #mmt{font-size:27px}html.low #mcn,html.low #mmn{font-size:11.5px;line-height:1.35}html.low #code{font-size:30px}
 #rtab{display:flex;gap:10px}#rtab[hidden]{display:none}#rtab .btn{min-height:40px;padding:0 18px;font-size:17px}#rtab .btn[aria-pressed=true]{background:var(--yolk)}html.short #rhead{z-index:2}#rhead{display:flex;justify-content:space-between;align-items:center}#mis{background:#22090a!important}#rmis{position:relative;white-space:nowrap}#rmis i{position:absolute;right:-7px;top:-9px;min-width:23px;height:23px;padding:0 5px;border-radius:12px;background:var(--red);border:2px solid var(--ink);color:#fff;font:800 13px/19px sans-serif;text-align:center}
-</style>
-<style>
 #map{display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;background:linear-gradient(#22090a00 35%,#22090ab8)}#map>*{pointer-events:auto}
 #ahead{display:flex;justify-content:space-between;align-items:center;gap:10px}
 #abox{display:grid;gap:10px;width:min(100%,680px);margin:0 auto}#amsg{margin:0;text-align:center;font:400 17px/1.35 var(--big);-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;min-height:1.35em}
@@ -167,27 +124,6 @@ html.low #rbox{gap:5px;padding:6px 12px}html.low #rbox .btn,html.low #rnum{min-h
 #agrid em{position:absolute;left:0;right:0;top:0;bottom:30px;display:grid;place-items:end center;padding-bottom:6px;font-style:normal;font-size:13px;background:#22090ab8;color:#fffaf0}#agrid .no.on em{background:none;color:transparent}#agrid s{z-index:1;position:absolute;left:0;top:0;text-decoration:none;padding:4px 7px;font-size:13px;background:var(--red)}#agrid s.b{left:auto;right:0;background:#1f7480}
 html.low #agrid{gap:6px}html.low #agrid img{aspect-ratio:2.5}html.low #agrid.w img{aspect-ratio:3.4!important}html.low #abox{gap:5px!important}html.low #abox .btn{min-height:40px!important}
 html.short #map{padding-top:calc(8px + var(--t));padding-bottom:calc(10px + var(--b))}html.short #abox{width:min(76%,600px);gap:8px}html.short #abox .btn{min-height:44px}
-</style>
-<section id="map" class="scr" hidden>
-  <div id="ahead"><button type="button" class="btn back" id="aback"><span>もどる</span></button><h2 id="attl">マップを選ぶ</h2></div>
-  <div id="abox"><p id="amsg" role="status"></p><div id="agrid" role="group" aria-label="マップ"></div><button type="button" class="btn hot" id="aok"><span>けってい</span></button></div>
-</section>
-<p id="toast" role="status" hidden></p>
-<p id="fps" hidden></p>
-<section id="room" class="scr" hidden>
-  <div id="rhead"><button type="button" class="btn back" id="rout"><span>もどる</span></button><button type="button" class="btn back" id="rmis"><span>ミッション</span><i hidden></i></button><div id="rtab" role="group" aria-label="人数"><button type="button" class="btn" id="rt1"><span>1vs1</span></button><button type="button" class="btn" id="rt2"><span>2vs2</span></button></div><h2 id="rttl">ルーム対戦</h2></div>
-  <div id="rbox">
-    <p id="rmsg" role="status"></p>
-    <div id="rin"><button type="button" class="btn hot" id="rmake"><span>部屋を作る</span></button>
-      <form id="rform"><input id="rnum" inputmode="none" autocomplete="off" maxlength="4" placeholder="4けたの番号" aria-label="部屋の番号"><button type="submit" class="btn" id="rjoin"><span>入る</span></button></form><div id="keys" aria-label="数字キー"></div></div>
-    <div id="rlob" hidden><p id="code"></p><button type="button" class="btn hot" id="rgo"><span>対戦開始</span></button></div>
-    <div id="rmm" hidden><p id="mmt"></p><button type="button" class="btn hot" id="rseek"><span>相手をさがす</span></button><button type="button" class="btn hot" id="mcpu" hidden><span>待ちながらCPUと対戦</span></button><button type="button" class="btn" id="mmenu" hidden><span>探しながらメニューへ</span></button><p id="mcn" hidden>相手が見つかると、途中でも自動でオンライン対戦に切りかわります。CPU戦はランキングに入りません。</p><p id="mmn">知らない人（観戦する人も）と直接つながります。相手にIPアドレス（おおまかな地域などが分かる情報）が伝わることがあります。名前と戦績は、ほかの人のランキングにも載ります。</p></div>
-    <button type="button" class="btn hot" id="ralt" hidden><span>1台のスマホで2人対戦</span></button>
-    <button type="button" class="btn" id="rch"><span>キャラを選びなおす</span></button>
-  </div>
-</section>
-
-<style>
 #team{display:flex;flex-direction:column;gap:10px;background:#22090af5;overflow-y:auto}#team h2{margin:0}
 #t2head{display:flex;justify-content:space-between;align-items:center;gap:12px}#t2code{font:400 34px/1 var(--big);letter-spacing:.1em;color:var(--yolk);margin:0}
 #t2msg{margin:0;text-align:center;font-weight:800;font-size:15px;min-height:1.4em}
@@ -199,13 +135,6 @@ html.short #map{padding-top:calc(8px + var(--t));padding-bottom:calc(10px + var(
 #t2b{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(100%,820px);margin:0 auto}#t2b .btn{min-height:46px;padding:0 6px;font-size:15px}#t2go{grid-column:1/-1}
 #t2b .btn[hidden]{display:none}html.short #t2b{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.25fr);gap:8px}html.short #t2b .btn{font-size:min(14px,calc(1.75*var(--vw)));padding:0 2px}html.port #t2b{grid-template-columns:1fr 1fr}html.short #t2go{grid-column:auto}
 html.port #t2s{grid-template-columns:1fr 1fr}html.port #t2s .vs{grid-column:1/-1;justify-self:center}
-</style>
-<section id="team" class="scr" hidden>
-  <div id="t2head"><button type="button" class="btn back" id="t2out"><span>部屋を出る</span></button><p id="t2code"></p><h2>2vs2</h2></div>
-  <p id="t2msg" role="status"></p><div id="t2s"></div>
-  <div id="t2b"><button type="button" class="btn" id="t2ch"><span>キャラ変更</span></button><button type="button" class="btn" id="t2mv"><span>チーム変更</span></button><button type="button" class="btn" id="t2rd"><span>チームランダム</span></button><button type="button" class="btn" id="t2lv"><span>CPU</span></button><button type="button" class="btn hot" id="t2go"><span>対戦開始</span></button></div>
-</section>
-<style>
 #over{display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;background:linear-gradient(#22090a99,#22090a00 35%,#22090a00 60%,#22090acc)}
 #res{margin:calc(6*var(--vh)) 0 0;font:400 clamp(40px,calc(13*var(--vw)),72px)/1.05 var(--big);color:var(--yolk);-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;transform:rotate(-4deg)}
 #res small{display:block;font-size:.5em;color:#fff;-webkit-text-stroke-width:8px}
@@ -221,23 +150,6 @@ html.short #over{flex-direction:row;align-items:center;gap:20px;background:linea
 #hchars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}#hchars div{border:3px solid #7a3323;padding:10px 12px;font-size:15px}
 #pause{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:48px;height:44px;background:#22090acc;border:2px solid #fff;display:grid;place-items:center}
 #fsk{position:absolute;right:calc(12px + var(--r));bottom:10px;height:40px;padding:0 14px;background:#22090acc;border:2px solid #ffffffb0;color:#fff;font:800 13px/1 "M PLUS Rounded 1c",sans-serif}#fsk[hidden]{display:none}#wz{position:absolute;left:calc(50% + 36px);bottom:10px;height:44px;padding:0 14px;background:#22090acc;border:2px solid #fff;color:#fff;font:800 14px/1 "M PLUS Rounded 1c",sans-serif;white-space:nowrap}#wz[hidden]{display:none}#pause svg{width:20px;height:20px}
-</style>
-<section id="over" class="scr" hidden aria-live="polite">
-  <p id="res"></p>
-  <div id="obox"><p id="tip"></p><button type="button" class="btn hot" id="again"><span>もう一度</span></button><button type="button" class="btn" id="resel"><span>キャラを選びなおす</span></button><button type="button" class="btn" id="back"><span>タイトルへ</span></button></div>
-</section>
-<section id="how" class="scr" hidden>
-  <div class="bar"><div class="hd1"><button type="button" class="btn back" id="hback"><span>もどる</span></button><h2>あそびかた</h2></div></div><div class="in"><nav id="hnav" aria-label="項目"></nav><div id="hbody">
-  <div><h3>スマホ</h3><p>横に持って遊びます。左の丸いスティックで動きます。上でジャンプ、下でガード、ななめ上でとびこみ。攻撃の途中でもジャンプできます（必殺を除く）。右のボタンで攻撃とダッシュ。ダッシュは左右を入れているほうへ、入れていなければ相手のほうへ進みます。</p></div>
-  <div><h3>キーボード</h3><p>1P：A D 移動、W ジャンプ、S ガード、F パンチ、G キック、H 技、T 必殺、R ダッシュ<br>左右の2度押しでもダッシュできます。技と必殺は、ジャンプ中も出せます</p></div>
-  <div><h3>ネット対戦</h3><p>「オンライン対戦」は、いま同じ画面で待っている人と自動でつながります。オンラインにAIが混ざることがあります。待っている間はCPUと対戦できます。友達と遊ぶなら「ルーム対戦」で番号を合わせてください。ランキングに数えるのは「オンライン対戦」だけです。オンライン対戦のキャラ選択にある「観戦」では、いま対戦中の試合を見られます。観戦中は、下の「カメラ」で、全体を映すか、戦っているところを大きく追いかけるかを選べます。見ている人がいると、対戦中の画面に目のマークと人数が出ます。マップは2人の投票で決まり、票が割れたらランダムです。投票できるのは、自分が持っているマップだけです。電波が切れたりページを開き直したりしても、45秒以内なら自動で続きに戻ります。</p></div>
-  <div><h3>2vs2</h3><p>「ルーム対戦」の上で「2vs2」を選ぶと、最大4人で2人ずつのチームに分かれて戦えます。足りない分はCPUが入るので、1人からでも遊べます。90秒の2本先取で、相手を2人とも倒すと1本です。味方の攻撃は当たりません。空中でも地上でも、左右を入れるとその向きの相手をねらいます。CPUのキャラは、部屋を作った人が持っているものから選ばれます。「チームランダム」で組み分けをまぜられます。途中で切れた人は、もどるまでCPUが代わりに戦います。レート、ランキング、ミッションには入りません。</p></div><div><h3>勝ち方</h3><p>60秒の2本先取。攻撃したり受けたりするとゲージがたまり、満タンで必殺技が使えます。必殺技はガードを貫通しますが、ガード中はまれにミスになります。</p></div>
-  <div><h3>ガードとダッシュ</h3><p>ガードゲージ（青）は、ガードで受けるたびに減り、構えているだけでも少しずつ減ります。攻撃を受けて空になると「ガードブレイク」で約1秒動けません。ガードをやめるとたまります。ダッシュゲージ（緑）は、1回で約3分の1使い、時間でたまります。ダッシュの途中で攻撃やジャンプもできます。</p></div>
-  <div><h3>イベント「いつか、俺が直す。」</h3><p>1面は4ウェーブ。敵が何人も出てきます。左右を入れると、その向きの敵をねらいます。ウェーブに勝つと、GOの矢印のほうへ進みます。HPと必殺ゲージは持ちこし、勝つたびにHPが8回復します。タイトルの「イベント」に、ステージ、ミッション、仲間の一覧があります。開催は12月28日20時から1月3日の終わりまでです。限定券はミッションでもらえ、ガチャの「交換」では通常券2枚で1枚にかえられます。</p></div><div><h3>ガチャとミッション</h3><p>ミッションのほか、1日1枚のログインボーナスと、ノーダメージで1ラウンド取る「完封」（オンラインか、おまかせの「つよい」以上）でチケットがもらえ、1枚でガチャを1回引けます。ひとりで対戦のミッションは、相手を「おまかせ」にしたときだけ進みます。新しいキャラ、マップ、ロビーBGM、アクセサリーが当たります。アクセサリーは見た目だけで、強さは変わりません。持ち物はこの端末の中に保存されるので、機種を変えるときは設定の「引き継ぎ」を使ってください。</p></div>
-  <div id="hchars"></div>
-  <p id="bcr"></p></div></div>
-</section>
-<style>
 #set{overflow-y:auto;background:#22090af2}#set .in{max-width:680px;margin:0 auto;display:grid;gap:12px}html.land #set .in{grid-template-columns:1fr 1fr;gap:16px}html.land #ehead{grid-column:1/3}
 #ehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
 .opt{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:6px 12px;align-items:center;border:3px solid #7a3323;padding:10px 12px}.opt>b,.opt>label{font:400 16px/1.3 var(--big);color:var(--yolk)}
@@ -256,15 +168,6 @@ html.short .opt{padding:6px 12px}html.short #set .in{row-gap:9px}
 html.port #npad{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:46px;max-height:none;flex:none;overflow-y:auto}
 .vol{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center}.vol button{height:44px;font:400 22px/1 var(--big);color:var(--yolk)}.vol button:disabled{opacity:.35}
 .vb{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;align-items:end;height:26px}.vb i{background:#ffffff30;transform:skewX(-9deg)}.vb i.on{background:var(--yolk)}
-</style>
-<section id="set" class="scr" hidden>
- <div class="bar"><div class="hd1"><button type="button" class="btn back" id="eback"><span>もどる</span></button><h2>設定</h2><button type="button" class="btn" id="etop" style="order:2"><span>タイトルに戻る</span></button></div></div>
- <div class="in"><div class="grp"><h3>音</h3><div class="opt v"><b>BGM</b><button type="button" class="btn" id="m5" aria-pressed="true"><span>オン</span></button><div class="vol" role="group" aria-label="BGMの音量"><button type="button" id="vd" aria-label="小さく">－</button><div class="vb" id="vb" role="img"></div><button type="button" id="vu" aria-label="大きく">＋</button></div></div><div class="opt v"><b>効果音</b><button type="button" class="btn" id="snd" aria-pressed="true"><span>オン</span></button><div class="vol" role="group" aria-label="効果音の音量"><button type="button" id="fd" aria-label="小さく">－</button><div class="vb" id="fb" role="img"></div><button type="button" id="fu" aria-label="大きく">＋</button></div></div></div>
- <div class="grp"><h3>あなた</h3><div class="opt"><b>名前</b><button type="button" class="btn" id="ename"><span></span></button></div><div class="opt"><b>データ</b><button type="button" class="btn" id="m10"><span>引き継ぎ</span></button></div></div>
- <div class="grp"><h3>画面</h3><div class="opt"><b>省エネ</b><button type="button" class="btn" id="meco" aria-pressed="false"><span>オフ</span></button></div><div class="opt"><b>画質</b><button type="button" class="btn" id="mq"><span>自動</span></button></div><div class="opt"><b>なめらかさ</b><button type="button" class="btn" id="mfp"><span>60まで</span></button></div><div class="opt"><b>fps表示</b><button type="button" class="btn" id="mfv"><span>オフ</span></button></div></div>
- <div class="grp"><h3>操作</h3><div class="opt" id="opad"><b>ボタン</b><button type="button" class="btn" id="m15"><span>大きさ・配置</span></button></div><div class="opt"><b>説明</b><button type="button" class="btn" id="guide"><span>あそびかた</span></button></div></div></div>
-</section>
-<style>
 #rank{overflow-y:auto;background:#22090af2}#rank .in{max-width:640px;margin:0 auto;display:grid;gap:10px}#rank p{margin:0;font-size:13.5px;line-height:1.55}
 #kbar{display:flex;justify-content:space-between;align-items:center}
 #kme{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px;border:3px solid var(--yolk);padding:9px 14px;font-weight:800}#kme b{font:400 26px/1.1 var(--big);color:var(--yolk)}
@@ -276,28 +179,10 @@ html.port #npad{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:46p
 #klist b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#klist span{font-size:13px;white-space:nowrap}#klist u{font:400 18px/1 var(--big);text-decoration:none;text-align:right}
 #tip{white-space:pre-line}
 #fps{position:absolute;z-index:8;left:50%;bottom:calc(2px + var(--b));transform:translateX(-50%);margin:0;padding:1px 8px;background:#22090ab0;color:#8fe89a;font:800 12px/1.4 sans-serif;pointer-events:none}#toast{position:absolute;z-index:9;left:50%;top:calc(10px + var(--t));transform:translateX(-50%);width:max-content;max-width:88%;margin:0;padding:10px 16px;background:#22090af2;border:3px solid var(--yolk);font-weight:800;font-size:15px;text-align:center;pointer-events:none}
-</style>
-<section id="rank" class="scr" hidden>
-  <div class="bar"><div class="hd1"><button type="button" class="btn back" id="kback"><span>もどる</span></button><h2>ランキング</h2><div id="ktab" role="tablist"><button type="button" class="btn" role="tab" id="kw"><span>週間</span></button><button type="button" class="btn" role="tab" id="ka"><span>通算</span></button></div><button type="button" class="btn bx" id="krule" aria-pressed="false"><span>ルール</span></button></div></div><div class="in">
-  <p id="khow" hidden></p><div id="kme"></div><p id="kmsg" role="status"></p><ol id="klist"></ol></div>
-</section>
-<style>
 #move{overflow-y:auto;background:#22090af2}#move .in{max-width:720px;margin:0 auto;display:grid;gap:10px}#move p{margin:0;font-size:13.5px;line-height:1.5}#vhead{display:flex;justify-content:space-between;align-items:center}
 #vbox{display:grid;gap:12px}html.land #vbox{grid-template-columns:1fr 1fr;gap:16px}#vbox>div{display:flex;flex-direction:column;gap:9px;border:3px solid #7a3323;padding:10px 12px}#vbox h3{margin:0;font:400 16px/1.3 var(--big);color:var(--yolk)}
 #vbox textarea{font:500 16px/1.35 ui-monospace,Menlo,monospace;width:100%;height:74px;resize:none;border:3px solid var(--ink);border-radius:0;background:var(--white);color:var(--ink);padding:6px 8px;word-break:break-all;user-select:text;-webkit-user-select:text}
 #vbox .btn{min-height:44px;padding:0 10px;font-size:15px;}#vrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}#move #vmsg{font-weight:800;color:var(--yolk)}
-</style>
-<section id="move" class="scr" hidden>
-  <div class="bar"><div class="hd1"><button type="button" class="btn back" id="vback"><span>もどる</span></button><h2>データ引き継ぎ</h2></div></div><div class="in">
-  <p id="vmsg" role="status"></p>
-  <div id="vbox"><div><h3>1. あなたの引き継ぎコード</h3><textarea id="vout" readonly aria-label="引き継ぎコード"></textarea><button type="button" class="btn hot" id="vcopy"><span>コードをコピー</span></button></div>
-  <div><h3>2. ほかの端末で入れる</h3><textarea id="vin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここにコードを貼る" aria-label="コードの入力"></textarea><div id="vrow"><button type="button" class="btn" id="vpaste"><span>貼り付け</span></button><button type="button" class="btn hot" id="vgo"><span>引き継ぐ</span></button></div></div></div>
-  <button type="button" class="btn hot" id="vold" hidden><span>テスト用をやめて、元のデータにもどす</span></button>
-  <p>データは1つのアカウントに1つです。コードを入れた端末は、どれも同じ続きから遊べます。コードはずっと変わらないので、一度メモしておけば機種変更のときも使えます。</p>
-  <p id="vkind"></p>
-  <p>コードを知っている人は、あなたのデータを使えます。人に見せないでください。音の設定は端末ごとです。</p></div>
-</section>
-<style>
 #news{overflow-y:auto;background:#22090af2}#news .in{max-width:640px;margin:0 auto;display:grid;gap:14px}#nhead{display:flex;justify-content:space-between;align-items:center}
 #nlist{list-style:none;margin:0;padding:0;display:grid;gap:12px}#nlist li{border-left:5px solid #7a3323;padding:2px 0 2px 14px}#nlist li:first-child{border-color:var(--yolk)}
 #nlist h3{margin:0;font:400 17px/1.35 var(--big);color:var(--yolk)}#nlist time{font:800 13px/1.4 "M PLUS Rounded 1c",sans-serif;opacity:.75}#nlist ul{margin:4px 0 0;padding-left:1.2em;font-size:15px;line-height:1.55}#nlist ul li{border:0;padding:0}#nlist .btn{margin:8px 0 4px;min-height:44px;padding:0 16px;font-size:14px}
@@ -305,14 +190,6 @@ html.port #npad{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:46p
 #spin{cursor:pointer}#ten{position:absolute;inset:0;overflow:auto;background:#22090af0;padding:calc(12px + var(--t)) calc(16px + var(--r)) calc(66px + var(--b)) calc(16px + var(--l));display:grid;align-content:center;justify-items:center;gap:8px}#ten[hidden]{display:none}#ten h2{margin:0;font:400 20px/1 var(--big);color:var(--yolk)}#ten ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;width:min(100%,720px)}html.port #ten ol{grid-template-columns:repeat(4,minmax(0,1fr))}#ten li{--q:#d8c8b8;position:relative;display:grid;justify-items:center;gap:3px;padding:6px 4px 8px;border:3px solid var(--ink);background:linear-gradient(#5b2116,#3a1611);box-shadow:inset 0 -5px var(--q);color:#fff}#ten li.gr{--q:#4db4f2}#ten li.gs{--q:#b368ea}#ten li.gu{--q:#ffc62b;background:linear-gradient(#a06a10,#5b2116)}#ten img{width:54px;height:54px;object-fit:cover;border:2px solid var(--ink);display:block}#ten b{max-width:100%;font:800 12px/1.25 "M PLUS Rounded 1c",sans-serif;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-bottom:3px}#ten i{position:absolute;left:5px;top:4px;font:400 13px/1 var(--big);color:var(--q)}#ten u,#ten s{position:absolute;right:3px;top:3px;padding:2px 5px;font:400 11px/1.1 var(--big);text-decoration:none;background:var(--red);color:#fff}#ten s{background:#0006;color:#e8d8c8}#ten p{margin:0;color:#fff;font:800 14px/1.4 "M PLUS Rounded 1c",sans-serif}#selb{margin-top:8px}#selb p{margin:0 0 6px}#gbtn{display:grid;grid-template-columns:1fr 1fr;gap:10px}#gbtn .btn{min-width:0;padding:0 4px;font-size:15px;white-space:nowrap}#spskip{position:absolute;top:calc(10px + var(--t));right:calc(16px + var(--r));min-height:44px;padding:0 18px;font-size:15px}
 #sprow{position:absolute;left:calc(14px + var(--l));right:calc(14px + var(--r));bottom:calc(8px + var(--b));display:flex;justify-content:center;gap:16px}#sprow .btn{min-height:46px;min-width:min(200px,42%);font-size:15px;padding:0 14px;white-space:nowrap}
 #phint{position:absolute;top:calc(16px + var(--t));left:calc(16px + var(--l));margin:0;padding:7px 12px;background:#22090ab8;color:#fffaf0;font-size:13px;font-weight:800;line-height:1.3;pointer-events:none}
-</style>
-<section id="promo" class="scr" hidden><p id="phint"></p><button type="button" class="btn" id="pskip"><span>スキップ</span></button></section>
-<section id="spin" class="scr" hidden><button type="button" class="btn" id="spskip"><span>スキップ</span></button>
- <div id="ten" hidden></div><div id="sprow" hidden><button type="button" class="btn" id="spback"><span>もどる</span></button><button type="button" class="btn hot" id="spmore"><span></span></button></div></section>
-<section id="news" class="scr" hidden>
-  <div class="bar"><div class="hd1"><button type="button" class="btn back" id="wback"><span>もどる</span></button><h2>更新履歴</h2></div></div><div class="in"><ol id="nlist"></ol></div>
-</section>
-<style>
 #gacha,#mis,#gift{overflow-y:auto;background:#22090af2}.gin{max-width:760px;margin:0 auto;display:grid;gap:12px}.ghead{display:flex;justify-content:space-between;align-items:center;gap:10px}
 #gbox{display:grid;gap:14px}html.land #gbox{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}#gl{display:grid;gap:9px}html.land #gl{position:sticky;top:0;justify-items:center}html.land #gl>*{width:100%}html.short #gcv{width:auto;height:max(128px,calc(100*var(--vh) - 222px))}
 #gcv{width:100%;aspect-ratio:1.55;border:4px solid var(--ink);display:block;background:#f6a55a}#gtk{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:15px;margin:0}#gtk span{white-space:nowrap}html.tiny #gtk{font-size:12px;gap:4px}html.tiny #gtk b{font-size:16px!important}#gtk b{color:var(--yolk);font:400 20px/1 var(--big);margin:0 2px}
@@ -332,8 +209,6 @@ html.port #npad{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:46p
 #mmap{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}html.port #mmap{grid-template-columns:repeat(4,minmax(0,1fr))}#mmap div{position:relative;border:2px solid var(--ink);background:#22090a}#mmap img{display:block;width:100%;aspect-ratio:1.7;object-fit:cover;filter:brightness(.45)}#mmap .ok{border-color:#6fdc7c}#mmap .ok img{filter:none}#mmap .no img{filter:brightness(.2)}#mmap b{display:block;font-size:10.5px;line-height:1.6;text-align:center;white-space:nowrap;overflow:hidden}#mmap i{position:absolute;inset:auto 0 18px 0;font:800 11px/1.3 sans-serif;text-align:center;color:#ffd9a0}#mmap .ok i{inset:-3px -3px auto auto;width:21px;height:21px;border-radius:11px;background:#6fdc7c;color:var(--ink);font:800 15px/21px sans-serif}
 #mlist .btn,#blist .btn{min-height:42px;font-size:14px;padding:0 8px;white-space:nowrap;}#mlist .btn:disabled,#blist .btn:disabled{background:#5b2116;color:#c9a89c}
 #blist{list-style:none;margin:0;padding:0;display:grid;gap:9px}#blist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border:3px solid #7a3323;padding:10px 12px}#blist b{display:block;font:400 17px/1.35 var(--big);color:var(--yolk)}
-</style>
-<style>
 #shopTabs{display:flex;gap:5px;flex-wrap:wrap}#shopTabs button,#shopInfo button{font:inherit;font-weight:900;border:2px solid #230b13;background:#fff3d0;color:#321319;padding:9px 10px;border-radius:9px;cursor:pointer}
 #shopTabs button{flex:1;white-space:nowrap;font:400 15px/1 var(--big);padding:9px 4px;min-height:42px;border:3px solid var(--ink);border-radius:0;background:#5b2116;color:#fff}#shopInfo button{border:3px solid var(--ink);border-radius:0;background:var(--yolk);font-family:var(--big);font-weight:400}
 #shopTabs button.active{background:var(--yolk);color:var(--ink)}
@@ -360,26 +235,6 @@ html.port #npad{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:46p
 #talk{position:fixed;z-index:30;left:50%;bottom:calc(14px + var(--b,0px));transform:translateX(-50%);width:min(94%,640px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px 20px;background:#22090af5;border:4px solid var(--yolk);color:#fff;cursor:pointer;touch-action:manipulation}#talk[hidden],#talk [hidden]{display:none}#talk img{width:62px;height:62px;border:3px solid var(--ink)}#talk b{display:block;font:400 15px/1.3 var(--big);color:var(--yolk)}#talk p{margin:2px 0 0;font:800 16px/1.55 "M PLUS Rounded 1c",sans-serif}#talk.nar p{color:#cfe4ff}#talk button{min-height:40px;padding:0 10px;border:2px solid #fffaf080;background:none;color:#fff;font:800 13px/1 "M PLUS Rounded 1c",sans-serif;white-space:nowrap}#talk i{position:absolute;right:12px;bottom:3px;font:800 11px/1.2 sans-serif;color:var(--yolk)}
 #gacha #gtk{flex-wrap:wrap;gap:3px;font-size:13px}#gacha #gtk b{font-size:17px}
 #gacha [hidden]{display:none!important}#shopInfo select{max-width:100%;font:inherit;padding:5px}
-</style>
-<section class="scr" id="quest" hidden><div class="bar"><div class="ghead"><button type="button" class="btn back" data-home><span>もどる</span></button><h2>いつか、俺が直す。</h2><p id="qtk" class="chips"></p><button type="button" class="btn hot" id="toDraw"><span>限定ガチャ</span></button></div><div id="qtabs"></div></div><div class="gin"><div id="chapters"></div></div></section>
-<div id="talk" hidden role="dialog" aria-live="polite"><img id="tface" alt=""><div><b id="tname"></b><p id="ttext"></p></div><button type="button" id="tskip">スキップ</button><i>▼ タップ</i></div>
-
-<section id="gacha" class="scr" hidden><div class="bar"><div class="ghead"><button type="button" class="btn back" data-home><span>もどる</span></button><h2 id="shopTitle">ガチャ</h2><p id="gtk" class="chips"></p><button type="button" class="btn bx" id="gexb" aria-label="チケット交換"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h15l-4-4M20 15H5l4 4"/></svg>交換</span></button><button type="button" class="btn bx" id="woff" hidden><span>全部外す</span></button><button type="button" class="btn bx" id="wlook" hidden><span>キャラだけ見る</span></button></div></div>
- <div id="gx"><nav id="shopTabs" aria-label="ガチャの種類"></nav><div id="gst"><div id="gtop"><canvas id="gcv" role="img" aria-label="ガチャの舞台"></canvas><div id="ginfo"></div><div id="gtool"><button type="button" class="btn" id="glistb"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3.500 6h.1M3.500 12h.1M3.500 18h.1"/></svg>排出一覧</span></button><button type="button" class="btn" id="toQuest"><span>イベントへ</span></button></div></div><div id="gfoot"><p id="gmsg" role="status"></p><div id="gfrag"></div><div id="gbtn"><button type="button" class="btn hot" id="gpull"><span></span></button><button type="button" class="btn hot" id="gpull10"><span></span></button></div></div><div id="gex" hidden></div></div></div>
- <div id="gbox" hidden><div id="gl"><div id="mbox"><canvas id="mirror" width="560" height="380"></canvas></div><div id="wmodel"><button type="button" class="btn" id="wprev" aria-label="前のキャラ"><span>◀</span></button><b id="wname"></b><button type="button" class="btn" id="wnext" aria-label="次のキャラ"><span>▶</span></button></div></div><div id="wr"><div id="wtab"><button type="button" data-w="0">部位ごと</button><button type="button" data-w="1">プリセット</button></div><div id="ward"></div></div></div>
- <div id="items" hidden><div class="bar"><div class="hd1"><button type="button" class="btn back" id="itback"><span>とじる</span></button><h2 id="ittl">排出一覧</h2><p id="iown" class="chips"></p><div id="itabs"></div></div></div><div id="glist"></div><p class="gnote" style="margin-top:12px">通常ガチャでかぶると「ユカイナカケラ」が1個もらえ、5個で通常チケット1枚に自動で変わります。イベントガチャでかぶると「限定カケラ」が1個もらえ、3個で限定チケット1枚に自動で変わります。チケットはミッションとプレゼントでもらえます。お金はかかりません。</p></div>
- <div id="wview" hidden><canvas id="wcv"></canvas><ul id="wvl"></ul><button type="button" class="btn" id="wvx"><span>もどる</span></button><button type="button" class="btn hot" id="wvp"><span></span></button></div></section>
-<section id="mis" class="scr" hidden><div class="bar"><div class="ghead"><button type="button" class="btn back" data-home><span>もどる</span></button><h2>ミッション</h2><p id="mtk" class="chips"></p><button type="button" class="btn" id="mall"><span></span></button></div><div id="mtabs" role="tablist"></div></div><div class="gin"><div id="mlist"></div></div></section>
-<section id="gift" class="scr" hidden><div class="bar"><div class="ghead"><button type="button" class="btn back" data-home><span>もどる</span></button><h2 id="gttl">プレゼント</h2><button type="button" class="btn bx" id="gold"><span></span></button><button type="button" class="btn hot bx" id="gall" hidden><span></span></button></div></div><div class="gin"><ul id="blist"></ul></div></section>
-<section id="name" class="scr" hidden>
-  <div id="ntop"><button type="button" class="btn back" id="nback"><span>やめる</span></button><input id="myname" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="8文字まで" aria-label="名前"><button type="button" class="btn hot" id="nok"><span>けってい</span></button></div>
-  <p id="nnote">対戦中に表示されます。オンライン対戦やランキングで知らない人にも見えるので、本名は入れないでください。</p>
-  <div id="ntab"></div><div id="npad"></div>
-</section>
-<button type="button" id="fsk" hidden>スキップ</button><button type="button" id="wz" hidden>カメラ：全体</button><button type="button" id="pause" aria-label="メニュー" hidden><svg viewBox="0 0 20 20"><path d="M4 2h4v16H4zM12 2h4v16h-4z" fill="#fff"/></svg></button>
-</main>
-
-<style>
 .pad{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px calc(18px + var(--r)) calc(18px + var(--b)) calc(18px + var(--l));touch-action:none;background:repeating-linear-gradient(-45deg,#2c0e0d 0 14px,#280b0b 14px 28px);border-top:5px solid var(--yolk)}
 .stick{position:relative;flex:none;width:clamp(116px,calc(36*var(--vw)),176px);aspect-ratio:1;border-radius:50%;background:#4a1a14;border:4px solid #7a3323;touch-action:none;font:800 13px/1 "M PLUS Rounded 1c",sans-serif;color:#ffd9a8}
 .stick span{position:absolute;left:0;right:0;text-align:center;top:11px}.stick span+span{top:auto;bottom:11px}
@@ -427,8 +282,6 @@ html.land body.duo #pad1{border-right:0;border-left:5px solid #6fd3de}
 html.land body.duo .stick{width:min(calc(38*var(--vh)),150px)}
 html.land body.duo .acts{width:100%;justify-content:center;grid-template-columns:repeat(3,minmax(0,min(calc(14*var(--vh)),58px)));gap:7px}html.land body.duo .acts [data-k=d]{font-size:min(calc(1.45*var(--vw)),calc(2.9*var(--vh)),12px)}html.land body.duo .acts button{border-width:3px}
 html.land body.duo .acts :is([data-k=x],[data-k=d]){height:44px}
-</style>
-<style>
 /* ---------- 見た目：漆と金 ---------- */
 :root{--gold:linear-gradient(180deg,#fff6c4 0%,#ffdc62 30%,#e79d1b 66%,#ffd24d 100%);--goldt:linear-gradient(180deg,#fffbe0 8%,#ffe07a 42%,#f0a51e 62%,#ffe594 92%);--gl:#e2ab3a;--gl2:#ffe08a;--lac:linear-gradient(180deg,#7c221b,#4c1013 62%,#34090f);--lac2:linear-gradient(180deg,#4a1217,#2a080e);
 --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cg fill='none' stroke='%23ffcf5a' stroke-opacity='.13' stroke-width='1.2'%3E%3Ccircle cx='24' cy='24' r='22'/%3E%3Ccircle cx='24' cy='24' r='15'/%3E%3Ccircle cx='24' cy='24' r='8'/%3E%3Ccircle cx='0' cy='12' r='22'/%3E%3Ccircle cx='0' cy='12' r='15'/%3E%3Ccircle cx='0' cy='12' r='8'/%3E%3Ccircle cx='48' cy='12' r='22'/%3E%3Ccircle cx='48' cy='12' r='15'/%3E%3Ccircle cx='48' cy='12' r='8'/%3E%3C/g%3E%3C/svg%3E");
@@ -630,6 +483,121 @@ html:not(.short) #modes{width:min(100%,560px);display:grid;grid-template-columns
 /* 更新履歴は小さくして、名前の札に場所をゆずる */
 #title #m11{min-height:34px;padding:0 11px;font-size:12.5px;border-radius:17px}#title #m11 i{position:absolute;right:-9px;top:-7px;margin:0;padding:2px 5px;border-radius:7px;font-size:10px;line-height:1;box-shadow:0 0 0 1.5px #2a080c}
 </style>
+</head>
+<body>
+<main id="stage">
+<canvas id="cv" role="img" aria-label="海辺の闘技場で向かい合う2人の格闘家"></canvas>
+
+<section id="title" class="scr wait">
+  <h1><span data-t="激突">激突</span><span data-t="たまご拳">たまご拳</span></h1>
+  <div id="lobby"><div id="lplate"><div><button type="button" id="lprev" aria-label="前のプリセット" hidden></button><button type="button" id="lname"></button><button type="button" id="lnext" aria-label="次のプリセット" hidden></button></div></div><button type="button" id="lobgo" aria-label="キャラを動かす"></button></div>
+  <nav aria-label="モード選択">
+    <div id="modes"><button type="button" class="btn hot" id="m1"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l13 13M20 4L7 17M4 14l6 6M20 14l-6 6M6 20l-2 1M18 20l2 1"/></svg><span>ひとりで対戦<small>コンピューターと</small></span></span></button>
+    <button type="button" class="btn" id="m2"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200-5.600-3.100-5.600 3.100 1.200-6.200L3 9.500l6.300-.8z"/></svg><span>イベント<small id="m2s">物語に挑戦</small></span></span><i hidden></i></button>
+    <button type="button" class="btn red" id="m6"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.500 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/></svg><span>オンライン対戦<small>だれかとネットで</small></span></span></button>
+    <button type="button" class="btn" id="m3"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3.500"/><path d="M2 20c0-7 12-7 12 0"/><path d="M15 5a3.500 3.500 0 0 1 0 6.500M17 14.500c3 .8 5 2.500 5 5.500"/></svg><span>ルーム対戦<small>友達と1vs1・2vs2</small></span></span></button></div>
+    <div id="dock"><button type="button" class="dk" id="m12"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500c4 0 7 6.500 7 11.500a7 7.500 0 0 1-14 0c0-5 3-11.500 7-11.500zM5.500 12l3.500-2 3 3 3-3 3.500 2"/></svg>ガチャ</span><i hidden></i></button><button type="button" class="dk" id="m4"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3L2.500 7l2 4L7 10v11h10V10l2.500 1 2-4L16 3c-1.500 3-6.500 3-8 0z"/></svg>着せ替え</span></button><button type="button" class="dk" id="m13"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H5v17h14V4h-3M8 2.500h8v4H8zM8.500 13.500l2.500 2.500 4.500-5"/></svg>ミッション</span><i hidden></i></button><button type="button" class="dk" id="m14"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7c-7 0-6-6-2-4 1.500.8 2 4 2 4s.5-3.200 2-4c4-2 5 4-2 4"/></svg>プレゼント</span><i hidden></i></button><button type="button" class="dk" id="m9"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3c0 4 2 5 4 5M17 5h4c0 4-2 5-4 5M12 14v4M8 21h8M9.500 18h5"/></svg>ランキング</span></button><button type="button" class="dk" id="m7"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M19 6h1M4 12h2M12 12h8M4 18h9M19 18h1"/><circle cx="16" cy="6" r="2.500"/><circle cx="9" cy="12" r="2.500"/><circle cx="16" cy="18" r="2.500"/></svg>設定</span></button></div>
+  </nav>
+  <button type="button" id="upd" hidden></button><button type="button" id="tchips" aria-label="持っているチケット。ガチャを開く"></button>
+  <button type="button" id="m11">更新履歴<i id="m11n" hidden>NEW</i></button>
+  <button type="button" id="tap"><span>タップしてスタート</span></button>
+</section>
+
+<section id="select" class="scr" hidden>
+  <div id="shead"><button type="button" class="btn back" id="sback"><span>もどる</span></button><div id="spre" role="group" aria-label="プリセット" hidden></div><p id="swarn" role="status" hidden></p><h2 id="sttl"></h2></div>
+  <div id="sbox">
+    <div id="info"></div>
+    <div id="grid" role="group" aria-label="キャラクター"></div>
+    <div id="lv" role="radiogroup" aria-label="相手の強さ"><button type="button" class="btn" role="radio" id="l0"><span>よわい</span></button><button type="button" class="btn" role="radio" id="l1"><span>ふつう</span></button><button type="button" class="btn" role="radio" id="l2"><span>つよい</span></button><button type="button" class="btn" role="radio" id="l3"><span>めちゃつよ</span></button></div>
+    <div id="sgo"><button type="button" class="btn hot" id="sok"><span>けってい</span></button><button type="button" class="btn" id="swat" hidden><span><svg viewBox="0 0 26 18" aria-hidden="true"><path d="M1 9Q13-6 25 9Q13 24 1 9Z" fill="#fffaf0" stroke="#35120d" stroke-width="2.4"/><circle cx="13" cy="9" r="4.4" fill="#35120d"/></svg>観戦</span></button></div>
+  </div>
+</section>
+
+<section id="live" class="scr" hidden><div class="bar"><div class="hd1"><button type="button" class="btn back" id="lback"><span>もどる</span></button><h2>観戦</h2></div></div><div class="in"><p id="lmsg" role="status"></p><div id="llist"></div></div></section>
+<section id="map" class="scr" hidden>
+  <div id="ahead"><button type="button" class="btn back" id="aback"><span>もどる</span></button><h2 id="attl">マップを選ぶ</h2></div>
+  <div id="abox"><p id="amsg" role="status"></p><div id="agrid" role="group" aria-label="マップ"></div><button type="button" class="btn hot" id="aok"><span>けってい</span></button></div>
+</section>
+<p id="toast" role="status" hidden></p>
+<p id="fps" hidden></p>
+<section id="room" class="scr" hidden>
+  <div id="rhead"><button type="button" class="btn back" id="rout"><span>もどる</span></button><button type="button" class="btn back" id="rmis"><span>ミッション</span><i hidden></i></button><div id="rtab" role="group" aria-label="人数"><button type="button" class="btn" id="rt1"><span>1vs1</span></button><button type="button" class="btn" id="rt2"><span>2vs2</span></button></div><h2 id="rttl">ルーム対戦</h2></div>
+  <div id="rbox">
+    <p id="rmsg" role="status"></p>
+    <div id="rin"><button type="button" class="btn hot" id="rmake"><span>部屋を作る</span></button>
+      <form id="rform"><input id="rnum" inputmode="none" autocomplete="off" maxlength="4" placeholder="4けたの番号" aria-label="部屋の番号"><button type="submit" class="btn" id="rjoin"><span>入る</span></button></form><div id="keys" aria-label="数字キー"></div></div>
+    <div id="rlob" hidden><p id="code"></p><button type="button" class="btn hot" id="rgo"><span>対戦開始</span></button></div>
+    <div id="rmm" hidden><p id="mmt"></p><button type="button" class="btn hot" id="rseek"><span>相手をさがす</span></button><button type="button" class="btn hot" id="mcpu" hidden><span>待ちながらCPUと対戦</span></button><button type="button" class="btn" id="mmenu" hidden><span>探しながらメニューへ</span></button><p id="mcn" hidden>相手が見つかると、途中でも自動でオンライン対戦に切りかわります。CPU戦はランキングに入りません。</p><p id="mmn">知らない人（観戦する人も）と直接つながります。相手にIPアドレス（おおまかな地域などが分かる情報）が伝わることがあります。名前と戦績は、ほかの人のランキングにも載ります。</p></div>
+    <button type="button" class="btn hot" id="ralt" hidden><span>1台のスマホで2人対戦</span></button>
+    <button type="button" class="btn" id="rch"><span>キャラを選びなおす</span></button>
+  </div>
+</section>
+
+<section id="team" class="scr" hidden>
+  <div id="t2head"><button type="button" class="btn back" id="t2out"><span>部屋を出る</span></button><p id="t2code"></p><h2>2vs2</h2></div>
+  <p id="t2msg" role="status"></p><div id="t2s"></div>
+  <div id="t2b"><button type="button" class="btn" id="t2ch"><span>キャラ変更</span></button><button type="button" class="btn" id="t2mv"><span>チーム変更</span></button><button type="button" class="btn" id="t2rd"><span>チームランダム</span></button><button type="button" class="btn" id="t2lv"><span>CPU</span></button><button type="button" class="btn hot" id="t2go"><span>対戦開始</span></button></div>
+</section>
+<section id="over" class="scr" hidden aria-live="polite">
+  <p id="res"></p>
+  <div id="obox"><p id="tip"></p><button type="button" class="btn hot" id="again"><span>もう一度</span></button><button type="button" class="btn" id="resel"><span>キャラを選びなおす</span></button><button type="button" class="btn" id="back"><span>タイトルへ</span></button></div>
+</section>
+<section id="how" class="scr" hidden>
+  <div class="bar"><div class="hd1"><button type="button" class="btn back" id="hback"><span>もどる</span></button><h2>あそびかた</h2></div></div><div class="in"><nav id="hnav" aria-label="項目"></nav><div id="hbody">
+  <div><h3>スマホ</h3><p>横に持って遊びます。左の丸いスティックで動きます。上でジャンプ、下でガード、ななめ上でとびこみ。攻撃の途中でもジャンプできます（必殺を除く）。右のボタンで攻撃とダッシュ。ダッシュは左右を入れているほうへ、入れていなければ相手のほうへ進みます。</p></div>
+  <div><h3>キーボード</h3><p>1P：A D 移動、W ジャンプ、S ガード、F パンチ、G キック、H 技、T 必殺、R ダッシュ<br>左右の2度押しでもダッシュできます。技と必殺は、ジャンプ中も出せます</p></div>
+  <div><h3>ネット対戦</h3><p>「オンライン対戦」は、いま同じ画面で待っている人と自動でつながります。オンラインにAIが混ざることがあります。待っている間はCPUと対戦できます。友達と遊ぶなら「ルーム対戦」で番号を合わせてください。ランキングに数えるのは「オンライン対戦」だけです。オンライン対戦のキャラ選択にある「観戦」では、いま対戦中の試合を見られます。観戦中は、下の「カメラ」で、全体を映すか、戦っているところを大きく追いかけるかを選べます。見ている人がいると、対戦中の画面に目のマークと人数が出ます。マップは2人の投票で決まり、票が割れたらランダムです。投票できるのは、自分が持っているマップだけです。電波が切れたりページを開き直したりしても、45秒以内なら自動で続きに戻ります。</p></div>
+  <div><h3>2vs2</h3><p>「ルーム対戦」の上で「2vs2」を選ぶと、最大4人で2人ずつのチームに分かれて戦えます。足りない分はCPUが入るので、1人からでも遊べます。90秒の2本先取で、相手を2人とも倒すと1本です。味方の攻撃は当たりません。空中でも地上でも、左右を入れるとその向きの相手をねらいます。CPUのキャラは、部屋を作った人が持っているものから選ばれます。「チームランダム」で組み分けをまぜられます。途中で切れた人は、もどるまでCPUが代わりに戦います。レート、ランキング、ミッションには入りません。</p></div><div><h3>勝ち方</h3><p>60秒の2本先取。攻撃したり受けたりするとゲージがたまり、満タンで必殺技が使えます。必殺技はガードを貫通しますが、ガード中はまれにミスになります。</p></div>
+  <div><h3>ガードとダッシュ</h3><p>ガードゲージ（青）は、ガードで受けるたびに減り、構えているだけでも少しずつ減ります。攻撃を受けて空になると「ガードブレイク」で約1秒動けません。ガードをやめるとたまります。ダッシュゲージ（緑）は、1回で約3分の1使い、時間でたまります。ダッシュの途中で攻撃やジャンプもできます。</p></div>
+  <div><h3>イベント「いつか、俺が直す。」</h3><p>1面は4ウェーブ。敵が何人も出てきます。左右を入れると、その向きの敵をねらいます。ウェーブに勝つと、GOの矢印のほうへ進みます。HPと必殺ゲージは持ちこし、勝つたびにHPが8回復します。タイトルの「イベント」に、ステージ、ミッション、仲間の一覧があります。開催は12月28日20時から1月3日の終わりまでです。限定券はミッションでもらえ、ガチャの「交換」では通常券2枚で1枚にかえられます。</p></div><div><h3>ガチャとミッション</h3><p>ミッションのほか、1日1枚のログインボーナスと、ノーダメージで1ラウンド取る「完封」（オンラインか、おまかせの「つよい」以上）でチケットがもらえ、1枚でガチャを1回引けます。ひとりで対戦のミッションは、相手を「おまかせ」にしたときだけ進みます。新しいキャラ、マップ、ロビーBGM、アクセサリーが当たります。アクセサリーは見た目だけで、強さは変わりません。持ち物はこの端末の中に保存されるので、機種を変えるときは設定の「引き継ぎ」を使ってください。</p></div>
+  <div id="hchars"></div>
+  <p id="bcr"></p></div></div>
+</section>
+<section id="set" class="scr" hidden>
+ <div class="bar"><div class="hd1"><button type="button" class="btn back" id="eback"><span>もどる</span></button><h2>設定</h2><button type="button" class="btn" id="etop" style="order:2"><span>タイトルに戻る</span></button></div></div>
+ <div class="in"><div class="grp"><h3>音</h3><div class="opt v"><b>BGM</b><button type="button" class="btn" id="m5" aria-pressed="true"><span>オン</span></button><div class="vol" role="group" aria-label="BGMの音量"><button type="button" id="vd" aria-label="小さく">－</button><div class="vb" id="vb" role="img"></div><button type="button" id="vu" aria-label="大きく">＋</button></div></div><div class="opt v"><b>効果音</b><button type="button" class="btn" id="snd" aria-pressed="true"><span>オン</span></button><div class="vol" role="group" aria-label="効果音の音量"><button type="button" id="fd" aria-label="小さく">－</button><div class="vb" id="fb" role="img"></div><button type="button" id="fu" aria-label="大きく">＋</button></div></div></div>
+ <div class="grp"><h3>あなた</h3><div class="opt"><b>名前</b><button type="button" class="btn" id="ename"><span></span></button></div><div class="opt"><b>データ</b><button type="button" class="btn" id="m10"><span>引き継ぎ</span></button></div></div>
+ <div class="grp"><h3>画面</h3><div class="opt"><b>省エネ</b><button type="button" class="btn" id="meco" aria-pressed="false"><span>オフ</span></button></div><div class="opt"><b>画質</b><button type="button" class="btn" id="mq"><span>自動</span></button></div><div class="opt"><b>なめらかさ</b><button type="button" class="btn" id="mfp"><span>60まで</span></button></div><div class="opt"><b>fps表示</b><button type="button" class="btn" id="mfv"><span>オフ</span></button></div></div>
+ <div class="grp"><h3>操作</h3><div class="opt" id="opad"><b>ボタン</b><button type="button" class="btn" id="m15"><span>大きさ・配置</span></button></div><div class="opt"><b>説明</b><button type="button" class="btn" id="guide"><span>あそびかた</span></button></div></div></div>
+</section>
+<section id="rank" class="scr" hidden>
+  <div class="bar"><div class="hd1"><button type="button" class="btn back" id="kback"><span>もどる</span></button><h2>ランキング</h2><div id="ktab" role="tablist"><button type="button" class="btn" role="tab" id="kw"><span>週間</span></button><button type="button" class="btn" role="tab" id="ka"><span>通算</span></button></div><button type="button" class="btn bx" id="krule" aria-pressed="false"><span>ルール</span></button></div></div><div class="in">
+  <p id="khow" hidden></p><div id="kme"></div><p id="kmsg" role="status"></p><ol id="klist"></ol></div>
+</section>
+<section id="move" class="scr" hidden>
+  <div class="bar"><div class="hd1"><button type="button" class="btn back" id="vback"><span>もどる</span></button><h2>データ引き継ぎ</h2></div></div><div class="in">
+  <p id="vmsg" role="status"></p>
+  <div id="vbox"><div><h3>1. あなたの引き継ぎコード</h3><textarea id="vout" readonly aria-label="引き継ぎコード"></textarea><button type="button" class="btn hot" id="vcopy"><span>コードをコピー</span></button></div>
+  <div><h3>2. ほかの端末で入れる</h3><textarea id="vin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここにコードを貼る" aria-label="コードの入力"></textarea><div id="vrow"><button type="button" class="btn" id="vpaste"><span>貼り付け</span></button><button type="button" class="btn hot" id="vgo"><span>引き継ぐ</span></button></div></div></div>
+  <button type="button" class="btn hot" id="vold" hidden><span>テスト用をやめて、元のデータにもどす</span></button>
+  <p>データは1つのアカウントに1つです。コードを入れた端末は、どれも同じ続きから遊べます。コードはずっと変わらないので、一度メモしておけば機種変更のときも使えます。</p>
+  <p id="vkind"></p>
+  <p>コードを知っている人は、あなたのデータを使えます。人に見せないでください。音の設定は端末ごとです。</p></div>
+</section>
+<section id="promo" class="scr" hidden><p id="phint"></p><button type="button" class="btn" id="pskip"><span>スキップ</span></button></section>
+<section id="spin" class="scr" hidden><button type="button" class="btn" id="spskip"><span>スキップ</span></button>
+ <div id="ten" hidden></div><div id="sprow" hidden><button type="button" class="btn" id="spback"><span>もどる</span></button><button type="button" class="btn hot" id="spmore"><span></span></button></div></section>
+<section id="news" class="scr" hidden>
+  <div class="bar"><div class="hd1"><button type="button" class="btn back" id="wback"><span>もどる</span></button><h2>更新履歴</h2></div></div><div class="in"><ol id="nlist"></ol></div>
+</section>
+<section class="scr" id="quest" hidden><div class="bar"><div class="ghead"><button type="button" class="btn back" data-home><span>もどる</span></button><h2>いつか、俺が直す。</h2><p id="qtk" class="chips"></p><button type="button" class="btn hot" id="toDraw"><span>限定ガチャ</span></button></div><div id="qtabs"></div></div><div class="gin"><div id="chapters"></div></div></section>
+<div id="talk" hidden role="dialog" aria-live="polite"><img id="tface" alt=""><div><b id="tname"></b><p id="ttext"></p></div><button type="button" id="tskip">スキップ</button><i>▼ タップ</i></div>
+
+<section id="gacha" class="scr" hidden><div class="bar"><div class="ghead"><button type="button" class="btn back" data-home><span>もどる</span></button><h2 id="shopTitle">ガチャ</h2><p id="gtk" class="chips"></p><button type="button" class="btn bx" id="gexb" aria-label="チケット交換"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h15l-4-4M20 15H5l4 4"/></svg>交換</span></button><button type="button" class="btn bx" id="woff" hidden><span>全部外す</span></button><button type="button" class="btn bx" id="wlook" hidden><span>キャラだけ見る</span></button></div></div>
+ <div id="gx"><nav id="shopTabs" aria-label="ガチャの種類"></nav><div id="gst"><div id="gtop"><canvas id="gcv" role="img" aria-label="ガチャの舞台"></canvas><div id="ginfo"></div><div id="gtool"><button type="button" class="btn" id="glistb"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3.500 6h.1M3.500 12h.1M3.500 18h.1"/></svg>排出一覧</span></button><button type="button" class="btn" id="toQuest"><span>イベントへ</span></button></div></div><div id="gfoot"><p id="gmsg" role="status"></p><div id="gfrag"></div><div id="gbtn"><button type="button" class="btn hot" id="gpull"><span></span></button><button type="button" class="btn hot" id="gpull10"><span></span></button></div></div><div id="gex" hidden></div></div></div>
+ <div id="gbox" hidden><div id="gl"><div id="mbox"><canvas id="mirror" width="560" height="380"></canvas></div><div id="wmodel"><button type="button" class="btn" id="wprev" aria-label="前のキャラ"><span>◀</span></button><b id="wname"></b><button type="button" class="btn" id="wnext" aria-label="次のキャラ"><span>▶</span></button></div></div><div id="wr"><div id="wtab"><button type="button" data-w="0">部位ごと</button><button type="button" data-w="1">プリセット</button></div><div id="ward"></div></div></div>
+ <div id="items" hidden><div class="bar"><div class="hd1"><button type="button" class="btn back" id="itback"><span>とじる</span></button><h2 id="ittl">排出一覧</h2><p id="iown" class="chips"></p><div id="itabs"></div></div></div><div id="glist"></div><p class="gnote" style="margin-top:12px">通常ガチャでかぶると「ユカイナカケラ」が1個もらえ、5個で通常チケット1枚に自動で変わります。イベントガチャでかぶると「限定カケラ」が1個もらえ、3個で限定チケット1枚に自動で変わります。チケットはミッションとプレゼントでもらえます。お金はかかりません。</p></div>
+ <div id="wview" hidden><canvas id="wcv"></canvas><ul id="wvl"></ul><button type="button" class="btn" id="wvx"><span>もどる</span></button><button type="button" class="btn hot" id="wvp"><span></span></button></div></section>
+<section id="mis" class="scr" hidden><div class="bar"><div class="ghead"><button type="button" class="btn back" data-home><span>もどる</span></button><h2>ミッション</h2><p id="mtk" class="chips"></p><button type="button" class="btn" id="mall"><span></span></button></div><div id="mtabs" role="tablist"></div></div><div class="gin"><div id="mlist"></div></div></section>
+<section id="gift" class="scr" hidden><div class="bar"><div class="ghead"><button type="button" class="btn back" data-home><span>もどる</span></button><h2 id="gttl">プレゼント</h2><button type="button" class="btn bx" id="gold"><span></span></button><button type="button" class="btn hot bx" id="gall" hidden><span></span></button></div></div><div class="gin"><ul id="blist"></ul></div></section>
+<section id="name" class="scr" hidden>
+  <div id="ntop"><button type="button" class="btn back" id="nback"><span>やめる</span></button><input id="myname" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="8文字まで" aria-label="名前"><button type="button" class="btn hot" id="nok"><span>けってい</span></button></div>
+  <p id="nnote">対戦中に表示されます。オンライン対戦やランキングで知らない人にも見えるので、本名は入れないでください。</p>
+  <div id="ntab"></div><div id="npad"></div>
+</section>
+<button type="button" id="fsk" hidden>スキップ</button><button type="button" id="wz" hidden>カメラ：全体</button><button type="button" id="pause" aria-label="メニュー" hidden><svg viewBox="0 0 20 20"><path d="M4 2h4v16H4zM12 2h4v16h-4z" fill="#fff"/></svg></button>
+</main>
+
 <section id="pad0" class="pad" data-p="0" hidden aria-label="1Pの操作"></section>
 <section id="pad1" class="pad" data-p="1" hidden aria-label="2Pの操作"></section>
 <section id="pads" class="scr" hidden aria-label="操作ボタンの大きさと配置"><div class="in">
@@ -2129,7 +2097,9 @@ function dollStep(S){inDoll(S,()=>{
  /* go は歩く向き、gn は残りのコマ数（ロビーで横になぞったとき）。歩いた先が新しい居場所 home になる */
  const w=S.go&&S.gn>0&&!(S.go>0?a.x>=S.hi:a.x<=S.lo)?S.go:0;if(S.go&&!act){S.wn=(S.wn||0)+1;if(--S.gn<=0)S.go=0}
  /* 動き終わったら、歩いてもとの場所へ戻る。分身や変身は、少しして元に戻す */
- if(!act&&w){S.walk=1;S.rest=0;S.dir=w;a.held={[w>0?'r':'l']:true};b.x=a.x+w*190;b.y=0;S.home=a.x}
+ if(S.jp)a.y<0?S.home=clamp(a.x,S.lo||42,S.hi||W-42):!a.buf.u&&(S.jp=0); /* ジャンプで移った先も、新しい居場所にする */
+ if(!act&&S.gd>0){S.gd--;S.walk=1;S.rest=0;a.gg=100;a.brk=false;a.held={g:true};b.x=a.x+(S.dir||1)*190;b.y=0}
+ else if(!act&&w){S.walk=1;S.rest=0;S.dir=w;a.held={[w>0?'r':'l']:true};b.x=a.x+w*190;b.y=0;S.home=a.x}
  else if(!act){const d=(S.home??HOME)-a.x;if(S.rest>34&&Math.abs(d)>5){S.walk=1;a.held={[d>0?'r':'l']:true};b.x=a.x+Math.sign(d)*190}else{if(S.walk){S.walk=0;a.held={}}b.x=a.x+(S.dir||1)*190}b.y=0;
   if(S.rest>210&&DST.some(k=>a[k])){burst(a.x,-70,12,['#fff','#ffd24a'],5);const n=fighter(S.ch,a.x,1);n.ac=S.ac;G.f=[a=n,b];G.shots=[];S.rest=50}}
  update(a,b);shots();a.x=clamp(a.x,42,W-42)})}
@@ -2137,20 +2107,28 @@ function dollStep(S){inDoll(S,()=>{
 function dollCam(S){const g=S.g,a=g.f[0],k=g.cut?'x':a.act?a.act.k:'';S.z=lerp(S.z,k==='x'||g.quake?1.24:k==='s'||g.shots.length?1.1:k?.9:1,ez(.06));S.cx=lerp(S.cx,a.x+(k?a.face*18:0),ez(.11));S.cy=lerp(S.cy,clamp(-a.y-26,0,420)*.8,ez(.14))}
 function dollWorld(){const a=G.f[0];path('#35120d40',0,()=>c.ellipse(a.x,1,Math.max(6,36+a.y*.08),7,0,0,7));quakeDraw();if(a.timeWarp>0||foresight(a))clockFace(a.x,a.y-82,a.timeWarp?75:54,a.timeWarp?G.frame*.016:-G.frame*.08);
  CH[a.ch].under?.(a);if(a.cl)cloneDraw(a);draw(a);for(const s of G.shots)SHOT[s.k].draw(s);guardWind(a);if(!G.cut)CH[a.ch].over?.(a);fxDraw()}
-/* 横にすべらせる・タップする、の見分け。go(1) 次へ、go(-1) 前へ。drag は指についてくる間の幅 */
-function swipeOn(e,tap,go,drag){let q=null;const X=v=>L.rot?v.clientY:v.clientX;e.style.touchAction='none';
- e.addEventListener('pointerdown',v=>{if(v.button||q)return;q={x:X(v),t:performance.now(),id:v.pointerId,m:0};try{e.setPointerCapture(v.pointerId)}catch(_){}});
- e.addEventListener('pointermove',v=>{if(!q||v.pointerId!==q.id)return;const d=X(v)-q.x;if(Math.abs(d)>9)q.m=1;if(q.m)drag?.(d)});
- e.addEventListener('pointerup',v=>{if(!q||v.pointerId!==q.id)return;const d=X(v)-q.x,f=performance.now()-q.t<280,m=q.m;q=null;if(Math.abs(d)>46||f&&Math.abs(d)>20)go(d<0?1:-1);else{drag?.(0);if(!m)tap(X(v))}});
- e.addEventListener('pointercancel',()=>{q=null;drag?.(0)});e.addEventListener('keydown',v=>{if(v.key==='ArrowRight'||v.key==='ArrowLeft'){v.preventDefault();go(v.key==='ArrowRight'?1:-1,1)}});e.addEventListener('click',v=>{if(!v.detail)tap(null)})}
+/* 横にすべらせる・タップする、の見分け。go(1) 次へ、go(-1) 前へ。drag は指についてくる間の幅。vert があるときは、drag に縦の幅も渡す（上下のキーは vert(-1)・vert(1)） */
+function swipeOn(e,tap,go,drag,vert){let q=null;const X=v=>L.rot?v.clientY:v.clientX,Y=v=>L.rot?-v.clientX:v.clientY;e.style.touchAction='none';
+ e.addEventListener('pointerdown',v=>{if(v.button||q)return;q={x:X(v),y:Y(v),t:performance.now(),id:v.pointerId,m:0};try{e.setPointerCapture(v.pointerId)}catch(_){}});
+ e.addEventListener('pointermove',v=>{if(!q||v.pointerId!==q.id)return;const d=X(v)-q.x;const h=vert?Y(v)-q.y:0;if(Math.abs(d)>9||Math.abs(h)>9)q.m=1;if(q.m)drag?.(d,h)});
+ e.addEventListener('pointerup',v=>{if(!q||v.pointerId!==q.id)return;const d=X(v)-q.x,f=performance.now()-q.t<280,m=q.m,h=vert?Math.abs(Y(v)-q.y):0;q=null;if(Math.abs(d)>h&&(Math.abs(d)>46||f&&Math.abs(d)>20))go(d<0?1:-1);else{drag?.(0);if(!m)tap(X(v))}});
+ e.addEventListener('pointercancel',()=>{q=null;drag?.(0)});e.addEventListener('keydown',v=>{if(v.key==='ArrowRight'||v.key==='ArrowLeft'){v.preventDefault();go(v.key==='ArrowRight'?1:-1,1)}else if(vert&&(v.key==='ArrowUp'||v.key==='ArrowDown')){v.preventDefault();vert(v.key==='ArrowUp'?-1:1)}});e.addEventListener('click',v=>{if(!v.detail)tap(null)})}
 /* ---------- ロビーのキャラ ---------- いま使っているキャラと着せ替えが、そのまま立っている */
 const LC={on:0,S:null,k:'',gy:0};
 /* キャラや着せ替えが変わっても、立っている場所はそのまま */
 function lobDoll(){const o=LC.S,S=doll(G.pick[0],bag.ac);if(o){const x=S.home=o.home??HOME,d=S.dir=o.dir||1;S.g.f[0].x=x;S.g.f[0].face=d;S.g.f[1].x=x+d*190;S.cx=o.cx}return S}
 /* 横になぞると、マップの中を歩く。指を置いている間は歩き続け、はなすと止まる。さっと払ったときも、少しは歩く */
 function lobWalk(d,n){const S=LC.S;if(!S)return;if(d!==S.go)S.wn=0;S.go=d;S.gn=n}
-function lobDrag(d){if(!d){LC.an=0;return lobWalk(0,0)}LC.an=clamp(LC.an||0,d-34,d+34);const m=d-LC.an;if(Math.abs(m)>9&&LC.S?.go!==Math.sign(m))lobWalk(Math.sign(m),1e9)}
-function lobGo(d,key){const S=LC.S;LC.an=0;audio();if(!S)return;if(key)lobWalk(d,S.go===d?26:18);else if(S.go)S.gn=Math.max(0,22-(S.wn||0));else lobWalk(-d,22)}
+function lobDrag(d,h=0){const S=LC.S;if(!d&&!h){lobEnd();return lobWalk(0,0)}if(!S)return;
+ /* 上へなぞるとジャンプ（もう一度跳ぶには、指を少し下げてから）。下へなぞると、指を置いている間ガード */
+ LC.hi=Math.max(LC.hi??0,h);LC.lo=Math.min(LC.lo??0,h);
+ if(LC.up){if(h>LC.lo+14){LC.up=0;LC.hi=h}}else if(LC.hi-h>30){LC.up=1;LC.lo=h;lobJump()}
+ if(LC.gd){if(h<LC.hi-18){LC.gd=0;S.gd=0;LC.lo=h}}else if(!LC.up&&h-LC.lo>30&&h>Math.abs(d)*.7){LC.gd=1;LC.hi=h;lobWalk(0,0);S.gd=1e9}
+ if(LC.gd)return;LC.an=clamp(LC.an||0,d-34,d+34);const m=d-LC.an;if(Math.abs(m)>9&&S.go!==Math.sign(m)&&(S.go||Math.abs(d)>Math.abs(h)*.8))lobWalk(Math.sign(m),1e9)}
+function lobEnd(){LC.an=LC.up=LC.gd=0;LC.hi=LC.lo=undefined;const S=LC.S;if(S&&S.gd>0)S.gd=Math.min(S.gd,S.gd>1e8?26:S.gd)}
+function lobJump(){const S=LC.S,a=S&&S.g.f[0];if(!a||S.g.cut||S.g.quake||a.y<0||a.act&&a.act.k==='x')return;S.gd=0;S.jp=1;S.rest=0;if(S.go)a.held={[S.go>0?'r':'l']:true};else a.held={};a.buf={u:14}}
+function lobVert(d){audio();if(!LC.S)return;if(d<0)lobJump();else{lobWalk(0,0);LC.S.gd=40}}
+function lobGo(d,key){const S=LC.S;lobEnd();audio();if(!S)return;if(key)lobWalk(d,S.go===d?26:18);else if(S.go)S.gn=Math.max(0,22-(S.wn||0));else lobWalk(-d,22)}
 const lobOn=()=>G.scr==='title'&&G.ph==='title'&&!$('title').classList.contains('wait');
 function lobCam(){
  if(!lobOn()){if(LC.on){LC.on=0;G.lb=null;size()}return false}
@@ -2164,7 +2142,7 @@ const psList=()=>bag.ps.map((p,i)=>i).filter(i=>bag.ps[i]&&chOf(bag.ps[i].c)>=0&
 function psUse(i){const p=bag.ps[i];bag.ac=psOwn(p.a);bag.song=p.s&&bag.own.includes(p.s)?p.s:'';if(p.b!==undefined&&hasMap(p.b))bag.lb=p.b;G.pick[0]=GA.preview=chOf(p.c);save();keepBag();music()}
 function lobPlate(){const l=psList(),n=l.find(psOn);$('lname').innerHTML=`<b>${CH[G.pick[0]].name}</b><small>${n>=0?`プリセット${n+1}`:l.length?'プリセット未保存':'タップで着せ替え'}</small>`;$('lprev').hidden=$('lnext').hidden=!l.some(i=>i!==n);G.lb=null;const e=$('lname'),b=e.firstElementChild;b.style.fontSize='';for(let i=0;i<9&&b.scrollWidth>b.clientWidth;i++)b.style.fontSize=parseFloat(getComputedStyle(b).fontSize)-1.2+'px'}
 function lobPs(d){const l=psList();if(!l.length)return;const n=l.findIndex(psOn),i=l[n<0?d>0?0:l.length-1:((n+d)%l.length+l.length)%l.length];audio();if(psOn(i))return;psUse(i);sfx.cur();lobPlate();const S=LC.S=lobDoll();LC.k=G.pick[0]+':'+bag.ac;inDoll(S,()=>burst(S.g.f[0].x,-70,14,['#fff','#ffd24a','#ffe9a0'],6))}
-swipeOn($('lobgo'),()=>{audio();if(LC.S)dollHit(LC.S)},lobGo,lobDrag);$('lprev').onclick=()=>lobPs(-1);$('lnext').onclick=()=>lobPs(1);$('lname').onclick=()=>{openShop(2);GA.wt=bag.ps.length?1:0;ward()};
+swipeOn($('lobgo'),()=>{audio();if(LC.S)dollHit(LC.S)},lobGo,lobDrag,lobVert);$('lprev').onclick=()=>lobPs(-1);$('lnext').onclick=()=>lobPs(1);$('lname').onclick=()=>{openShop(2);GA.wt=bag.ps.length?1:0;ward()};
 /* 下のボタンの吹き出し：大事なお知らせを1つだけ。上から見て、最初に当てはまるものを出す。足すときは、ここに1行足す（b ボタン、t 言葉（8文字くらいまで）、on 出す条件） */
 const TIPS=[{b:'m12',t:'期間限定！',on:()=>evState()===1},{b:'m12',t:'新キャラ登場！',on:()=>Date.now()<Date.parse('2027-01-11T00:00+09:00')}];
 function lobTip(){const T=TIPS.find(t=>t.on());for(const e of document.querySelectorAll('.dk .tip'))e.remove();if(!T||!$('dock'))return;const e=document.createElement('em');e.className='tip';e.textContent=T.t;$(T.b).append(e)}
@@ -2678,11 +2656,12 @@ function countVote(q){const N=net,V=N.vt;if(!V||V.r!==null||G.scr!=='map')return
   if(V.me!==null&&V.op!==null||Date.now()>V.end){const l=[V.me,V.op].filter(v=>v!==null);V.r=l.length?l[dice(l.length)]:anyMap()}sendVote()}
  else{const v=q.vt;if(!Array.isArray(v)||v[0]!==V.k)return;V.end=Date.now()+clamp(+v[1]||0,0,15)*1000;if(ok(v[3]))V.me=v[3];if(ok(v[2])){if(V.op===null)sfx.cur();V.op=v[2]}if(ok(v[4]))V.r=v[4]}
  V.r===null?ballot():reveal()}
+/* イベントの台本。S1〜S8・EX の会話。書き方は「だれ「せりふ」」 */
+const TALK={"S1": {"a": ["鈴木「声、入ってる？ ……駅、半分しか入ってへんやん」", "ミンゴ「地下鉄撤去しましょうか」", "鈴木「いやや。あれは俺がいつか直す」", "ミンゴ「その『いつか』まで、穴の前に誰が立つの」"], "b": ["ミンゴ「入ってきて最初に見るもんがこれやぞ。次の人、止めるからな」", "鈴木「最初に見るもんやから、残すんやろ」"], "c": ["ミンゴ「……夜明けまで。危ないと思ったら俺が閉じる」", "鈴木「ついてくるん？」", "ミンゴ「見張るの」", "（線路の下から、コン、コン。）"]}, "S2": {"a": ["ロードー「牢屋の役、弱い言われたから強くした」", "鈴木「どれぐらい？」", "ゴジョー「今、外から鍵持って戻ります」", "鈴木「牢屋の意味！」"], "b": ["ミンゴ「待て、ここ通れたんか。入口には俺の撤去札が……」", "ゴジョー「中にもありましたよ。字、逆でしたけど」"], "c": ["ロードー「出口は倉庫の二階。看板は抜くなよ。二枚とも」", "ミンゴ「……札、まだ剥がさんでくれ。数え直す」"]}, "S3": {"a": ["マクド「その札、二階にも貼ったのか？」", "ミンゴ「古い図面にはない梁だ」", "鈴木「待て待て。火ぃ出たあと、こいつが直してくれたとこや」", "マクド「なら、その機械ごと止める」"], "b": ["マクド「図面より新しいものを、全部ゴミにする気か」", "ゴジョー「着地できました。ここの梁、丈夫です」"], "c": ["ミンゴ「俺が塞ごうとしてたの、帰り道やったんか」", "鈴木「札、捨てる？」", "ミンゴ「貸して。裏、まだ書ける」", "赤い札に、白い矢印が一本。", "ミンゴ「ここからは俺が先に行く。危なかったら、俺の後ろに入って」"]}, "S4": {"a": ["ネコスキの記録「家の裏、道にしといた。湧き水出てるとこから外、見てみて」", "鈴木「お、ええやん。……この看板二枚どけたら線路通るな」", "ロードー「それ抜くなら、俺もそっちの敵や」"], "b": ["鈴木「お前、こっちの案内役やろ！」", "ロードー「お前の知らん間に、ここで友達できたんよ。片方、もう書き直してくれんのよ」"], "c": ["鈴木「……線路のほう、曲げよか」", "ロードー「遠回りやぞ」", "鈴木「一駅ぶん増えたな。得したやん」", "ネコスキの記録「ほな立ち去るか」", "鈴木「……景色、ちゃんと見たで」"]}, "S5": {"a": ["鈴木「ヨーカン、そこ危ないで！」", "ヨーカン「私？」", "鈴木「溶岩。……いや、君もや。二人とも」", "ヨーカン「一枚に戻せって言うなら、先にどっちを捨てるか決めて」"], "b": ["ロードー「その裏、消すな！」", "ヨーカン「ほらね。撮った人と、書いた人じゃ、残したい面が違う」"], "c": ["ヨーカン「表は駅に。裏は持ち主に。二つにしておいた」", "ロードー「……一枚で足りると思ってたの、俺もや」", "ミンゴ「湖から信号。四つ光って、返事は三つ」"]}, "S6": {"a": ["花火「点呼、四つ。返事、三つ。まだ向こう岸に一人いる」", "鈴木「こっちの路線、閉められんのやけど」", "花火「だから閉めさせない。最後の一人が帰るまで」"], "b": ["花火「逃げたらそこが光るよ！」", "鈴木「迷子捜すやつがなんで俺追いかけてくんねん！」", "ミンゴ「一番迷っとるからや」"], "c": ["ミンゴ「信号棒、一本貸す。俺が向こうで振る。あんた、こっちから数え直して」", "花火「……あの光だけ、私の扇に合わせてない」", "空を低く機影が渡る。"]}, "S7": {"a": ["ゴジョー「アモーレやばいきていますぐ」", "鈴木「うわ、ちょっと待って。これショート撮れるやろ！」", "ミンゴ「これは荒らしじゃない」", "教官「空からなら道が見える。地上で読めるか、試そう」"], "b": ["教官「機体を追うな。下の影を見ろ」", "鈴木「お前さあ、教習に爆撃機使うなよ！」", "ロードー「待て。四つ目の下だけ、影が動かん」"], "c": ["花火「人じゃない。看板を照らす灯りだ」", "ネコスキの記録「中から外、見てみて」", "ミンゴ「窓、あの一枚だけで道がつながった」", "鈴木「最後の十秒、誰が切った？」"]}, "S8": {"a": ["鈴木「そこ、戻して。あと十秒映っとったら直し方分かるんよ」", "おねかみ「そこ映したら、看板の裏まで読める」", "鈴木「俺が頼んで切ってもらった映像やぞ」", "おねかみ「頼まれたのは、面白いとこやろ。誰かの手紙まで頼まれてない」"], "b": ["鈴木「……ずっと、俺が見とらんとこも見とったんやな」", "おねかみ「見たから、切った」", "ミンゴ「カメラの向き。入口から撮らんでもええんやで」"], "c": ["鈴木「ほんなら、今から十秒、俺の手ぇだけ撮って」", "おねかみ「何も起きんかったら？」", "鈴木「そのまま残しといて」", "十秒後、線路が一本につながる。", "ミンゴ「始発、通します」"], "e": ["（札が返り、梁がわたり、最後の石が置かれる。十秒目に、カチンコの音。止まっていたホームに、灯りが戻った）", "ロードー「裏、映ってない？」", "おねかみ「確認する？　十秒やで」", "鈴木「何回見せるん。もう三回目やぞ」", "ロードー「もう一回」", "鈴木「……俺もちょうど、もう一回見たかってん」"], "g": ["（駅の窓口）", "鈴木「忘れ物、切符一枚。片道やのに、なんで折り目ついとんの？」", "ミンゴ「裏見た？」", "鈴木「あんたら全員、裏に何か書くのやめてくれへん？」", "（紙を返す音。だれもいない線路の下から、二度、打音が返る）"]}, "EX": {"a": ["端末「無人回送。入場一名。帰りの切符は発行されません」", "空の座席に、裏返った切符が一枚。", "改札の奥に、だれかの影が並んでいる。"], "b": ["端末「空白を検出。上書き候補」", "端末「裏面に筆圧あり」", "端末「保存者の指定なし。公開の許可なし」"], "c": ["端末「空欄ではありません。非公開の面です」", "（切符を裏返すと、最初から往復券だった）"], "f": ["（二度の音は、古い木札を裏返し、留め直す音だった。札に何が書いてあったかは、だれも見ていない）"], "d": ["ホームの灯りが、ひとつずつ消えていく。", "？？？「……直すの、まだやっとるんか」", "闇落ちアモーレ「俺はもう、だれも待ってへん。ここで終わりや」"], "g2": ["闇落ちアモーレ「ひとりは、もうええ。……来い」", "闇が二つに割れて、だれかの形になる。", "おねかみ「ちょい待ち。三対一は、絵にならへんやろ」"], "g3": ["おねかみ「……今のは、使えへんな。あと、頼むわ……」", "闇落ちゴジョー「時間、止めときました。もう、だれも帰らんでええように」"], "dr1": ["闇がほどける。足もとに、割れていない眼鏡がひとつ。", "闇落ちアモーレ「……まぶし。なんや、もう朝か」"], "dr2": ["やけに明るい坂の上。見たことのある校舎が、朝のまま止まっている。", "夢アモーレ「おはよう。ここな、もう直さんでええねん。ぜんぶ、俺が描いたとおりやから」", "夢アモーレ「帰らんでええよ。ずっと、いちばんええとこのままや」"], "dr3": ["夢アモーレ「なんで消すん。きれいやのに」", "夢アモーレ「ほな、もっと大きいの描くわ」"], "dr4": ["夢アモーレ「……あ。ここだけ、線がはみ出しとる」", "夢アモーレ「はみ出したとこが、ほんまの線やったんやな」"], "dr5": ["光がひいて、体から力が抜けていく。", "真実の鈴木「よう、起こしてくれたな」", "真実の鈴木「立てるか。……ええよ、ゆっくりで。帰り道、長いしな」"]}};
 /* ---------- イベント「いつか、俺が直す。」 ----------
    1面＝4ウェーブ。G.f[0] が自分、E.foes が敵、E.al が味方。G.f[1] には「いちばん近い敵」を入れて、ふつうの対戦の技をそのまま使う。
    横長のステージは、対戦場（はば W）を4つつないだもの。E.ox がいまの対戦場の左はしの位置 */
 const evState=()=>Date.now()<EVENT.start?0:Date.now()<EVENT.end?1:2,activeEvent=()=>evState()===1;
-const TALK={"S1": {"a": ["鈴木「声、入ってる？ ……駅、半分しか入ってへんやん」", "ミンゴ「地下鉄撤去しましょうか」", "鈴木「いやや。あれは俺がいつか直す」", "ミンゴ「その『いつか』まで、穴の前に誰が立つの」"], "b": ["ミンゴ「入ってきて最初に見るもんがこれやぞ。次の人、止めるからな」", "鈴木「最初に見るもんやから、残すんやろ」"], "c": ["ミンゴ「……夜明けまで。危ないと思ったら俺が閉じる」", "鈴木「ついてくるん？」", "ミンゴ「見張るの」", "（線路の下から、コン、コン。）"]}, "S2": {"a": ["ロードー「牢屋の役、弱い言われたから強くした」", "鈴木「どれぐらい？」", "ゴジョー「今、外から鍵持って戻ります」", "鈴木「牢屋の意味！」"], "b": ["ミンゴ「待て、ここ通れたんか。入口には俺の撤去札が……」", "ゴジョー「中にもありましたよ。字、逆でしたけど」"], "c": ["ロードー「出口は倉庫の二階。看板は抜くなよ。二枚とも」", "ミンゴ「……札、まだ剥がさんでくれ。数え直す」"]}, "S3": {"a": ["マクド「その札、二階にも貼ったのか？」", "ミンゴ「古い図面にはない梁だ」", "鈴木「待て待て。火ぃ出たあと、こいつが直してくれたとこや」", "マクド「なら、その機械ごと止める」"], "b": ["マクド「図面より新しいものを、全部ゴミにする気か」", "ゴジョー「着地できました。ここの梁、丈夫です」"], "c": ["ミンゴ「俺が塞ごうとしてたの、帰り道やったんか」", "鈴木「札、捨てる？」", "ミンゴ「貸して。裏、まだ書ける」", "赤い札に、白い矢印が一本。", "ミンゴ「ここからは俺が先に行く。危なかったら、俺の後ろに入って」"]}, "S4": {"a": ["ネコスキの記録「家の裏、道にしといた。湧き水出てるとこから外、見てみて」", "鈴木「お、ええやん。……この看板二枚どけたら線路通るな」", "ロードー「それ抜くなら、俺もそっちの敵や」"], "b": ["鈴木「お前、こっちの案内役やろ！」", "ロードー「お前の知らん間に、ここで友達できたんよ。片方、もう書き直してくれんのよ」"], "c": ["鈴木「……線路のほう、曲げよか」", "ロードー「遠回りやぞ」", "鈴木「一駅ぶん増えたな。得したやん」", "ネコスキの記録「ほな立ち去るか」", "鈴木「……景色、ちゃんと見たで」"]}, "S5": {"a": ["鈴木「ヨーカン、そこ危ないで！」", "ヨーカン「私？」", "鈴木「溶岩。……いや、君もや。二人とも」", "ヨーカン「一枚に戻せって言うなら、先にどっちを捨てるか決めて」"], "b": ["ロードー「その裏、消すな！」", "ヨーカン「ほらね。撮った人と、書いた人じゃ、残したい面が違う」"], "c": ["ヨーカン「表は駅に。裏は持ち主に。二つにしておいた」", "ロードー「……一枚で足りると思ってたの、俺もや」", "ミンゴ「湖から信号。四つ光って、返事は三つ」"]}, "S6": {"a": ["花火「点呼、四つ。返事、三つ。まだ向こう岸に一人いる」", "鈴木「こっちの路線、閉められんのやけど」", "花火「だから閉めさせない。最後の一人が帰るまで」"], "b": ["花火「逃げたらそこが光るよ！」", "鈴木「迷子捜すやつがなんで俺追いかけてくんねん！」", "ミンゴ「一番迷っとるからや」"], "c": ["ミンゴ「信号棒、一本貸す。俺が向こうで振る。あんた、こっちから数え直して」", "花火「……あの光だけ、私の扇に合わせてない」", "空を低く機影が渡る。"]}, "S7": {"a": ["ゴジョー「アモーレやばいきていますぐ」", "鈴木「うわ、ちょっと待って。これショート撮れるやろ！」", "ミンゴ「これは荒らしじゃない」", "教官「空からなら道が見える。地上で読めるか、試そう」"], "b": ["教官「機体を追うな。下の影を見ろ」", "鈴木「お前さあ、教習に爆撃機使うなよ！」", "ロードー「待て。四つ目の下だけ、影が動かん」"], "c": ["花火「人じゃない。看板を照らす灯りだ」", "ネコスキの記録「中から外、見てみて」", "ミンゴ「窓、あの一枚だけで道がつながった」", "鈴木「最後の十秒、誰が切った？」"]}, "S8": {"a": ["鈴木「そこ、戻して。あと十秒映っとったら直し方分かるんよ」", "おねかみ「そこ映したら、看板の裏まで読める」", "鈴木「俺が頼んで切ってもらった映像やぞ」", "おねかみ「頼まれたのは、面白いとこやろ。誰かの手紙まで頼まれてない」"], "b": ["鈴木「……ずっと、俺が見とらんとこも見とったんやな」", "おねかみ「見たから、切った」", "ミンゴ「カメラの向き。入口から撮らんでもええんやで」"], "c": ["鈴木「ほんなら、今から十秒、俺の手ぇだけ撮って」", "おねかみ「何も起きんかったら？」", "鈴木「そのまま残しといて」", "十秒後、線路が一本につながる。", "ミンゴ「始発、通します」"], "e": ["（札が返り、梁がわたり、最後の石が置かれる。十秒目に、カチンコの音。止まっていたホームに、灯りが戻った）", "ロードー「裏、映ってない？」", "おねかみ「確認する？　十秒やで」", "鈴木「何回見せるん。もう三回目やぞ」", "ロードー「もう一回」", "鈴木「……俺もちょうど、もう一回見たかってん」"], "g": ["（駅の窓口）", "鈴木「忘れ物、切符一枚。片道やのに、なんで折り目ついとんの？」", "ミンゴ「裏見た？」", "鈴木「あんたら全員、裏に何か書くのやめてくれへん？」", "（紙を返す音。だれもいない線路の下から、二度、打音が返る）"]}, "EX": {"a": ["端末「無人回送。入場一名。帰りの切符は発行されません」", "空の座席に、裏返った切符が一枚。", "改札の奥に、だれかの影が並んでいる。"], "b": ["端末「空白を検出。上書き候補」", "端末「裏面に筆圧あり」", "端末「保存者の指定なし。公開の許可なし」"], "c": ["端末「空欄ではありません。非公開の面です」", "（切符を裏返すと、最初から往復券だった）"], "f": ["（二度の音は、古い木札を裏返し、留め直す音だった。札に何が書いてあったかは、だれも見ていない）"], "d": ["ホームの灯りが、ひとつずつ消えていく。", "？？？「……直すの、まだやっとるんか」", "闇落ちアモーレ「俺はもう、だれも待ってへん。ここで終わりや」"], "g2": ["闇落ちアモーレ「ひとりは、もうええ。……来い」", "闇が二つに割れて、だれかの形になる。", "おねかみ「ちょい待ち。三対一は、絵にならへんやろ」"], "g3": ["おねかみ「……今のは、使えへんな。あと、頼むわ……」", "闇落ちゴジョー「時間、止めときました。もう、だれも帰らんでええように」"], "dr1": ["闇がほどける。足もとに、割れていない眼鏡がひとつ。", "闇落ちアモーレ「……まぶし。なんや、もう朝か」"], "dr2": ["やけに明るい坂の上。見たことのある校舎が、朝のまま止まっている。", "夢アモーレ「おはよう。ここな、もう直さんでええねん。ぜんぶ、俺が描いたとおりやから」", "夢アモーレ「帰らんでええよ。ずっと、いちばんええとこのままや」"], "dr3": ["夢アモーレ「なんで消すん。きれいやのに」", "夢アモーレ「ほな、もっと大きいの描くわ」"], "dr4": ["夢アモーレ「……あ。ここだけ、線がはみ出しとる」", "夢アモーレ「はみ出したとこが、ほんまの線やったんやな」"], "dr5": ["光がひいて、体から力が抜けていく。", "真実の鈴木「よう、起こしてくれたな」", "真実の鈴木「立てるか。……ええよ、ゆっくりで。帰り道、長いしな」"]}};
 /* 敵の種類：hp 体力、sp 速さ、d 攻撃、pre 予告の長さ、h 背の高さ */
 const MOB={
  chip:{n:'欠けブロック',hp:16,sp:2.1,d:4,pre:24,h:52},gate:{n:'鍵番',hp:24,sp:1.6,d:5,pre:30,h:86},box:{n:'迷子の資材',hp:18,sp:1.8,d:5,pre:30,h:50},
@@ -2969,7 +2948,7 @@ function quest(t){
 let qOld=false;const emReady1=m=>+(emDone(m)&&!emGot(m));
 function qDraw(){
  icons();const on=activeEvent(),n=emReady().length;$('qtk').innerHTML=chips(1);$('qtabs').innerHTML=[['s','ステージ'],['m','ミッション'],['p','仲間']].map(([k,t])=>`<button data-q="${k}" class="${k===qtab?'on':''}">${t}${k==='m'&&n?`<i>${n}</i>`:''}</button>`).join('');
- let h=`<p class="qn"><b>開催期間　${EVENT.t}</b>　${['まもなく始まります。始まるまでお待ちください。','','イベントは終了しました。達成したミッションのごほうびは、受け取れます。'][evState()]}</p>`;
+ let h='';h+=`<p class="qn"><b>開催期間　${EVENT.t}</b>　${['まもなく始まります。始まるまでお待ちください。','','イベントは終了しました。達成したミッションのごほうびは、受け取れます。'][evState()]}</p>`;
  if(qtab==='s'){if(bag.got['e2:fin'])h+='<button id="qen2">EXの結末をもう一度見る</button>';h+=`<p class="qn">1面は4ウェーブ。HPと必殺ゲージは次のウェーブへ持ちこします。どのキャラでも遊べます${EM.some(m=>m.g===2&&!emDone(m))?'が、アモーレ鈴木だけのごほうびもあります':''}。</p>`+STG.map((d,i)=>{const nx=on?STG.findIndex((_,k)=>openS(k)&&!done(k)):-1,o=on&&openS(i),bs=d.w[3].slice(1).replace('*','');return`<article class="${o?i===nx?'nx':'':'lk'}" style="--pic:url(art/${d.bg}.webp)">${i===nx?'<span class="nxt">つぎはここ</span>':''}<em>${i===8?'EX':'第'+(i+1)+'面'}</em><strong>${d.n}</strong><p>${d.ex?'選んだ1人だけで挑戦。味方なし。ウェーブに勝つと体力が50回復　ボス：'+(done(8)?'ゴジョー、エイハ、ミンゴ、闇落ちアモーレ':'？？？'):done(i)?`ボス：${BOSS[bs]?CH[chOf(bs)].name:MOB[bs].n}${d.al?`　味方：${CH[chOf(d.al[0])].name}`:''}`:`ボス：？？？${d.al?'　味方：？？？':''}`}</p><div>${done(i)?'<b class="ok">クリア済み</b>':''}${heroDone(i)&&i<8?'<b class="hr">鈴木</b>':''}<button data-s="${i}" ${o?'':'disabled'}>${o?'挑戦する':i===8?'全8面クリアで解放':'前の面をクリア'}</button></div></article>`}).join('')}
  if(qtab==='m')h+=(n>1?`<button id="qall">まとめて受け取る（${n}）</button>`:'')+[0,1,2,3].map(g=>{const l=EM.filter(m=>(m.g|0)===g&&(qOld||!emGot(m))).sort((a,b)=>emReady1(b)-emReady1(a));return(l.length?`<h3>${EG[g]}</h3>`:'')+l.map(m=>{const d=emDone(m),r=emGot(m),v=m.v?m.v():+d,N=m.n||1;return`<section class="${r?'got':d?'rd':''}"><div><strong>${m.t}</strong><p>${m.id===9?m.c:hide(m.c,m.s)}</p><p class="rw">ごほうび：${[m.tk&&`限定券 ${m.tk}枚`,m.sl&&`選択券 ${m.sl}枚`,m.r].filter(Boolean).join('、')}</p>${N>1&&!d?`<p class="pg">${v} / ${N}</p>`:''}</div>${r?'<b class="ok">受取済み</b>':d?`<button data-m="${m.id}">受け取る</button>`:`<button class="sub" data-s="${m.s}" ${on&&openS(m.s)?'':'disabled'}>${SF(m.s)}へ</button>`}</section>`}).join('')}).join('')+(EM.some(emGot)?`<button class="fold" id="qold">${qOld?'受け取りずみをかくす':`受け取りずみを見る（${EM.filter(emGot).length}）`}</button>`:'')+(emGot(EM[7])?'<button id="qep">後日談「忘れ物」を読む</button>':'');
  if(qtab==='p')h+='<p class="qn">アモーレ鈴木で条件を満たすと、仲間になって自分で操作できるようになります。体力ゲージの線が、必要な体力の目印です。下へ行くほど難しくなります。</p>'+[...PAL].sort((a,b)=>has(a.id)-has(b.id)).map(P=>{const i=chOf(P.id),o=has(P.id),k=palNext(P),kn=palKnown(P);return`<section class="${o?'got':''}"><img alt="" src="${kn?faceURL[i]:QPIC}"><div><strong>${kn?CH[i].name:'？？？'}</strong><p>${P.any||P.who?'':'鈴木で、'}${hide(P.t,3)}</p><p class="rw">${kn?CH[i].s.name+'／'+CH[i].x.name:'技は、まだひみつ'}</p>${P.l&&!o?`<p class="pg">クリア ${heroN(P.l[0])}/${P.l[0]}　4分の3以上 ${Math.min(P.l[1],lineN())}/${P.l[1]}</p>`:''}</div>${o?'<b class="ok">仲間</b>':`<button class="sub" data-s="${k}" ${on&&openS(k)?'':'disabled'}>${SF(k)}へ</button>`}</section>`}).join('');
@@ -3009,6 +2988,98 @@ $('back').onclick=()=>{if(T2){sfx.cur();t2Quit();return lobby()}if(tour){sfx.cur
 $('pause').onclick=pause;
 $('m1').onclick=()=>{audio();sfx.ok();select('cpu')};$('m2').onclick=()=>{audio();sfx.ok();quest('s')};$('m3').onclick=()=>{audio();sfx.ok();select('net')};$('m6').onclick=()=>{if(bag.dev)return;audio();sfx.ok();if(mmOn){G.mm=true;lobby();return}if(!renew('s'))select('net',true)};
 /* 更新履歴。新しいものを上に足す：[番号, 日時, 見出し, [内容…]] */
+/* 更新履歴。新しいものを上に足す：[番号, 日時, 見出し, [内容…]] */
+const NEWS=[
+ ['3.09','12/30 1:58','ロビーでジャンプとガード',['ロビーのキャラを上へなぞるとジャンプ、下へなぞるとガードします']],
+ ['3.07','12/30 1:28','ロビーを歩けるように',['ロビーのキャラを左右になぞると、マップの中を歩くようになりました。指を置いている間は歩き続けます','プリセットは、名前の横の矢印で切りかえます']],
+ ['3.06','12/30 1:17','着せ替えの背景、ロビーの操作など',['着せ替えの見本と「キャラだけ見る」の背景が、設定したロビーの背景になりました','着せ替えの部位を3×3にもどし、「ロビーの背景」をその下に置きました','設定に「タイトルに戻る」を足しました','効果音や画面の裏側の処理を整理して、動作を軽くしました']],
+ ['3.04','12/30 0:48','ロビーの背景、フレームなど',['ロビーの背景を、持っているマップから選べるようにしました。着せ替えの「ロビーの背景」です','イベントのミッション「無人回送」のごほうびに、「金の改札フレーム」を足しました。もう受け取った人にも届いています','フレームを付けると、ランキングの顔アイコンにも出るようになりました','ガチャの排出一覧で、一番下まで行くと固まることがあるのを直しました','アモーレ鈴木の衣装を外すと、見ているキャラが変わってしまうのを直しました','イベントガチャのカケラの不具合のお詫びとして、限定チケット2枚をプレゼントに入れました。受け取りは1月3日までです']],
+ ['3.03','12/30 0:32','ハルチの強化など',['ハルチの必殺「暴走蒸気機関車」を強くし、ガードで防げないようにしました。ジャンプでかわせます','キャラ選択の画面で、保存したプリセットを選べるようにしました','EXの最後のボスを、少し強くしました']],
+ ['3.00','12/30 0:14','画面を一新、闇落ちの2人の変更',['画面全体のデザインを新しくしました。ボタンも、対戦を大きく、ほかは下に1列でならべました','タイトルに、いま使っているキャラが立つようになりました。触るとジャンプや技などをします。スライドか矢印で、保存したプリセットに切りかわります','着せ替えに「プリセット」を足しました。キャラとアクセサリーの組み合わせを6つまで保存できます。着せ替えたキャラだけを見ることもできます','ガチャは、左で種類を選び、右で引く形になりました。真ん中のキャラは、触ると動き、スライドで次のキャラに変わります。チケット交換は、上の「交換」ボタンです','キャラ選択は、持っているキャラの数に合わせて大きさが変わります','電池と通信量をおさえました。設定の「省エネ」をオンにすると、さらに減ります。画面のなめらかさは、はじめは「60まで」です（設定で「最大」にできます）','闇落ちアモーレと闇落ちゴジョーが仲間になる条件を、「EXの最後のボスを倒したときの体力」に変えました','闇落ちゴジョーの技「直下」を弱くしました','EXのボス、闇落ちアモーレを強くしました']],
+ ['2.45','12/29 23:22','EXのごほうび',['EXの限定チケット5枚と選択チケット1枚は、ミッション「無人回送」のごほうびになりました。もらえるのは1回だけで、イベントの「ミッション」で受け取ります','「金の改札フレーム」は、これからは手に入りません。持っている人は、そのまま使えます']],
+ ['2.43','12/29 23:09','EXの修正',['EXの仕様を修正しました']],
+ ['2.41','12/29 22:20','イベントガチャのカケラ',['イベントガチャでかぶったときは、「ユカイナカケラ」ではなく「限定カケラ」がもらえるようになりました。3個で限定チケット1枚に自動で変わります','これまでに集めた「ユカイナカケラ」は、そのまま残ります']],
+ ['2.40','12/29 22:15','空中の技と必殺',['全キャラの技と必殺を、ジャンプ中や空を飛んでいるときも出せるようにしました','空中で出すと、相手のほうを向きます。まっすぐ飛ぶ弾は、相手に向かって斜め下に飛びます']],
+ ['2.39','12/29 18:30','ごほうびの変更',['イベントのミッション「ひとり保線」（アモーレ鈴木でEXをクリア）のごほうびを、限定チケット3枚から5枚にしました']],
+ ['2.37','12/29 18:20','イベントのごほうび',['イベントのミッションのごほうびを、自分で受け取る形にしました。イベントの「ミッション」で受け取れます','まだ受け取っていない数が、タイトルの「イベント」に出ます']],
+ ['2.33','12/29 02:25','イベントの変更',['イベントステージEXの一部内容を変更しました']],
+ ['2.32','12/29 01:43','ヨーカンの分身を変更',['ヨーカンの分身にも名前が出て、分身には攻撃が当たらなくなりました','分身が出る瞬間に、本体と分身の場所が、半々の確率で入れかわるようになりました','分身が倒せなくなった分、ヨーカン本体の強さを少し下げました','イベントのミッション「眼鏡はふたつ」の条件を、分身が出ているあいだに本物へ3回当てる、に変えました']],
+ ['2.31','12/29 01:38','2vs2の調整',['部屋を作った人が、組み分けをまぜられる「チームランダム」を付けました','2vs2のCPUのキャラは、部屋を作った人が持っているキャラだけになりました']],
+ ['2.30','12/29 01:33','観戦カメラ・ヨーカン・ガチャ',['観戦中に、カメラを「全体」と「拡大」で切りかえられるようになりました。拡大では、戦っているところを追いかけて大きく映します','ヨーカンの分身が、本体と同じ濃さになり、相手の向こう側に出るようになりました','イベントガチャのキャラが出る確率を、1人1%に戻しました']],
+ ['2.29','12/29 01:20','ルーム対戦に2vs2を追加',['ルーム対戦で「1vs1」と「2vs2」を選べるようになりました。2vs2は、番号を伝えて最大4人で遊べます。足りない分はCPUが入ります','味方と2人で協力して、相手を2人とも倒すと1本です。90秒の2本先取。レートやミッションには入りません']],
+ ['2.28','12/29 01:07','コンボを廃止',['攻撃をつなげるコンボをなくし、前の戦い方に戻しました']],
+ ['2.27','12/29 00:59','イベントキャラの強化とミッション',['イベントで登場したキャラを全員強くしました。ヨーカン、ゴジョー、マクドは特に大きく強化しています','オンラインの勝利数のミッションを200勝まで増やしました。50勝、100勝、150勝、200勝で、通常チケットが5枚ずつもらえます。50勝を受け取り済みの人は、残りの4枚を受け取れます']],
+ ['2.24','12/29 00:30','コンボの威力を弱体化',['コンボが強すぎたので、つなげたときの威力と、続けられる長さを減らしました。1発ずつ当てたときの威力は変わりません','空中でのコンボを制限しました。空中で2回当てると、そこで終わります']],
+ ['2.23','12/29 00:25','イベントのミッションを追加',['イベントのミッションが12個増えて、全部で30個になりました。コンボを使うものもあります','面のクリア、倒した敵の数、使ったキャラの数、集めた仲間の数で決まるものは、もう満たしていれば、開いたときに限定チケットがもらえます']],
+ ['2.22','12/29 00:12','コンボを追加',['攻撃が当たったあと、すぐ次のボタンを押すと、技がつながるようになりました。パンチ、パンチ、キック、技、必殺の順です','つなげるほど1発の威力は下がり、長く続くと相手が受け身を取って終わります','「あそびかた」に、コンボの説明を足しました']],
+ ['2.21','12/28 23:37','闇落ちアモーレの必殺技を調整',['闇落ちアモーレが必殺技をためている間に攻撃を当てると、ほかのキャラと同じように止められるようにしました']],
+ ['2.20','12/28 23:03','EXに新しい場面を追加',['イベントのEXの、最後の戦いに新しい場面を追加しました']],
+ ['2.19','12/28 22:53','EXの柱を弱体化',['イベントのEXで、上から落ちてくる柱を弱くしました。威力を下げ、予告を長くし、本数を減らしています']],
+ ['2.18','12/28 22:35','EXに回復を追加',['イベントのEXで、ウェーブに勝つたびに体力が50回復するようになりました']],
+ ['2.17','12/28 22:24','10連ガチャとEXの大幅変更',['どのガチャも、チケット10枚で一気に10連できるようになりました','イベントのEXを、まったく新しい内容にしました。EXクリアの記録と、EXのミッションはリセットしました','EXをクリアすると、限定チケット5枚と「選択チケット」1枚がもらえます。選択チケットは、イベントガチャの品をどれでも1つ選べます。限定チケット10枚にもかえられます']],
+ ['2.13','12/28 21:04','イベント関連を修正',['イベント関連を修正しました']],
+ ['2.12','12/28 20:44','イベントの体力ゲージ',['イベントの体力ゲージを、右から減るようにしました。線は4分の3の目印です']],
+ ['2.11','12/28 20:38','イベントの調整',['イベントのミッション、面の進み具合、イベントで手に入れたキャラと品をリセットしました','イベント記念の限定チケットを、もう一度「プレゼント」から受け取れます。前に受け取った人も受け取れます','イベントガチャのキャラが出る確率を、1人0.5%にしました']],
+ ['2.10','12/28 20:30','イベントの難易度を修正',['イベントの難易度を修正しました']],
+ ['2.1','12/28 20:06','ガチャの枚数表示',['タイトルの「ガチャ」の数字に、限定チケットの枚数も入るようにしました（イベント中だけ）']],
+ ['2.0','12/28 19:57','大型アップデート',['新イベント「いつか、俺が直す。」：12月28日20時から、1月3日23時59分まで。全8面とEX。何人もの敵と、味方といっしょに戦います。タイトルの「イベント」から遊べます','新しいキャラが14人。アモーレ鈴木で面をクリアすると仲間になるキャラもいます','イベント記念に、限定チケットを1人1枚プレゼント。期間中に「プレゼント」から受け取れます','これまでのイベントで手に入れた品と限定チケットは、中身が大きく変わったためリセットしました。通常ガチャの品と通常チケットはそのままです','イベントガチャ（26種）と、イベントのミッション10個を追加。限定券は、通常券2枚とも交換できます','通常ガチャに、セイ卵、栃木、ハルチ、ロビーBGM、アクセサリーを追加','ハルチを選ぶと、専用のBGMが流れます','「着せ替え」をタイトルに追加。頭、胴体、手などの部位ごとに枠があり、押すとその部位の持ち物だけが並びます。「あそびかた」は設定の中に移りました','黒マスクのマスク反射が、押した瞬間から効くようになりました','レート報酬が週ごとになり、毎週もらえるようになりました']],
+ ['1.56','12/27 18:06','黒マスクを強化',['パンチの威力を上げ、パンチとキックが少し遠くまで届くようになりました','マスク反射を早く再使用できるようにし、お清めのHP回復量を8から12に増やしました']],
+ ['1.55','12/27 18:04','効果音の音量調整',['BGMに合わせて効果音を大きくしました。初期値は5のままです。無音と最大音量は変わりません']],
+ ['1.54','12/27 17:40','BGMの音量を大きくしました',['目盛り5で、タイトル曲は前の8、キャラの曲は前の10と同じ音量になります。効果音はそのままです']],
+ ['1.53','12/27 17:21','BGM音量の調整',['BGMの初期値を5に戻し、5でこれまでの6と同じ音量になるようにしました。無音と最大音量、効果音は変わりません']],
+ ['1.52','12/27 17:15','BGMの音量',['BGMの初期音量を5から6に上げました。自分で設定した音量と効果音はそのままです']],
+ ['1.51','12/27 17:04','全10キャラに専用BGM',['野獣、カステラ、黒マスク、総統、ナルマイ、八つ橋、鷹斬り、お嬢に専用BGMを追加しました']],
+ ['1.50','12/27 01:38','オンラインのカクつき',['動きの遅い端末や遠い回線の相手と対戦したとき、画面がカクカクしにくくしました','対戦が決まったとき、動きの軽いほうの端末が試合を計算するようになりました','届いた画面と画面の間の動きを、なめらかにつなぐようにしました']],
+ ['1.49','12/27 00:45','鷹斬りの調整',['パンチとキックの威力と届く距離を、少し下げました','必殺「鷹召喚」の時間を10秒から8秒に短くしました（鷹の攻撃は8回から6回になります）','技「大喝」はそのままです']],
+ ['1.48','12/27 00:11','オンラインの観戦',['オンライン対戦のキャラ選択の右下に「観戦」を付けました。いま対戦中の試合を選んで見られます','見ている人がいると、対戦している2人の画面に目のマークと人数が出ます','ルーム対戦は、観戦の一覧に出ません']],
+ ['1.47','12/26 22:59','中継の待ち時間',['通信が遅い回線でも、中継での接続が時間切れになりにくくしました']],
+ ['1.46','12/26 22:49','中継を安定させました',['中継でつないだとき、回線によっては続きが届かず切れてしまうことがあったのを直しました']],
+ ['1.45','12/26 22:37','オンラインの予備の道',['回線の相性で直接つながらない相手とも、中継を通して対戦できるようにしました（動きが少し遅れることがあります）']],
+ ['1.44','12/26 21:57','ガチャ演出をリニューアル',['ガチャの演出が、画面いっぱいになりました','卵の色では分からなくなり、割れるまでレア度はひみつです','SR以上のときだけ出る「確定演出」を3種類入れました。出ずにいきなりSR以上が来ることもあります','演出は、タップか「スキップ」で早送りできます。結果の画面から続けて引けます']],
+ ['1.43','12/26 21:46','画面の重なりを修正',['せまい画面の端末で、ボタンや文字が重なったり切れたりしていたのを直しました（部屋の番号入力、相手さがし、キャラ選択、対戦中の表示、ふたり対戦のボタンなど）','お知らせの帯は、ボタンに重ならない場所に出るようにしました']],
+ ['1.42','12/26 21:06','オンライン対戦',['オンラインにAIが混ざることがあります']],
+ ['1.41','12/26 19:26','BGMの移り変わり',['キャラを変えたときやタイトルに戻ったときに、BGMがなめらかに入れかわるようにしました']],
+ ['1.40','12/26 18:43','紹介ムービーの早送り',['ガチャの紹介ムービーは、右にスライドすると次のアイテムへ、左にスライドすると前のアイテムへ飛べます']],
+ ['1.39','12/26 18:18','ヒカ玉とBGM',['「卵」の名前が「ヒカ玉」になりました。強さや技は同じです','ヒカ玉を選ぶと、専用のBGMが流れます','ヒカ玉のビームの色を、薄い灰色にしました','キャラの曲を自分で選ぶ機能をなくしました']],
+ ['1.38','12/26 18:02','野獣の技',['「強烈なパンチ」を、ジャンプ中でも打てるようになりました']],
+ ['1.37','12/26 17:39','データの統一・ボタン配置',['1つのアカウントに、データが1つになりました。どの端末で遊んでも、同じ続きから始まります','引き継ぎコードが短くなり、ずっと同じコードを使えます','設定に「操作ボタン」を追加。大きさ、場所、濃さを変えられます（ひとり対戦・オンライン）','チケットやガチャの持ち物もサーバーに保存されるので、端末のデータが消えてもコードで元に戻せます']],
+ ['1.36','12/26 16:57','不正な対戦の報酬',['不正が確認された対戦で得たチケットや持ち物を、取り消すようにしました','月曜以降、開き直すと週間レートが1000に戻ってしまう不具合を、起きる前に直しました']],
+ ['1.35','12/26 16:43','なめらか表示と不正対策',['120Hzなどの画面では、画面の速さに合わせてなめらかに動くようにしました。設定の「なめらかさ」で60までにもできます。「fps表示」も付けました','不正なレート上げの対策を入れました。同じ相手に勝ち続けると上がり幅が減り、操作していない相手や短すぎる試合の勝ちは記録されません','オンライン対戦で相手が見つかったあとは、もどるボタンを押せないようにしました','不正が確認された対戦の勝ちを取り消しました','引き継ぎで上書きする前のデータを、この端末に取っておくようにしました。引き継ぎの画面から戻せます']],
+ ['1.34','12/26 16:02','オンライン対戦をつながりやすく',['相手さがしを作り直しました。探し始めてすぐ、ほかの人から見つけてもらえるようになります','探しながらメニューを見られるようになりました。見つかると自動で始まります','だれかが待っていると、タイトルの「オンライン対戦」ボタンで分かります','待っている間は画面が消えないようにしました','古い版のまま探そうとすると、自動で新しい版に更新します']],
+ ['1.33','12/26 15:34','八つ橋を少し強化',['パンチ、キック、猫パンチの威力と届く距離を少し上げました','猫パンチを少し早くまた使えるようにしました','必殺技はそのままです']],
+ ['1.32','12/26 15:23','キャラ別ミッションの変更',['キャラごとに、「ひとりで5勝」と「オンラインで3勝」の両方を達成すると1枚もらえる形に変えました','これまでの勝ち数はそのまま引き継ぎます。前の形ですでに受け取ったキャラは、受取済みになります']],
+ ['1.31','12/26 14:52','軽量化',['はじめの読み込みを約40分の1にしました。曲は、必要になったときに後から読みます','曲のファイルを約4分の3の大きさにしました','ミッションやランキングなどの画面では、裏の描画を止めて電池の減りを抑えます','動きが重いときは、画質を自動で少し下げます。設定の「画質」で選ぶこともできます']],
+ ['1.30','12/26 14:28','ログインボーナスと新しいミッション',['ログインボーナス：毎日1枚、タイトルを開くともらえます（朝5時に切りかわり）','完封ボーナス：ノーダメージで1ラウンド取るたびに1枚。オンラインか、おまかせの「つよい」以上が対象です','マップ制覇：ちがうマップで勝つほどもらえます','ミッション画面を「毎日」「総合」「キャラ別」「レート」に分け、まとめて受け取れるようにしました']],
+ ['1.29','12/26 13:50','新アクセサリー「黒玉」',['ガチャに「黒玉」を追加しました（N 9.5%）。体のそばにふわふわ浮かびます','種類が増えたので、ほかの確率も少しずつ下げました（ナルマイは1%のまま）']],
+ ['1.28','12/26 13:07','紹介ムービーの見出し',['最初の文字を「新アイテム 追加！」に変えました']],
+ ['1.27','12/26 12:51','新要素の紹介ムービー',['ガチャに新しいキャラ・マップ・アイテムが増えたとき、タイトルから始めると紹介ムービーが1回流れます（スキップできます）','もう一度見たいときは、この更新履歴のボタンから見られます']],
+ ['1.26','12/26 12:07','野獣の必殺技の向き',['「渾身のパンチ」は、カットインから飛び出す直前まで、左右の入力で向きを変えられます']],
+ ['1.25','12/26 11:59','八つ橋の必殺技を弱く',['スタンドの威力・連打の速さ・届く距離を少し下げました','連打の合間にガードやジャンプで抜け出せるようになり、ガードも割られにくくなりました']],
+ ['1.24','12/26 11:32','新キャラ2人とガチャ追加',['新キャラ「八つ橋」（猫パンチ・スタンド召喚）と「お嬢」（しびれ杖・紫電の波動）','新マップ「廃工場」（さびた鉄パイプが飛んでくる）と「マラカイボ湖」（雷がよく落ちる）','アクセサリー「ハンバーガー屋のコーヒー」「漆黒の翼」「バイク」','新キャラ登場記念にチケット2枚をプレゼント（受け取りは12月31日まで）','総合ミッションにキャラ別を追加。持っているキャラごとに、ひとりで「つよい」以上に5勝、オンラインで3勝すると1枚ずつもらえます','種類が増えたので、ガチャの確率を見直しました（ナルマイは1%のまま）','鷹斬りを少し弱くしました（刀の威力・届く距離・鷹の威力）','キャラ選択を2段にしました','オンラインの相手待ちとルームの待機画面で、ミッションを見られるようにしました','相手が「おまかせ」のとき、マップ選びの画面などに持っていないキャラが出ていたのを直しました']],
+ ['1.23','12/26 02:55','マップ投票の変更',['オンライン対戦とルーム対戦で、持っていない限定マップには投票できなくなりました','相手が限定マップに投票したときは、今まで通り2人の票のどちらかに決まります']],
+ ['1.22','12/26 02:43','卵のジャンプが高くなった',['卵だけ、ジャンプの高さが約1.5倍になりました。相手を飛びこえやすくなります']],
+ ['1.21','12/26 01:53','週間ランキングと通算ランキング',['週間はレートの順位。毎週月曜の朝5時に全員1000へリセットされます','通算はこれまでの勝利数の順位で、リセットされません','今のレートは、今週のレートとしてそのまま続きます']],
+ ['1.20','12/26 01:32','必殺技の調整',['必殺ゲージがたまる速さを、およそ3分の2にしました','お互いが同時に必殺技を出すと、どちらも最後まで効果が出ます','相手が必殺技を出す直前は、総統の「瞬間移動」が使えません','鷹斬りの掛け声が「うるさーい！」になりました']],
+ ['1.19','12/26 01:22','レート報酬',['レートが上がりやすくなりました（互角の相手なら勝ち+20、負け-14）','レートが100上がるごとにチケット1枚、500ごとは3枚。1つにつき1回だけもらえます','野獣の「渾身のパンチ」でつかめる範囲が広がりました','卵の「ヌンチャク銃」は、弾が遠くへ飛ぶほど威力が落ちます']],
+ ['1.18','12/26 01:07','更新のお知らせ',['新しい版が出ると、タイトルの左上に更新ボタンが出ます']],
+ ['1.17','12/26 01:01','野獣の強化',['必殺技「渾身のパンチ」の威力と突き進む距離が上がりました']],
+ ['1.16','12/26 00:57','ミッションの条件',['ひとりで対戦のミッションは、相手が「おまかせ」のときだけ進むようになりました','相手を選ぶ画面に、ミッションが進むかどうかを表示します']],
+ ['1.15','12/26 00:43','調整',['鷹斬りの鷹の攻撃では、必殺ゲージがたまらなくなりました','ひとりで対戦の相手は、持っているキャラだけになりました','青い帽子の文字をDに変えました']],
+ ['1.14','12/26 00:27','ガチャとミッション',['チケットで引く「たまごガチャ」を始めました','新キャラ「黒マスク」「鷹斬り」「野獣」「ナルマイ」','新マップ「牢獄」「学校」','アクセサリー「アザラシのぬいぐるみ」「Dの青い帽子」「紫のオーラ」','ミッションとプレゼントボックスを追加しました','ひとりで対戦に「めちゃつよ」を追加（「つよい」を10回倒すと解放）','卵のパンチとキックを少し強くしました','名前入力の「やめる」が効かない不具合を直しました']],
+ ['1.13','12/25 23:08','カステラの当たり判定',['カステラの髪の毛に攻撃が当たらなくなりました']],
+ ['1.12','12/25 23:00','更新履歴',['タイトルから、これまでの更新を見られるようにしました']],
+ ['1.11','12/25 22:43','待ち時間のCPU戦',['オンライン対戦の相手をさがす間、CPUと対戦できます','カステラのホワイトアウトが長くなり、相手のスピードも封印します']],
+ ['1.10','12/25 22:37','ガードゲージとダッシュ',['ガードで受け続けると「ガードブレイク」で動けなくなります','ダッシュとダッシュゲージを追加しました','歩く速さを少し下げました']],
+ ['1.9','12/25 20:45','切断のルール',['オンライン対戦で切断して45秒以内に戻らないと、負けになります']],
+ ['1.8','12/25 20:21','全体ランキング',['オンライン対戦をした全員の順位を、だれでも見られます']],
+ ['1.7','12/25 19:56','マップと再接続',['「夜まつり」「巨大キッチン」を追加しました','オンラインとルームでは、マップを投票で決めます','ステージを広げ、両端に壁を付けました。離れるとカメラが自分を追います','画面の外に出てしまう不具合を直しました','電波が切れても、45秒以内なら続きに戻れます']],
+ ['1.6','12/25 18:50','音量の調整',['BGMと効果音の最初の音量を下げました','効果音の音量を設定で変えられます']],
+ ['1.5','12/25 18:30','データ引き継ぎ',['名前や成績を、コードで別のスマホに移せます','BGMは、別の曲が流れたあとは最初から始まります']],
+ ['1.4','12/25 18:05','レートとアモーレ鈴木のBGM',['オンライン対戦にレートとランキングが付きました','アモーレ鈴木を選ぶと、専用のBGMが流れます']],
+ ['1.3','12/25 17:42','キャラのBGM',['キャラごとに、好きな曲を自分の端末で選べます','リンクを送ると、サムネイルが出ます']],
+ ['1.2','12/25 17:25','オンライン対戦',['知らない人と自動でつながる「オンライン対戦」を追加しました','名前と設定画面を追加しました','攻撃の途中でもジャンプできます','全体の動きを速くし、必殺技の威力を下げました']],
+ ['1.1','12/25 16:37','操作の改善',['2本指で画面が拡大されないようにしました']],
+ ['1.0','12/25','公開',['アモーレ鈴木、卵、カステラ、総統の4人で登場','ひとり、ふたり、ルーム対戦で遊べます']]];
 /* ---------- 紹介ムービー ----------
    ガチャに新しいものを足したら、ここの先頭に1行足すだけ。v は NEWS の番号、items は ITEMS の id。
    見出しは何も書かなければ「新アイテム 追加！」。期間限定ガチャなどは t:'期間限定ガチャ',s:'開催！',e:'1月10日まで！' のように、1行目 t・2行目 s・最後の画面の言葉 e を変えられる。
@@ -3119,103 +3190,13 @@ function filmScene(){
  /* 場面の変わり目 */
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
-const NEWS=[
- ['3.07','12/30 1:28','ロビーを歩けるように',['ロビーのキャラを左右になぞると、マップの中を歩くようになりました。指を置いている間は歩き続けます','プリセットは、名前の横の矢印で切りかえます']],
- ['3.06','12/30 1:17','着せ替えの背景、ロビーの操作など',['着せ替えの見本と「キャラだけ見る」の背景が、設定したロビーの背景になりました','着せ替えの部位を3×3にもどし、「ロビーの背景」をその下に置きました','設定に「タイトルに戻る」を足しました','効果音や画面の裏側の処理を整理して、動作を軽くしました']],
- ['3.04','12/30 0:48','ロビーの背景、フレームなど',['ロビーの背景を、持っているマップから選べるようにしました。着せ替えの「ロビーの背景」です','イベントのミッション「無人回送」のごほうびに、「金の改札フレーム」を足しました。もう受け取った人にも届いています','フレームを付けると、ランキングの顔アイコンにも出るようになりました','ガチャの排出一覧で、一番下まで行くと固まることがあるのを直しました','アモーレ鈴木の衣装を外すと、見ているキャラが変わってしまうのを直しました','イベントガチャのカケラの不具合のお詫びとして、限定チケット2枚をプレゼントに入れました。受け取りは1月3日までです']],
- ['3.03','12/30 0:32','ハルチの強化など',['ハルチの必殺「暴走蒸気機関車」を強くし、ガードで防げないようにしました。ジャンプでかわせます','キャラ選択の画面で、保存したプリセットを選べるようにしました','EXの最後のボスを、少し強くしました']],
- ['3.00','12/30 0:14','画面を一新、闇落ちの2人の変更',['画面全体のデザインを新しくしました。ボタンも、対戦を大きく、ほかは下に1列でならべました','タイトルに、いま使っているキャラが立つようになりました。触るとジャンプや技などをします。スライドか矢印で、保存したプリセットに切りかわります','着せ替えに「プリセット」を足しました。キャラとアクセサリーの組み合わせを6つまで保存できます。着せ替えたキャラだけを見ることもできます','ガチャは、左で種類を選び、右で引く形になりました。真ん中のキャラは、触ると動き、スライドで次のキャラに変わります。チケット交換は、上の「交換」ボタンです','キャラ選択は、持っているキャラの数に合わせて大きさが変わります','電池と通信量をおさえました。設定の「省エネ」をオンにすると、さらに減ります。画面のなめらかさは、はじめは「60まで」です（設定で「最大」にできます）','闇落ちアモーレと闇落ちゴジョーが仲間になる条件を、「EXの最後のボスを倒したときの体力」に変えました','闇落ちゴジョーの技「直下」を弱くしました','EXのボス、闇落ちアモーレを強くしました']],
- ['2.45','12/29 23:22','EXのごほうび',['EXの限定チケット5枚と選択チケット1枚は、ミッション「無人回送」のごほうびになりました。もらえるのは1回だけで、イベントの「ミッション」で受け取ります','「金の改札フレーム」は、これからは手に入りません。持っている人は、そのまま使えます']],
- ['2.43','12/29 23:09','EXの修正',['EXの仕様を修正しました']],
- ['2.41','12/29 22:20','イベントガチャのカケラ',['イベントガチャでかぶったときは、「ユカイナカケラ」ではなく「限定カケラ」がもらえるようになりました。3個で限定チケット1枚に自動で変わります','これまでに集めた「ユカイナカケラ」は、そのまま残ります']],
- ['2.40','12/29 22:15','空中の技と必殺',['全キャラの技と必殺を、ジャンプ中や空を飛んでいるときも出せるようにしました','空中で出すと、相手のほうを向きます。まっすぐ飛ぶ弾は、相手に向かって斜め下に飛びます']],
- ['2.39','12/29 18:30','ごほうびの変更',['イベントのミッション「ひとり保線」（アモーレ鈴木でEXをクリア）のごほうびを、限定チケット3枚から5枚にしました']],
- ['2.37','12/29 18:20','イベントのごほうび',['イベントのミッションのごほうびを、自分で受け取る形にしました。イベントの「ミッション」で受け取れます','まだ受け取っていない数が、タイトルの「イベント」に出ます']],
- ['2.33','12/29 02:25','イベントの変更',['イベントステージEXの一部内容を変更しました']],
- ['2.32','12/29 01:43','ヨーカンの分身を変更',['ヨーカンの分身にも名前が出て、分身には攻撃が当たらなくなりました','分身が出る瞬間に、本体と分身の場所が、半々の確率で入れかわるようになりました','分身が倒せなくなった分、ヨーカン本体の強さを少し下げました','イベントのミッション「眼鏡はふたつ」の条件を、分身が出ているあいだに本物へ3回当てる、に変えました']],
- ['2.31','12/29 01:38','2vs2の調整',['部屋を作った人が、組み分けをまぜられる「チームランダム」を付けました','2vs2のCPUのキャラは、部屋を作った人が持っているキャラだけになりました']],
- ['2.30','12/29 01:33','観戦カメラ・ヨーカン・ガチャ',['観戦中に、カメラを「全体」と「拡大」で切りかえられるようになりました。拡大では、戦っているところを追いかけて大きく映します','ヨーカンの分身が、本体と同じ濃さになり、相手の向こう側に出るようになりました','イベントガチャのキャラが出る確率を、1人1%に戻しました']],
- ['2.29','12/29 01:20','ルーム対戦に2vs2を追加',['ルーム対戦で「1vs1」と「2vs2」を選べるようになりました。2vs2は、番号を伝えて最大4人で遊べます。足りない分はCPUが入ります','味方と2人で協力して、相手を2人とも倒すと1本です。90秒の2本先取。レートやミッションには入りません']],
- ['2.28','12/29 01:07','コンボを廃止',['攻撃をつなげるコンボをなくし、前の戦い方に戻しました']],
- ['2.27','12/29 00:59','イベントキャラの強化とミッション',['イベントで登場したキャラを全員強くしました。ヨーカン、ゴジョー、マクドは特に大きく強化しています','オンラインの勝利数のミッションを200勝まで増やしました。50勝、100勝、150勝、200勝で、通常チケットが5枚ずつもらえます。50勝を受け取り済みの人は、残りの4枚を受け取れます']],
- ['2.24','12/29 00:30','コンボの威力を弱体化',['コンボが強すぎたので、つなげたときの威力と、続けられる長さを減らしました。1発ずつ当てたときの威力は変わりません','空中でのコンボを制限しました。空中で2回当てると、そこで終わります']],
- ['2.23','12/29 00:25','イベントのミッションを追加',['イベントのミッションが12個増えて、全部で30個になりました。コンボを使うものもあります','面のクリア、倒した敵の数、使ったキャラの数、集めた仲間の数で決まるものは、もう満たしていれば、開いたときに限定チケットがもらえます']],
- ['2.22','12/29 00:12','コンボを追加',['攻撃が当たったあと、すぐ次のボタンを押すと、技がつながるようになりました。パンチ、パンチ、キック、技、必殺の順です','つなげるほど1発の威力は下がり、長く続くと相手が受け身を取って終わります','「あそびかた」に、コンボの説明を足しました']],
- ['2.21','12/28 23:37','闇落ちアモーレの必殺技を調整',['闇落ちアモーレが必殺技をためている間に攻撃を当てると、ほかのキャラと同じように止められるようにしました']],
- ['2.20','12/28 23:03','EXに新しい場面を追加',['イベントのEXの、最後の戦いに新しい場面を追加しました']],
- ['2.19','12/28 22:53','EXの柱を弱体化',['イベントのEXで、上から落ちてくる柱を弱くしました。威力を下げ、予告を長くし、本数を減らしています']],
- ['2.18','12/28 22:35','EXに回復を追加',['イベントのEXで、ウェーブに勝つたびに体力が50回復するようになりました']],
- ['2.17','12/28 22:24','10連ガチャとEXの大幅変更',['どのガチャも、チケット10枚で一気に10連できるようになりました','イベントのEXを、まったく新しい内容にしました。EXクリアの記録と、EXのミッションはリセットしました','EXをクリアすると、限定チケット5枚と「選択チケット」1枚がもらえます。選択チケットは、イベントガチャの品をどれでも1つ選べます。限定チケット10枚にもかえられます']],
- ['2.13','12/28 21:04','イベント関連を修正',['イベント関連を修正しました']],
- ['2.12','12/28 20:44','イベントの体力ゲージ',['イベントの体力ゲージを、右から減るようにしました。線は4分の3の目印です']],
- ['2.11','12/28 20:38','イベントの調整',['イベントのミッション、面の進み具合、イベントで手に入れたキャラと品をリセットしました','イベント記念の限定チケットを、もう一度「プレゼント」から受け取れます。前に受け取った人も受け取れます','イベントガチャのキャラが出る確率を、1人0.5%にしました']],
- ['2.10','12/28 20:30','イベントの難易度を修正',['イベントの難易度を修正しました']],
- ['2.1','12/28 20:06','ガチャの枚数表示',['タイトルの「ガチャ」の数字に、限定チケットの枚数も入るようにしました（イベント中だけ）']],
- ['2.0','12/28 19:57','大型アップデート',['新イベント「いつか、俺が直す。」：12月28日20時から、1月3日23時59分まで。全8面とEX。何人もの敵と、味方といっしょに戦います。タイトルの「イベント」から遊べます','新しいキャラが14人。アモーレ鈴木で面をクリアすると仲間になるキャラもいます','イベント記念に、限定チケットを1人1枚プレゼント。期間中に「プレゼント」から受け取れます','これまでのイベントで手に入れた品と限定チケットは、中身が大きく変わったためリセットしました。通常ガチャの品と通常チケットはそのままです','イベントガチャ（26種）と、イベントのミッション10個を追加。限定券は、通常券2枚とも交換できます','通常ガチャに、セイ卵、栃木、ハルチ、ロビーBGM、アクセサリーを追加','ハルチを選ぶと、専用のBGMが流れます','「着せ替え」をタイトルに追加。頭、胴体、手などの部位ごとに枠があり、押すとその部位の持ち物だけが並びます。「あそびかた」は設定の中に移りました','黒マスクのマスク反射が、押した瞬間から効くようになりました','レート報酬が週ごとになり、毎週もらえるようになりました']],
- ['1.56','12/27 18:06','黒マスクを強化',['パンチの威力を上げ、パンチとキックが少し遠くまで届くようになりました','マスク反射を早く再使用できるようにし、お清めのHP回復量を8から12に増やしました']],
- ['1.55','12/27 18:04','効果音の音量調整',['BGMに合わせて効果音を大きくしました。初期値は5のままです。無音と最大音量は変わりません']],
- ['1.54','12/27 17:40','BGMの音量を大きくしました',['目盛り5で、タイトル曲は前の8、キャラの曲は前の10と同じ音量になります。効果音はそのままです']],
- ['1.53','12/27 17:21','BGM音量の調整',['BGMの初期値を5に戻し、5でこれまでの6と同じ音量になるようにしました。無音と最大音量、効果音は変わりません']],
- ['1.52','12/27 17:15','BGMの音量',['BGMの初期音量を5から6に上げました。自分で設定した音量と効果音はそのままです']],
- ['1.51','12/27 17:04','全10キャラに専用BGM',['野獣、カステラ、黒マスク、総統、ナルマイ、八つ橋、鷹斬り、お嬢に専用BGMを追加しました']],
- ['1.50','12/27 01:38','オンラインのカクつき',['動きの遅い端末や遠い回線の相手と対戦したとき、画面がカクカクしにくくしました','対戦が決まったとき、動きの軽いほうの端末が試合を計算するようになりました','届いた画面と画面の間の動きを、なめらかにつなぐようにしました']],
- ['1.49','12/27 00:45','鷹斬りの調整',['パンチとキックの威力と届く距離を、少し下げました','必殺「鷹召喚」の時間を10秒から8秒に短くしました（鷹の攻撃は8回から6回になります）','技「大喝」はそのままです']],
- ['1.48','12/27 00:11','オンラインの観戦',['オンライン対戦のキャラ選択の右下に「観戦」を付けました。いま対戦中の試合を選んで見られます','見ている人がいると、対戦している2人の画面に目のマークと人数が出ます','ルーム対戦は、観戦の一覧に出ません']],
- ['1.47','12/26 22:59','中継の待ち時間',['通信が遅い回線でも、中継での接続が時間切れになりにくくしました']],
- ['1.46','12/26 22:49','中継を安定させました',['中継でつないだとき、回線によっては続きが届かず切れてしまうことがあったのを直しました']],
- ['1.45','12/26 22:37','オンラインの予備の道',['回線の相性で直接つながらない相手とも、中継を通して対戦できるようにしました（動きが少し遅れることがあります）']],
- ['1.44','12/26 21:57','ガチャ演出をリニューアル',['ガチャの演出が、画面いっぱいになりました','卵の色では分からなくなり、割れるまでレア度はひみつです','SR以上のときだけ出る「確定演出」を3種類入れました。出ずにいきなりSR以上が来ることもあります','演出は、タップか「スキップ」で早送りできます。結果の画面から続けて引けます']],
- ['1.43','12/26 21:46','画面の重なりを修正',['せまい画面の端末で、ボタンや文字が重なったり切れたりしていたのを直しました（部屋の番号入力、相手さがし、キャラ選択、対戦中の表示、ふたり対戦のボタンなど）','お知らせの帯は、ボタンに重ならない場所に出るようにしました']],
- ['1.42','12/26 21:06','オンライン対戦',['オンラインにAIが混ざることがあります']],
- ['1.41','12/26 19:26','BGMの移り変わり',['キャラを変えたときやタイトルに戻ったときに、BGMがなめらかに入れかわるようにしました']],
- ['1.40','12/26 18:43','紹介ムービーの早送り',['ガチャの紹介ムービーは、右にスライドすると次のアイテムへ、左にスライドすると前のアイテムへ飛べます']],
- ['1.39','12/26 18:18','ヒカ玉とBGM',['「卵」の名前が「ヒカ玉」になりました。強さや技は同じです','ヒカ玉を選ぶと、専用のBGMが流れます','ヒカ玉のビームの色を、薄い灰色にしました','キャラの曲を自分で選ぶ機能をなくしました']],
- ['1.38','12/26 18:02','野獣の技',['「強烈なパンチ」を、ジャンプ中でも打てるようになりました']],
- ['1.37','12/26 17:39','データの統一・ボタン配置',['1つのアカウントに、データが1つになりました。どの端末で遊んでも、同じ続きから始まります','引き継ぎコードが短くなり、ずっと同じコードを使えます','設定に「操作ボタン」を追加。大きさ、場所、濃さを変えられます（ひとり対戦・オンライン）','チケットやガチャの持ち物もサーバーに保存されるので、端末のデータが消えてもコードで元に戻せます']],
- ['1.36','12/26 16:57','不正な対戦の報酬',['不正が確認された対戦で得たチケットや持ち物を、取り消すようにしました','月曜以降、開き直すと週間レートが1000に戻ってしまう不具合を、起きる前に直しました']],
- ['1.35','12/26 16:43','なめらか表示と不正対策',['120Hzなどの画面では、画面の速さに合わせてなめらかに動くようにしました。設定の「なめらかさ」で60までにもできます。「fps表示」も付けました','不正なレート上げの対策を入れました。同じ相手に勝ち続けると上がり幅が減り、操作していない相手や短すぎる試合の勝ちは記録されません','オンライン対戦で相手が見つかったあとは、もどるボタンを押せないようにしました','不正が確認された対戦の勝ちを取り消しました','引き継ぎで上書きする前のデータを、この端末に取っておくようにしました。引き継ぎの画面から戻せます']],
- ['1.34','12/26 16:02','オンライン対戦をつながりやすく',['相手さがしを作り直しました。探し始めてすぐ、ほかの人から見つけてもらえるようになります','探しながらメニューを見られるようになりました。見つかると自動で始まります','だれかが待っていると、タイトルの「オンライン対戦」ボタンで分かります','待っている間は画面が消えないようにしました','古い版のまま探そうとすると、自動で新しい版に更新します']],
- ['1.33','12/26 15:34','八つ橋を少し強化',['パンチ、キック、猫パンチの威力と届く距離を少し上げました','猫パンチを少し早くまた使えるようにしました','必殺技はそのままです']],
- ['1.32','12/26 15:23','キャラ別ミッションの変更',['キャラごとに、「ひとりで5勝」と「オンラインで3勝」の両方を達成すると1枚もらえる形に変えました','これまでの勝ち数はそのまま引き継ぎます。前の形ですでに受け取ったキャラは、受取済みになります']],
- ['1.31','12/26 14:52','軽量化',['はじめの読み込みを約40分の1にしました。曲は、必要になったときに後から読みます','曲のファイルを約4分の3の大きさにしました','ミッションやランキングなどの画面では、裏の描画を止めて電池の減りを抑えます','動きが重いときは、画質を自動で少し下げます。設定の「画質」で選ぶこともできます']],
- ['1.30','12/26 14:28','ログインボーナスと新しいミッション',['ログインボーナス：毎日1枚、タイトルを開くともらえます（朝5時に切りかわり）','完封ボーナス：ノーダメージで1ラウンド取るたびに1枚。オンラインか、おまかせの「つよい」以上が対象です','マップ制覇：ちがうマップで勝つほどもらえます','ミッション画面を「毎日」「総合」「キャラ別」「レート」に分け、まとめて受け取れるようにしました']],
- ['1.29','12/26 13:50','新アクセサリー「黒玉」',['ガチャに「黒玉」を追加しました（N 9.5%）。体のそばにふわふわ浮かびます','種類が増えたので、ほかの確率も少しずつ下げました（ナルマイは1%のまま）']],
- ['1.28','12/26 13:07','紹介ムービーの見出し',['最初の文字を「新アイテム 追加！」に変えました']],
- ['1.27','12/26 12:51','新要素の紹介ムービー',['ガチャに新しいキャラ・マップ・アイテムが増えたとき、タイトルから始めると紹介ムービーが1回流れます（スキップできます）','もう一度見たいときは、この更新履歴のボタンから見られます']],
- ['1.26','12/26 12:07','野獣の必殺技の向き',['「渾身のパンチ」は、カットインから飛び出す直前まで、左右の入力で向きを変えられます']],
- ['1.25','12/26 11:59','八つ橋の必殺技を弱く',['スタンドの威力・連打の速さ・届く距離を少し下げました','連打の合間にガードやジャンプで抜け出せるようになり、ガードも割られにくくなりました']],
- ['1.24','12/26 11:32','新キャラ2人とガチャ追加',['新キャラ「八つ橋」（猫パンチ・スタンド召喚）と「お嬢」（しびれ杖・紫電の波動）','新マップ「廃工場」（さびた鉄パイプが飛んでくる）と「マラカイボ湖」（雷がよく落ちる）','アクセサリー「ハンバーガー屋のコーヒー」「漆黒の翼」「バイク」','新キャラ登場記念にチケット2枚をプレゼント（受け取りは12月31日まで）','総合ミッションにキャラ別を追加。持っているキャラごとに、ひとりで「つよい」以上に5勝、オンラインで3勝すると1枚ずつもらえます','種類が増えたので、ガチャの確率を見直しました（ナルマイは1%のまま）','鷹斬りを少し弱くしました（刀の威力・届く距離・鷹の威力）','キャラ選択を2段にしました','オンラインの相手待ちとルームの待機画面で、ミッションを見られるようにしました','相手が「おまかせ」のとき、マップ選びの画面などに持っていないキャラが出ていたのを直しました']],
- ['1.23','12/26 02:55','マップ投票の変更',['オンライン対戦とルーム対戦で、持っていない限定マップには投票できなくなりました','相手が限定マップに投票したときは、今まで通り2人の票のどちらかに決まります']],
- ['1.22','12/26 02:43','卵のジャンプが高くなった',['卵だけ、ジャンプの高さが約1.5倍になりました。相手を飛びこえやすくなります']],
- ['1.21','12/26 01:53','週間ランキングと通算ランキング',['週間はレートの順位。毎週月曜の朝5時に全員1000へリセットされます','通算はこれまでの勝利数の順位で、リセットされません','今のレートは、今週のレートとしてそのまま続きます']],
- ['1.20','12/26 01:32','必殺技の調整',['必殺ゲージがたまる速さを、およそ3分の2にしました','お互いが同時に必殺技を出すと、どちらも最後まで効果が出ます','相手が必殺技を出す直前は、総統の「瞬間移動」が使えません','鷹斬りの掛け声が「うるさーい！」になりました']],
- ['1.19','12/26 01:22','レート報酬',['レートが上がりやすくなりました（互角の相手なら勝ち+20、負け-14）','レートが100上がるごとにチケット1枚、500ごとは3枚。1つにつき1回だけもらえます','野獣の「渾身のパンチ」でつかめる範囲が広がりました','卵の「ヌンチャク銃」は、弾が遠くへ飛ぶほど威力が落ちます']],
- ['1.18','12/26 01:07','更新のお知らせ',['新しい版が出ると、タイトルの左上に更新ボタンが出ます']],
- ['1.17','12/26 01:01','野獣の強化',['必殺技「渾身のパンチ」の威力と突き進む距離が上がりました']],
- ['1.16','12/26 00:57','ミッションの条件',['ひとりで対戦のミッションは、相手が「おまかせ」のときだけ進むようになりました','相手を選ぶ画面に、ミッションが進むかどうかを表示します']],
- ['1.15','12/26 00:43','調整',['鷹斬りの鷹の攻撃では、必殺ゲージがたまらなくなりました','ひとりで対戦の相手は、持っているキャラだけになりました','青い帽子の文字をDに変えました']],
- ['1.14','12/26 00:27','ガチャとミッション',['チケットで引く「たまごガチャ」を始めました','新キャラ「黒マスク」「鷹斬り」「野獣」「ナルマイ」','新マップ「牢獄」「学校」','アクセサリー「アザラシのぬいぐるみ」「Dの青い帽子」「紫のオーラ」','ミッションとプレゼントボックスを追加しました','ひとりで対戦に「めちゃつよ」を追加（「つよい」を10回倒すと解放）','卵のパンチとキックを少し強くしました','名前入力の「やめる」が効かない不具合を直しました']],
- ['1.13','12/25 23:08','カステラの当たり判定',['カステラの髪の毛に攻撃が当たらなくなりました']],
- ['1.12','12/25 23:00','更新履歴',['タイトルから、これまでの更新を見られるようにしました']],
- ['1.11','12/25 22:43','待ち時間のCPU戦',['オンライン対戦の相手をさがす間、CPUと対戦できます','カステラのホワイトアウトが長くなり、相手のスピードも封印します']],
- ['1.10','12/25 22:37','ガードゲージとダッシュ',['ガードで受け続けると「ガードブレイク」で動けなくなります','ダッシュとダッシュゲージを追加しました','歩く速さを少し下げました']],
- ['1.9','12/25 20:45','切断のルール',['オンライン対戦で切断して45秒以内に戻らないと、負けになります']],
- ['1.8','12/25 20:21','全体ランキング',['オンライン対戦をした全員の順位を、だれでも見られます']],
- ['1.7','12/25 19:56','マップと再接続',['「夜まつり」「巨大キッチン」を追加しました','オンラインとルームでは、マップを投票で決めます','ステージを広げ、両端に壁を付けました。離れるとカメラが自分を追います','画面の外に出てしまう不具合を直しました','電波が切れても、45秒以内なら続きに戻れます']],
- ['1.6','12/25 18:50','音量の調整',['BGMと効果音の最初の音量を下げました','効果音の音量を設定で変えられます']],
- ['1.5','12/25 18:30','データ引き継ぎ',['名前や成績を、コードで別のスマホに移せます','BGMは、別の曲が流れたあとは最初から始まります']],
- ['1.4','12/25 18:05','レートとアモーレ鈴木のBGM',['オンライン対戦にレートとランキングが付きました','アモーレ鈴木を選ぶと、専用のBGMが流れます']],
- ['1.3','12/25 17:42','キャラのBGM',['キャラごとに、好きな曲を自分の端末で選べます','リンクを送ると、サムネイルが出ます']],
- ['1.2','12/25 17:25','オンライン対戦',['知らない人と自動でつながる「オンライン対戦」を追加しました','名前と設定画面を追加しました','攻撃の途中でもジャンプできます','全体の動きを速くし、必殺技の威力を下げました']],
- ['1.1','12/25 16:37','操作の改善',['2本指で画面が拡大されないようにしました']],
- ['1.0','12/25','公開',['アモーレ鈴木、卵、カステラ、総統の4人で登場','ひとり、ふたり、ルーム対戦で遊べます']]];
 let nMax=6;function newsDraw(){$('nlist').innerHTML=NEWS.slice(0,nMax).map(([v,d,t,l])=>`<li><h3>${t}</h3><time>ver ${v}　${d}</time><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>${PROMOS.some(P=>P.v===v)?`<button type="button" class="btn hot" data-promo="${v}"><span>紹介ムービーを見る</span></button>`:''}</li>`).join('')+(nMax<NEWS.length?'<li class="more" style="border:0;padding:0"><button type="button" class="btn" data-more><span>前の更新も見る</span></button></li>':'')}newsDraw();
 $('nlist').onclick=e=>{if(e.target.closest('[data-more]')){nMax+=15;sfx.cur();return newsDraw()}const b=e.target.closest('[data-promo]'),P=b&&PROMOS.find(P=>P.v===b.dataset.promo);if(P){audio();sfx.ok();filmStart(P,'news')}};
 {let seen='';try{seen=localStorage.eggnews||''}catch(e){}$('m11n').hidden=seen===NEWS[0][0]}
 $('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('wback').onclick=()=>{sfx.cur();title()};
 /* 古い版のまま遊び続けないように、サイトに置いた ver.json と見くらべる（ビルドのときに NEWS の先頭の番号で作られる） */
 let newer='';const num2=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
-async function checkVer(){if(!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('3.08')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
+async function checkVer(){if(!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('3.09')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
 $('upd').onclick=()=>location.replace(location.pathname+'?v='+newer);
 checkVer();every(120,()=>{if(['title','room','over'].includes(G.scr))checkVer()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('guide').onclick=()=>show('how');$('hback').onclick=()=>show('set');$('m4').onclick=()=>openShop(2);
