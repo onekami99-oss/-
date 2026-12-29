@@ -21,7 +21,7 @@
 <script>
 /* プログラムは js/ に分けて置き、ここで全部そろってから、1つにつないで動かす（つなぐ順番も F の通り）。
    1つずつ動かさないのは、途中までしか届いていないときに、中途はんぱに始まらないようにするため */
-(()=>{const F=["js/chars.8d160de4.js","js/core.0826d6b8.js","js/ui.d09c992b.js","js/save.1ea6ea19.js","js/maps.e983aa7e.js","js/story.90baaf85.js","js/event.10f70b4d.js","js/news.850e856f.js","js/menu.c86c7454.js","js/ending.615616b0.js","js/net.5a0bff6a.js","js/main.69d742b5.js"],get=async(u,n=0)=>{try{const r=await fetch(u);if(!r.ok)throw r.status;return await r.text()}catch(e){if(n>2)throw e;await new Promise(z=>setTimeout(z,500<<n));return get(u,n+1)}};
+(()=>{const F=["js/chars.8d160de4.js","js/core.076a52d6.js","js/ui.5857f685.js","js/save.1ea6ea19.js","js/maps.e983aa7e.js","js/story.90baaf85.js","js/event.10f70b4d.js","js/news.44aecbe2.js","js/menu.2fd6069c.js","js/ending.615616b0.js","js/net.5a0bff6a.js","js/main.69d742b5.js"],get=async(u,n=0)=>{try{const r=await fetch(u);if(!r.ok)throw r.status;return await r.text()}catch(e){if(n>2)throw e;await new Promise(z=>setTimeout(z,500<<n));return get(u,n+1)}};
  const all=Promise.all(F.map(u=>get(u))),dom=new Promise(z=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',z):z());
  dom.then(()=>all).then(t=>{const s=document.createElement('script');s.textContent='{\n'+t.join('')+'}';document.body.append(s)}).catch(e=>dom.then(()=>{
   /* 版が入れかわった直後は、古いページが、もう無いファイルを読みに行くことがある。1回だけ、新しいページを取り直す */
