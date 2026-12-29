@@ -1784,7 +1784,7 @@ ITEMS.push( {id:'mac',q:'SSR',p:1,event:1,name:'マクド',ch:chOf('mac'),use:'�
 for(const id of['mingo','pq','nekosuki','eiha','rodo','gojo','yamig','yamis'])ITEMS.push({id,q:/rodo|gojo|yami/.test(id)?'SSR':'SR',p:0,reward:1,ch:chOf(id),name:CH[chOf(id)].name,use:'イベントで仲間になる'});
 ITEMS.push({id:'sfan',ac:1<<26,name:'星の扇',q:'SR',p:0,reward:1,use:'手・見た目のみ'},{id:'ccap',ac:1<<27,name:'制帽のチャーム',q:'SR',p:0,reward:1,use:'頭・見た目のみ'},{id:'eki',ac:EKI,name:'駅長鈴木',q:'SSR',p:0,reward:1,use:'アモーレ鈴木だけの衣装'},{id:'kinf',ac:KINF,name:'金の改札フレーム',q:'SSR',p:0,reward:1,use:'対戦中の顔の枠が金になる'},{id:'m11',map:11,name:'静かな城門',q:'SR',p:0,reward:1,use:'対戦マップ'});
 const TRIAL=false,EVENT={start:Date.UTC(2026,11,28,11),end:Date.UTC(2027,0,3,15),t:'12/28 20:00 〜 1/3 23:59'}; /* 日本時間 12/28 20:00 から 1/3 の終わりまで */
-const GIFTS=[{id:'ev2',t:'イベント記念',d:'「いつか、俺が直す。」開催記念！ 受け取りは1月3日まで。',n:1,lt:1,start:EVENT.start,end:EVENT.end},{id:'char2',t:'新キャラ登場記念',d:'「八つ橋」「お嬢」登場！ 受け取りは12月31日まで。',n:2,end:Date.UTC(2026,11,31,15)},{id:'hello',t:'ガチャ開始記念',d:'みんなに1枚プレゼント！',n:1}]; /* 配るときはここに足す（id は使い回さない。end は受け取り期限） */
+const GIFTS=[{id:'ks1229',to:'gzi9p4uxiyri',t:'運営からのプレゼント',d:'受け取りは1月3日まで。',n:2,lt:1,end:EVENT.end},{id:'ev2',t:'イベント記念',d:'「いつか、俺が直す。」開催記念！ 受け取りは1月3日まで。',n:1,lt:1,start:EVENT.start,end:EVENT.end},{id:'char2',t:'新キャラ登場記念',d:'「八つ橋」「お嬢」登場！ 受け取りは12月31日まで。',n:2,end:Date.UTC(2026,11,31,15)},{id:'hello',t:'ガチャ開始記念',d:'みんなに1枚プレゼント！',n:1}]; /* 配るときはここに足す（id は使い回さない。end は受け取り期限） */
 const LIMITED={id:'ny27',end:Date.UTC(2027,0,7,15)}; /* 日本時間 1/7 いっぱい */
 const STEP=100,prize=m=>m%500?1:3;
 /* レート報酬は週ごと。rw＝{w 週, p 今週の最高, g 今週もう受け取った段階}。月曜の朝5時に1000から始まる */
@@ -1829,7 +1829,7 @@ const LISTS=()=>[
 const dayRows=k=>[`${k==='s'?'「ふつう」に5勝':'1回対戦'}する`,`${k==='s'?'「つよい」に3勝':'3勝'}する`,`「${MAPS[dayMap()].name}」で勝つ`,`「${CH[dayCh()].name}」で勝つ`].map((t,i)=>({t,n:NEED[k==='s'?0:1][i],v:today()[k][i]}));
 const dayOk=k=>dayRows(k).every(x=>x.v>=x.n)&&!today()['c'+k];
 const can=m=>m.v>=m.n&&!bag.got[m.id],readyIn=t=>LISTS().reduce((a,x)=>a+(t&&x.tab!==t?0:x.day?+dayOk(x.day):x.l.filter(can).length),0),ready=()=>readyIn();
-const gifts=()=>GIFTS.filter(g=>!bag.got['g:'+g.id]&&(g.lt&&TRIAL||!(g.end<=Date.now()||g.start>Date.now())));
+const gifts=()=>GIFTS.filter(g=>!bag.got['g:'+g.id]&&(!g.to||g.to===RK.me[0])&&(g.lt&&TRIAL||!(g.end<=Date.now()||g.start>Date.now())));
 function badges(){const f=(id,n)=>{const e=$(id).querySelector('i');e.hidden=!n;e.textContent=n>99?'99+':n};f('m12',bag.tk+(TRIAL||Date.now()>=EVENT.start&&Date.now()<EVENT.end?bag.lt:0));f('m13',ready());f('m2',emReady().length);f('rmis',ready());f('m14',gifts().length);$('m6').disabled=!!bag.dev;m6Text()}
 function progress(fn){const a=ready();fn(today());keepBag();const b=ready();if(b>a)toast('ミッション達成！ タイトルの「ミッション」でチケットを受け取れます。')}
 /* ログインボーナス：1日1枚（朝5時に切りかわる）。タイトルに来たとき自動で入る */
@@ -2834,7 +2834,7 @@ $('nlist').onclick=e=>{const b=e.target.closest('[data-promo]'),P=b&&PROMOS.find
 $('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('wback').onclick=()=>{sfx.cur();title()};
 /* 古い版のまま遊び続けないように、サイトに置いた ver.json と見くらべる（ビルドのときに NEWS の先頭の番号で作られる） */
 let newer='';const num2=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
-async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.41')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
+async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.42')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
 $('upd').onclick=()=>location.replace(location.pathname+'?v='+newer);
 checkVer();setInterval(()=>{if(!document.hidden&&['title','room','over'].includes(G.scr))checkVer()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('guide').onclick=()=>show('how');$('hback').onclick=()=>show('set');$('m4').onclick=()=>openShop(2);
