@@ -2502,7 +2502,7 @@ const EM=[
  {id:7,g:2,t:'揺れる倉庫',c:'アモーレ鈴木の「人工地震」をマクドに当てて、第3面をクリアする',s:2,r:'アクセサリー「制帽のチャーム」',it:'ccap'},{id:8,g:2,t:'いつかの約束',c:'アモーレ鈴木で、本編の全8面をクリアする',s:7,r:'衣装「駅長鈴木」と後日談',it:'eki',n:8,v:()=>[0,1,2,3,4,5,6,7].filter(heroDone).length},
  {id:9,g:1,t:'逆の窓から',c:'ミンゴ、ネコスキ、ロードーのだれかで、第4面をクリアする',s:3,r:'マップ「静かな城門」',it:'m11'},{id:10,g:1,t:'無人回送',c:'EXをクリアする',s:8,r:'「金の改札フレーム」',it:'kinf'}];
 EM.push({id:11,g:1,t:'早足の保線',c:'第3面を75秒以内にクリアする（会話の時間は入りません）',s:2,tk:1},{id:12,g:1,t:'札に頼らない',c:'第2面を、必殺技を使わずにクリアする',s:1,tk:1},
- {id:16,g:1,t:'ひとりで湖へ',c:'第7面を、体力を半分以上残してクリアする',s:6,tk:2},{id:17,g:1,t:'十秒の余裕',c:'第8面を、体力を半分以上残してクリアする',s:7,tk:3},{id:18,g:2,t:'ひとり保線',c:'アモーレ鈴木で、EXをクリアする',s:8,tk:3},
+ {id:16,g:1,t:'ひとりで湖へ',c:'第7面を、体力を半分以上残してクリアする',s:6,tk:2},{id:17,g:1,t:'十秒の余裕',c:'第8面を、体力を半分以上残してクリアする',s:7,tk:3},{id:18,g:2,t:'ひとり保線',c:'アモーレ鈴木で、EXをクリアする',s:8,tk:5},
  {id:13,g:3,t:'余裕の見まわり',c:'体力を4分の3以上残して、4つの面をクリアする',s:0,tk:2,n:4,v:()=>Math.min(4,bestN())},{id:14,g:3,t:'百体の撤去',c:'イベントで、敵を合計100体倒す（負けても数えます）',s:0,tk:2,n:100,v:()=>Math.min(100,bag.cn.ek)},{id:15,g:3,t:'いろんな保線員',c:'5人のちがうキャラで、どれかの面をクリアする',s:0,tk:2,n:5,v:()=>Math.min(5,Object.keys(bag.got).filter(k=>/^e2:c\d+$/.test(k)).length)});
 /* a:1 は、進み具合の記録だけで決まるもの。もう満たしている人は、開いたときに達成になる。ごほうびは、どれも自分で受け取る */
 const evDid=i=>()=>+!!bag.got['e2:s'+EK(i)];
@@ -2741,6 +2741,7 @@ function filmScene(){
  if(t<9&&Q.i){c.globalAlpha=(1-t/9)*(calm?.4:.85);c.fillStyle='#fffaf0';c.fillRect(0,0,VW,VH);c.globalAlpha=1}else if(end<1&&S.k!=='play'){c.globalAlpha=1-end;c.fillStyle='#22090a';c.fillRect(0,0,VW,VH);c.globalAlpha=1}
 }
 const NEWS=[
+ ['2.39','12/29 18:30','ごほうびの変更',['イベントのミッション「ひとり保線」（アモーレ鈴木でEXをクリア）のごほうびを、限定チケット3枚から5枚にしました']],
  ['2.37','12/29 18:20','イベントのごほうび',['イベントのミッションのごほうびを、自分で受け取る形にしました。イベントの「ミッション」で受け取れます','まだ受け取っていない数が、タイトルの「イベント」に出ます']],
  ['2.33','12/29 02:25','イベントの変更',['イベントステージEXの一部内容を変更しました']],
  ['2.32','12/29 01:43','ヨーカンの分身を変更',['ヨーカンの分身にも名前が出て、分身には攻撃が当たらなくなりました','分身が出る瞬間に、本体と分身の場所が、半々の確率で入れかわるようになりました','分身が倒せなくなった分、ヨーカン本体の強さを少し下げました','イベントのミッション「眼鏡はふたつ」の条件を、分身が出ているあいだに本物へ3回当てる、に変えました']],
@@ -2826,7 +2827,7 @@ $('nlist').onclick=e=>{const b=e.target.closest('[data-promo]'),P=b&&PROMOS.find
 $('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('wback').onclick=()=>{sfx.cur();title()};
 /* 古い版のまま遊び続けないように、サイトに置いた ver.json と見くらべる（ビルドのときに NEWS の先頭の番号で作られる） */
 let newer='';const num2=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
-async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.38')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
+async function checkVer(){if(window.claude||!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('2.39')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
 $('upd').onclick=()=>location.replace(location.pathname+'?v='+newer);
 checkVer();setInterval(()=>{if(!document.hidden&&['title','room','over'].includes(G.scr))checkVer()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('guide').onclick=()=>show('how');$('hback').onclick=()=>show('set');$('m4').onclick=()=>openShop(2);
