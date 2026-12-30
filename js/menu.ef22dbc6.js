@@ -114,7 +114,7 @@ $('nlist').onclick=e=>{if(e.target.closest('[data-more]')){nMax+=15;sfx.cur();re
 $('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('wback').onclick=()=>{sfx.cur();title()};
 /* 古い版のまま遊び続けないように、サイトに置いた ver.json と見くらべる（ビルドのときに NEWS の先頭の番号で作られる） */
 let newer='';const num2=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
-async function checkVer(){if(!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('3.11')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
+async function checkVer(){if(!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('3.14')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
 $('upd').onclick=()=>location.replace(location.pathname+'?v='+newer);
 checkVer();every(120,()=>{if(['title','room','over'].includes(G.scr))checkVer()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('guide').onclick=()=>show('how');$('hback').onclick=()=>show('set');$('m4').onclick=()=>openShop(2);
@@ -124,7 +124,7 @@ try{if(localStorage.eggsfx==='off'){sound=false;label('snd','オフ');$('snd').s
 $('hchars').innerHTML=CH.filter(C=>!/^yami/.test(C.id)).map(C=>`<div><h3>${C.name}</h3>技：${C.s.name}（${C.s.note}）<br>必殺：${C.x.name}（${C.x.note}）</div>`).join('');
 
 /* ---------- あそびかた：左で選んで、右で読む ---------- */
-{const B=$('hbody'),S=[...B.children].filter(e=>e.id!=='bcr').map(e=>[e.id==='hchars'?'キャラの技':e.querySelector('h3').textContent.replace(/「.*/,''),e]);S.push(['曲',$('bcr')]);const go=n=>{S.forEach(([,e],i)=>{e.hidden=i!==n});[...$('hnav').children].forEach((b,i)=>{b.className=i===n?'on':'';b.setAttribute('aria-pressed',i===n)});B.scrollTop=0};$('hnav').innerHTML=S.map(([t],i)=>`<button type="button" data-h="${i}">${t}</button>`).join('');$('hnav').onclick=e=>{const b=e.target.closest('[data-h]');if(b){sfx.cur();go(+b.dataset.h)}};go(0)}
+{const B=$('hbody'),S=[...B.children].filter(e=>e.id!=='bcr').map(e=>[e.id==='hchars'?'キャラの技':e.querySelector('h3').textContent.replace(/「.*/,''),e]);S.push(['曲',$('bcr')]);const go=n=>{S.forEach(([,e],i)=>{e.hidden=i!==n});[...$('hnav').children].forEach((b,i)=>{b.className=i===n?'on':'';b.setAttribute('aria-selected',i===n)});B.scrollTop=0};$('hnav').innerHTML=S.map(([t],i)=>`<button type="button" role="tab" data-h="${i}">${t}</button>`).join('');$('hnav').onclick=e=>{const b=e.target.closest('[data-h]');if(b){sfx.cur();go(+b.dataset.h)}};go(0)}
 $('krule').onclick=()=>{sfx.cur();$('khow').hidden=!$('khow').hidden;$('krule').setAttribute('aria-pressed',!$('khow').hidden);if(!$('khow').hidden)$('khow').scrollIntoView({block:'nearest'})};
 $('tchips').onclick=()=>openShop(0);
 /* ---------- 操作 ---------- */
@@ -149,7 +149,7 @@ let pdrag=null;function padGrab(e,el){const k=el.dataset.k||'st';psel=k;pdrag={i
 addEventListener('pointermove',e=>{const D=pdrag;if(!D||D.id!==e.pointerId)return;let x=e.clientX-D.x,y=e.clientY-D.y;if(L.rot)[x,y]=[y,-x];const u=(D.k==='st'?1:PAD.a)*(L.rot?innerWidth:innerHeight)/100;PAD.k[D.k].x=D.ox+x/u;PAD.k[D.k].y=D.oy+y/u;padSet()});
 for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{if(pdrag&&pdrag.id===e.pointerId){pdrag=null;padKeep()}});
 function press(i,k,on){if(watching())return;if(t2())return t2Press(k,on);if(net&&!net.host){const q=net.inp;q.h=q.h.replace(k,'')+(on?k:'');if(on)q[k]=(q[k]||0)+1;sendIn();return}
- const f=G.f[i];f.held[k]=on;if(on)tap(f,k)}
+ if(net&&net.host&&lagOf(net))return lagPut(net,k,on);const f=G.f[i];f.held[k]=on;if(on)tap(f,k)}
 const who=p=>net?mine():+p.dataset.p;
 function stick(o,e){
  const r=o.el.getBoundingClientRect(),R=r.width/2,z=o.el.offsetWidth/(r.width||1),flip=G.split&&o.pad.dataset.p==='1'?-1:1;let x=(e.clientX-r.left-R)/R*flip,y=(e.clientY-r.top-R)/R*flip;if(L.rot)[x,y]=[y,-x];const d=Math.hypot(x,y);if(d>.8){x*=.8/d;y*=.8/d}
@@ -157,13 +157,13 @@ function stick(o,e){
  const n={l:x<-.26,r:x>.26,u:y<-.4,g:y>.42&&Math.abs(x)<.62};for(const k in n)if(n[k]!==!!o.k[k]){o.k[k]=n[k];press(who(o.pad),k,n[k])}
 }
 function free(id){const o=held.get(id);if(!o)return;held.delete(id);if(o.el.dataset.k){o.el.classList.remove('on');press(who(o.pad),o.el.dataset.k,false)}else{for(const k in o.k)if(o.k[k])press(who(o.pad),k,false);o.el.querySelector('.nub').style.transform=''}}
-function drop(){for(const id of[...held.keys()])free(id);for(const f of G.f)f.held={};if(t2())t2Drop();if(net){net.inp.h='';sendIn()}}
+function drop(){PADS.drop=(PADS.drop||0)+1;for(const id of[...held.keys()])free(id);for(const f of G.f)f.held={};if(t2())t2Drop();if(net){net.iq=[];net.inp.h='';sendIn()}}
 for(const p of[$('pad0'),$('pad1')]){p.addEventListener('contextmenu',e=>e.preventDefault());
  p.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-k],.stick');if(!el)return;e.preventDefault();if(G.scr==='pads')return padGrab(e,el);free(e.pointerId);const o={el,pad:p,k:{}};held.set(e.pointerId,o);if(el.dataset.k){el.classList.add('on');press(who(p),el.dataset.k,true)}else stick(o,e)})}
 addEventListener('pointermove',e=>{const o=held.get(e.pointerId);if(!o)return;if(!o.el.dataset.k)return stick(o,e);const n=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-k]');if(n&&n!==o.el&&n.parentNode===o.el.parentNode){o.el.classList.remove('on');press(who(o.pad),o.el.dataset.k,false);o.el=n;n.classList.add('on');press(who(o.pad),n.dataset.k,true)}});
 for(const x of['pointerup','pointercancel'])addEventListener(x,e=>free(e.pointerId));
 const K1={KeyA:'l',KeyD:'r',KeyW:'u',KeyS:'g',KeyF:'p',KeyG:'k',KeyH:'s',KeyT:'x',KeyR:'d'},K2={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'g',KeyK:'p',KeyL:'k',KeyJ:'s',KeyI:'x',KeyU:'d'};let twice=['',0];
-function key(e,on){if(G.scr==='spin'){if(on&&!e.repeat&&e.code==='Space'&&e.target?.tagName!=='BUTTON'){e.preventDefault();spinSkip()}return}if(G.scr==='promo'){if(on&&(e.code==='ArrowRight'||e.code==='ArrowLeft')){e.preventDefault();filmGo(e.code==='ArrowRight'?1:-1)}else if(on&&!e.repeat&&['Escape','Enter','Space'].includes(e.code)){e.preventDefault();filmEnd()}return}if(G.scr!=='fight'||e.ctrlKey||e.metaKey)return;if(e.code==='Escape'&&on)return pause();const two=K2[e.code],k=K1[e.code]||two;if(!k)return;e.preventDefault();if(e.repeat)return;const i=net?mine():two&&G.mode==='duo'?1:0;press(i,k,on);if(on&&(k==='l'||k==='r')){const n=performance.now(),d=twice[0]===i+k&&n-twice[1]<240;twice=[i+k,d?0:n];if(d){press(i,'d',true);press(i,'d',false)}}} /* 左右の2度押しでもダッシュ */
+function key(e,on){if(G.scr==='spin'){if(on&&!e.repeat&&e.code==='Space'&&e.target?.tagName!=='BUTTON'){e.preventDefault();spinSkip()}return}if(G.scr==='promo'){if(on&&(e.code==='ArrowRight'||e.code==='ArrowLeft')){e.preventDefault();filmGo(e.code==='ArrowRight'?1:-1)}else if(on&&!e.repeat&&['Escape','Enter','Space'].includes(e.code)){e.preventDefault();filmEnd()}return}if(G.scr!=='fight'||e.ctrlKey||e.metaKey)return;if(e.code==='Escape'&&on){if(e.repeat||E.say)return;e.preventDefault();return pause()}const two=K2[e.code],k=K1[e.code]||two;if(!k)return;e.preventDefault();if(e.repeat)return;const i=net?mine():two&&G.mode==='duo'?1:0;press(i,k,on);if(on&&(k==='l'||k==='r')){const n=performance.now(),d=twice[0]===i+k&&n-twice[1]<240;twice=[i+k,d?0:n];if(d){press(i,'d',true);press(i,'d',false)}}} /* 左右の2度押しでもダッシュ */
 addEventListener('keydown',e=>key(e,true));addEventListener('keyup',e=>key(e,false));
 addEventListener('blur',drop);
 document.addEventListener('visibilitychange',()=>{if(net){net.r.presence({away:document.hidden}).catch(()=>{});if(!document.hidden)net.r.wake?.()}else if(document.hidden&&!(t2()&&!(T2.host&&t2Alone())))pause()});

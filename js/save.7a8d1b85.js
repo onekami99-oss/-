@@ -88,8 +88,10 @@ const CK={key:'',reg:false,sent:''};try{const v=JSON.parse(localStorage[RKEY+'ke
 if(!CK.key)CK.key=rid(24);const keepKey=()=>{try{localStorage[RKEY+'key']=JSON.stringify(CK)}catch(e){}};keepKey();
 async function cloud(path,opt){const c=new AbortController(),z=setTimeout(()=>c.abort(),9000);try{const q=await fetch(CLOUD+path,{...opt,signal:c.signal,cache:'no-store'});return{ok:q.ok,status:q.status,v:await q.json()}}finally{clearTimeout(z)}}
 function toRec(id,o){if(!o||typeof o!=='object')return null;const e=okRec([id,o.n,Number.isInteger(o.c)&&o.c<CH.length?o.c:0,o.r,o.w,o.l,o.d,o.t]);if(!e)return null;
- const q=/^(\d+)\.(\d+)\.(\d+)\.(\d+)\./.exec(o.k);e.fr=/^\d+\.\d+\.\d+\.\d+\.G/.test(o.k);e.wk=mend(e,q?okWk(q.slice(1).map(Number)):weekNo(e[7])===WEEK1?[WEEK1,e[4],e[5],e[6]]:null);return e}
-const stamp=()=>mineRec().slice(0,7).join('|')+'|'+(RK.wk||[]).join('.')+(bag.ac&KINF?'|G':'');
+ const q=/^(\d+)\.(\d+)\.(\d+)\.(\d+)\./.exec(o.k);e.fr=(/^\d+\.\d+\.\d+\.\d+\.([GN])/.exec(o.k)||[])[1]||'';e.wk=mend(e,q?okWk(q.slice(1).map(Number)):weekNo(e[7])===WEEK1?[WEEK1,e[4],e[5],e[6]]:null);return e}
+/* ランキングに出すフレームの印：G 金の改札、N 2027年 */
+const frMark=p=>acHas(bag.ac,NYF)?p+'N':bag.ac&KINF?p+'G':'';
+const stamp=()=>mineRec().slice(0,7).join('|')+'|'+(RK.wk||[]).join('.')+frMark('|');
 let pushing=null,renamed=false;
 /* 自分の成績を送る。前と同じなら送らない。失敗したら次に開いたときや次の試合でまた送る */
 function push(){if(!CLOUD||bag.dev||idTag(RK.me[0])===UNI.from||!games(RK.me)||CK.sent===stamp())return Promise.resolve();return pushing=pushing||send().catch(()=>{}).finally(()=>{pushing=null})}
@@ -97,7 +99,7 @@ async function send(){
  roll();
  for(let n=0;n<4&&CK.sent!==stamp();n++){
   if(CK.sent){const g=await cloud(`/rank/${RK.me[0]}.json`),e=g.ok&&g.v&&toRec(RK.me[0],g.v);if(e&&e.wk&&cheat(RK.me,RK.wk,e))return undo2(e)}
-  const m=mineRec(),st=stamp(),id=m[0],k=[...RK.wk,(bag.ac&KINF?'G':'')+rid(5)].join('.').slice(0,20),body=reg=>JSON.stringify({...(reg?{['key/'+id]:CK.key}:{}),['rank/'+id]:{n:m[1],c:m[2],r:m[3],w:m[4],l:m[5],d:m[6],t:{'.sv':'timestamp'},k},['proof/'+id]:CK.key+k}),go=reg=>cloud('/.json',{method:'PATCH',body:body(reg)});
+  const m=mineRec(),st=stamp(),id=m[0],k=[...RK.wk,frMark('')+rid(5)].join('.').slice(0,20),body=reg=>JSON.stringify({...(reg?{['key/'+id]:CK.key}:{}),['rank/'+id]:{n:m[1],c:m[2],r:m[3],w:m[4],l:m[5],d:m[6],t:{'.sv':'timestamp'},k},['proof/'+id]:CK.key+k}),go=reg=>cloud('/.json',{method:'PATCH',body:body(reg)});
   let q=await go(!CK.reg);if(!q.ok&&q.status===401){CK.reg=!CK.reg;q=await go(!CK.reg)}
   if(q.ok){CK.reg=true;if(RK.me[0]===id)CK.sent=st;keepKey();continue}
   if(q.status!==401||CK.sent)return;
@@ -115,7 +117,7 @@ const FIX={'1asmj2qxkw0':{cut:1,add:['wing','bike'],del:['taka','kuro','naru','m
  '1xd0oxpfdur':{add:['plush','coffee','ball','yatsu','m3','kuro','aura','wing','taka','bike','m5','yaju'],del:[],t:'消えてしまった持ち物を元に戻しました'}};
 function fix(){
  const F=FIX[idTag(RK.me[0])],g=bag.got;if(!F||bag.dev||g['fix:1'])return;const was=bag.own,nm=l=>l.map(i=>ITEMS.find(I=>I.id===i).name).join('、');let old=[];if(F.cut)try{old=cleanBag(JSON.parse(localStorage[BAGK+'cut']||'{}')).own}catch(e){}
- bag.own=ITEMS.map(I=>I.id).filter(i=>(was.includes(i)||old.includes(i)||F.add.includes(i))&&!F.del.includes(i));for(const i of bag.own)delete g['x:'+i];for(const i of F.del)g['x:'+i]=1;bag.ac&=ITEMS.reduce((m,I)=>I.ac&&bag.own.includes(I.id)?m|I.ac:m,0);g['fix:1']=1;
+ bag.own=ITEMS.map(I=>I.id).filter(i=>(was.includes(i)||old.includes(i)||F.add.includes(i))&&!F.del.includes(i));for(const i of bag.own)delete g['x:'+i];for(const i of F.del)g['x:'+i]=1;bag.ac=psOwn(bag.ac);g['fix:1']=1;
  if(!hasCh(G.pick[0])){G.pick[0]=0;save()}if(G.pick[1]!==null&&!hasCh(G.pick[1]))G.pick[1]=null;keepBag();
  const a=bag.own.filter(i=>!was.includes(i)),d=was.filter(i=>!bag.own.includes(i));if(a.length||d.length)toast(`${F.t}。${d.length?'消えたもの：'+nm(d)+'。':''}${a.length?'戻ったもの：'+nm(a)+'。':''}`,15000)}
 /* 開いたとき：サーバーのほうが対戦数が多ければ（別の端末で続きを遊んだなど）、そちらに合わせる */
@@ -177,7 +179,7 @@ function ranking(){
  const big=el('b',val(m));if(!wk)big.append(el('small','勝'));
  box.replaceChildren(el('span',myName||'あなた'),big,el('span',mine?`${at(m)}位（${l.length}人中）　${wk?'今週 '+wl(...RK.wk.slice(1)):`${wl(m[4],m[5],m[6])}　勝率${Math.round(m[4]/games(m)*100)}%`}`:wk?'今週はまだオンライン対戦をしていません':'まだオンライン対戦をしていません'));
  const show=l.slice(0,200);if(mine&&!show.includes(m))show.push(m);
- $('klist').replaceChildren(...show.map(e=>{const li=document.createElement('li'),g=new Image();g.src=faceURL[e[2]];g.alt=CH[e[2]].name;if(e===m)li.className='me';const fr=e===m?bag.ac&KINF:e.fr;if(fr)g.className='fr';li.append(el('i',at(e)),g,el('b',e[1]||(e===m?'あなた':'名前なし')),el('span',wk?wl(e.wk[1],e.wk[2],0):`${e[5]}敗　勝率${Math.round(e[4]/games(e)*100)}%`),el('u',wk?e[3]:e[4]+'勝'));return li}));
+ $('klist').replaceChildren(...show.map(e=>{const li=document.createElement('li'),g=new Image();g.src=faceURL[e[2]];g.alt=CH[e[2]].name;if(e===m)li.className='me';const fr=e===m?frMark(''):e.fr;if(fr)g.className=fr==='N'?'fr fn':'fr';li.append(el('i',at(e)),g,el('b',e[1]||(e===m?'あなた':'名前なし')),el('span',wk?wl(e.wk[1],e.wk[2],0):`${e[5]}敗　勝率${Math.round(e[4]/games(e)*100)}%`),el('u',wk?e[3]:e[4]+'勝'));return li}));
  const left=Math.ceil((((W+1)*7-3)*864e5-4*36e5-Date.now())/36e5);
  $('khow').textContent=wk?`今週のレートの順位です。毎週月曜の朝5時に、全員1000からやり直しになります（あと${left>=48?Math.floor(left/24)+'日':left+'時間'}）。オンライン対戦で勝つと上がり、負けると下がります。強い相手に勝つほど大きく上がります。レートが100上がるごとにチケット1枚、500ごとは3枚が、ミッションで週に1回ずつもらえます。`:'これまでのオンライン対戦の勝利数の順位です。リセットされません。同じ勝利数なら、勝率の高い人が上に並びます。';
  $('khow').textContent+='途中で「タイトルへ」を押すと負けになります。回線が切れても45秒以内なら続きから戻れます。戻らなければ、切れたほうが負けになります。同じ相手に1日7回以上勝つと上がり幅が半分になり、13回目からは記録されません。操作していない相手や、短すぎる試合の勝ちも記録されません。';
@@ -194,7 +196,7 @@ $('m9').onclick=()=>{audio();sfx.ok();ranking();show('rank');load()};$('kback').
  /* 短いコード：TAMAGO3.番号.合言葉。中身はサーバーにあるので、ずっと同じ */
  const short=t=>{const m=/TAMAGO3\.([a-z0-9]{12})\.([a-z0-9]{24})(?![a-z0-9])/.exec(String(t).normalize('NFKC').replace(/\s/g,''));return m&&{id:m[1],key:m[2]}},code=()=>saved()?`TAMAGO3.${RK.me[0]}.${CK.key}`:pack();
  let got3=null;async function fetch3(q){const[a,r]=await Promise.all([cloud(`/save/${q.id}/${q.key}.json`),cloud(`/rank/${q.id}.json`)]),s=a.ok&&fromSave(a.v);if(a.status===401||a.ok&&!s)return'';if(!s||!r.ok)throw 0;const e=toRec(q.id,r.v),me=e?e.slice(0,8):[q.id,s.n,0,START,0,0,0,0];me[1]=s.n;return{me,wk:e?e.wk:null,ch:me[2],bgm:bgmOn,snd:sound,key:q.key,reg:true,bag:s.b,sv:s}}
- const OLDK=BAGK+'old',tell=t=>{$('vmsg').textContent=t},el=$('vin');let sure='',undo=false;$('vold').onclick=()=>{let q='';try{q=localStorage[OLDK]||''}catch(e){}if(!unpack(q)){sfx.cur();return tell('元のデータが見つかりませんでした。')}const now=bag.dev?'':pack();el.value=q;undo=true;$('vgo').onclick();try{if(now)localStorage[OLDK]=now;else if(!bag.dev)localStorage.removeItem(OLDK)}catch(e){}open();tell(`元のデータに戻しました！ ${what(RK.me)}${now?'　さっきまでのデータも取ってあるので、もう一度押すと入れかわります。':''}`)};if(coarse)el.inputMode='none';
+ const OLDK=BAGK+'old',tell=t=>{$('vmsg').textContent=t},el=$('vin');let sure='',undo=false;$('vold').onclick=()=>{let q='';try{q=localStorage[OLDK]||''}catch(e){}if(!unpack(q)){sfx.cur();return tell('元のデータが見つかりませんでした。')}const now=bag.dev?'':pack();el.value=q;undo=true;$('vgo').onclick();try{if(now)localStorage[OLDK]=now;else if(!bag.dev)localStorage.removeItem(OLDK)}catch(e){}open();tell(`元のデータに戻しました！ ${what(RK.me)}${now?'　さっきまでのデータも取ってあるので、もう一度押すと入れかわります。':''}`)};
  const what=e=>`${e[1]||'名前なし'}（レート ${e[3]}、${e[4]}勝 ${e[5]}敗）`;
  const open=()=>{sure='';el.value='';label('vgo','引き継ぐ');$('vout').value=code();$('vkind').textContent=bag.dev?'':saved()?'':'いまは、この端末のデータがまだサーバーに保存されていないので、長いコード（コピーした時点のデータ）が出ています。';{let q='';try{q=localStorage[OLDK]||''}catch(e){}$('vold').hidden=!unpack(q);label('vold',bag.dev?'テスト用をやめて、元のデータにもどす':'引き継ぐ前のデータにもどす')}tell(`この端末のデータ：${what(mineRec())}`)};
  $('m10').onclick=()=>{sfx.ok();open();show('move');if(dirty()||!saved())upload().then(ok=>{if(ok&&G.scr==='move'&&!el.value)open()})};$('vback').onclick=()=>{sfx.cur();el.blur();show('set')};

@@ -3,24 +3,29 @@ const say=t=>{$('rmsg').textContent=t},NOROOM='いまはオンライン対戦を
 let room=p2p(),roomState='ok';
 /* ---------- 予備の道（中継） ----------
    直接つなげない回線どうしのとき、データベースの rt/番号/h（作った側）と rt/番号/g（入った側）を伝言板にして通信する。番号は毎回作る24文字で、つなぐ2人しか知らない。
-   s 最新の状態（上書き。「回|中身」）、q 上書きされると困る伝言。終わったら自分の側を消す */
-let relayNo=false,relayMs=0;
+   s 最新の状態（上書き。「回|中身」）、q 上書きされると困る伝言。
+   片づけ：終わったら自分の側を消し、少しあとに相手の側も消す（相手の端末が急に止まって、消せなかった分）。ページを閉じるときは、その場で両方消す
+   送る回数：試合中は1秒に最大16回（返事が遅い回線では9回まで）、試合の外では5回。入った側の操作は、いつもすぐ送る */
+let relayNo=false,relayMs=0;const RL=new Set();addEventListener('pagehide',()=>{for(const f of[...RL])f(1)});
 function relay(id,side){
- const me=`${CLOUD}/rt/${id}/${side}`,h={},em=(e,v)=>(h[e]||[]).slice().forEach(f=>f(v)),o={open:false,on(e,f){(h[e]=h[e]||[]).push(f)}};let dead=false,n=0,got=0,qn=0,qg=-1,next=null,fly=0,at=0,tm=0,bad=0;
- const put=(k,v)=>fetch(`${me}/${k}.json?print=silent`,{method:'PUT',body:JSON.stringify(v),cache:'no-store'}).then(r=>{if(r.ok){bad=0;return}if(r.status===401)relayNo=true;throw r.status}),end=()=>{if(dead)return;dead=true;o.open=false;clearTimeout(tm);clearInterval(wd);es.close();setTimeout(()=>fetch(me+'.json?print=silent',{method:'DELETE',keepalive:true}).catch(()=>{}),1500);em('close')};
- const pump=()=>{if(dead||next===null||fly>4)return;const w=60-(Date.now()-at);if(w>0){tm=tm||setTimeout(()=>{tm=0;pump()},w);return}const v=`${++n}|${next}`;next=null;at=Date.now();fly++;const t0=at;put('s',v).then(()=>{relayMs=relayMs?lerp(relayMs,Date.now()-t0,.2):Date.now()-t0}).catch(()=>{if(++bad>8)end()}).finally(()=>{fly--;pump()})};
+ const wait=ms=>new Promise(z=>setTimeout(z,ms));
+ const me=`${CLOUD}/rt/${id}/${side}`,h={},em=(e,v)=>(h[e]||[]).slice().forEach(f=>f(v)),o={open:false,on(e,f){(h[e]=h[e]||[]).push(f)}};let dead=false,n=0,got=0,qn=0,qg=-1,next=null,fly=0,at=0,tm=0,bad=0;const sent=new Set(),you=`${CLOUD}/rt/${id}/${side==='h'?'g':'h'}`,del=u=>fetch(u+'.json?print=silent',{method:'DELETE',keepalive:true}).catch(()=>{});
+ const put0=(k,v)=>fetch(`${me}/${k}.json?print=silent`,{method:'PUT',body:JSON.stringify(v),cache:'no-store'}).then(r=>{if(r.ok){bad=0;return}if(r.status===401)relayNo=true;throw r.status}),put=(k,v)=>{const p=put0(k,v);sent.add(p);p.catch(()=>{}).finally(()=>sent.delete(p));return p},end=now=>{if(dead)return;dead=true;RL.delete(end);o.open=false;clearTimeout(tm);clearInterval(wd);es.close();if(now===1){del(me);del(you);return}
+  /* 送っている途中の物が、消したあとに届いて残らないように、送り終わるのを待ってから消す */
+  Promise.all([wait(1500),Promise.race([Promise.allSettled([...sent]),wait(6000)])]).then(()=>del(me));setTimeout(()=>del(you),4500);em('close')};RL.add(end);
+ const pump=()=>{if(dead||next===null||fly>4)return;const w=(side==='g'?60:G.ph==='fight'||G.ph==='ko'?clamp(relayMs*.3,60,110):200)-(Date.now()-at);if(w>0){tm=tm||setTimeout(()=>{tm=0;pump()},w);return}const v=`${++n}|${next}`;next=null;at=Date.now();fly++;const t0=at;put('s',v).then(()=>{relayMs=relayMs?lerp(relayMs,Date.now()-t0,.2):Date.now()-t0}).catch(()=>{if(++bad>8)end()}).finally(()=>{fly--;pump()})};
  const hi=()=>{if(!o.open&&!dead){o.open=true;em('open')}},state=v=>{const i=String(v).indexOf('|'),k=+String(v).slice(0,i);if(!(k>got))return;got=k;hi();em('data',v.slice(i+1))},note=(k,v)=>{if(!(+k>qg)||typeof v!=='string')return;qg=+k;hi();if(v!=='hi')em('data',v)};
  /* 届くはずの知らせ（相手は毎秒送ってくる）が来ない回線では、自分から読みに行く。途中の機械が知らせをためこむことがあるため */
- const you=`${CLOUD}/rt/${id}/${side==='h'?'g':'h'}`,wait=ms=>new Promise(z=>setTimeout(z,ms));let heard=Date.now(),poll=false;
+ let heard=Date.now(),poll=false;
  async function pull(){if(poll||dead)return;poll=true;es.close();let miss=0,k=0,had=false;
   const read=async p=>{const r=await fetch(`${you}/${p}.json`,{cache:'no-store'});if(!r.ok){if(r.status===401)relayNo=true;throw r.status}return r.json()};
-  const one=async()=>{while(!dead){const t=Date.now();try{const w=k++%12===0,v=await read(w?'q':'s');if(dead)return;miss=0;if(w){for(const n of Object.keys(v||{}).sort((a,b)=>a-b))note(n,v[n])}else if(v){had=true;state(v)}else if(had)return end()}catch(e){if(++miss>10)return end();await wait(400)}await wait(Math.max(10,110-(Date.now()-t)))}};
+  const one=async()=>{while(!dead){const t=Date.now();try{const w=k++%12===0,v=await read(w?'q':'s');if(dead)return;miss=0;if(w){for(const n of Object.keys(v||{}).sort((a,b)=>a-b))note(n,v[n])}else if(v){had=true;state(v)}else if(had)return end()}catch(e){if(++miss>10)return end();await wait(400)}await wait(Math.max(10,(G.scr==='fight'?110:260)-(Date.now()-t)))}};
   one();await wait(60);one()}
  const wd=setInterval(()=>{if(Date.now()-heard>1900)pull()},300);
  const es=new EventSource(you+'.json');es.addEventListener('put',e=>{if(dead||poll)return;heard=Date.now();let d;try{d=JSON.parse(e.data)}catch(x){return}const v=d.data;
   if(d.path==='/'){if(v===null){if(o.open)end();return}if(v.q)for(const k of Object.keys(v.q).sort((a,b)=>a-b))note(k,v.q[k]);if(v.s)state(v.s)}else if(d.path==='/s'){if(v)state(v)}else if(d.path==='/q'){for(const k of Object.keys(v||{}).sort((a,b)=>a-b))note(k,v[k])}else if(d.path.startsWith('/q/'))note(d.path.slice(3),v)});
- es.addEventListener('cancel',end);es.onerror=()=>{if(es.readyState===2&&!poll)pull()};put('q/0','hi').catch(()=>end());
- o.send=x=>{if(dead)return;if(/^\{"(gossip|quit|full)"/.test(x))put('q/'+(++qn),x).catch(()=>{});else{next=x;pump()}};o.close=end;return o}
+ es.addEventListener('cancel',()=>end());es.onerror=()=>{if(es.readyState===2&&!poll)pull()};put('q/0','hi').catch(()=>end());
+ o.send=x=>{if(dead)return;if(/^\{"(gossip|quit|full)"/.test(x))put('q/'+(++qn),x).catch(()=>{});else{next=x;pump()}};o.close=()=>end();return o}
 /* 直接の電話 k を見守り、相手はいるのに開通しないときは中継に切りかえる。使い方は PeerJS の接続と同じ */
 function duo2(k,id,side,fast){
  const h={},em=(e,v)=>(h[e]||[]).slice().forEach(f=>f(v)),t0=Date.now();let L=null,dead=false,seen=side==='h';
@@ -56,12 +61,14 @@ function p2p(){
   /* だれかが席にいるかだけを見る（電話はかけない）。true いる、false いない、null 分からない */
   async probe(name){try{await load()}catch(e){return null}return new Promise(ok=>{const P=new Peer(name),z=setTimeout(()=>f(null),6000),f=v=>{clearTimeout(z);P.destroy();ok(v)};P.on('open',()=>f(false));P.on('error',e=>f(e.type==='unavailable-id'?true:null))})},
   async join(name,host,ms=15000,door='',ok=null){
-  await load();let P=host&&name?new Peer(name):new Peer(),D=null,conn=null,mine={},far=null,last=0,dead=false,quiet=false,full=false,left=false,held=false,dialing=false,dr=door,hearing=null,doorAt=0,tries=0,why='',viaR=false,fns=new Set(),timer=0;
+  await load();let P=host&&name?new Peer(name):new Peer(),D=null,conn=null,mine={},far=null,last=0,dead=false,quiet=false,full=false,left=false,held=false,dialing=false,dr=door,hearing=null,doorAt=0,tries=0,why='',viaR=false,fns=new Set(),timer=0,rt=0,fpt=0,fat=0;
+  /* 往復の時間：送る物に自分の時計 pt と、相手の時計の写し pe（[相手の pt, 受け取ってから送るまでの時間]）を付ける */
+  const clk=()=>Math.round(performance.now()),ping=v=>{if(Number.isFinite(v.pt)){fpt=v.pt;fat=clk()}if(Array.isArray(v.pe)){const q=clk()-v.pe[0]-v.pe[1];if(q>=0&&q<4000)rt=rt?lerp(rt,q,.12):q}};
   const wait=(o,ev,ms)=>new Promise((ok,no)=>{const z=setTimeout(()=>no({code:'timeout'}),ms),bad=e=>{clearTimeout(z);no({code:e.type==='unavailable-id'?'taken':e.type==='peer-unavailable'?'missing':'upstream_error'})};P.on('error',bad);o.on('error',bad);o.on(ev,()=>{clearTimeout(z);ok()})});
-  const fire=()=>fns.forEach(f=>f()),send=()=>{if(conn&&conn.open)try{conn.send(JSON.stringify(mine))}catch(e){}};
+  const fire=()=>fns.forEach(f=>f()),send=()=>{if(conn&&conn.open)try{conn.send(JSON.stringify({...mine,pt:clk(),...(fat?{pe:[fpt,clk()-fat]}:{})}))}catch(e){}};
   const gone=()=>{const k=conn;conn=null;if(k&&k.rel)k.close();far=null;tries=0;why='';fire();dial()};
-  const eat=(k,d)=>{if(k!==conn||typeof d!=='string'||d.length>6000)return;last=Date.now();let v;try{v=JSON.parse(d)}catch(e){return}if(!v||typeof v!=='object')return;if(v.full&&!host){full=true;return}if(v.quit){left=true;if(!host)dr='';return gone()}if(Array.isArray(v.gossip)){if(hearing)hearing(v.gossip);return}if(!host&&/^tgd-[a-z0-9]{24}$/.test(v.door))dr=v.door;far=v;fire()};
-  const take=k=>{conn=k;if(k.rel)viaR=true;k.on('open',()=>{if(k.rel)viaR=true});left=false;last=Date.now();k.on('data',d=>eat(k,d));k.on('close',()=>{if(k===conn)gone()});k.on('error',()=>{if(k===conn)gone()})};
+  const eat=(k,d)=>{if(k!==conn||typeof d!=='string'||d.length>6000)return;last=Date.now();let v;try{v=JSON.parse(d)}catch(e){return}if(!v||typeof v!=='object')return;if(v.full&&!host){full=true;return}if(v.quit){left=true;if(!host)dr='';return gone()}if(Array.isArray(v.gossip)){if(hearing)hearing(v.gossip);return}if(!host&&/^tgd-[a-z0-9]{24}$/.test(v.door))dr=v.door;ping(v);delete v.pt;delete v.pe;far=v;fire()};
+  const take=k=>{conn=k;fat=rt=0;if(k.rel)viaR=true;k.on('open',()=>{if(k.rel)viaR=true});left=false;last=Date.now();k.on('data',d=>eat(k,d));k.on('close',()=>{if(k===conn)gone()});k.on('error',()=>{if(k===conn)gone()})};
   const guard=()=>{const p=P;p.on('disconnected',()=>{if(!dead&&!quiet&&p===P)setTimeout(()=>{if(!dead&&!quiet&&p===P&&!p.destroyed&&p.disconnected)try{p.reconnect()}catch(e){}},1500)})};
   async function dial(){if(host||dead||dialing||!dr)return;dialing=true;
    while(!dead&&dr&&!conn){try{if(P.destroyed||P.disconnected){const o=P;P=new Peer();o.destroy();guard();await wait(P,'open',6000)}if(dead)break;const k=call(P,dr,viaR);take(k);await wait(k,'open',11000)}catch(e){conn=null;why=e.code;await nap(900)}}
@@ -80,7 +87,7 @@ function p2p(){
   return{alive:()=>!P.destroyed&&!P.disconnected,
    seal(){quiet=true;P.disconnect()}, /* 待ち合わせ番号を空ける。つながった相手との通信は続く */
    door(){if(host&&!dr){dr='tgd-'+[...crypto.getRandomValues(new Uint8Array(24))].map(b=>(b%36).toString(36)).join('');back(dr)}return dr},
-   lock(v){held=v},busy:()=>!!conn,left:()=>left,relayed:()=>!!conn&&!!conn.rel,
+   lock(v){held=v},busy:()=>!!conn,left:()=>left,relayed:()=>!!conn&&!!conn.rel,rtt:()=>conn?rt:0,
    /* 戻ってこなかったとき、いなくなったのはどちらか。'they'＝相手、'me'＝自分、'?'＝両方いるのにつながらない */
    blame:()=>host?!doorAt||Date.now()-doorAt<GRACE*.2?'me':tries?'?':'they':'they',
    wake(){setTimeout(()=>{if(!dead&&conn&&Date.now()-last>(conn.rel?6000:1800))stale()},1600)}, /* アプリに戻ったとき、切れていたらすぐかけ直す */
@@ -120,7 +127,7 @@ function bxTick(){
  for(const[n,e]of[...BX.m])if(t-e.at>(e.k.rel?13000:7000))BX.sc.drop(n);
  if(!BX.on&&!document.hidden&&t>BX.next){BX.next=t+11000;const far=t-BX.at<9000?LSEAT:Math.min(LSEAT,Math.max(2,...[...BX.m.keys()].map(n=>+n.split('-').pop()))+2);BX.sc.dial(Array.from({length:far},(_,i)=>LIVE+(i+1)))}
  if(G.scr==='live')bxDraw()}
-const bxWho=a=>{a=Array.isArray(a)?a:[];return[okCh(a[0]),clean(a[1]),Number.isInteger(a[2])?clamp(a[2],0,4000):START,(+a[3]||0)&ACM]};
+const bxWho=a=>{a=Array.isArray(a)?a:[];return[okCh(a[0]),clean(a[1]),Number.isInteger(a[2])?clamp(a[2],0,4000):START,acCut(a[3])]};
 function bxData(n,v,k){
  if(!v){const was=BX.m.delete(n);if(!n)BX.bad=!BX.m.size;if(n&&n===BX.on)bxLost();else if(was||!n)bxDraw();return}
  if(v.full){if(n===BX.on)bxOpen('この試合は、見ている人がいっぱいです。');else BX.sc.drop(n);return}
@@ -170,7 +177,7 @@ async function resume(){
  if(t!==backT||G.scr!=='room'){R.leave();return}
  if(!v.host){const end=v.t+GRACE;while(R.peers().length<2&&Date.now()<end&&t===backT&&!R.left())await nap(200);if(t!==backT||R.peers().length<2){R.leave();if(t===backT){forget();lobby('再接続できませんでした。');overdue(true)}return}}
  attach(R,v.host,v.code,th);const N=net;N.sw=v.sw?1:0;N.vk=v.host?+v.vk||0:0;
- if(v.host){N.op=th?'G':'H';R.lock(true);N.lost=v.t;N.fault=true;N.gapAt=Date.now();N.opCh=okCh(v.op[0]);N.opName=clean(v.op[1]);N.opId=String(v.op[2]||'');N.opRt=+v.op[3]||START;N.opAc=(+v.op[4]||0)&ACM;N.opMp=(+v.op[5]||0)&4095;N.seq=(+v.seq||0)+50;N.bet=Array.isArray(v.bet)?v.bet:null;R.presence({with:N.op});
+ if(v.host){N.op=th?'G':'H';R.lock(true);N.lost=v.t;N.fault=true;N.gapAt=Date.now();N.opCh=okCh(v.op[0]);N.opName=clean(v.op[1]);N.opId=String(v.op[2]||'');N.opRt=+v.op[3]||START;N.opAc=acCut(v.op[4]);N.opMp=(+v.op[5]||0)&4095;N.seq=(+v.seq||0)+50;N.bet=Array.isArray(v.bet)?v.bet:null;R.presence({with:N.op});
   if(v.s)restore(v.s);else{if(v.vote)N.go=Date.now()+1500;lobby('相手が戻るのを待っています…')}}
 }
 /* 控えておいた試合の続きを組み立てる（計算する側だけ） */
@@ -260,6 +267,15 @@ async function judge(N,left){
  if(w==='they')return leave('相手が切断したので、あなたの勝ちです。'+settle(1,true));
  if(w==='me')return leave('接続が切れたままだったので、負けになりました。'+settle(0));
  N.bet=null;unpend();leave('相手とつながらなくなりました。この対戦は数えません。')}
+/* 作った側は通信の待ちがないぶん、操作が早く出て有利になる。そこで、作った側の操作も1〜2コマだけ遅らせて差をちぢめる（相手の遅れより長くはならない）。
+   40ミリ秒より近ければ1コマ、遠ければ2コマ。AIが相手のときと、ひとり・2vs2のときは遅らせない */
+const lagOf=N=>N&&N.host&&N.op&&!N.r.ai?N.r.rtt&&N.r.rtt()>=40?2:1:0;
+function lagPut(N,k,on){(N.iq=N.iq||[]).push([Math.max(G.frame+lagOf(N),N.iq.at(-1)?.[0]||0),k,on])}
+function lagRun(N){const q=N.iq,f=G.f[0];while(q&&q.length&&(q[0][0]<=G.frame||q[0][0]>G.frame+9)){const[,k,on]=q.shift();f.held[k]=on;if(on)tap(f,k)}}
+/* 通信のようす：作った側（ホスト）か入った側（ゲスト）か、中継か、往復のミリ秒 */
+function netInfo(){
+ if(T2&&G.mode==='t2'){if(!T2.host)return['ゲスト',!!(T2.k&&T2.k.rel),T2.rt||0];const l=[...T2.cons];return l.length?['ホスト',l.some(k=>k.rel),0]:null}
+ const N=net;if(!N||N.watch||!N.op||N.lost||N.r.ai)return null;return[N.host?'ホスト':'ゲスト',!!(N.r.relayed&&N.r.relayed()),N.r.rtt?N.r.rtt():0]}
 function sync(){
  const N=net;if(!N||N.watch)return;const all=N.r.peers(),me=all.find(p=>p.sameTab),them=all.filter(p=>!p.sameTab&&p.kind==='viewer');
  if(!N.host&&N.r.isFull&&N.r.isFull())return leave('その部屋は満員です。');
@@ -279,7 +295,7 @@ function sync(){
    if(h&&h.presence.with&&me&&h.presence.with!==me.peer&&Date.now()-N.born>1500)return leave('その部屋は満員です。');
    if(!h||!me||h.presence.with!==me.peer){const far=N.r.relayed&&N.r.relayed();if(Date.now()-N.born>(far?25000:7000))leave('その番号の部屋が見つかりません。');else if(far&&G.scr==='room'&&Date.now()-N.born>1500)say('中継でつないでいます…');return}
    o=h;N.op=h.peer}
-  N.opAc=(+o.presence.ac||0)&ACM;N.opMp=(+o.presence.mp||0)&4095;N.opCh=okCh(o.presence.ch);N.opName=clean(o.presence.name);N.opRt=Number.isInteger(o.presence.rt)?clamp(o.presence.rt,0,4000):START;N.opGm=Number.isInteger(o.presence.gm)?o.presence.gm:undefined;N.opId=/^[a-z0-9]{12}$/.test(o.presence.id)?o.presence.id:'';if(o.presence.rk===1)tell(N);if(G.mm){stopMM();sfx.ok()}if(G.scr==='room')lobby();if(N.r.relayed&&N.r.relayed())toast('回線の相性で直接つながらないため、中継でつなぎました。動きが少し遅れることがあります。',6000);
+  N.opAc=acCut(o.presence.ac);N.opMp=(+o.presence.mp||0)&4095;N.opCh=okCh(o.presence.ch);N.opName=clean(o.presence.name);N.opRt=Number.isInteger(o.presence.rt)?clamp(o.presence.rt,0,4000):START;N.opGm=Number.isInteger(o.presence.gm)?o.presence.gm:undefined;N.opId=/^[a-z0-9]{12}$/.test(o.presence.id)?o.presence.id:'';if(o.presence.rk===1)tell(N);if(G.mm){stopMM();sfx.ok()}if(G.scr==='room')lobby();if(N.r.relayed&&N.r.relayed())toast('回線の相性で直接つながらないため、中継でつなぎました。動きが少し遅れることがあります。',6000);
   if(G.mm)N.r.presence({pw:heavy()}).catch(()=>{});if(G.mm&&N.host){N.go=Date.now()+2200;setTimeout(sync,2250)}
  }
  if(again||N.fault&&Date.now()-N.gapAt>10000)N.fault=false;
@@ -413,7 +429,7 @@ function t2Again(){audio();if(T2.peek||G.paused){T2.peek=false;G.paused=false;sh
 /* ---------- 操作 ---------- */
 function t2Press(k,on){if(T2.host){const f=G.f[T2.me];if(!f)return;f.held[k]=on;if(on)tap(f,k);return}const q=T2.inp;q.h=q.h.replace(k,'')+(on?k:'');if(on)q[k]=(q[k]||0)+1;t2Up()}
 function t2Drop(){if(!T2.host){T2.inp.h='';t2Up()}}
-const t2Up=()=>{if(T2&&T2.sc)T2.sc.tick(()=>JSON.stringify({h:{id:t2Id(),n:myName,ch:G.pick[0],ac:bag.ac},i:T2.inp,a:document.hidden?1:0,m:T2.mv}))};
+const t2Up=()=>{if(T2&&T2.sc)T2.sc.tick(()=>JSON.stringify({p:Math.round(performance.now()),h:{id:t2Id(),n:myName,ch:G.pick[0],ac:bag.ac},i:T2.inp,a:document.hidden?1:0,m:T2.mv}))};
 /* ---------- 部屋を作った側 ---------- */
 async function t2Make(n=0){
  audio();$('rmake').disabled=$('rjoin').disabled=true;say('部屋を作っています…');const code=mkcode(),me=t2Me();let s=null;
@@ -425,14 +441,14 @@ function t2In(k){
  k.on('data',d=>{if(T2!==T||typeof d!=='string'||d.length>700)return;let v;try{v=JSON.parse(d)}catch(e){return}if(!v||typeof v!=='object')return;k.at=Date.now();
   let s=T.sl.find(s=>s.con===k);if(v.q){if(s){s.con=null;t2Off(s,1)}k.close();return}
   if(!s){s=t2Seat(k,v);if(!s){try{k.send(JSON.stringify({full:T.run?2:1}))}catch(e){}setTimeout(()=>k.close(),600);return}}
-  const h=v.h;if(h&&typeof h==='object'&&!T.run){const c=okCh(h.ch),n=clean(h.n),a=(+h.ac||0)&ACM;if(c!==s.ch||n!==s.name||a!==s.ac){Object.assign(s,{ch:c,name:n,ac:a});t2Lobby();t2Tell()}}
-  s.away=!!v.a;const m=+v.m||0;if(m>(s.mv||0)){s.mv=m;if(!T.run)t2Move(T.sl.indexOf(s))}
+  const h=v.h;if(h&&typeof h==='object'&&!T.run){const c=okCh(h.ch),n=clean(h.n),a=acCut(h.ac);if(c!==s.ch||n!==s.name||a!==s.ac){Object.assign(s,{ch:c,name:n,ac:a});t2Lobby();t2Tell()}}
+  if(Number.isFinite(v.p)){s.pt=v.p;s.pa=performance.now()}s.away=!!v.a;const m=+v.m||0;if(m>(s.mv||0)){s.mv=m;if(!T.run)t2Move(T.sl.indexOf(s))}
   const i=v.i,f=T.run&&G.f[T.sl.indexOf(s)];if(i&&typeof i==='object'&&f&&f.held){const hh=String(i.h||'');for(const q of'lrugpksxd'){f.held[q]=!f.down&&hh.includes(q);const c=+i[q]||0;if(c>(s.seen[q]||0)&&!f.down)tap(f,q);s.seen[q]=c}}
  })}
 /* 席を決める。前にいた人（id が同じ）は元の席へ。対戦中は、戻ってきた人だけ入れる */
 function t2Seat(k,v){
  const T=T2,h=v.h||{},id=/^[a-z0-9]{12}$/.test(h.id)?h.id:'';let s=T.sl.find(s=>s.k==='net'&&id&&s.id===id);
- if(s){const o=s.con;s.con=null;if(o&&o!==k)o.close()}else{if(T.run)return null;s=[1,2,3,0].map(i=>T.sl[i]).find(s=>s.k==='cpu');if(!s)return null;Object.assign(s,{k:'net',id,ch:okCh(h.ch),name:clean(h.n),ac:(+h.ac||0)&ACM});sfx.ok()}
+ if(s){const o=s.con;s.con=null;if(o&&o!==k)o.close()}else{if(T.run)return null;s=[1,2,3,0].map(i=>T.sl[i]).find(s=>s.k==='cpu');if(!s)return null;Object.assign(s,{k:'net',id,ch:okCh(h.ch),name:clean(h.n),ac:acCut(h.ac)});sfx.ok()}
  s.con=k;s.off=0;s.away=0;s.mv=+v.m||0;s.seen={};for(const q of'lrugpksxd')s.seen[q]=+(v.i||{})[q]||0;if(T.run)toast(`${s.name||CH[s.ch].name}がもどりました`,2500);setTimeout(()=>{if(T2===T){t2Lobby();t2Tell()}});return s}
 function t2Off(s,left){const T=T2,n=s.name||CH[s.ch].name;s.con=null;s.off=1;s.id=left?'':s.id;const f=G.f[T.sl.indexOf(s)];if(T.run&&f)f.held={};if(T.run)toast(`${n}が${left?'抜けました':'切れました'}。CPUが代わりに戦います`,3500);else{Object.assign(s,t2Cpu(),{id:'',off:0});t2Lobby()}t2Tell()}
 /* 反対のチームへ移る。CPUの席と入れかわる（CPUがいなければ移れない） */
@@ -440,7 +456,7 @@ function t2Move(i){const T=T2,j=(i<2?[2,3]:[0,1]).find(j=>T.sl[j].k==='cpu');if(
 /* 4つの席をまぜる。今とまったく同じ並びにはしない */
 function t2Mix(){const T=T2,o=[...T.sl];let l;do{l=[...o];for(let i=3;i>0;i--){const j=dice(i+1);[l[i],l[j]]=[l[j],l[i]]}}while(l.every((s,i)=>s===o[i]));T.sl=l;T.me=l.findIndex(s=>s.k==='me');T.mix=(T.mix||0)+1;t2Lobby();t2Tell()}
 const t2List=()=>({s:T2.sl.map(s=>[s.k==='cpu'?0:1,s.ch,s.name,s.ac|0,s.off?1:0]),lv:T2.lv,r:T2.run?1:0,w:T2.w,c:T2.code,x:T2.mix||0});
-function t2Tell(){if(!T2||!T2.host)return;const l=t2List();T2.sl.forEach((s,i)=>{if(s.con)try{s.con.send(JSON.stringify({l,y:i}))}catch(e){}})}
+function t2Tell(){if(!T2||!T2.host)return;const l=t2List();T2.sl.forEach((s,i)=>{if(s.con)try{s.con.send(JSON.stringify({l,y:i,...(s.pa?{pe:[s.pt,Math.round(performance.now()-s.pa)]}:{})}))}catch(e){}})}
 function t2Beat(){const T=T2;if(!T)return;if(T.host){for(const k of[...T.cons])if(Date.now()-k.at>(k.rel?14000:8000))k.close();t2Tell()}else t2Watch()}
 function t2Snap(){const S=t2Pack();S.w=T2.w;return S}
 function t2Send(){if(!T2||!T2.host||!T2.cons.size)return;const n=++T2.n;let q='';for(const s of T2.sl)if(s.con&&!(s.con.rel&&n%3)&&!s.con.jam()){q=q||JSON.stringify({s:t2Snap()});try{s.con.send(q)}catch(e){}}}
@@ -458,8 +474,8 @@ function t2Watch(){
  else if(t-T.got>30000)t2Leave('部屋を作った人との接続が切れました。');else if(!T.run&&G.scr==='team'&&t-T.got>3000)$('t2msg').textContent='接続が切れました。つなぎ直しています…'}
 function t2Data(v,k){
  const T=T2;if(!v){T.miss++;return}if(v.full){t2Leave(v.full===2?'その部屋は対戦中です。終わってから、もう一度入ってください。':'その部屋は満員です。');return}if(v.q){t2Leave('部屋を作った人が、部屋を閉じました。');return}
- T.got=Date.now();const l=v.l;
- if(l&&Array.isArray(l.s)&&l.s.length===4){T.sl=l.s.map((a,i)=>({k:a&&a[0]?i===v.y?'me':'net':'cpu',ch:okCh((a||[])[1]),name:clean((a||[])[2]),ac:(+(a||[])[3]||0)&ACM,off:!!(a||[])[4]}));T.me=clamp(v.y|0,0,3);T.lv=clamp(l.lv|0,0,3);if((l.x|0)>(T.mix??(l.x|0))&&G.scr==='team'){sfx.warp();toast(`チームをまぜました。あなたは${T2T[T.me<2?0:1]}です`,2500)}T.mix=l.x|0;const was=T.run;T.run=l.r?1:0;if(!T.ok){T.ok=true;sfx.ok();t2Lobby()}else if(!T.run&&(was||G.scr==='team'))G.scr==='select'?0:t2Lobby()}
+ T.got=Date.now();T.k=k;if(Array.isArray(v.pe)){const q=performance.now()-v.pe[0]-v.pe[1];if(q>=0&&q<4000)T.rt=T.rt?lerp(T.rt,q,.3):q}const l=v.l;
+ if(l&&Array.isArray(l.s)&&l.s.length===4){T.sl=l.s.map((a,i)=>({k:a&&a[0]?i===v.y?'me':'net':'cpu',ch:okCh((a||[])[1]),name:clean((a||[])[2]),ac:acCut((a||[])[3]),off:!!(a||[])[4]}));T.me=clamp(v.y|0,0,3);T.lv=clamp(l.lv|0,0,3);if((l.x|0)>(T.mix??(l.x|0))&&G.scr==='team'){sfx.warp();toast(`チームをまぜました。あなたは${T2T[T.me<2?0:1]}です`,2500)}T.mix=l.x|0;const was=T.run;T.run=l.r?1:0;if(!T.ok){T.ok=true;sfx.ok();t2Lobby()}else if(!T.run&&(was||G.scr==='team'))G.scr==='select'?0:t2Lobby()}
  const s=v.s;if(s&&typeof s==='object'&&T.ok)t2Apply(s)}
 /* 送られてきた試合の様子を映す */
 function t2Apply(s){
@@ -512,7 +528,7 @@ function t2Tags(){if(G.ph==='end')return;const m=G.f[T2.me],put=[],up=(x,y)=>{fo
  if(!m.down){const y=m.y-CH[m.ch].tall;path('#fff36b',3,()=>{c.moveTo(m.x-9,y-15);c.lineTo(m.x+9,y-15);c.lineTo(m.x,y-3);c.closePath()});txt('あなた',m.x,y-20,14,'#fff36b','center',5);put.push([m.x,y-14])}
  for(const[f,i]of G.f.map((f,i)=>[f,i]).filter(([f])=>f!==m&&!f.down).sort((a,b)=>a[0].x-b[0].x)){const y=up(f.x,f.y-CH[f.ch].tall),n=t2Name(i);txt(n.length>9?n.slice(0,9)+'…':n,f.x,y-12,13,f.sd?'#a8dcff':'#ffb8a0','center',5);miniBar(f.x,y-8,f.hp/100,T2C[f.sd]);if(f.cl){const Y=up(f.cl.x,-CH[f.ch].tall);txt(n.length>9?n.slice(0,9)+'…':n,f.cl.x,Y-12,13,f.sd?'#a8dcff':'#ffb8a0','center',5);miniBar(f.cl.x,Y-8,f.hp/100,T2C[f.sd])}}
  if(!m.down&&m.cl)txt('分身',m.cl.x,-CH[m.ch].tall-8,13,'#ffe0b0','center',5)}
-function t2Hud(gy){
+function t2Hud(gy){netMark();
  const{VW,VH}=G,mi=T2.me,me=G.f[mi],ma=G.f[mi^1],fo=G.f.filter(f=>f.sd!==me.sd),R=VW-12-G.sr,ix=f=>G.f.indexOf(f),nm=(f,w,z)=>{const n=t2Name(ix(f));c.font=`400 ${z}px ${F}`;return[n,Math.min(z,z*w/c.measureText(n).width)]};
  c.save();if(coarse)c.translate(0,G.safe);hud(me,false);
  {const x=G.sl+(me.sd?0:0)+236,y=62;c.globalAlpha=ma.down?.5:1;path(CH[ma.ch].col,3,()=>c.rect(x,y,30,30));c.drawImage(faces[ma.ch],x,y,30,30);c.strokeStyle=T2C[ma.sd];c.lineWidth=3;c.strokeRect(x,y,30,30);miniBar(x+88,y+18,ma.hp/100,T2C[ma.sd],100);const[n,z]=nm(ma,104,12);txt(ma.down?'ダウン':n,x+38,y+12,ma.down?12:z,'#fffaf0','left',4);c.globalAlpha=1}
