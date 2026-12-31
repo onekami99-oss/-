@@ -14,19 +14,30 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="激突たまご拳のロゴと4人のキャラクター">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2a080c">
+<link rel="icon" type="image/png" sizes="192x192" href="icon/192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon/180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="たまご拳">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="ブラウザーですぐ遊べる格闘ゲーム。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
-<link rel="stylesheet" href="css/style.6008a72f.css">
+<link rel="stylesheet" href="css/style.277d1517.css">
 <script>
 /* プログラムは js/ に分けて置き、ここで全部そろってから、1つにつないで動かす（つなぐ順番も F の通り）。
    1つずつ動かさないのは、途中までしか届いていないときに、中途はんぱに始まらないようにするため */
-(()=>{const F=["js/chars.e416c90b.js","js/core.131e984d.js","js/ko.6e554c96.js","js/ui.44cca704.js","js/save.39e1fe3c.js","js/maps.e983aa7e.js","js/story.7eb4ed9f.js","js/event.508d1410.js","js/news.729d1da4.js","js/menu.31a78ec8.js","js/input.d95d3531.js","js/ending.7f03bf3e.js","js/net.2122f66c.js","js/access.55675116.js","js/newyear.6aeee206.js","js/main.1f624d3e.js"],get=async(u,n=0)=>{try{const r=await fetch(u);if(!r.ok)throw r.status;return await r.text()}catch(e){if(n>2)throw e;await new Promise(z=>setTimeout(z,500<<n));return get(u,n+1)}};
+/* イベントだけの部品。イベントの画面を開いたときに読む（event.js の evNeed） */
+window.EVJS='js/evlazy.31f4270a.js';
+(()=>{const RM=(/[?&](room=\d{4}(&m=2)?)(?=&|$)/.exec(location.search)||[])[1],V=()=>'?'+(RM?RM+'&':'')+'v='+Date.now(); /* 招待リンクの番号は、取り直しても残す */
+ const F=["js/chars.e416c90b.js","js/core.131e984d.js","js/ko.6e554c96.js","js/ui.2a57019a.js","js/save.39e1fe3c.js","js/maps.e983aa7e.js","js/event.d8fc5c7e.js","js/news.f0fb5581.js","js/menu.8d238ee9.js","js/input.d95d3531.js","js/net.a67b8664.js","js/access.6c58ada2.js","js/newyear.6aeee206.js","js/main.1f624d3e.js"],get=async(u,n=0)=>{try{const r=await fetch(u);if(!r.ok)throw r.status;return await r.text()}catch(e){if(n>2)throw e;await new Promise(z=>setTimeout(z,500<<n));return get(u,n+1)}};
  const all=Promise.all(F.map(u=>get(u))),dom=new Promise(z=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',z):z());
  dom.then(()=>all).then(t=>{const s=document.createElement('script');s.textContent='{\n'+t.join('')+'}';document.body.append(s)}).catch(e=>dom.then(()=>{
   /* 版が入れかわった直後は、古いページが、もう無いファイルを読みに行くことがある。1回だけ、新しいページを取り直す */
-  let was=1;try{was=sessionStorage.eggretry;sessionStorage.eggretry='1'}catch(_){}if(!was)return location.replace(location.pathname+'?v='+Date.now());
-  const b=document.getElementById('tap');b.firstElementChild.textContent='読みこめませんでした。タップでもう一度';b.onclick=()=>location.replace(location.pathname+'?v='+Date.now())}))})();
+  let was=1;try{was=sessionStorage.eggretry;sessionStorage.eggretry='1'}catch(_){}if(!was)return location.replace(location.pathname+V());
+  const b=document.getElementById('tap');b.firstElementChild.textContent='読みこめませんでした。タップでもう一度';b.onclick=()=>location.replace(location.pathname+V())}))})();
 </script>
 </head>
 <body>
@@ -72,7 +83,7 @@
     <p id="rmsg" role="status"></p>
     <div id="rin"><button type="button" class="btn hot" id="rmake"><span>部屋を作る</span></button>
       <form id="rform"><input id="rnum" inputmode="none" autocomplete="off" maxlength="4" placeholder="4けたの番号" aria-label="部屋の番号"><button type="submit" class="btn" id="rjoin"><span>入る</span></button></form><div id="keys" aria-label="数字キー"></div></div>
-    <div id="rlob" hidden><p id="code"></p><button type="button" class="btn hot" id="rgo"><span>対戦開始</span></button></div>
+    <div id="rlob" hidden><p id="code"></p><div class="inv"><button type="button" class="btn" id="rcopy"><span>招待リンクをコピー</span></button><button type="button" class="btn" id="rsend"><span>送る</span></button></div><button type="button" class="btn hot" id="rgo"><span>対戦開始</span></button></div>
     <div id="rmm" hidden><p id="mmt"></p><button type="button" class="btn hot" id="rseek"><span>相手をさがす</span></button><button type="button" class="btn hot" id="mcpu" hidden><span>待ちながらCPUと対戦</span></button><button type="button" class="btn" id="mmenu" hidden><span>探しながらメニューへ</span></button><p id="mcn" hidden>相手が見つかると、途中でも自動でオンライン対戦に切りかわります。CPU戦はランキングに入りません。</p><p id="mmn">知らない人（観戦する人も）と直接つながります。相手にIPアドレス（おおまかな地域などが分かる情報）が伝わることがあります。名前と戦績は、ほかの人のランキングにも載ります。</p></div>
     <button type="button" class="btn hot" id="ralt" hidden><span>1台のスマホで2人対戦</span></button>
     <button type="button" class="btn" id="rch"><span>キャラを選びなおす</span></button>
@@ -80,7 +91,7 @@
 </section>
 
 <section id="team" class="scr" hidden>
-  <div id="t2head"><button type="button" class="btn back" id="t2out"><span>部屋を出る</span></button><p id="t2code"></p><h2>2vs2</h2></div>
+  <div id="t2head"><button type="button" class="btn back" id="t2out"><span>部屋を出る</span></button><p id="t2code"></p><div class="inv"><button type="button" class="btn" id="t2copy"><span>招待リンクをコピー</span></button><button type="button" class="btn" id="t2send"><span>送る</span></button></div><h2>2vs2</h2></div>
   <p id="t2msg" role="status"></p><div id="t2s"></div>
   <div id="t2b"><button type="button" class="btn" id="t2ch"><span>キャラ変更</span></button><button type="button" class="btn" id="t2mv"><span>チーム変更</span></button><button type="button" class="btn" id="t2rd"><span>チームランダム</span></button><button type="button" class="btn" id="t2lv"><span>CPU</span></button><button type="button" class="btn hot" id="t2go"><span>対戦開始</span></button></div>
 </section>
@@ -91,8 +102,9 @@
 <section id="how" class="scr" hidden>
   <div class="bar"><div class="hd1"><button type="button" class="btn back" id="hback"><span>もどる</span></button><h2>あそびかた</h2></div></div><div class="in"><div id="hnav" role="tablist" aria-label="項目"></div><div id="hbody">
   <div><h3>スマホ</h3><p>横に持って遊びます。左の丸いスティックで動きます。上でジャンプ、下でガード、ななめ上でとびこみ。攻撃の途中でもジャンプできます（必殺を除く）。右のボタンで攻撃とダッシュ。ダッシュは左右を入れているほうへ、入れていなければ相手のほうへ進みます。</p></div>
+  <div><h3>ホーム画面に置く</h3><p>アプリのように、大きな画面で遊べます。iPhone は Safari の共有ボタンから「ホーム画面に追加」、Android は Chrome のメニューから「ホーム画面に追加」。iPhone では、ホーム画面から開くと記録が別になるので、先に設定の「引き継ぎ」でコードをコピーして、ホーム画面のほうに入れてください。</p></div>
   <div><h3>キーボード</h3><p id="hkey"></p></div>
-  <div><h3>ネット対戦</h3><p>「オンライン対戦」は、いま同じ画面で待っている人と自動でつながります。オンラインにAIが混ざることがあります。待っている間はCPUと対戦できます。友達と遊ぶなら「ルーム対戦」で番号を合わせてください。ランキングに数えるのは「オンライン対戦」だけです。オンライン対戦のキャラ選択にある「観戦」では、いま対戦中の試合を見られます。観戦中は、下の「カメラ」で、全体を映すか、戦っているところを大きく追いかけるかを選べます。見ている人がいると、対戦中の画面に目のマークと人数が出ます。マップは2人の投票で決まり、票が割れたらランダムです。投票できるのは、自分が持っているマップだけです。電波が切れたりページを開き直したりしても、45秒以内なら自動で続きに戻ります。</p></div>
+  <div><h3>ネット対戦</h3><p>「オンライン対戦」は、いま同じ画面で待っている人と自動でつながります。オンラインにAIが混ざることがあります。待っている間はCPUと対戦できます。友達と遊ぶなら「ルーム対戦」で部屋を作り、「招待リンクをコピー」で送ると、開いた人がそのまま部屋に入れます。4けたの番号を伝えても入れます。ランキングに数えるのは「オンライン対戦」だけです。オンライン対戦のキャラ選択にある「観戦」では、いま対戦中の試合を見られます。観戦中は、下の「カメラ」で、全体を映すか、戦っているところを大きく追いかけるかを選べます。見ている人がいると、対戦中の画面に目のマークと人数が出ます。マップは2人の投票で決まり、票が割れたらランダムです。投票できるのは、自分が持っているマップだけです。電波が切れたりページを開き直したりしても、45秒以内なら自動で続きに戻ります。</p></div>
   <div><h3>2vs2</h3><p>「ルーム対戦」の上で「2vs2」を選ぶと、最大4人で2人ずつのチームに分かれて戦えます。足りない分はCPUが入るので、1人からでも遊べます。90秒の2本先取で、相手を2人とも倒すと1本です。味方の攻撃は当たりません。空中でも地上でも、左右を入れるとその向きの相手をねらいます。CPUのキャラは、部屋を作った人が持っているものから選ばれます。「チームランダム」で組み分けをまぜられます。途中で切れた人は、もどるまでCPUが代わりに戦います。レート、ランキング、ミッションには入りません。</p></div><div><h3>勝ち方</h3><p>60秒の2本先取。攻撃したり受けたりするとゲージがたまり、満タンで必殺技が使えます。必殺技はガードを貫通しますが、ガード中はまれにミスになります。</p></div>
   <div><h3>ガードとダッシュ</h3><p>ガードゲージ（青）は、ガードで受けるたびに減り、構えているだけでも少しずつ減ります。攻撃を受けて空になると「ガードブレイク」で約1秒動けません。ガードをやめるとたまります。ダッシュゲージ（緑）は、1回で約3分の1使い、時間でたまります。ダッシュの途中で攻撃やジャンプもできます。</p></div>
   <div><h3>イベント「いつか、俺が直す。」</h3><p>1面は4ウェーブ。敵が何人も出てきます。左右を入れると、その向きの敵をねらいます。ウェーブに勝つと、GOの矢印のほうへ進みます。HPと必殺ゲージは持ちこし、勝つたびにHPが8回復します。タイトルの「イベント」に、ステージ、ミッション、仲間の一覧があります。開催は12月28日20時から1月3日の終わりまでです。限定券はミッションでもらえ、ガチャの「交換」では通常券2枚で1枚にかえられます。</p></div><div><h3>ガチャとミッション</h3><p>ミッションのほか、1日1枚のログインボーナスと、ノーダメージで1ラウンド取る「完封」（オンラインか、おまかせの「つよい」以上）でチケットがもらえ、1枚でガチャを1回引けます。ひとりで対戦のミッションは、相手を「おまかせ」にしたときだけ進みます。新しいキャラ、マップ、ロビーBGM、アクセサリーが当たります。アクセサリーは見た目だけで、強さは変わりません。持ち物はこの端末の中に保存されるので、機種を変えるときは設定の「引き継ぎ」を使ってください。</p></div>
