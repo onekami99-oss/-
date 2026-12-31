@@ -30,9 +30,9 @@
 /* プログラムは js/ に分けて置き、ここで全部そろってから、1つにつないで動かす（つなぐ順番も F の通り）。
    1つずつ動かさないのは、途中までしか届いていないときに、中途はんぱに始まらないようにするため */
 /* イベントだけの部品。イベントの画面を開いたときに読む（event.js の evNeed） */
-window.EVJS='js/evlazy.31f4270a.js';
+window.EVJS='js/evlazy.46a7a55e.js';
 (()=>{const RM=(/[?&](room=\d{4}(&m=2)?)(?=&|$)/.exec(location.search)||[])[1],V=()=>'?'+(RM?RM+'&':'')+'v='+Date.now(); /* 招待リンクの番号は、取り直しても残す */
- const F=["js/chars.e416c90b.js","js/core.d5b2d166.js","js/ko.8d6bdbf6.js","js/ui.a0fe1ed3.js","js/save.39e1fe3c.js","js/maps.e983aa7e.js","js/event.d5aae750.js","js/news.cb5d294e.js","js/menu.21371e89.js","js/input.d95d3531.js","js/net.143e00e8.js","js/result.a121c313.js","js/tutorial.6dc94915.js","js/access.d8876938.js","js/newyear.6aeee206.js","js/main.b54d65bd.js"],get=async(u,n=0)=>{try{const r=await fetch(u);if(!r.ok)throw r.status;return await r.text()}catch(e){if(n>2)throw e;await new Promise(z=>setTimeout(z,500<<n));return get(u,n+1)}};
+ const F=["js/chars.e416c90b.js","js/jaru.c462ab24.js","js/core.5a23f03e.js","js/ko.8d6bdbf6.js","js/ui.60932f1a.js","js/save.39e1fe3c.js","js/maps.e983aa7e.js","js/event.d5aae750.js","js/news.33d623da.js","js/menu.ec6c76e7.js","js/jarufilm.617a2ba9.js","js/input.d95d3531.js","js/net.0cb7a04a.js","js/result.a121c313.js","js/tutorial.6dc94915.js","js/access.d8876938.js","js/newyear.6aeee206.js","js/main.b54d65bd.js"],get=async(u,n=0)=>{try{const r=await fetch(u);if(!r.ok)throw r.status;return await r.text()}catch(e){if(n>2)throw e;await new Promise(z=>setTimeout(z,500<<n));return get(u,n+1)}};
  const all=Promise.all(F.map(u=>get(u))),dom=new Promise(z=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',z):z());
  dom.then(()=>all).then(t=>{const s=document.createElement('script');s.textContent='{\n'+t.join('')+'}';document.body.append(s)}).catch(e=>dom.then(()=>{
   /* 版が入れかわった直後は、古いページが、もう無いファイルを読みに行くことがある。1回だけ、新しいページを取り直す */
