@@ -21,7 +21,7 @@
 <script>
 /* プログラムは js/ に分けて置き、ここで全部そろってから、1つにつないで動かす（つなぐ順番も F の通り）。
    1つずつ動かさないのは、途中までしか届いていないときに、中途はんぱに始まらないようにするため */
-(()=>{const F=["js/chars.e416c90b.js","js/core.131e984d.js","js/ko.6e554c96.js","js/ui.44cca704.js","js/save.39e1fe3c.js","js/maps.e983aa7e.js","js/story.7eb4ed9f.js","js/event.508d1410.js","js/news.7a07744a.js","js/menu.34eaef29.js","js/input.d95d3531.js","js/ending.7f03bf3e.js","js/net.2122f66c.js","js/access.55675116.js","js/newyear.6aeee206.js","js/main.1f624d3e.js"],get=async(u,n=0)=>{try{const r=await fetch(u);if(!r.ok)throw r.status;return await r.text()}catch(e){if(n>2)throw e;await new Promise(z=>setTimeout(z,500<<n));return get(u,n+1)}};
+(()=>{const F=["js/chars.e416c90b.js","js/core.131e984d.js","js/ko.6e554c96.js","js/ui.44cca704.js","js/save.39e1fe3c.js","js/maps.e983aa7e.js","js/story.7eb4ed9f.js","js/event.508d1410.js","js/news.729d1da4.js","js/menu.31a78ec8.js","js/input.d95d3531.js","js/ending.7f03bf3e.js","js/net.2122f66c.js","js/access.55675116.js","js/newyear.6aeee206.js","js/main.1f624d3e.js"],get=async(u,n=0)=>{try{const r=await fetch(u);if(!r.ok)throw r.status;return await r.text()}catch(e){if(n>2)throw e;await new Promise(z=>setTimeout(z,500<<n));return get(u,n+1)}};
  const all=Promise.all(F.map(u=>get(u))),dom=new Promise(z=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',z):z());
  dom.then(()=>all).then(t=>{const s=document.createElement('script');s.textContent='{\n'+t.join('')+'}';document.body.append(s)}).catch(e=>dom.then(()=>{
   /* 版が入れかわった直後は、古いページが、もう無いファイルを読みに行くことがある。1回だけ、新しいページを取り直す */
