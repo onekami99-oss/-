@@ -26,7 +26,7 @@ function filmStart(P,back){
  try{if(P.v===PROMOS[0].v)localStorage.eggpromo=P.v}catch(e){}
  film={P,it,L,i:0,t:0,back,solo:false};G.mode='film';G.paused=false;G.warm=false;filmIn();show('promo');$('pskip').focus({preventScroll:true});
 }
-function filmEnd(){if(!film)return;const b=film.back;film=null;G.mode='cpu';G.map=0;sfx.cur();title();if(b)show(b)}
+function filmEnd(){if(!film)return;const b=film.back;film=null;if(!b&&tuWant()){sfx.cur();return tuStart()}G.mode='cpu';G.map=0;sfx.cur();title();if(b)show(b)}
 $('pskip').onclick=()=>filmEnd();
 /* 右にスライドで次のもの、左で前のものへ。1つのもの（名前の画面と実演）はまとめて飛ばす */
 function filmGo(d){const F=film;if(!F)return;const id=i=>{const S=F.L[i];return S&&(S.I?S.I.id:S.k)},now=id(F.i);let i=F.i;
@@ -114,8 +114,8 @@ $('nlist').onclick=e=>{if(e.target.closest('[data-more]')){nMax+=15;sfx.cur();re
 $('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('wback').onclick=()=>{sfx.cur();title()};
 /* 古い版のまま遊び続けないように、サイトに置いた ver.json と見くらべる（ビルドのときに NEWS の先頭の番号で作られる） */
 let newer='';const num2=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
-async function checkVer(){if(!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('3.18')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
-$('upd').onclick=()=>location.replace(location.pathname+'?v='+newer);
+async function checkVer(){if(!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('3.21')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
+$('upd').onclick=()=>location.replace(location.pathname+'?'+(INV.code?`room=${INV.code}${INV.two?'&m=2':''}&`:'')+'v='+newer);
 checkVer();every(120,()=>{if(['title','room','over'].includes(G.scr))checkVer()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('guide').onclick=()=>show('how');$('hback').onclick=()=>show('set');$('m4').onclick=()=>openShop(2);
 $('snd').onclick=()=>{sound=!sound;if(sound){audio();sfx.ok()}label('snd',sound?'オン':'オフ');$('snd').setAttribute('aria-pressed',sound);try{localStorage.eggsfx=sound?'on':'off'}catch(e){}};

@@ -25,14 +25,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="ブラウザーですぐ遊べる格闘ゲーム。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
-<link rel="stylesheet" href="css/style.95b79ef4.css">
+<link rel="stylesheet" href="css/style.b9cdbe5d.css">
 <script>
 /* プログラムは js/ に分けて置き、ここで全部そろってから、1つにつないで動かす（つなぐ順番も F の通り）。
    1つずつ動かさないのは、途中までしか届いていないときに、中途はんぱに始まらないようにするため */
 /* イベントだけの部品。イベントの画面を開いたときに読む（event.js の evNeed） */
 window.EVJS='js/evlazy.31f4270a.js';
 (()=>{const RM=(/[?&](room=\d{4}(&m=2)?)(?=&|$)/.exec(location.search)||[])[1],V=()=>'?'+(RM?RM+'&':'')+'v='+Date.now(); /* 招待リンクの番号は、取り直しても残す */
- const F=["js/chars.e416c90b.js","js/core.7a157530.js","js/ko.8d6bdbf6.js","js/ui.0f2d1cb3.js","js/save.39e1fe3c.js","js/maps.e983aa7e.js","js/event.5ef9af38.js","js/news.21f00101.js","js/menu.421af65e.js","js/input.d95d3531.js","js/net.c9fd8600.js","js/result.a121c313.js","js/access.370c5e9f.js","js/newyear.6aeee206.js","js/main.b54d65bd.js"],get=async(u,n=0)=>{try{const r=await fetch(u);if(!r.ok)throw r.status;return await r.text()}catch(e){if(n>2)throw e;await new Promise(z=>setTimeout(z,500<<n));return get(u,n+1)}};
+ const F=["js/chars.e416c90b.js","js/core.d5b2d166.js","js/ko.8d6bdbf6.js","js/ui.a0fe1ed3.js","js/save.39e1fe3c.js","js/maps.e983aa7e.js","js/event.d5aae750.js","js/news.cb5d294e.js","js/menu.21371e89.js","js/input.d95d3531.js","js/net.143e00e8.js","js/result.a121c313.js","js/tutorial.6dc94915.js","js/access.d8876938.js","js/newyear.6aeee206.js","js/main.b54d65bd.js"],get=async(u,n=0)=>{try{const r=await fetch(u);if(!r.ok)throw r.status;return await r.text()}catch(e){if(n>2)throw e;await new Promise(z=>setTimeout(z,500<<n));return get(u,n+1)}};
  const all=Promise.all(F.map(u=>get(u))),dom=new Promise(z=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',z):z());
  dom.then(()=>all).then(t=>{const s=document.createElement('script');s.textContent='{\n'+t.join('')+'}';document.body.append(s)}).catch(e=>dom.then(()=>{
   /* 版が入れかわった直後は、古いページが、もう無いファイルを読みに行くことがある。1回だけ、新しいページを取り直す */
@@ -107,7 +107,7 @@ window.EVJS='js/evlazy.31f4270a.js';
   <div class="bar"><div class="hd1"><button type="button" class="btn back" id="hsback"><span>もどる</span></button><h2>最近の10戦</h2></div></div><div class="in"><p id="hsmsg"></p><ol id="hslist"></ol></div>
 </section>
 <section id="how" class="scr" hidden>
-  <div class="bar"><div class="hd1"><button type="button" class="btn back" id="hback"><span>もどる</span></button><h2>あそびかた</h2></div></div><div class="in"><div id="hnav" role="tablist" aria-label="項目"></div><div id="hbody">
+  <div class="bar"><div class="hd1"><button type="button" class="btn back" id="hback"><span>もどる</span></button><h2>あそびかた</h2><button type="button" class="btn hot" id="htut" style="order:2"><span>30秒で練習</span></button></div></div><div class="in"><div id="hnav" role="tablist" aria-label="項目"></div><div id="hbody">
   <div><h3>スマホ</h3><p>横に持って遊びます。左の丸いスティックで動きます。上でジャンプ、下でガード、ななめ上でとびこみ。攻撃の途中でもジャンプできます（必殺を除く）。右のボタンで攻撃とダッシュ。ダッシュは左右を入れているほうへ、入れていなければ相手のほうへ進みます。</p></div>
   <div><h3>ホーム画面に置く</h3><p>アプリのように、大きな画面で遊べます。iPhone は Safari の共有ボタンから「ホーム画面に追加」、Android は Chrome のメニューから「ホーム画面に追加」。iPhone では、ホーム画面から開くと記録が別になるので、先に設定の「引き継ぎ」でコードをコピーして、ホーム画面のほうに入れてください。</p></div>
   <div><h3>キーボード</h3><p id="hkey"></p></div>
@@ -171,6 +171,8 @@ window.EVJS='js/evlazy.31f4270a.js';
   <p id="nnote">対戦中に表示されます。オンライン対戦やランキングで知らない人にも見えるので、本名は入れないでください。</p>
   <div id="ntab"></div><div id="npad"></div>
 </section>
+<div id="tut" hidden role="status"><ol id="tust"><li>移動</li><li>攻撃</li><li>ガード</li><li>必殺</li></ol><p id="tutx"></p><p id="tuhw"></p></div><button type="button" class="btn" id="tuskip" hidden><span>スキップ</span></button>
+<section id="tuend" class="scr" hidden><h2 id="tuh"></h2><p id="tup"></p><div><button type="button" class="btn hot" id="tugo"><span></span></button><button type="button" class="btn" id="tuno"><span></span></button></div></section>
 <button type="button" id="fsk" hidden>スキップ</button><button type="button" id="wz" hidden>カメラ：全体</button><button type="button" id="pause" aria-label="メニュー" hidden><svg viewBox="0 0 20 20"><path d="M4 2h4v16H4zM12 2h4v16h-4z" fill="#fff"/></svg></button>
 </main>
 
