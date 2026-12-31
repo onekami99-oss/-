@@ -25,14 +25,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="ブラウザーですぐ遊べる格闘ゲーム。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
-<link rel="stylesheet" href="css/style.277d1517.css">
+<link rel="stylesheet" href="css/style.95b79ef4.css">
 <script>
 /* プログラムは js/ に分けて置き、ここで全部そろってから、1つにつないで動かす（つなぐ順番も F の通り）。
    1つずつ動かさないのは、途中までしか届いていないときに、中途はんぱに始まらないようにするため */
 /* イベントだけの部品。イベントの画面を開いたときに読む（event.js の evNeed） */
 window.EVJS='js/evlazy.31f4270a.js';
 (()=>{const RM=(/[?&](room=\d{4}(&m=2)?)(?=&|$)/.exec(location.search)||[])[1],V=()=>'?'+(RM?RM+'&':'')+'v='+Date.now(); /* 招待リンクの番号は、取り直しても残す */
- const F=["js/chars.e416c90b.js","js/core.131e984d.js","js/ko.6e554c96.js","js/ui.2a57019a.js","js/save.39e1fe3c.js","js/maps.e983aa7e.js","js/event.d8fc5c7e.js","js/news.f0fb5581.js","js/menu.8d238ee9.js","js/input.d95d3531.js","js/net.a67b8664.js","js/access.6c58ada2.js","js/newyear.6aeee206.js","js/main.1f624d3e.js"],get=async(u,n=0)=>{try{const r=await fetch(u);if(!r.ok)throw r.status;return await r.text()}catch(e){if(n>2)throw e;await new Promise(z=>setTimeout(z,500<<n));return get(u,n+1)}};
+ const F=["js/chars.e416c90b.js","js/core.7a157530.js","js/ko.8d6bdbf6.js","js/ui.0f2d1cb3.js","js/save.39e1fe3c.js","js/maps.e983aa7e.js","js/event.5ef9af38.js","js/news.21f00101.js","js/menu.421af65e.js","js/input.d95d3531.js","js/net.c9fd8600.js","js/result.a121c313.js","js/access.370c5e9f.js","js/newyear.6aeee206.js","js/main.b54d65bd.js"],get=async(u,n=0)=>{try{const r=await fetch(u);if(!r.ok)throw r.status;return await r.text()}catch(e){if(n>2)throw e;await new Promise(z=>setTimeout(z,500<<n));return get(u,n+1)}};
  const all=Promise.all(F.map(u=>get(u))),dom=new Promise(z=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',z):z());
  dom.then(()=>all).then(t=>{const s=document.createElement('script');s.textContent='{\n'+t.join('')+'}';document.body.append(s)}).catch(e=>dom.then(()=>{
   /* 版が入れかわった直後は、古いページが、もう無いファイルを読みに行くことがある。1回だけ、新しいページを取り直す */
@@ -97,7 +97,14 @@ window.EVJS='js/evlazy.31f4270a.js';
 </section>
 <section id="over" class="scr" hidden aria-live="polite">
   <p id="res"></p>
-  <div id="obox"><p id="tip"></p><button type="button" class="btn hot" id="again"><span>もう一度</span></button><button type="button" class="btn" id="resel"><span>キャラを選びなおす</span></button><button type="button" class="btn" id="back"><span>タイトルへ</span></button></div>
+  <div id="obox"><p id="tip"></p><div id="ost" hidden></div><button type="button" class="btn hot" id="again"><span>もう一度</span></button><div class="o2" id="orow" hidden><button type="button" class="btn" id="ocard"><span>結果カード</span></button><button type="button" class="btn" id="ohist"><span>最近の10戦</span></button></div><div class="o2"><button type="button" class="btn" id="resel"><span>キャラを選びなおす</span></button><button type="button" class="btn" id="back"><span>タイトルへ</span></button></div></div>
+</section>
+<section id="card" class="scr" hidden>
+  <div class="bar"><div class="hd1"><button type="button" class="btn back" id="cdback"><span>もどる</span></button><h2>結果カード</h2></div></div>
+  <div class="in"><img id="cdimg" alt=""><div><button type="button" class="btn hot" id="cdsend"><span>シェア</span></button><button type="button" class="btn" id="cdsave"><span>画像を保存</span></button><p id="cdmsg" role="status"></p></div></div>
+</section>
+<section id="hist" class="scr" hidden>
+  <div class="bar"><div class="hd1"><button type="button" class="btn back" id="hsback"><span>もどる</span></button><h2>最近の10戦</h2></div></div><div class="in"><p id="hsmsg"></p><ol id="hslist"></ol></div>
 </section>
 <section id="how" class="scr" hidden>
   <div class="bar"><div class="hd1"><button type="button" class="btn back" id="hback"><span>もどる</span></button><h2>あそびかた</h2></div></div><div class="in"><div id="hnav" role="tablist" aria-label="項目"></div><div id="hbody">
@@ -106,7 +113,7 @@ window.EVJS='js/evlazy.31f4270a.js';
   <div><h3>キーボード</h3><p id="hkey"></p></div>
   <div><h3>ネット対戦</h3><p>「オンライン対戦」は、いま同じ画面で待っている人と自動でつながります。オンラインにAIが混ざることがあります。待っている間はCPUと対戦できます。友達と遊ぶなら「ルーム対戦」で部屋を作り、「招待リンクをコピー」で送ると、開いた人がそのまま部屋に入れます。4けたの番号を伝えても入れます。ランキングに数えるのは「オンライン対戦」だけです。オンライン対戦のキャラ選択にある「観戦」では、いま対戦中の試合を見られます。観戦中は、下の「カメラ」で、全体を映すか、戦っているところを大きく追いかけるかを選べます。見ている人がいると、対戦中の画面に目のマークと人数が出ます。マップは2人の投票で決まり、票が割れたらランダムです。投票できるのは、自分が持っているマップだけです。電波が切れたりページを開き直したりしても、45秒以内なら自動で続きに戻ります。</p></div>
   <div><h3>2vs2</h3><p>「ルーム対戦」の上で「2vs2」を選ぶと、最大4人で2人ずつのチームに分かれて戦えます。足りない分はCPUが入るので、1人からでも遊べます。90秒の2本先取で、相手を2人とも倒すと1本です。味方の攻撃は当たりません。空中でも地上でも、左右を入れるとその向きの相手をねらいます。CPUのキャラは、部屋を作った人が持っているものから選ばれます。「チームランダム」で組み分けをまぜられます。途中で切れた人は、もどるまでCPUが代わりに戦います。レート、ランキング、ミッションには入りません。</p></div><div><h3>勝ち方</h3><p>60秒の2本先取。攻撃したり受けたりするとゲージがたまり、満タンで必殺技が使えます。必殺技はガードを貫通しますが、ガード中はまれにミスになります。</p></div>
-  <div><h3>ガードとダッシュ</h3><p>ガードゲージ（青）は、ガードで受けるたびに減り、構えているだけでも少しずつ減ります。攻撃を受けて空になると「ガードブレイク」で約1秒動けません。ガードをやめるとたまります。ダッシュゲージ（緑）は、1回で約3分の1使い、時間でたまります。ダッシュの途中で攻撃やジャンプもできます。</p></div>
+  <div><h3>ガードとダッシュ</h3><p>ガードゲージ（青）は、ガードで受けるたびに減り、構えているだけでも少しずつ減ります。攻撃を受けて空になると「ガードブレイク」で約1秒動けません。ガードをやめるとたまります。ひびの入った盾が出たら、割れる寸前です。ダッシュゲージ（緑）は、1回で約3分の1使い、時間でたまります。ダッシュの途中で攻撃やジャンプもできます。</p></div>
   <div><h3>イベント「いつか、俺が直す。」</h3><p>1面は4ウェーブ。敵が何人も出てきます。左右を入れると、その向きの敵をねらいます。ウェーブに勝つと、GOの矢印のほうへ進みます。HPと必殺ゲージは持ちこし、勝つたびにHPが8回復します。タイトルの「イベント」に、ステージ、ミッション、仲間の一覧があります。開催は12月28日20時から1月3日の終わりまでです。限定券はミッションでもらえ、ガチャの「交換」では通常券2枚で1枚にかえられます。</p></div><div><h3>ガチャとミッション</h3><p>ミッションのほか、1日1枚のログインボーナスと、ノーダメージで1ラウンド取る「完封」（オンラインか、おまかせの「つよい」以上）でチケットがもらえ、1枚でガチャを1回引けます。ひとりで対戦のミッションは、相手を「おまかせ」にしたときだけ進みます。新しいキャラ、マップ、ロビーBGM、アクセサリーが当たります。アクセサリーは見た目だけで、強さは変わりません。持ち物はこの端末の中に保存されるので、機種を変えるときは設定の「引き継ぎ」を使ってください。</p></div>
   <div id="hchars"></div>
   <p id="bcr"></p></div></div>
@@ -129,7 +136,7 @@ window.EVJS='js/evlazy.31f4270a.js';
  <div class="grp"><h3>ゲームパッド</h3><p id="kcpad" role="status"></p><p>動く：左スティック・十字キー（上でジャンプ、下でガード）<br>パンチ X（□）、キック Y（△）、技 B（○）、必殺 RB（R1）<br>ジャンプ A（×）、ガード LB（L1）、ダッシュ LT・RT（L2・R2）<br>メニュー：十字キーで選び、A（×）で決定、B（○）でもどる。STARTでポーズ<br>2台つなぐと、1台で2人対戦のときに2台目が2Pになります</p></div></div>
 </section>
 <section id="rank" class="scr" hidden>
-  <div class="bar"><div class="hd1"><button type="button" class="btn back" id="kback"><span>もどる</span></button><h2>ランキング</h2><div id="ktab" role="tablist" aria-label="ランキングの種類"><button type="button" class="btn" role="tab" id="kw"><span>週間</span></button><button type="button" class="btn" role="tab" id="ka"><span>通算</span></button></div><button type="button" class="btn bx" id="krule" aria-pressed="false"><span>ルール</span></button></div></div><div class="in">
+  <div class="bar"><div class="hd1"><button type="button" class="btn back" id="kback"><span>もどる</span></button><h2>ランキング</h2><div id="ktab" role="tablist" aria-label="ランキングの種類"><button type="button" class="btn" role="tab" id="kw"><span>週間</span></button><button type="button" class="btn" role="tab" id="ka"><span>通算</span></button></div><button type="button" class="btn bx" id="khist"><span>戦績</span></button><button type="button" class="btn bx" id="krule" aria-pressed="false"><span>ルール</span></button></div></div><div class="in">
   <p id="khow" hidden></p><div id="kme"></div><p id="kmsg" role="status"></p><ol id="klist"></ol></div>
 </section>
 <section id="move" class="scr" hidden>
