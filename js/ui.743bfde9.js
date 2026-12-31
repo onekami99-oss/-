@@ -19,7 +19,7 @@ function size(){G.lb=null;const r={width:cv.clientWidth,height:cv.clientHeight};
 const ro=new ResizeObserver(()=>{size();if(G.scr==='select')gridFit()});ro.observe(cv);
 /* 試合が終わったあとの画面 */
 const OVERS=new Set(['over','card','hist']),seeing=()=>G.scr==='card'||G.scr==='hist'&&histB==='over'; /* 結果カードなどを見ている間は、相手が出ても画面を変えず、もどったときに知らせる */
-const SCR=['card','hist','omi','keyc','team','quest','promo','title','select','room','over','how','set','name','rank','move','map','news','gacha','mis','gift','pads','spin','live'];
+const SCR=['tuend','card','hist','omi','keyc','team','quest','promo','title','select','room','over','how','set','name','rank','move','map','news','gacha','mis','gift','pads','spin','live'];
 /* misOn：待機画面の上にミッションを重ねて見ている（通信や相手さがしは続く。試合や投票が始まると自動で閉じる） */
 let misOn=false;
 /* オンラインで相手が決まったら、もどるボタンを隠す（相手との接続が切れている間だけ出す） */
@@ -94,7 +94,7 @@ $('vd').onclick=()=>volume(-1);$('vu').onclick=()=>volume(1);volume(0);
 function wake(){audio();if(!touched){touched=true;for(const k in BGM)if(BGM[k].a&&!BGM[k].ok&&!BGM[k].src?.startsWith('data:'))BGM[k].a.load()}music()}
 for(const x of['pointerup','keydown','click'])addEventListener(x,wake);audio();music();
 $('tap').firstElementChild.textContent=coarse?'タップしてスタート':'クリックしてスタート';
-$('tap').onclick=()=>{$('title').classList.remove('wait');wake();sfx.ok();$('m1').focus({preventScroll:true});if(INV.code)return invGo();resume();let sk='';try{sk=sessionStorage.eggseek||'';sessionStorage.removeItem('eggseek')}catch(e){}if(sk&&G.scr==='title'&&!bag.dev){if(sk==='l'&&room&&room.mm){G.mm=true;seek()}else select('net',true);return}const P=PROMOS[0];let seen='';try{seen=localStorage.eggpromo||''}catch(e){}if(P&&(!P.event||activeEvent())&&G.scr==='title'&&seen!==P.v)filmStart(seen!==PROMOS[1]?.v&&PROMOS[1]&&!P.t?{...P,items:[...P.items,...PROMOS[1].items]}:P);else if(G.scr==='title')loginBonus()};
+$('tap').onclick=()=>{$('title').classList.remove('wait');wake();sfx.ok();$('m1').focus({preventScroll:true});if(INV.code)return invGo();resume();let sk='';try{sk=sessionStorage.eggseek||'';sessionStorage.removeItem('eggseek')}catch(e){}if(sk&&G.scr==='title'&&!bag.dev){if(sk==='l'&&room&&room.mm){G.mm=true;seek()}else select('net',true);return}const P=PROMOS[0];let seen='';try{seen=localStorage.eggpromo||''}catch(e){}if(P&&(!P.event||activeEvent())&&G.scr==='title'&&seen!==P.v)filmStart(seen!==PROMOS[1]?.v&&PROMOS[1]&&!P.t?{...P,items:[...P.items,...PROMOS[1].items]}:P);else if(G.scr==='title')tuWant()?tuStart():loginBonus()};
 document.addEventListener('visibilitychange',music);
 $('bcr').textContent=Object.values(BGM).map(d=>d.credit).filter(Boolean).join('\n');
 music();
@@ -118,21 +118,21 @@ const ITEMS=[ /* レア度の低い順。p は%で、合計100 */
  {id:'m3',q:'R',p:6.5,map:3,name:'マップ「牢獄」',use:'マップ選びに追加'},
  {id:'kuro',q:'R',p:6,ch:4,name:'黒マスク',use:'新キャラ'},
  {id:'aura',q:'R',p:4.5,ac:4,name:'紫のオーラ',use:'体にまとうアクセサリー'},
- {id:'m4',q:'SR',p:5.5,map:4,name:'マップ「学校」',use:'窓の破片が飛んでくる'},
- {id:'wing',q:'SR',p:5,ac:16,name:'漆黒の翼',use:'背中に付けるアクセサリー'},
- {id:'ojou',q:'SR',p:4.5,ch:9,name:'お嬢',use:'新キャラ'},
- {id:'taka',q:'SR',p:4,ch:5,name:'鷹斬り',use:'新キャラ'},
- {id:'bike',q:'SR',p:3.5,ac:32,name:'バイク',use:'乗って戦うアクセサリー'},
- {id:'m5',q:'SSR',p:3.5,map:5,name:'マップ「廃工場」',use:'さびた鉄パイプが飛んでくる'},
- {id:'yaju',q:'SSR',p:2.5,ch:6,name:'野獣',use:'新キャラ'},
- {id:'m6',q:'SSR',p:2,map:6,name:'マップ「マラカイボ湖」',use:'雷がよく落ちる'},
+ {id:'m4',q:'SR',p:4.5,map:4,name:'マップ「学校」',use:'窓の破片が飛んでくる'},
+ {id:'wing',q:'SR',p:4.5,ac:16,name:'漆黒の翼',use:'背中に付けるアクセサリー'},
+ {id:'ojou',q:'SR',p:4,ch:9,name:'お嬢',use:'新キャラ'},
+ {id:'taka',q:'SR',p:3.5,ch:5,name:'鷹斬り',use:'新キャラ'},
+ {id:'bike',q:'SR',p:3,ac:32,name:'バイク',use:'乗って戦うアクセサリー'},
+ {id:'m5',q:'SSR',p:2.5,map:5,name:'マップ「廃工場」',use:'さびた鉄パイプが飛んでくる'},
+ {id:'yaju',q:'SSR',p:1.5,ch:6,name:'野獣',use:'新キャラ'},
+ {id:'m6',q:'SSR',p:1,map:6,name:'マップ「マラカイボ湖」',use:'雷がよく落ちる'},
  {id:'naru',q:'SSR',p:1,ch:7,name:'ナルマイ',use:'新キャラ'}];
 ITEMS.push({id:'sei',ch:10,q:'SR',p:4,name:'セイ卵',use:'雪華手裏剣と氷結の刻'},
  ...[['jack','Jackpot'],['march','軍艦マーチ']].map(([id,name])=>({id,name,song:true,q:'R',p:3,use:'ロビーBGM'})));
 for(const [id,ac,name,q,p,event] of [
  ['white',128,'白玉','SR',3],['halo',256,'天使の輪','R',3],['board',512,'スケボー','SR',2],['neon',1024,'虹色スニーカー','R',2]
 ])ITEMS.push({id,ac,name,q,p,event,use:slot(ac)[0]+'・見た目のみ'});
-ITEMS.push({id:'tochigi',q:'SSR',p:1.5,ch:chOf('tochigi'),name:'栃木',use:'気温調節と異常気象警報'},{id:'haruchi',q:'SSR',p:1.5,ch:chOf('haruchi'),name:'ハルチ',use:'一文字突きと暴走蒸気機関車'});
+ITEMS.push({id:'tochigi',q:'SSR',p:1.5,ch:chOf('tochigi'),name:'栃木',use:'気温調節と異常気象警報'},{id:'haruchi',q:'SSR',p:1.5,ch:chOf('haruchi'),name:'ハルチ',use:'一文字突きと暴走蒸気機関車'},{id:'jaru',q:'SSR',p:1.5,ch:JARU,name:'ジャルマル',use:'ぶっこぬきと人間もちつき'},{id:'mend',q:'SSR',p:1.5,ch:MENDER,name:'メンダー',use:'ちょっと待てやと事務所、行こか'},{id:'joro',q:'SR',p:3,ch:JORO,name:'ジョーロ',use:'凶器はどれだと闇にまぎれる'}); /* 1/1から。終わりの日はない */
 /* イベントガチャ。抽選も表示も、この表だけを使う */
 ITEMS.push( {id:'mac',q:'SSR',p:1,event:1,name:'マクド',ch:chOf('mac'),use:'二階直し・帰還ルート'},
  {id:'yokan',q:'SSR',p:1,event:1,name:'ヨーカン',ch:chOf('yokan'),use:'滑走爆弾・影分身'},
@@ -166,7 +166,7 @@ const NY27={start:Date.UTC(2026,11,31,15),end:Date.UTC(2027,0,3,15)},nyOn=()=>Da
 ITEMS.push({id:'ny27f',ac:NYF,name:'2027年フレーム',q:'SSR',p:0,reward:1,use:'顔アイコンに紅白のフレームが付く'},
  ...[['hakama',HAKA,'紋付きはかま','SSR',1.5],['shishi',SHISHI,'獅子舞','SR',2],['hitsuji',HITSUJI,'もこもこ羊','SR',2],['hago',HAGO,'羽子板','R',3],['mochi',KAGAMI,'鏡もち','N',3.5]].map(([id,ac,name,q,np])=>({id,ac,name,q,p:0,np,ny:1,use:slot(ac)[0]+'・見た目のみ'})));
 /* 正月の品の分は、同じレア度の中から少しずつ減らす（SSR・SR・R・N の合計は変わらない） */
-Object.entries({plush:4,coffee:4,ball:4,yatsu:7,m3:5.5,kuro:5.5,cap:4.5,m4:4.5,wing:4,bike:3,white:2.5,ojou:4,taka:3.5,m5:2,yaju:2,m6:1.5}).forEach(([id,np])=>{ITEMS.find(I=>I.id===id).np=np});
+Object.entries({plush:4,coffee:4,ball:4,yatsu:7,m3:5.5,kuro:5.5,cap:4.5,m4:3.5,wing:3.5,bike:2.5,white:2.5,ojou:3.5,taka:3,m5:1,yaju:1,m6:.5}).forEach(([id,np])=>{ITEMS.find(I=>I.id===id).np=np});
 function nyOpen(){const on=omiOn();if(!!nyOpen.on===on)return false;nyOpen.on=on;for(const I of ITEMS)if(I.np){I.p0??=I.p;I.p=on?I.np:I.p0}return true}
 const EVENT={start:Date.UTC(2026,11,28,11),end:Date.UTC(2027,0,3,15),t:'12/28 20:00 〜 1/3 23:59'}; /* 日本時間 12/28 20:00 から 1/3 の終わりまで */
 const GIFTS=[{id:'kk1230',t:'カケラの不具合のお詫び',d:'イベントガチャのカケラの不具合で、ご迷惑をおかけしました。受け取りは1月3日まで。',n:2,lt:1,end:EVENT.end},{id:'rm1230b',to:'1momen1bjt6',t:'運営からのプレゼント',d:'受け取りは1月3日まで。',n:3,lt:1,end:EVENT.end},{id:'rm1230',to:'1momen1bjt6',t:'運営からのプレゼント',d:'受け取りは1月3日まで。',n:5,end:EVENT.end},{id:'rm1229',to:'1momen1bjt6',t:'運営からのプレゼント',d:'受け取りは1月3日まで。',n:5,lt:1,end:EVENT.end},{id:'ks1229',to:'1ceaae66qta',t:'運営からのプレゼント',d:'受け取りは1月3日まで。',n:2,lt:1,end:EVENT.end},{id:'ev2',t:'イベント記念',d:'「いつか、俺が直す。」開催記念！ 受け取りは1月3日まで。',n:1,lt:1,start:EVENT.start,end:EVENT.end},{id:'char2',t:'新キャラ登場記念',d:'「八つ橋」「お嬢」登場！ 受け取りは12月31日まで。',n:2,end:Date.UTC(2026,11,31,15)},{id:'hello',t:'ガチャ開始記念',d:'みんなに1枚プレゼント！',n:1}]; /* 配るときはここに足す（id は使い回さない。end は受け取り期限） */
@@ -184,6 +184,8 @@ function cleanBag(o){const b=cleanBag0(o);if(!b.dev&&!b.got['e2:p8']){const g=b.
 function cleanBag0(v){const n=(x,m=1e6)=>Number.isInteger(x)&&x>=0?Math.min(x,m):0,o=v&&typeof v==='object'?v:{},a4=x=>[0,1,2,3].map(i=>n(Array.isArray(x)?x[i]:0,999)),y=o.day||{},g={},w=o.cw||{},cw=x=>{const q={};for(const C of CH){const v=n(x&&x[C.id],9999);if(v)q[C.id]=v}return q};for(const k in o.got||{})if(!/^evt[0-4a]$/.test(k)&&/^[a-z0-9:]{1,12}$/.test(k)&&(Object.keys(g).length<420||/^e2:(rs|p\d)$/.test(k)))g[k]=1;const RS=!o.dev&&!g['e2:rs'],EVI=i=>i.event||i.reward;if(RS){for(const k in g)if(/^(e2|evt)/.test(k)||k==='g:ev2'||k.startsWith('x:')&&ITEMS.some(i=>EVI(i)&&k==='x:'+i.id))delete g[k];g['e2:rs']=1}if(!o.dev&&!g['e2:p1']){for(const k in g)if(/^e2:[sh]([1-8]|ex)$/.test(k)||/^e2:m\d+$/.test(k)&&!g['e2:r'+k.slice(4)])delete g[k];g['e2:p1']=1}const RC=!o.dev&&!g['e2:p2'];if(RC)g['e2:p2']=1;const RP=!o.dev&&!g['e2:p3'];if(RP){for(const k in g)if(/^e2:([shqb]([1-8]|ex)|[mrc]\d+)$/.test(k)||k==='g:ev2'||k.startsWith('x:')&&ITEMS.some(i=>EVI(i)&&k==='x:'+i.id))delete g[k];g['e2:p3']=1}let RT=0,RB=[];if(!o.dev&&!g['e2:p4']){if(['5','6','7','8','ex'].some(k=>g['e2:s'+k])){for(const k of['5','6','7','8','ex'])for(const t of'shqb')delete g['e2:'+t+k];const T={6:1,16:2,17:3,18:3,13:2};for(const m of[4,5,6,8,10,16,17,18,...(['1','2','3','4'].every(k=>g['e2:b'+k])?[]:[13])]){if(g['e2:r'+m])RT+=T[m]||0;delete g['e2:m'+m];delete g['e2:r'+m]}RB=['sfan','eki','kinf','nekosuki','eiha']}g['e2:p4']=1}if(!o.dev&&!g['e2:p5']){const K=Object.keys(o.got||{}),z=K.indexOf('e2:p4'),old=k=>z<0||K.indexOf(k)<z,ok=[];for(const k in g)if(/^e2:[qb][1-8]$/.test(k)){if(old(k))delete g[k];else if(k[3]==='q')ok.push(k[4])}if(g['e2:m13']&&old('e2:m13')){if(g['e2:r13'])RT+=2;delete g['e2:m13'];delete g['e2:r13']}RB=[...RB,...ok.includes('1')?[]:['mingo'],...ok.includes('2')?[]:['pq'],...ok.includes('6')?[]:['nekosuki'],...ok.length>3?[]:['eiha']];g['e2:p5']=1}if(!o.dev&&!g['e2:p6']){RB=[...RB,'gojo','rodo'];g['e2:p6']=1}if(!o.dev&&!g['e2:p7']){for(const k of['sex','hex','nx','m10','m18'])delete g['e2:'+k];if(g['e2:r18'])RT+=3;delete g['e2:r10'];delete g['e2:r18'];RB=[...RB,'kinf','gojo'];g['e2:p7']=1}for(const C of CH)if(g['cs:'+C.id]||g['co:'+C.id])g['cc:'+C.id]=1; /* 前の形で受け取った分 */
  const dev=+!!o.dev,own=ITEMS.filter(i=>dev||Array.isArray(o.own)&&o.own.includes(i.id)&&!(RS&&EVI(i))&&!((RP||RC&&i.ch!==undefined)&&EVI(i))&&!RB.includes(i.id)).map(i=>i.id),mask=new Set(own),q=o.cn||{};
  return{dev,rev:n(o.rev),tk:n(o.tk,9999),fr:n(o.fr,4),ef:n(o.ef,2),own,sl:n(o.sl,99),lt:RS?0:Math.max(0,n(o.lt,9999)-RT),rw:(w=>({w:n(w.w),p:n(w.p,4000),g:Array.isArray(w.g)?[...new Set(w.g.filter(m=>Number.isInteger(m)&&m>1000&&m<=4000&&m%100===0))].slice(0,30):[]}))(o.rw&&typeof o.rw==='object'?o.rw:{}),ps:(Array.isArray(o.ps)?o.ps:[]).slice(0,6).map(p=>p&&CH.some(C=>C.id===p.c)?{c:p.c,a:acCut(p.a),s:['jack','march'].includes(p.s)?p.s:'',...(Number.isInteger(p.b)&&p.b>=0&&p.b<MAPS.length?{b:p.b}:{})}:0),lb:Number.isInteger(o.lb)&&o.lb>0&&o.lb<MAPS.length?o.lb:0,song:own.includes(o.song)&&['jack','march'].includes(o.song)?o.song:'',ac:ITEMS.reduce((v,i)=>i.ac&&mask.has(i.id)&&acHas(acCut(o.ac),i.ac)?onAc(v,i.ac):v,0),got:g,peak:n(o.peak,4000),cn:{s1:n(q.s1),s2:n(q.s2),s3:n(q.s3),ny:n(q.ny),pull:n(q.pull),pf:n(q.pf),lg:n(q.lg),ek:RP?0:n(q.ek)},lg:n(o.lg),mw:n(o.mw,4095),cw:{s:cw(w.s),o:cw(w.o)},day:{d:n(y.d),s:a4(y.s),o:a4(y.o),cs:+!!y.cs,co:+!!y.co}}}
+/* はじめて開いた人だけに印を付ける（tutorial.js） */
+try{if(!localStorage.eggtut&&!localStorage[BAGK]&&!localStorage.eggpromo&&!localStorage.eggfight)localStorage.eggtut='0'}catch(e){}
 try{bag=cleanBag(JSON.parse(localStorage[BAGK]||'{}'))}catch(e){try{if(!localStorage[BAGK+'err'])localStorage[BAGK+'err']=localStorage[BAGK]||''}catch(_){}console.error('bag',e);bag=cleanBag({})}
 const keepBag=()=>{bag.rev++;try{localStorage[BAGK]=JSON.stringify(bag)}catch(e){}badges();later()};
 /* 変わったら少し待ってサーバーにも保存する（中身は save のところ） */
@@ -299,7 +301,7 @@ const inDoll=(S,fn)=>{const o={};for(const k of DK){o[k]=G[k];G[k]=S.g[k]}try{fn
 const dollBusy=S=>{const g=S&&S.g,a=g&&g.f[0];return!!a&&!!(a.act||a.y<0||a.dash>0||g.cut||g.quake||g.shots.length||g.fx.length||S.walk)};
 /* さわったとき：ジャンプ・パンチ・キック・技・必殺のどれか。同じものは続けて出さない */
 function dollHit(S){const g=S.g,a=g.f[0];if(g.cut||g.quake||a.act&&/[sx]/.test(a.act.k))return;const l=(a.y<0?['p','k','s','x']:['u','p','k','s','x']).filter(k=>k!==S.last),k=S.last=S.next||l[dice(l.length)];S.next='';S.walk=0;S.rest=0;a.held={};a.cd=0;a.ga=a.dg=a.gg=100;a.seal=a.slow=a.ice=a.stun=0;a.buf={[k]:18}}
-const DST=['pow','stand','hawk','cl','mk','tm','timeWarp','air','poison','blind'];
+const DST=['pow','stand','hawk','cl','mk','tm','timeWarp','air','poison','blind','ym'];
 function dollStep(S){inDoll(S,()=>{
  for(const p of G.fx){p.t++;p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;if(p.y>0&&p.g){p.y=0;p.vy*=-.3;p.vx*=.6}}G.fx=G.fx.filter(p=>p.t<p.life);for(const w of G.words)w.t++;G.words=G.words.filter(w=>w.t<36);G.shake*=.86;
  if(G.cut){if(++G.cut.t>CUT)G.cut=null;return}if(G.stop>0){G.stop--;return}
@@ -360,7 +362,7 @@ function lobTip(){const T=TIPS.find(t=>t.on());for(const e of document.querySele
 const dollTick=()=>{if(G.scr==='title'){if(LC.on&&LC.S)dollStep(LC.S)}else if(KV.S)koStep();else if(G.scr==='gacha'&&GD.S&&GA.tab<2&&$('items').hidden)dollStep(GD.S)};
 /* ---------- ガチャの画面 ---------- 左で選び、右で引く。通常は金と朱の舞台、イベントは夜の花火。
    真ん中のキャラはさわると動く。左右には前と次のキャラが見えていて、横にすべらせると入れかわる（さわらなければ時間で進む）。通常に大きく出すのは NEWCH（新キャラを足したら、ここを変える） */
-const NEWCH=['haruchi','tochigi','sei'],SH={i:0,at:0,k:'',o:0,dr:0,tp:0},GD={S:null,k:''},shList=t=>t?ITEMS.filter(I=>I.event&&!I.reward&&I.ch!==undefined&&I.q==='SSR'):NEWCH.map(id=>ITEMS.find(I=>I.id===id)).filter(Boolean);
+const NEWCH=['mend','joro','jaru'],SH={i:0,at:0,k:'',o:0,dr:0,tp:0},GD={S:null,k:''},shList=t=>t?ITEMS.filter(I=>I.event&&!I.reward&&I.ch!==undefined&&I.q==='SSR'):NEWCH.map(id=>ITEMS.find(I=>I.id===id)).filter(Boolean);
 let gAt=0;const shFig={},shPic=I=>{if(shFig[I.id])return shFig[I.id];const P=CH[I.ch].pic;if(P&&!P.naturalWidth)return null;return shFig[I.id]=uiFig(I.ch,0,230,270,225/Math.max(150,CH[I.ch].tall))};
 const shGo=d=>{SH.i+=d;SH.o+=SH.dr+d;SH.dr=0;SH.at=performance.now()};
 swipeOn($('gcv'),x=>{if(GA.tab>1)return;audio();SH.at=performance.now()+2500;const b=padBox($('gcv')),u=x===null?0:(x-b.x)/b.w-.5;if(Math.abs(u)>.15){sfx.cur();return shGo(u<0?-1:1)}if(GD.S)dollHit(GD.S)},d=>{if(GA.tab>1)return;audio();sfx.cur();shGo(d)},d=>{SH.dr=d/(padBox($('gcv')).w*.25);SH.at=performance.now()});

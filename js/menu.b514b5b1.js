@@ -3,9 +3,9 @@
    見出しは何も書かなければ「新アイテム 追加！」。期間限定ガチャなどは t:'期間限定ガチャ',s:'開催！',e:'1月10日まで！' のように、1行目 t・2行目 s・最後の画面の言葉 e を変えられる。
    タイトルから始めたとき、まだ見ていない人に1回だけ流れる（途中でスキップしても見たことになる）。1つ前の分も見ていない人には、続けて流す。
    映像はゲームをその場で動かして作るので、動画ファイルはいらない */
-const PROMOS=[{v:'2.0',t:'いつか、俺が直す。',s:'新イベント',e:'12/28 20時 〜 1/3まで',event:true,items:['m7','gojo','mac','m9','hanabi','one','m10','haruchi','tochigi','sei','halo','board','neon','clip','plane','helm','emerald','book']},{v:'1.29',items:['ball']},{v:'1.24',items:['yatsu','m5','ojou','m6','coffee','wing','bike']}];
+const PROMOS=[{v:'3.23',t:'メンダーとジョーロ',ja:1,nw:1,items:['mend','joro']},{v:'3.22',t:'つかんで、投げる。',ja:1,items:['jaru']},{v:'2.0',t:'いつか、俺が直す。',s:'新イベント',e:'12/28 20時 〜 1/3まで',event:true,items:['m7','gojo','mac','m9','hanabi','one','m10','haruchi','tochigi','sei','halo','board','neon','clip','plane','helm','emerald','book']},{v:'1.29',items:['ball']},{v:'1.24',items:['yatsu','m5','ojou','m6','coffee','wing','bike']}];
 let film=null;
-function filmStart(P,back){
+function filmStart(P,back){if(P.nw)try{document.fonts.load('30px "Dela Gothic One"',(nwScene.toString().match(/'[^'\n]*'/g)||[]).join(''))}catch(e){}
  icons();ITEMS.forEach((_,i)=>{if(!itemImg[i]){itemImg[i]=new Image();itemImg[i].src=itemURL[i]}});
  const it=P.items.map(id=>ITEMS.find(I=>I.id===id)).filter(Boolean),A=it.filter(I=>I.ac),L=[{k:'open',n:88}];
  if(P.event){
@@ -23,10 +23,11 @@ function filmStart(P,back){
  for(const I of it)if(I.ch!==undefined)L.push({k:'char',I,n:62},{k:'play',I,n:238});else if(I.map!==undefined)L.push({k:'map',I,n:54},{k:'play',I,n:150});
  if(A.length)L.push({k:'acs',A,n:62},...A.map((I,i)=>({k:'play',I,i,n:A.length>1?62:120})));L.push({k:'end',it,n:140});
  }
+ if(P.ja)L.splice(0,L.length,...jaList(P));
  try{if(P.v===PROMOS[0].v)localStorage.eggpromo=P.v}catch(e){}
  film={P,it,L,i:0,t:0,back,solo:false};G.mode='film';G.paused=false;G.warm=false;filmIn();show('promo');$('pskip').focus({preventScroll:true});
 }
-function filmEnd(){if(!film)return;const b=film.back;film=null;G.mode='cpu';G.map=0;sfx.cur();title();if(b)show(b)}
+function filmEnd(){if(!film)return;const b=film.back;film=null;if(!b&&tuWant()){sfx.cur();return tuStart()}G.mode='cpu';G.map=0;sfx.cur();title();if(b)show(b)}
 $('pskip').onclick=()=>filmEnd();
 /* 右にスライドで次のもの、左で前のものへ。1つのもの（名前の画面と実演）はまとめて飛ばす */
 function filmGo(d){const F=film;if(!F)return;const id=i=>{const S=F.L[i];return S&&(S.I?S.I.id:S.k)},now=id(F.i);let i=F.i;
@@ -38,7 +39,7 @@ function filmGo(d){const F=film;if(!F)return;const id=i=>{const S=F.L[i];return 
  for(const t of['pointerup','pointercancel'])addEventListener(t,()=>{D=null})}
 /* 場面の始まり */
 function filmIn(){
- const F=film,S=F.L[F.i],I=S.I;F.t=0;F.solo=false;G.round=1;G.ph='fight';let a=0,b=1;
+ const F=film,S=F.L[F.i],I=S.I;F.t=0;F.solo=false;if(S.ja)return jaIn(S);G.round=1;G.ph='fight';let a=0,b=1;
  if(S.k==='play'){if(I.ch!==undefined){a=I.ch;b=I.ch===GOJO?16:F.P.event?0:a===2?0:2;G.map=F.map||0}else if(I.map!==undefined)G.map=F.map=I.map;else{a=[0,3,1,2][S.i%4];b=2;F.solo=true;G.map=S.i%3}}else if(S.k==='map')G.map=F.map=I.map;
  setup(a,b);G.f.forEach(f=>{f.win=0;f.ga=0;f.ac=0;f.ai.t=0});const[f,o]=G.f;
  if(S.k==='play'){if(F.solo){f.ac=F.P.event?128|256|512|1024:I.ac;f.x=320;o.x=W-42}else if(I.ch!==undefined){f.x=450;o.x=548}else{f.x=470;o.x=650}G.cam=camOK(focus(f,o)-G.VW/2)}
@@ -46,7 +47,7 @@ function filmIn(){
  if(S.k==='open'||S.k==='crew')sfx.warp();else if(S.k==='map'||S.k==='acs'||S.k==='outfit')sfx.ok();else if(S.k==='end')sfx.sup();
 }
 function filmTick(){
- const F=film;if(!F)return;const S=F.L[F.i],t=F.t,[f,o]=G.f,I=S.I;
+ const F=film;if(!F)return;const S=F.L[F.i],t=F.t,[f,o]=G.f,I=S.I;if(S.ja)return jaTick(S);
  if(S.k==='play'){
   G.time=50;f.hp=o.hp=f.show=o.show=100;
   if(F.solo)f.held={r:true},t===26&&I.ac!==64&&tap(f,'u');
@@ -67,7 +68,7 @@ function rays(x,y,a,b,n=14){const{VW,VH}=G;c.fillStyle=a;c.fillRect(-30,-30,VW+6
 function streaks(col){const{VW,VH}=G;c.fillStyle=col;for(let n=0;n<14;n++){const x=((n*113-G.frame*(calm?1:13))%(VW+260)+VW+260)%(VW+260)-130;c.fillRect(x,n*VH/14+6,140,4)}}
 const tag=(q,x,y,z,col='#d92e1c')=>{c.font=`400 ${z}px ${F}`;const w=c.measureText(q).width+z*1.5;plate(x,y-z*1.08,w,z*1.55,col,z*.35);txt(q,x+w/2,y,z,'#fffaf0','center',0);return w};
 function filmScene(){
- const Q=film,S=Q.L[Q.i],t=Q.t,{VW,VH}=G,I=S.I,end=clamp((S.n-t)/7,0,1),k=Math.min(1.25,VH/320,VW/560);
+ const Q=film,S=Q.L[Q.i],t=Q.t,{VW,VH}=G,I=S.I,end=clamp((S.n-t)/7,0,1),k=Math.min(1.25,VH/320,VW/560);if(S.ja)return jaScene();
  if(S.k==='crew'){
   MAPS[8].draw(VH*.8);c.fillStyle='#140f3290';c.fillRect(0,0,VW,VH);
   const label='仲間と、ライバルたち';txt(label,VW/2,VH*.16,fitZ(label,38*k,VW*.82),'#ffda60','center',10);
@@ -114,7 +115,7 @@ $('nlist').onclick=e=>{if(e.target.closest('[data-more]')){nMax+=15;sfx.cur();re
 $('m11').onclick=()=>{audio();sfx.ok();$('m11n').hidden=true;try{localStorage.eggnews=NEWS[0][0]}catch(e){}$('news').scrollTop=0;show('news')};$('wback').onclick=()=>{sfx.cur();title()};
 /* 古い版のまま遊び続けないように、サイトに置いた ver.json と見くらべる（ビルドのときに NEWS の先頭の番号で作られる） */
 let newer='';const num2=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
-async function checkVer(){if(!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('3.20')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
+async function checkVer(){if(!location.protocol.startsWith('http'))return;try{const v=String((await(await fetch('ver.json?t='+Date.now(),{cache:'no-store'})).json()).v);if(/^\d+\.\d+$/.test(v)&&num2(v)>num2('3.23')){newer=v;$('upd').textContent=`新しい版があります（ver ${v}）　タップで更新`;$('upd').hidden=false}}catch(e){}}
 $('upd').onclick=()=>location.replace(location.pathname+'?'+(INV.code?`room=${INV.code}${INV.two?'&m=2':''}&`:'')+'v='+newer);
 checkVer();every(120,()=>{if(['title','room','over'].includes(G.scr))checkVer()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 $('guide').onclick=()=>show('how');$('hback').onclick=()=>show('set');$('m4').onclick=()=>openShop(2);
